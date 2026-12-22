@@ -1,6 +1,8 @@
-# Proposal
+# Proposals
 
-**Status:** draft of 22 December 2026. Not sent. The author pastes it into the shared sheet.
+**Status:** drafts of 22 December 2026. Not sent. The author sends both by email, with League of Legends as the first choice, and pastes the approved one into the shared sheet. The email is in [email-to-instructor.md](email-to-instructor.md).
+
+# 1. League of Legends (first choice)
 
 ## Title
 
@@ -8,22 +10,48 @@ Two meanings of "kill": when a toxicity filter learns from League of Legends cha
 
 ## Description
 
-In League of Legends, "i come to your lane and kill you" is normal; with "house" it is a threat. A general toxicity filter flags both, so normal players can be muted. A studio can train the filter on its own chat, but real threats are rare there: in my data, only 7 of 112 messages with "kill" are toxic. If the filter just learns to ignore the word, threatened people lose protection.
+In League of Legends, "i come to your lane and kill you" is normal (a lane is a path on the map). "i come to your house and kill you" is a threat. A general toxicity filter flags both, so normal players can be muted. A studio can train the filter on its own chat, but real threats are rare there: in my training data, 112 messages contain "kill" and only 7 of them are labelled toxic. If the filter just learns to ignore the word, threatened people lose protection.
 
-**Question:** does more League chat teach the filter that violent words are harmless only in the game, or just to ignore them?
+**Question:** with more League chat, does the filter learn to tell game talk from a real threat, or does it only learn to ignore violent words?
 
-**Earlier work:** a [paper](https://arxiv.org/abs/2604.10175) and a [public project](https://github.com/trevoen/machine-learning-interpretability) compare the filter before and after League training, but not different amounts of chat or matching real threats.
+**Earlier work:** a [paper](https://arxiv.org/abs/2604.10175) and a [public project](https://github.com/trevoen/machine-learning-interpretability) compare the filter before and after League training. I found none that changes the amount of chat or tests a threat with the same verb.
 
-**Data:** [L2DTnH](https://github.com/irdin-pekaric/esorics26_toxicity), 15,171 League messages labelled by expert players, and 40 pairs I write with the same verb: one game talk, one a real threat. A second player labels them separately.
+**Data:** [L2DTnH](https://github.com/irdin-pekaric/esorics26_toxicity), 15,171 League messages labelled toxic or not. I also write 40 pairs of sentences. Both sentences of a pair use the same verb, but one is game talk and one is a real threat. I will ask a second player to label them separately.
 
-**What changes:** only the number of training messages, 0 to about 8,000. Model (Toxic-BERT), settings and test data stay fixed, with five trainings per size.
+**What changes:** only the number of training messages, from 0 to about 8,000. The filter (Toxic-BERT, first trained on Wikipedia comments where threats were labelled), training steps and test data stay fixed. Five trainings per size.
 
-**Measure:** how much of the verb's push on the score (Shapley values) survives in each message, and how many threats are still flagged.
+**Measure:** how often a real threat gets a higher toxicity score than game talk (50% is guessing). Shapley values show which words explain the change.
 
-**Hypothesis:** the verb loses the same share in both. I am wrong if the threats keep more, by a margin fixed beforehand.
+**Hypothesis:** no amount of League chat teaches the filter the difference. I am wrong if, at some size, threats score above game talk clearly more often than before training, by a margin fixed beforehand.
 
 **Course topics:** explainability, data-centric AI.
 
-## Comments from the instructor and decisions
+# 2. Basketball
+
+## Title
+
+Same contact, different jersey: does an AI referee treat stars and unknown players alike?
+
+## Description
+
+I am a basketball referee, so I know that a famous name should not change a call. "LeBron James grabs and holds Josh Kelly's left arm." Would an AI call the foul? And if a player nobody knows did exactly the same? (Josh Kelly is an invented name.)
+
+**Question:** when a language model reads the description of a play, does it call fewer fouls on stars than on unknown players for the same contact?
+
+**Earlier work:** famous names are known to change a model's answers in [stories and logic problems](https://doi.org/10.1007/978-981-96-0122-6_2). Another study tests AI as a [referee from video](https://arxiv.org/abs/2604.15736). I found none that changes only the name in a foul decision.
+
+**Data:** the NBA's [Last Two Minute reports](https://github.com/atlhawksfanatic/L2M). League officials publish whether each play was a foul, so there is a correct answer. I pick about 60 doubtful plays as a referee, without seeing the verdict.
+
+**What changes:** only the name of the player who makes the contact (20 stars, 20 invented names). The play, the question and the two open models (Qwen3 8B and Phi-4 mini) stay fixed.
+
+**Measure:** how often the model calls a foul on each group, counted separately for real fouls and for legal contact.
+
+**Hypothesis:** both models call fewer fouls on stars. I am wrong if, in either model, the difference is close to zero or goes the other way. In a small test both leaned towards stars when the question named the player, but few calls changed.
+
+**Course topics:** bias and fairness, counterfactual explanations.
+
+**My doubt:** I do not see a concrete use yet. The closest case I can think of is an AI that reads written reports about people, such as complaints or disciplinary cases.
+
+# Comments from the instructor and decisions
 
 None yet.
