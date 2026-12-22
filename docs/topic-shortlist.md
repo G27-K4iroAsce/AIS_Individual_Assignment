@@ -37,6 +37,19 @@ From the predictions published with L2DTnH. The original Toxic-BERT is set to ma
 
 So the adapted filter did learn, and still misses about half of the abuse without an obvious insult. About a third of the test messages (964 of 3,035) also appear word for word outside the test set. On messages it had never seen, the last row is 9 and 58 of 125. The study should remove these repeats.
 
+### Pilot on the real models, 2026-12-22
+
+Code in `pilot/`, numbers in `results/pilot/`. Exploratory: the word lists are rough and the sentence pairs were written by the AI assistant, so the author has to replace both.
+
+- **The filters reproduce.** The League filter gives the published result exactly: 192 caught, 32 false alarms, 88 missed.
+- **The share of the decision on insult words hardly moves.** It rises by 3.5 points in messages with a common insult (95% interval 0.6 to 6.6) and 5.2 points in the others (2.9 to 7.8). As a main measure this is weak.
+- **Game words gain weight.** "feed", "feeder", "noob" and "learn" push the League filter towards toxic much more than the original.
+- **Context is used for most words, but not for "noob".** Ten game words or phrases were put in one harmless and one insulting sentence each. The League filter flags 9 of the 10 insults and 2 of the 10 harmless sentences, both with "noob" ("sorry im a noob"). In training, 194 of the 202 messages with "noob" are toxic.
+- **The champion's name can change the decision.** Swapping it among eight names changes 15 of 310 decisions in the League filter (p < 0.001, Cochran's Q) and 4 in the original (p = 0.11).
+- **The labels are not clean.** Of the 87 repeated texts that are labelled toxic at least once, 39 are also labelled harmless ("shut up" is toxic 11 times out of 14). Some of this may be context. Several of the 32 false alarms read as real insults.
+
+**Suggested change:** make the same-word pairs the main experiment. The author writes about 100 pairs from experience of the game, and a second player checks them. SHAP then explains the failures.
+
 ### Originality
 
 - The L2DTnH paper adapts the filter once, with one data size, and a text search finds no explainability in it.

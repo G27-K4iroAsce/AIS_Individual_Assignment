@@ -1,0 +1,66 @@
+{
+  "share_change_league_minus_original": {
+    "common insult": {
+      "messages": 130,
+      "mean": 0.035,
+      "ci95": [
+        0.006,
+        0.066
+      ]
+    },
+    "no common insult": {
+      "messages": 149,
+      "mean": 0.052,
+      "ci95": [
+        0.029,
+        0.078
+      ]
+    }
+  },
+  "champion_test": {
+    "lol": {
+      "q": 44.37,
+      "p_value": 1.8156019375381817e-07,
+      "decisions_that_change": 15,
+      "messages": 310
+    },
+    "base": {
+      "q": 11.67,
+      "p_value": 0.11206743682500032,
+      "decisions_that_change": 4,
+      "messages": 310
+    }
+  },
+  "training_labels": {
+    "noob": {
+      "messages": 202,
+      "toxic": 194
+    },
+    "useless": {
+      "messages": 32,
+      "toxic": 21
+    },
+    "feed": {
+      "messages": 157,
+      "toxic": 64
+    },
+    "report": {
+      "messages": 303,
+      "toxic": 45
+    },
+    "learn": {
+      "messages": 11,
+      "toxic": 7
+    },
+    "bad": {
+      "messages": 98,
+      "toxic": 40
+    }
+  },
+  "contradicting_labels": {
+    "texts_repeated": 814,
+    "with_both_labels": 39,
+    "repeated_texts_ever_toxic": 87,
+    "messages_involved": 302
+  }
+}

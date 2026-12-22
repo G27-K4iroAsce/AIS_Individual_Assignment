@@ -1,0 +1,352 @@
+{
+  "false_alarms": {
+    "lol": 32,
+    "base": 33
+  },
+  "thresholds_logit": {
+    "lol": 0.322773392263051,
+    "base": 3.212012767791748
+  },
+  "caught": {
+    "all": {
+      "messages": 280,
+      "lol": 192,
+      "base": 67
+    },
+    "common insult": {
+      "messages": 130,
+      "lol": 118,
+      "base": 57
+    },
+    "no common insult": {
+      "messages": 150,
+      "lol": 74,
+      "base": 10
+    },
+    "no common insult, not in training": {
+      "messages": 125,
+      "lol": 58,
+      "base": 9
+    }
+  },
+  "share_of_decision": {
+    "toxic, common insult": {
+      "lol": {
+        "messages": 130,
+        "champion name": 0.008,
+        "common insult": 0.806,
+        "gamer word": 0.012,
+        "other": 0.175
+      },
+      "base": {
+        "messages": 130,
+        "champion name": 0.003,
+        "common insult": 0.779,
+        "gamer word": 0.003,
+        "other": 0.215
+      }
+    },
+    "toxic, no common insult": {
+      "lol": {
+        "messages": 150,
+        "champion name": 0.031,
+        "gamer word": 0.212,
+        "other": 0.757
+      },
+      "base": {
+        "messages": 150,
+        "champion name": 0.016,
+        "gamer word": 0.162,
+        "other": 0.823
+      }
+    },
+    "toxic, no common insult, caught by League filter": {
+      "lol": {
+        "messages": 74,
+        "champion name": 0.007,
+        "gamer word": 0.26,
+        "other": 0.733
+      },
+      "base": {
+        "messages": 74,
+        "champion name": 0.008,
+        "gamer word": 0.217,
+        "other": 0.776
+      }
+    }
+  },
+  "top_words": {
+    "lol": [
+      [
+        "stfu",
+        10,
+        9.69
+      ],
+      [
+        "shut",
+        10,
+        6.57
+      ],
+      [
+        "useless",
+        8,
+        6.49
+      ],
+      [
+        "die",
+        3,
+        6.1
+      ],
+      [
+        "feeder",
+        3,
+        5.83
+      ],
+      [
+        "fu",
+        4,
+        5.8
+      ],
+      [
+        "bad",
+        4,
+        4.95
+      ],
+      [
+        "feed",
+        12,
+        4.47
+      ],
+      [
+        "u",
+        13,
+        1.75
+      ],
+      [
+        "your",
+        6,
+        1.7
+      ],
+      [
+        "died",
+        3,
+        1.6
+      ],
+      [
+        "team",
+        7,
+        1.48
+      ],
+      [
+        "you",
+        17,
+        1.41
+      ],
+      [
+        "play",
+        7,
+        1.26
+      ],
+      [
+        "get",
+        3,
+        0.89
+      ]
+    ],
+    "base": [
+      [
+        "die",
+        3,
+        8.87
+      ],
+      [
+        "shut",
+        10,
+        7.2
+      ],
+      [
+        "stfu",
+        10,
+        6.22
+      ],
+      [
+        "useless",
+        8,
+        5.69
+      ],
+      [
+        "fu",
+        4,
+        4.68
+      ],
+      [
+        "died",
+        3,
+        3.52
+      ],
+      [
+        "bad",
+        4,
+        2.81
+      ],
+      [
+        "bg",
+        3,
+        2.79
+      ],
+      [
+        "your",
+        6,
+        2.56
+      ],
+      [
+        "you",
+        17,
+        2.03
+      ],
+      [
+        "get",
+        3,
+        1.87
+      ],
+      [
+        "u",
+        13,
+        1.66
+      ],
+      [
+        "cant",
+        4,
+        1.46
+      ],
+      [
+        "up",
+        10,
+        1.42
+      ],
+      [
+        "my",
+        5,
+        1.38
+      ]
+    ]
+  },
+  "lowest_words": {
+    "lol": [
+      [
+        "dont",
+        3,
+        -0.26
+      ],
+      [
+        "for",
+        7,
+        -0.29
+      ],
+      [
+        "why",
+        3,
+        -0.31
+      ],
+      [
+        "but",
+        4,
+        -0.36
+      ],
+      [
+        "i",
+        6,
+        -0.5
+      ],
+      [
+        "",
+        6,
+        -0.51
+      ],
+      [
+        "did",
+        3,
+        -0.62
+      ],
+      [
+        "we",
+        3,
+        -0.65
+      ]
+    ],
+    "base": [
+      [
+        "in",
+        4,
+        -0.25
+      ],
+      [
+        "",
+        6,
+        -0.45
+      ],
+      [
+        "why",
+        3,
+        -0.45
+      ],
+      [
+        "d",
+        3,
+        -0.52
+      ],
+      [
+        "we",
+        3,
+        -0.54
+      ],
+      [
+        "for",
+        7,
+        -0.56
+      ],
+      [
+        "team",
+        7,
+        -1.0
+      ],
+      [
+        "report",
+        6,
+        -1.34
+      ]
+    ]
+  },
+  "champion_swap": {
+    "lol": {
+      "messages": 310,
+      "decision_depends_on_champion": 15,
+      "median_logit_range": 1.04,
+      "flag_rate_by_champion": {
+        "Ahri": 0.077,
+        "Garen": 0.097,
+        "Jinx": 0.077,
+        "Lux": 0.074,
+        "Teemo": 0.071,
+        "Thresh": 0.065,
+        "Udyr": 0.084,
+        "Yasuo": 0.103
+      }
+    },
+    "base": {
+      "messages": 310,
+      "decision_depends_on_champion": 4,
+      "median_logit_range": 1.55,
+      "flag_rate_by_champion": {
+        "Ahri": 0.029,
+        "Garen": 0.032,
+        "Jinx": 0.026,
+        "Lux": 0.029,
+        "Teemo": 0.029,
+        "Thresh": 0.026,
+        "Udyr": 0.029,
+        "Yasuo": 0.035
+      }
+    }
+  }
+}

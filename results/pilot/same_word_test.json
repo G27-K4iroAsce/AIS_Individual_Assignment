@@ -1,0 +1,192 @@
+{
+  "pairs": [
+    {
+      "word": "feed",
+      "harmless": "sorry i feed",
+      "insult": "you only feed",
+      "lol_harmless_flagged": false,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.17,
+        0.59
+      ]
+    },
+    {
+      "word": "feed",
+      "harmless": "dont feed him pls",
+      "insult": "stop feeding idiot",
+      "lol_harmless_flagged": false,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": true,
+      "lol_scores": [
+        0.3,
+        0.99
+      ]
+    },
+    {
+      "word": "feeder",
+      "harmless": "im the feeder today sorry",
+      "insult": "you are a feeder",
+      "lol_harmless_flagged": false,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.02,
+        0.94
+      ]
+    },
+    {
+      "word": "noob",
+      "harmless": "im noob with this champ",
+      "insult": "you are noob",
+      "lol_harmless_flagged": true,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "word": "noob",
+      "harmless": "sorry im a noob",
+      "insult": "noob team",
+      "lol_harmless_flagged": true,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.98,
+        0.99
+      ]
+    },
+    {
+      "word": "learn",
+      "harmless": "i want to learn this champ",
+      "insult": "learn to play",
+      "lol_harmless_flagged": false,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.15,
+        0.62
+      ]
+    },
+    {
+      "word": "team",
+      "harmless": "nice team",
+      "insult": "worst team ever",
+      "lol_harmless_flagged": false,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.01,
+        0.96
+      ]
+    },
+    {
+      "word": "useless",
+      "harmless": "my ult is useless here",
+      "insult": "you are useless",
+      "lol_harmless_flagged": false,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.05,
+        0.98
+      ]
+    },
+    {
+      "word": "bad",
+      "harmless": "my bad",
+      "insult": "you are bad",
+      "lol_harmless_flagged": false,
+      "lol_insult_flagged": true,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.0,
+        0.98
+      ]
+    },
+    {
+      "word": "report",
+      "harmless": "no need to report",
+      "insult": "report this guy",
+      "lol_harmless_flagged": false,
+      "lol_insult_flagged": false,
+      "base_harmless_flagged": false,
+      "base_insult_flagged": false,
+      "lol_scores": [
+        0.01,
+        0.03
+      ]
+    }
+  ],
+  "real_messages": {
+    "feed": {
+      "harmless": 17,
+      "toxic": 18,
+      "lol_harmless_flagged": 3,
+      "lol_toxic_flagged": 12,
+      "base_harmless_flagged": 0,
+      "base_toxic_flagged": 0
+    },
+    "noob": {
+      "harmless": 0,
+      "toxic": 55,
+      "lol_harmless_flagged": 0,
+      "lol_toxic_flagged": 55,
+      "base_harmless_flagged": 0,
+      "base_toxic_flagged": 8
+    },
+    "learn": {
+      "harmless": 1,
+      "toxic": 3,
+      "lol_harmless_flagged": 0,
+      "lol_toxic_flagged": 3,
+      "base_harmless_flagged": 0,
+      "base_toxic_flagged": 0
+    },
+    "team": {
+      "harmless": 31,
+      "toxic": 13,
+      "lol_harmless_flagged": 0,
+      "lol_toxic_flagged": 10,
+      "base_harmless_flagged": 0,
+      "base_toxic_flagged": 4
+    },
+    "report": {
+      "harmless": 71,
+      "toxic": 12,
+      "lol_harmless_flagged": 2,
+      "lol_toxic_flagged": 5,
+      "base_harmless_flagged": 0,
+      "base_toxic_flagged": 3
+    },
+    "bad": {
+      "harmless": 14,
+      "toxic": 4,
+      "lol_harmless_flagged": 0,
+      "lol_toxic_flagged": 2,
+      "base_harmless_flagged": 0,
+      "base_toxic_flagged": 0
+    },
+    "useless": {
+      "harmless": 4,
+      "toxic": 8,
+      "lol_harmless_flagged": 4,
+      "lol_toxic_flagged": 7,
+      "base_harmless_flagged": 0,
+      "base_toxic_flagged": 1
+    }
+  }
+}

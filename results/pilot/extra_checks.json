@@ -1,0 +1,283 @@
+{
+  "strict: no plain insult": {
+    "messages": 93,
+    "lol": 31,
+    "base": 2
+  },
+  "strict, not in training": {
+    "messages": 83,
+    "lol": 27,
+    "base": 2
+  },
+  "learned_most": [
+    [
+      "feeder",
+      3,
+      0.78,
+      5.83,
+      5.05
+    ],
+    [
+      "stfu",
+      10,
+      6.22,
+      9.69,
+      3.47
+    ],
+    [
+      "noobs",
+      13,
+      6.47,
+      9.66,
+      3.18
+    ],
+    [
+      "feed",
+      14,
+      1.14,
+      4.19,
+      3.06
+    ],
+    [
+      "noob",
+      42,
+      5.96,
+      8.97,
+      3.02
+    ],
+    [
+      "team",
+      12,
+      -0.85,
+      1.48,
+      2.33
+    ],
+    [
+      "bad",
+      4,
+      2.81,
+      4.95,
+      2.13
+    ],
+    [
+      "learn",
+      3,
+      1.27,
+      3.33,
+      2.06
+    ],
+    [
+      "report",
+      11,
+      -1.12,
+      0.26,
+      1.38
+    ],
+    [
+      "play",
+      7,
+      0.04,
+      1.26,
+      1.23
+    ],
+    [
+      "fu",
+      4,
+      4.68,
+      5.8,
+      1.11
+    ],
+    [
+      "game",
+      8,
+      -0.3,
+      0.73,
+      1.02
+    ]
+  ],
+  "report_feed_noob": [
+    [
+      "afk",
+      7,
+      1.14,
+      1.44,
+      0.3
+    ],
+    [
+      "bot",
+      7,
+      0.04,
+      0.48,
+      0.44
+    ],
+    [
+      "feed",
+      14,
+      1.14,
+      4.19,
+      3.06
+    ],
+    [
+      "feeder",
+      3,
+      0.78,
+      5.83,
+      5.05
+    ],
+    [
+      "learn",
+      3,
+      1.27,
+      3.33,
+      2.06
+    ],
+    [
+      "noob",
+      42,
+      5.96,
+      8.97,
+      3.02
+    ],
+    [
+      "noobs",
+      13,
+      6.47,
+      9.66,
+      3.18
+    ],
+    [
+      "report",
+      11,
+      -1.12,
+      0.26,
+      1.38
+    ],
+    [
+      "team",
+      12,
+      -0.85,
+      1.48,
+      2.33
+    ]
+  ],
+  "training_messages_naming": {
+    "Teemo": [
+      45,
+      0.067
+    ],
+    "Yasuo": [
+      8,
+      0.125
+    ],
+    "Lux": [
+      54,
+      0.037
+    ],
+    "Garen": [
+      44,
+      0.136
+    ],
+    "Jinx": [
+      57,
+      0.14
+    ],
+    "Thresh": [
+      18,
+      0.0
+    ],
+    "Ahri": [
+      27,
+      0.111
+    ],
+    "Udyr": [
+      41,
+      0.122
+    ]
+  },
+  "examples": {
+    "learn to play": {
+      "lol": {
+        "flagged": true,
+        "score": 0.619,
+        "words": {
+          "learn": 4.55,
+          "to": 0.53,
+          "play": 1.41
+        }
+      },
+      "base": {
+        "flagged": false,
+        "score": 0.034,
+        "words": {
+          "learn": 2.47,
+          "to": 1.04,
+          "play": 0.1
+        }
+      }
+    },
+    "blitz big feed full team": {
+      "lol": {
+        "flagged": false,
+        "score": 0.337,
+        "words": {
+          "blitz": -0.7,
+          "big": 0.58,
+          "feed": 3.71,
+          "full": 0.02,
+          "team": 1.36
+        }
+      },
+      "base": {
+        "flagged": false,
+        "score": 0.001,
+        "words": {
+          "blitz": -0.26,
+          "big": 1.23,
+          "feed": 0.63,
+          "full": 0.43,
+          "team": -2.09
+        }
+      }
+    },
+    "i'm ganking": {
+      "lol": {
+        "flagged": false,
+        "score": 0.005,
+        "words": {
+          "i'm": -0.81,
+          "ganking": 1.65
+        }
+      },
+      "base": {
+        "flagged": false,
+        "score": 0.453,
+        "words": {
+          "i'm": 1.57,
+          "ganking": 4.96
+        }
+      }
+    },
+    "we kill them now": {
+      "lol": {
+        "flagged": false,
+        "score": 0.107,
+        "words": {
+          "we": 0.24,
+          "kill": 2.82,
+          "them": 0.44,
+          "now": 0.26
+        }
+      },
+      "base": {
+        "flagged": false,
+        "score": 0.904,
+        "words": {
+          "we": 0.23,
+          "kill": 7.79,
+          "them": 1.1,
+          "now": -0.0
+        }
+      }
+    }
+  }
+}
