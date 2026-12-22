@@ -61,3 +61,19 @@ The checks were made in two rounds by agents that ran the code on cases with a k
 - Idea 5: the official cleaning tool (cleanlab) was not run, only a simple version.
 - Idea 6: the wording still gives the verdict away (AUC 0.93 with a simple word count). Only a referee reading each play can choose better ones.
 - All practice sentences were written by the AI assistant.
+
+## Third round: the training with different amounts of chat (22 December)
+
+Two agents checked `pilot/chat/amount.py` before it was run again: `experiment-auditor` read the design, `pilot-tester` ran the code. They found no leak between training and test, and the loss, the subsets and the counts are correct. The conclusions were not safe.
+
+| What was wrong | Found by | What was done |
+|---|---|---|
+| "With 100 messages the training did not help." It did, after 8 steps. The code first looked at step 32, when it was already worse, and kept the original filter. | tester | Measured at steps 0, 4, 8, 16, 32, 64 and 128. |
+| Each size stopped at a different step (0, 32, 128), so the number of steps changed together with the number of messages. | both | Every size gets the same 128 steps. Nothing depends on when to stop. |
+| "Kill loses its weight." With 500 messages the other words lost the same share, so it was the whole sentence. | both | The other words and plain insults are reported next to the verb. |
+| The hypothesis "threats stop being flagged when game talk does" is true or false depending on the alarm line. | auditor | The main measure is now how often a threat scores above game talk, which needs no line. |
+| The learning rate was planned for 500 steps, but the runs stopped much earlier. | auditor | Planned for the 128 steps, with a short warm-up. |
+| Scores were not saved and the filter was deleted, so nothing could be measured again. | auditor | The score of every message at every step is saved. |
+| The first runs used a new output layer and slightly different messages. | tester | Those results were deleted. Only the original output is trained. |
+| "Up to 9,000 messages." The training part has 7,981. | the assistant | Corrected in the proposal. |
+| The first of the 128 steps had a learning rate of zero, so it changed nothing. Found when the new version was checked. | tester | The schedule now starts one step later. |

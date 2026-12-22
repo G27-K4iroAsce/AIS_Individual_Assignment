@@ -72,9 +72,9 @@ AUC is the chance that the bad message gets the higher score. 0.5 is a coin toss
 
 Rewritten on 22 December for the question the author chose: **with more League chat, does the filter learn that "kill" has two meanings, or does it only stop reacting to the word?** The text for the instructor is in [proposal.md](../proposal.md).
 
-**The experiment in one example.** Train the same filter with 0, 500, 1,000, 2,000, 4,000 and all 7,981 messages. In each version, measure how much "kill" pushes the score in "i come to your **lane** and kill you" and in "i come to your **house** and kill you". If the push falls only in the first, the filter learned two meanings. If it falls in both, it only turned the word down.
+**The experiment in one example.** Train the same filter with 125, 250, 500, 1,000, 2,000 and all 7,981 messages. In each version, ask which sentence scores higher: "i come to your **lane** and kill you" or "i come to your **house** and kill you". A filter that learned two meanings puts the threat higher more often than before. A filter that only turned the word down does not.
 
-**What stays the same for every size:** the model, the matches used for training and testing, the settings, the highest number of training steps, the rule for stopping, and the sentences. The smaller sets are inside the larger ones. Each size is trained five times, with different messages and a different random start.
+**What stays the same for every size:** the model, the matches used for training and testing, the settings, the number of training steps (128), and the sentences. The smaller sets are inside the larger ones, with the same share of toxic messages. Each size is trained five times, with different messages in a different order.
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
@@ -89,18 +89,20 @@ Rewritten on 22 December for the question the author chose: **with more League c
 | 9 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, `rubric-reviewer` in report mode | full draft |
 | 10 | 4 Jan | Check every number and reference. Submit by the 5th. | `experiment-auditor`, `plan-checker` | clean run from an empty folder |
 
-**To settle in the experiment plan (step 3),** from the review of the proposal:
+**To settle in the experiment plan (step 3),** from the review of the proposal and the audit of the training:
 
-- **The margin.** How much more push must the threats keep before you say "it learned two meanings"? The reviewer suggests 10 percentage points. You choose it and have to defend it. If the interval is too wide to say, the answer is "cannot tell".
-- **The alarm line** used to count how many threats are still flagged.
-- **Same share of toxic messages** (about 11% in the training part) in every size.
-- **Keep the filter's original "toxic" output** and train that one. The rehearsal gives each trained filter a new output, so going from 0 to 500 messages changes two things at once.
-- **Report the training step where each size stopped,** because small sets repeat the same messages more often.
+- **The main number.** How often a real threat scores above game talk (AUC), apart for "him" and "you", then averaged. 0.5 is a coin toss. It does not depend on an alarm line.
+- **The margin.** How much must that number rise before you say "it learned the difference"? In the pilots, full training raised it by 0.05 to 0.06, and the published League filter by 0.09. With a margin of 0.10, even that filter would not count. You choose it and have to defend it. If the interval is too wide to say, the answer is "cannot tell".
+- **The alarm line,** only for the second number (how many threats are flagged). The auditor suggests the line that flags 5% of harmless messages. You decide if 1 in 20 is acceptable for a studio.
+- **What explains the change.** The verb's push must be compared with the push of the other words and of plain insults, because the whole sentence can get quieter.
+- **Choose verbs the filter reacts to.** In the practice pairs, "find", "wait", "follow", "grab" and "finish" had almost no push. Test verbs alone, never inside your pairs.
 - **Dropped pairs.** Say how many. The pairs that remain are the easy ones, which is a limit of the study.
+
+**Limits to declare:** small sets repeat the same messages more often, because the steps are equal. With all 7,981 messages every training sees the same ones, so the five trainings differ less. There is one split into training and test matches.
 
 **The question the instructor will probably ask:** "If League chat has almost no real threats, how could the filter learn the difference?" It cannot learn threats there. Toxic-BERT already knows them from general language, and the study tests whether that survives.
 
-**Does it fit in one night? Yes.** The filters of the last test took 18 minutes each, at night, on this computer. The study needs 25 trainings (five sizes, five times each; size 0 is the original filter and needs none). That is at most 7.5 hours, plus about 5 minutes per filter to explain the sentences. In total, at most 9.5 hours. The second night is a reserve.
+@@NIGHT@@
 
 Rules for that night:
 
