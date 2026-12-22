@@ -22,3 +22,6 @@ __pycache__/
 # Downloaded models and data
 models/
 data/raw/
+
+# Pilot outputs that contain chat messages
+results/pilot/*.csv
