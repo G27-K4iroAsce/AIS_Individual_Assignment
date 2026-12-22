@@ -1,0 +1,65 @@
+# All the ideas in one place
+
+Kept at the author's request on 22 December 2026, so that nothing is forgotten. The first part has every question discussed inside the League chat topic. The second part has all the other topics.
+
+**Chosen for the proposal:** questions 1 and 8 together. The text for the instructor is in [proposal.md](../proposal.md) and the plan is in [idea 1](1-game-talk-or-threat.md).
+
+> With more League chat, does the filter learn that "kill" has two meanings, or does it only stop reacting to the word?
+
+## Part 1: the League chat filter, ten questions
+
+| | Question | From | What we know | Use now |
+|---|---|---|---|---|
+| 1 | **How much chat is enough?** How many League messages until the filter stops confusing "kill" and "feed" with abuse? | assistant, first version of the topic | the paper behind the data trains with one amount only | **the thing that changes** |
+| 2 | **Did it learn, or only get quieter?** Does it recognise gamer insults, or only accuse less? | assistant | it learns insults: with 2% of false alarms it catches 70 to 74% of the toxic messages, against 34% for the general filter | background result |
+| 3 | **Right for the right reasons?** Does it react to the insult or to another word? | assistant, with the author's idea of using XAI | the share of the decision on insult words hardly moves (+3.5 points) | no |
+| 4 | **Muted because of the champion?** Does changing only the champion's name change the decision? | assistant | 15 of 310 decisions change, against 4 in the general filter. **Already done** in more depth by the [public project](https://github.com/trevoen/machine-learning-interpretability), with 12 champions and 472 messages | no |
+| 5 | **Does it understand the insult or only the word?** "my bad" against "you are bad" | assistant | 9 of 10 insults flagged and 2 of 10 harmless ones, both with "noob" | one example in the text |
+| 6 | **Game talk or real threat?** "kill him when it gets here!" against a real threat | **author** | not clear yet | **gives the sentences** |
+| 7 | **What differs between normal language and League language,** explained by XAI? | **author** | the public project did most of it, and it does not say who is harmed | led to 8 |
+| 8 | **Two meanings, or only a lower volume?** | from the author's question 7 | in the practice sentences the verb loses the same weight in the game and in real threats | **the main question** |
+| 9 | **Can a player contest a ban** when shown the words that caused it? | **author** | no data on bans | half a page of discussion |
+| 10 | **Does it understand threats hidden behind abilities?** "use yasuo's Q on your wrist" | **author** | none in 15,171 messages | future work, as an update of the model |
+
+Smaller questions that came up on the way:
+
+- **"kill yourself" or "kill yourself in game"?** (author) The League filter gives 0.27 to both. Good example for the introduction.
+- **Does the filter punish "you" more than the threat itself?** (author) Yes, in every filter tested. So both sentences of a pair must have the same "you" or "him".
+- **Insults in Portuguese:** an extension, too thin alone.
+- **Does the conversation before the message help?** The same data exists grouped by match. Not studied.
+- **Does it become kinder to slurs?** Tested, not supported, with few messages.
+
+### What to discuss in the report
+
+Saved from our conversation. The answers must be the author's.
+
+1. Who is worse off: the players accused without reason, or the ones who are threatened?
+2. When should a game studio stop training its filter?
+3. Can a filter learn what it has never seen? "irl" is in 1 of 11,737 messages.
+4. If the studio showed the words that caused a ban, could the player contest it? (question 9)
+5. What would the filter need to understand threats made with champion abilities? (question 10)
+
+## Part 2: the other topics
+
+| Topic | From | State |
+|---|---|---|
+| [Same contact, different jersey](6-same-contact-different-jersey.md): does an AI referee treat stars and unknown players alike? | assistant, because the author is a referee | **tested, good alternative** |
+| [Referees' mistakes](5-referees-mistakes.md): what does an AI learn from them, and does a label-cleaning tool find them? | assistant | **tested, back-up** |
+| [Voice filter and accents](4-voice-filter-accents.md) | assistant | tested, no clear gap |
+| [Who lost us the game?](8-who-lost-the-game.md) | assistant | tested, weak |
+| [Athletic or intelligent?](7-athletic-or-intelligent.md) How an AI describes players | assistant | not tested |
+| [How much should she lift?](9-five-smaller-ideas.md) Training plans for men and women | assistant | not tested |
+| [The invisible sportswoman](9-five-smaller-ideas.md): women in fitness data | assistant | not tested |
+| [Impossible players](9-five-smaller-ideas.md) in synthetic data | assistant | not tested |
+| [Does an AI referee hear the crowd?](9-five-smaller-ideas.md) | assistant | not tested, close to circular |
+| [Just one more quarter](9-five-smaller-ideas.md): concussion advice | assistant | not tested |
+| Injury prediction for runners, checking for leaks | assistant | set aside by the author |
+| Nowhere to hide: recognising players without their names | assistant | dropped, weak purpose |
+| Same stats, different passport | assistant | dropped, done in football |
+| Small schools, thin data | assistant | dropped by the author |
+| All-NBA votes and bias | assistant | dropped, hard to call it bias |
+| Ranking leagues or schools | **author** | dropped, weak link to the course |
+| Does a referee's race affect calls? | **author** | dropped, already published |
+| Anthropic's cryptography papers | **author** | dropped, outside the course topics |
+
+Reasons, closest papers and a few more ideas rejected early are in [topic-options.md](../topic-options.md) and [topic-shortlist.md](../topic-shortlist.md).

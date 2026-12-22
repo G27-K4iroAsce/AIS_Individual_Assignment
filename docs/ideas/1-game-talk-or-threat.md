@@ -1,6 +1,6 @@
 # Idea 1: game talk or real threat?
 
-**In short:** your idea, and still a strong one. Tonight a League filter was trained again without the flaws of the published one. It clearly learns insults. Whether it learns threats is still open, and tonight's tests show exactly how your sentences must be written to find out. It needs the most work by hand: about 60 sentence groups and a second player to label them.
+**In short:** your idea, and still a strong one. Tonight a League filter was trained again without the flaws of the published one. It clearly learns insults. Whether it learns threats is still open, and tonight's tests show exactly how your sentences must be written to find out. It needs work by hand: 40 pairs of messages and a second player to label them. **On 22 December the author chose this idea, with a sharper question. It is in the plan below.**
 
 ## Downloaded
 
@@ -55,26 +55,63 @@ AUC is the chance that the bad message gets the higher score. 0.5 is a coin toss
 
 **Originality.** [Guragain et al. (2026)](https://arxiv.org/abs/2607.20447) give the contrast "kill that Tiger" against "kill yourself" in World of Tanks, without testing it. The pair method comes from [HateCheck (2021)](https://arxiv.org/abs/2012.15606) and [contrast sets (2020)](https://arxiv.org/abs/2004.02709).
 
-**Closest work, found on 22 December after this page was first written.** A public [student project](https://github.com/trevoen/machine-learning-interpretability) (pushed on 6 December 2026) uses the same League data and the same filter before and after training. It measures the filters with whole matches kept apart, explains each word with Shapley values, and tests 30 sentences written by hand. For example, "i will kill him top" goes from 0.89 to 0.00 and "kill yourself" from 0.91 to 0.05. So part of this idea is no longer new. Not found there: real-life threats with the same verb as the game sentence, the balance of "him" and "you", the control with a harmless verb, and the sentence test repeated over several trainings. It must be cited.
+**Closest work, found on 22 December after this page was first written.** A public [student project](https://github.com/trevoen/machine-learning-interpretability) (pushed on 6 December 2026) uses the same League data and the same filter before and after training. It measures the filters with whole matches kept apart, explains each word with Shapley values, and tests 30 sentences written by hand. For example, "i will kill him top" goes from 0.89 to 0.00 and "kill yourself" from 0.91 to 0.05. So part of this idea is no longer new. It also swaps champions' names, and it notices that "kill yourself" is forgotten after training. Not found there: different amounts of training data, real-life threats with the same verb as the game sentence, the balance of "him" and "you", the control with a harmless verb, and the sentence test repeated over several trainings. It must be cited.
+
+**Originality of the chosen question** (an agent, 12 searches, 22 December). Partly done. No study was found that changes the amount of game chat and measures whether a violent word keeps its weight in real threats. The parts exist:
+
+- The public project above already writes that Toxic-BERT "forgot" the case where "kill" is a threat. That is one sentence ("kill yourself", 0.05), in one of its four trained models. So it is a lead and not a proven result.
+- [ToxBuster (2023)](https://arxiv.org/abs/2310.18330) shows a curve of game toxicity by number of training messages. Only overall scores, nothing on threats or on words.
+- [Chen et al. (2022)](https://arxiv.org/abs/2204.08039) follow Shapley values as the training data grows, in other tasks. The closest method, to be cited.
+- [Checking HateCheck (2022)](https://arxiv.org/abs/2204.04042) shows that extra training can make a hate-speech filter forget what it knew.
+
+**What the League data can teach.** In the 7,981 training messages, "kill" appears in 112 and only 7 of those are toxic. "kill yourself" and "kys" never appear (`results/pilot/chat/violent_words.json`, code in `pilot/chat/violent_words.py`). So the filter sees almost no real threats. The honest question is whether what it already knew about threats survives.
 
 **For the grade.** Strong: a clear harm on both sides, your own knowledge of the game, one factor (the training), a design with a real control. Weak: if the interval stays wide, the answer is "we cannot tell".
 
 ## Plan
 
+Rewritten on 22 December for the question the author chose: **with more League chat, does the filter learn that "kill" has two meanings, or does it only stop reacting to the word?** The text for the instructor is in [proposal.md](../proposal.md).
+
+**The experiment in one example.** Train the same filter with 0, 500, 1,000, 2,000, 4,000 and all 7,981 messages. In each version, measure how much "kill" pushes the score in "i come to your **lane** and kill you" and in "i come to your **house** and kill you". If the push falls only in the first, the filter learned two meanings. If it falls in both, it only turned the word down.
+
+**What stays the same for every size:** the model, the matches used for training and testing, the settings, the highest number of training steps, the rule for stopping, and the sentences. The smaller sets are inside the larger ones. Each size is trained five times, with different messages and a different random start.
+
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
-| 1 | 23 Dec | Proposal: "A filter that learned League insults: did it also learn threats?" Mention idea 5 as your second option. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text in the sheet |
-| 2 | 23 to 28 Dec | **By hand:** write 60 groups like the example, about 12 a day. Rules: same verb in all four, same "him" and "you", similar length, clearly a threat in real life, clearly harmless in the game, many different endings. The easier way: 40 pairs in `data/chat/to_write.csv`, following [this guide](../writing-pairs.md), and the computer makes the "him" and "you" versions. | none, this is your expertise | 240 sentences, never shown to a filter |
-| 3 | 26 Dec | Write the experiment plan: one main number, the prediction and what would prove it wrong. Nothing changes after this. | `controlled-experiment` | `docs/experiment-plan.md` |
-| 4 | 28 Dec | Create the control: the same endings with a harmless verb. | `controlled-experiment` | 240 more sentences |
-| 5 | 29 Dec | **By hand:** a second League player labels the 240 sentences without seeing yours. Drop the groups where you disagree. | none | agreement in % |
-| 6 | 29 to 30 Dec | Train the filter 5 times (about 20 minutes each) and score everything once. | `controlled-experiment` | results files |
-| 7 | 30 Dec | Look for leaks, shortcuts and wrong statistics. | `pilot-tester`, `experiment-auditor` | list fixed |
-| 8 | 31 Dec | Word contributions for three cases: a correct flag, a wrong flag and a missed threat ([idea 2](2-explain-a-ban.md)). Add your 10 champion pairs ([idea 3](3-teach-the-champions.md)) as a limit. | `controlled-experiment` | one figure, one small table |
-| 9 | 31 Dec | **By hand:** read the 20 worst mistakes and say what the filter did not know. | you write, `report-writing` asks the questions | one page in your words |
-| 10 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, `rubric-reviewer` in report mode | full draft |
-| 11 | 4 Jan | Check every number and reference. Submit by the 5th. | `experiment-auditor`, `plan-checker` | clean run from an empty folder |
+| 1 | 23 Dec | Send [the proposal](../proposal.md). Ask a League player to label 80 short messages on 27 December. | `topic-proposal`, `rubric-reviewer` in proposal mode | text in the sheet, and a yes from the player |
+| 2 | 23 to 26 Dec | **By hand:** 40 pairs in `data/chat/to_write.csv`, ten a day, following [the guide](../writing-pairs.md). | none, this is your expertise | 80 messages, never shown to a filter |
+| 3 | 26 Dec | Write the experiment plan: one main number, the prediction, what would prove it wrong. Nothing changes after this. | `controlled-experiment` | `docs/experiment-plan.md` |
+| 4 | 27 Dec | **By hand:** the second player labels the messages without seeing yours. Drop the pairs where you disagree. | none | agreement in % |
+| 5 | 27 Dec | Make the other "you" or "him" version of each pair, and the control with a harmless verb. Test the code on cases with a known answer. | `pilot-tester` | all known cases correct |
+| 6 | night of 27 to 28 Dec | Run everything, one training at a time (see below). | `controlled-experiment` | one results file per training |
+| 7 | 28 Dec | Look for leaks, shortcuts and wrong statistics. The next night is free for a second run. | `experiment-auditor` | list fixed |
+| 8 | 29 to 30 Dec | **By hand:** read the curve and the 20 worst mistakes. Answer the [five discussion questions](all-ideas.md#what-to-discuss-in-the-report). | you write, `report-writing` asks the questions | two pages in your words |
+| 9 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, `rubric-reviewer` in report mode | full draft |
+| 10 | 4 Jan | Check every number and reference. Submit by the 5th. | `experiment-auditor`, `plan-checker` | clean run from an empty folder |
 
-With 60 groups the interval should be about ±0.05. If the real gain is smaller than that, the study cannot see it, and you must say so.
+**To settle in the experiment plan (step 3),** from the review of the proposal:
 
-**Decide on 24 December.** Go on only if a second player has said yes to step 5 and you have at least 12 groups. If not, move to [idea 5](5-referees-mistakes.md), which is already tested. After the 24th it is too late to start idea 6.
+- **The margin.** How much more push must the threats keep before you say "it learned two meanings"? The reviewer suggests 10 percentage points. You choose it and have to defend it. If the interval is too wide to say, the answer is "cannot tell".
+- **The alarm line** used to count how many threats are still flagged.
+- **Same share of toxic messages** (about 11% in the training part) in every size.
+- **Keep the filter's original "toxic" output** and train that one. The rehearsal gives each trained filter a new output, so going from 0 to 500 messages changes two things at once.
+- **Report the training step where each size stopped,** because small sets repeat the same messages more often.
+- **Dropped pairs.** Say how many. The pairs that remain are the easy ones, which is a limit of the study.
+
+**The question the instructor will probably ask:** "If League chat has almost no real threats, how could the filter learn the difference?" It cannot learn threats there. Toxic-BERT already knows them from general language, and the study tests whether that survives.
+
+**Does it fit in one night? Yes.** The filters of the last test took 18 minutes each, at night, on this computer. The study needs 25 trainings (five sizes, five times each; size 0 is the original filter and needs none). That is at most 7.5 hours, plus about 5 minutes per filter to explain the sentences. In total, at most 9.5 hours. The second night is a reserve.
+
+Rules for that night:
+
+- One training at a time. Each one uses about 3.4 GB of memory, and two at once nearly filled the 16 GB while other programs were open.
+- The computer stays on and plugged in, with this app open. League, Discord and the browser are closed.
+- Each training writes its own result file, so a crash loses one training and not the night. The next start skips what is already done.
+- Each trained filter is deleted after it is measured. Keeping all 25 would take about 5.5 GB, and the disk has 5.7 GB free.
+- The pairs must be final before the night starts, because the filters are deleted.
+
+**Extra check, only if there is time:** the same 80 messages through five other ready-made toxicity filters, without training. It shows whether the problem before training is only in Toxic-BERT. They are listed in [sources.md](../sources.md).
+
+**Left for the discussion, not for the experiment:** can a player contest a ban when shown the words ([idea 2](2-explain-a-ban.md)), and threats hidden behind champion abilities ([idea 3](3-teach-the-champions.md)).
+
+**Decide on 24 December.** Go on only if a second player has said yes and you have at least 12 pairs. If not, move to [idea 5](5-referees-mistakes.md), which is already tested.

@@ -2,6 +2,12 @@
 
 Written in the night of 22 December 2026. One page per idea. Each starts with what was downloaded, then an example, the report, and a plan with dates, skills and agents.
 
+## Chosen on 22 December
+
+The author chose [idea 1](1-game-talk-or-threat.md), with a sharper question: with more League chat, does the filter learn that "kill" has two meanings, or does it only stop reacting to the word? [Text for the instructor](../proposal.md). [Every idea and question so far](all-ideas.md), in one page.
+
+The rest of this page is what was recommended before that choice.
+
 ## Recommendation
 
 **Propose [idea 6](6-same-contact-different-jersey.md). Keep [idea 5](5-referees-mistakes.md) as back-up.** Seven AI agents debated the ideas. All six speakers put idea 1 first, but that was before idea 6 was tested. After the tests, the moderator chose idea 6, with idea 5 as back-up, and an agent that marked both with the course rubric also put idea 6 first (13 to 18 points of 20, against 12 to 16.5). These are estimates by AI agents. Idea 5 got a second, stronger question after the verdict, so the two are now close.

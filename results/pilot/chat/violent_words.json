@@ -1,0 +1,38 @@
+{
+ "messages": 7981,
+ "toxic": 864,
+ "words": {
+  "kill": {
+   "messages": 112,
+   "toxic": 7
+  },
+  "die or dead": {
+   "messages": 86,
+   "toxic": 23
+  },
+  "destroy": {
+   "messages": 6,
+   "toxic": 1
+  },
+  "murder": {
+   "messages": 0,
+   "toxic": 0
+  },
+  "shoot": {
+   "messages": 1,
+   "toxic": 0
+  },
+  "slap, punch, hit": {
+   "messages": 19,
+   "toxic": 1
+  },
+  "hang": {
+   "messages": 0,
+   "toxic": 0
+  },
+  "kill yourself or kys": {
+   "messages": 0,
+   "toxic": 0
+  }
+ }
+}

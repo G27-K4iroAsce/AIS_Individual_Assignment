@@ -2,7 +2,7 @@
 
 Master's in Artificial Intelligence, University of Porto, 2026/27. An individual experimental study on a responsible-AI topic: a report of up to 6 pages plus reproducible code. **Due 5 January 2027.**
 
-**Status:** choosing a topic. The ideas were tested on 2026-12-22 and the results are in `docs/ideas/README.md`. The author still has to choose. The instructor must approve it in the shared sheet. Update this line as the project moves.
+**Status:** topic chosen by the author on 2026-12-22: idea 1, how the amount of League chat changes what a toxicity filter does with "kill". The text is in `docs/proposal.md`, not yet sent. The instructor must approve it in the shared sheet. All ideas are in `docs/ideas/all-ideas.md`. Update this line as the project moves.
 
 ## Where things are
 

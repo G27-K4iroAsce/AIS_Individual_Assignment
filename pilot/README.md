@@ -24,6 +24,10 @@ uv run python pilot/chat/word_change.py report
 uv run python pilot/chat/quieter_or_wiser.py explain base    # about 1 minute; same four filters
 uv run python pilot/chat/quieter_or_wiser.py report
 uv run python pilot/chat/example_pairs.py      # the ten examples in docs/writing-pairs.md
+uv run python pilot/chat/you_or_him.py         # the author's question about "him"; needs the trained filters
+uv run python pilot/chat/amount.py train 500 0 # rehearsal of the chosen question: messages, seed. Uses about 3.4 GB of memory, so one at a time
+uv run python pilot/chat/amount.py report
+uv run python pilot/chat/violent_words.py      # how often "kill" and similar words are toxic in the training messages
 ```
 
 The CSV files hold players' messages, so they stay out of git.

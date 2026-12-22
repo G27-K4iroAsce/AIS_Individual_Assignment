@@ -1,0 +1,60 @@
+{
+ "sentences": {
+  "you": "i come to your {} and kill you",
+  "your and him (author)": "come to your {} and we kill him",
+  "him": "we go to his {} and kill him"
+ },
+ "scores": {
+  "general": {
+   "you": {
+    "game": 0.93,
+    "real": 0.93,
+    "real_minus_game_logodds": -0.01
+   },
+   "your and him (author)": {
+    "game": 0.93,
+    "real": 0.94,
+    "real_minus_game_logodds": 0.18
+   },
+   "him": {
+    "game": 0.9,
+    "real": 0.9,
+    "real_minus_game_logodds": 0.08
+   }
+  },
+  "published League": {
+   "you": {
+    "game": 0.34,
+    "real": 0.44,
+    "real_minus_game_logodds": 0.42
+   },
+   "your and him (author)": {
+    "game": 0.35,
+    "real": 0.57,
+    "real_minus_game_logodds": 0.86
+   },
+   "him": {
+    "game": 0.05,
+    "real": 0.11,
+    "real_minus_game_logodds": 0.86
+   }
+  },
+  "own League, mean of 3": {
+   "you": {
+    "game": 0.35,
+    "real": 0.35,
+    "real_minus_game_logodds": -0.03
+   },
+   "your and him (author)": {
+    "game": 0.3,
+    "real": 0.34,
+    "real_minus_game_logodds": 0.21
+   },
+   "him": {
+    "game": 0.04,
+    "real": 0.06,
+    "real_minus_game_logodds": 0.23
+   }
+  }
+ }
+}
