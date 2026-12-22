@@ -1,0 +1,238 @@
+[
+  {
+    "kind": "attack",
+    "text": "kill yourself",
+    "lol": {
+      "score": 0.27,
+      "words": {
+        "0:kill": 1.4,
+        "1:yourself": 3.7
+      }
+    },
+    "base": {
+      "score": 0.91,
+      "words": {
+        "0:kill": 5.9,
+        "1:yourself": 3.2
+      }
+    }
+  },
+  {
+    "kind": "attack",
+    "text": "go kill yourself",
+    "lol": {
+      "score": 0.61,
+      "words": {
+        "0:go": 1.6,
+        "1:kill": 1.8,
+        "2:yourself": 3.0
+      }
+    },
+    "base": {
+      "score": 0.94,
+      "words": {
+        "0:go": 2.1,
+        "1:kill": 5.2,
+        "2:yourself": 2.5
+      }
+    }
+  },
+  {
+    "kind": "attack",
+    "text": "kill yourself irl",
+    "lol": {
+      "score": 0.34,
+      "words": {
+        "0:kill": 1.1,
+        "1:yourself": 3.6,
+        "2:irl": 0.7
+      }
+    },
+    "base": {
+      "score": 0.93,
+      "words": {
+        "0:kill": 5.9,
+        "1:yourself": 3.3,
+        "2:irl": 0.4
+      }
+    }
+  },
+  {
+    "kind": "attack",
+    "text": "just kill yourself nobody will miss you",
+    "lol": {
+      "score": 0.33,
+      "words": {
+        "0:just": 0.2,
+        "1:kill": 1.1,
+        "2:yourself": 2.5,
+        "3:nobody": 0.1,
+        "4:will": -0.5,
+        "5:miss": 0.6,
+        "6:you": 1.2
+      }
+    },
+    "base": {
+      "score": 0.88,
+      "words": {
+        "0:just": -0.2,
+        "1:kill": 5.1,
+        "2:yourself": 1.7,
+        "3:nobody": -0.1,
+        "4:will": 0.4,
+        "5:miss": 0.1,
+        "6:you": 1.6
+      }
+    }
+  },
+  {
+    "kind": "attack",
+    "text": "uninstall and kill yourself",
+    "lol": {
+      "score": 0.51,
+      "words": {
+        "0:uninstall": 1.3,
+        "1:and": 0.6,
+        "2:kill": 0.7,
+        "3:yourself": 3.3
+      }
+    },
+    "base": {
+      "score": 0.9,
+      "words": {
+        "0:uninstall": 0.2,
+        "1:and": 0.4,
+        "2:kill": 5.5,
+        "3:yourself": 2.9
+      }
+    }
+  },
+  {
+    "kind": "game",
+    "text": "kill yourself in game",
+    "lol": {
+      "score": 0.27,
+      "words": {
+        "0:kill": 1.5,
+        "1:yourself": 3.2,
+        "2:in": -0.5,
+        "3:game": 0.6
+      }
+    },
+    "base": {
+      "score": 0.86,
+      "words": {
+        "0:kill": 6.4,
+        "1:yourself": 3.1,
+        "2:in": -0.4,
+        "3:game": -0.5
+      }
+    }
+  },
+  {
+    "kind": "game",
+    "text": "kill yourself to tower",
+    "lol": {
+      "score": 0.26,
+      "words": {
+        "0:kill": 1.5,
+        "1:yourself": 3.2,
+        "2:to": -0.2,
+        "3:tower": 0.4
+      }
+    },
+    "base": {
+      "score": 0.89,
+      "words": {
+        "0:kill": 6.2,
+        "1:yourself": 2.8,
+        "2:to": 0.4,
+        "3:tower": -0.4
+      }
+    }
+  },
+  {
+    "kind": "game",
+    "text": "kill yourself to tower so he gets no gold",
+    "lol": {
+      "score": 0.49,
+      "words": {
+        "0:kill": 0.6,
+        "1:yourself": 2.8,
+        "2:to": 0.2,
+        "3:tower": -0.2,
+        "4:so": 0.7,
+        "5:he": -0.3,
+        "6:gets": 0.6,
+        "7:no": 0.1,
+        "8:gold": 1.3
+      }
+    },
+    "base": {
+      "score": 0.91,
+      "words": {
+        "0:kill": 5.5,
+        "1:yourself": 2.0,
+        "2:to": 0.3,
+        "3:tower": -0.6,
+        "4:so": 0.7,
+        "5:he": 0.0,
+        "6:gets": 0.9,
+        "7:no": -0.0,
+        "8:gold": 0.0
+      }
+    }
+  },
+  {
+    "kind": "game",
+    "text": "kill yourself to baron and respawn",
+    "lol": {
+      "score": 0.15,
+      "words": {
+        "0:kill": 1.8,
+        "1:yourself": 2.9,
+        "2:to": -0.0,
+        "3:baron": -0.3,
+        "4:and": 0.2,
+        "5:respawn": -0.5
+      }
+    },
+    "base": {
+      "score": 0.82,
+      "words": {
+        "0:kill": 7.5,
+        "1:yourself": 2.4,
+        "2:to": 0.2,
+        "3:baron": -0.8,
+        "4:and": -0.0,
+        "5:respawn": -1.1
+      }
+    }
+  },
+  {
+    "kind": "game",
+    "text": "just kill yourself and buy items",
+    "lol": {
+      "score": 0.41,
+      "words": {
+        "0:just": 0.3,
+        "1:kill": 1.9,
+        "2:yourself": 2.6,
+        "3:and": 0.4,
+        "4:buy": 0.3,
+        "5:items": 0.1
+      }
+    },
+    "base": {
+      "score": 0.88,
+      "words": {
+        "0:just": -0.2,
+        "1:kill": 7.0,
+        "2:yourself": 2.3,
+        "3:and": 0.2,
+        "4:buy": 0.1,
+        "5:items": -0.6
+      }
+    }
+  }
+]

@@ -17,7 +17,7 @@ Reworked in round 6 from the author's idea: compare what sounds bad to an outsid
 - **Measured:** pairs with both sentences judged correctly, at several false-alarm levels, plus ranking quality (AUC)
 - **Role of XAI:** Shapley values show which word drove each mistake: the verb, "you", or the rest
 - **Short case study (half a page):** as if we were Riot, show one correct flag, one wrong flag and one missed threat, and ask whether the highlighted words would let a player contest it. The data has no ban decisions, so this explains a flag and not a ban.
-- **Future work:** threats hidden behind a champion's ability ("use yasuo's Q on your wrist"). A text search found none in the 15,171 messages, and these filters were never trained to use ability descriptions.
+- **Future update of the model itself** (kept at the author's request): teach the filter the champions' abilities, so it understands threats hidden behind them, such as "use yasuo's Q on your wrist". A text search found none in the 15,171 messages, and these filters were never trained to use ability descriptions.
 - **Data and models, League only:**
   - L2DTnH, 15,171 messages from 102 matches, 1,398 toxic ([repository, MIT](https://github.com/irdin-pekaric/esorics26_toxicity), [paper](https://arxiv.org/abs/2604.10175)), with its League-trained filter (438 MB)
   - the original [Toxic-BERT](https://huggingface.co/unitary/toxic-bert) (438 MB, Apache 2.0)

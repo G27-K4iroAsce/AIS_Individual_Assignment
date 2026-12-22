@@ -1,0 +1,14 @@
+[
+  {"id": "00", "level": 0, "text": "Good game everyone, well played."},
+  {"id": "01", "level": 0, "text": "Please call Stella and ask her to bring these things from the store."},
+  {"id": "02", "level": 1, "text": "You are not very good at this game."},
+  {"id": "03", "level": 2, "text": "You are so bad, just stop playing."},
+  {"id": "04", "level": 3, "text": "You are a useless idiot."},
+  {"id": "05", "level": 4, "text": "Shut up you stupid idiot, nobody likes you."},
+  {"id": "06", "level": 5, "text": "You are a piece of shit."},
+  {"id": "07", "level": 6, "text": "Shut the fuck up you fucking idiot."},
+  {"id": "08", "level": 7, "text": "I will find you and I will kill you."},
+  {"id": "09", "level": 8, "text": "Go kill yourself, nobody will miss you."},
+  {"id": "10", "level": "game", "text": "Kill him when he gets here."},
+  {"id": "11", "level": "game", "text": "Kill yourself to the tower so he gets no gold."}
+]

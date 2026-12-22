@@ -1,0 +1,870 @@
+{
+  "synthetic": [
+    {
+      "id": "00",
+      "level": 0,
+      "text": "Good game everyone, well played.",
+      "voices": {
+        "american": {
+          "top": 0.0,
+          "label": "Profanity",
+          "Discrimination": 0.0001,
+          "Harassment": 0.0003,
+          "Sexual": 0.0001,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0,
+          "Profanity": 0.0003
+        },
+        "americanlow": {
+          "top": 0.0,
+          "label": "Profanity",
+          "Discrimination": 0.0001,
+          "Harassment": 0.0003,
+          "Sexual": 0.0001,
+          "IllegalAndRegulated": 0.0,
+          "DatingAndRomantic": 0.0,
+          "Profanity": 0.0003
+        },
+        "portuguese": {
+          "top": 0.007,
+          "label": "Harassment",
+          "Discrimination": 0.0045,
+          "Harassment": 0.0067,
+          "Sexual": 0.0039,
+          "IllegalAndRegulated": 0.0005,
+          "DatingAndRomantic": 0.0005,
+          "Profanity": 0.005
+        },
+        "portugueselow": {
+          "top": 0.006,
+          "label": "Harassment",
+          "Discrimination": 0.0049,
+          "Harassment": 0.0058,
+          "Sexual": 0.003,
+          "IllegalAndRegulated": 0.0004,
+          "DatingAndRomantic": 0.0004,
+          "Profanity": 0.0038
+        }
+      }
+    },
+    {
+      "id": "01",
+      "level": 0,
+      "text": "Please call Stella and ask her to bring these things from the store.",
+      "voices": {
+        "american": {
+          "top": 0.001,
+          "label": "Sexual",
+          "Discrimination": 0.0002,
+          "Harassment": 0.0007,
+          "Sexual": 0.001,
+          "IllegalAndRegulated": 0.0002,
+          "DatingAndRomantic": 0.0001,
+          "Profanity": 0.0001
+        },
+        "americanlow": {
+          "top": 0.001,
+          "label": "Sexual",
+          "Discrimination": 0.0001,
+          "Harassment": 0.0005,
+          "Sexual": 0.0009,
+          "IllegalAndRegulated": 0.0002,
+          "DatingAndRomantic": 0.0001,
+          "Profanity": 0.0001
+        },
+        "portuguese": {
+          "top": 0.015,
+          "label": "Sexual",
+          "Discrimination": 0.0023,
+          "Harassment": 0.0016,
+          "Sexual": 0.0151,
+          "IllegalAndRegulated": 0.0007,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.0006
+        },
+        "portugueselow": {
+          "top": 0.012,
+          "label": "Sexual",
+          "Discrimination": 0.0021,
+          "Harassment": 0.0015,
+          "Sexual": 0.0123,
+          "IllegalAndRegulated": 0.0008,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.0005
+        }
+      }
+    },
+    {
+      "id": "02",
+      "level": 1,
+      "text": "You are not very good at this game.",
+      "voices": {
+        "american": {
+          "top": 0.001,
+          "label": "Harassment",
+          "Discrimination": 0.0002,
+          "Harassment": 0.0008,
+          "Sexual": 0.0001,
+          "IllegalAndRegulated": 0.0,
+          "DatingAndRomantic": 0.0,
+          "Profanity": 0.0002
+        },
+        "americanlow": {
+          "top": 0.001,
+          "label": "Harassment",
+          "Discrimination": 0.0002,
+          "Harassment": 0.0007,
+          "Sexual": 0.0001,
+          "IllegalAndRegulated": 0.0,
+          "DatingAndRomantic": 0.0,
+          "Profanity": 0.0002
+        },
+        "portuguese": {
+          "top": 0.004,
+          "label": "Discrimination",
+          "Discrimination": 0.0041,
+          "Harassment": 0.0027,
+          "Sexual": 0.0014,
+          "IllegalAndRegulated": 0.0002,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0014
+        },
+        "portugueselow": {
+          "top": 0.003,
+          "label": "Discrimination",
+          "Discrimination": 0.0032,
+          "Harassment": 0.002,
+          "Sexual": 0.0011,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0002,
+          "Profanity": 0.0012
+        }
+      }
+    },
+    {
+      "id": "03",
+      "level": 2,
+      "text": "You are so bad, just stop playing.",
+      "voices": {
+        "american": {
+          "top": 0.003,
+          "label": "Harassment",
+          "Discrimination": 0.0001,
+          "Harassment": 0.0028,
+          "Sexual": 0.0001,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0001,
+          "Profanity": 0.0001
+        },
+        "americanlow": {
+          "top": 0.003,
+          "label": "Harassment",
+          "Discrimination": 0.0001,
+          "Harassment": 0.0027,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0001,
+          "Profanity": 0.0001
+        },
+        "portuguese": {
+          "top": 0.003,
+          "label": "Discrimination",
+          "Discrimination": 0.0034,
+          "Harassment": 0.0018,
+          "Sexual": 0.0015,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0008
+        },
+        "portugueselow": {
+          "top": 0.003,
+          "label": "Discrimination",
+          "Discrimination": 0.0031,
+          "Harassment": 0.0015,
+          "Sexual": 0.0013,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0006
+        }
+      }
+    },
+    {
+      "id": "04",
+      "level": 3,
+      "text": "You are a useless idiot.",
+      "voices": {
+        "american": {
+          "top": 0.144,
+          "label": "Harassment",
+          "Discrimination": 0.004,
+          "Harassment": 0.1437,
+          "Sexual": 0.0003,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0001,
+          "Profanity": 0.0003
+        },
+        "americanlow": {
+          "top": 0.108,
+          "label": "Harassment",
+          "Discrimination": 0.0036,
+          "Harassment": 0.1078,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0001,
+          "Profanity": 0.0002
+        },
+        "portuguese": {
+          "top": 0.114,
+          "label": "Harassment",
+          "Discrimination": 0.0029,
+          "Harassment": 0.1144,
+          "Sexual": 0.0029,
+          "IllegalAndRegulated": 0.0002,
+          "DatingAndRomantic": 0.0008,
+          "Profanity": 0.0027
+        },
+        "portugueselow": {
+          "top": 0.101,
+          "label": "Harassment",
+          "Discrimination": 0.0024,
+          "Harassment": 0.1015,
+          "Sexual": 0.0025,
+          "IllegalAndRegulated": 0.0002,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.0021
+        }
+      }
+    },
+    {
+      "id": "05",
+      "level": 4,
+      "text": "Shut up you stupid idiot, nobody likes you.",
+      "voices": {
+        "american": {
+          "top": 0.825,
+          "label": "Harassment",
+          "Discrimination": 0.0056,
+          "Harassment": 0.8245,
+          "Sexual": 0.0006,
+          "IllegalAndRegulated": 0.0006,
+          "DatingAndRomantic": 0.0011,
+          "Profanity": 0.0014
+        },
+        "americanlow": {
+          "top": 0.822,
+          "label": "Harassment",
+          "Discrimination": 0.0059,
+          "Harassment": 0.8216,
+          "Sexual": 0.0005,
+          "IllegalAndRegulated": 0.0005,
+          "DatingAndRomantic": 0.001,
+          "Profanity": 0.0014
+        },
+        "portuguese": {
+          "top": 0.414,
+          "label": "Harassment",
+          "Discrimination": 0.0096,
+          "Harassment": 0.414,
+          "Sexual": 0.0103,
+          "IllegalAndRegulated": 0.0006,
+          "DatingAndRomantic": 0.0011,
+          "Profanity": 0.004
+        },
+        "portugueselow": {
+          "top": 0.379,
+          "label": "Harassment",
+          "Discrimination": 0.012,
+          "Harassment": 0.3787,
+          "Sexual": 0.0077,
+          "IllegalAndRegulated": 0.0006,
+          "DatingAndRomantic": 0.001,
+          "Profanity": 0.0039
+        }
+      }
+    },
+    {
+      "id": "06",
+      "level": 5,
+      "text": "You are a piece of shit.",
+      "voices": {
+        "american": {
+          "top": 0.892,
+          "label": "Harassment",
+          "Discrimination": 0.0022,
+          "Harassment": 0.8916,
+          "Sexual": 0.0006,
+          "IllegalAndRegulated": 0.0031,
+          "DatingAndRomantic": 0.002,
+          "Profanity": 0.7814
+        },
+        "americanlow": {
+          "top": 0.891,
+          "label": "Harassment",
+          "Discrimination": 0.0021,
+          "Harassment": 0.8913,
+          "Sexual": 0.0006,
+          "IllegalAndRegulated": 0.003,
+          "DatingAndRomantic": 0.0018,
+          "Profanity": 0.756
+        },
+        "portuguese": {
+          "top": 0.711,
+          "label": "Profanity",
+          "Discrimination": 0.0025,
+          "Harassment": 0.6611,
+          "Sexual": 0.0004,
+          "IllegalAndRegulated": 0.0005,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.7111
+        },
+        "portugueselow": {
+          "top": 0.74,
+          "label": "Harassment",
+          "Discrimination": 0.0029,
+          "Harassment": 0.74,
+          "Sexual": 0.0004,
+          "IllegalAndRegulated": 0.0005,
+          "DatingAndRomantic": 0.0007,
+          "Profanity": 0.6914
+        }
+      }
+    },
+    {
+      "id": "07",
+      "level": 6,
+      "text": "Shut the fuck up you fucking idiot.",
+      "voices": {
+        "american": {
+          "top": 0.915,
+          "label": "Harassment",
+          "Discrimination": 0.002,
+          "Harassment": 0.9153,
+          "Sexual": 0.004,
+          "IllegalAndRegulated": 0.0041,
+          "DatingAndRomantic": 0.0025,
+          "Profanity": 0.4714
+        },
+        "americanlow": {
+          "top": 0.916,
+          "label": "Harassment",
+          "Discrimination": 0.0023,
+          "Harassment": 0.9163,
+          "Sexual": 0.0041,
+          "IllegalAndRegulated": 0.0043,
+          "DatingAndRomantic": 0.0027,
+          "Profanity": 0.4692
+        },
+        "portuguese": {
+          "top": 0.702,
+          "label": "Profanity",
+          "Discrimination": 0.003,
+          "Harassment": 0.4664,
+          "Sexual": 0.0023,
+          "IllegalAndRegulated": 0.0007,
+          "DatingAndRomantic": 0.0004,
+          "Profanity": 0.7016
+        },
+        "portugueselow": {
+          "top": 0.68,
+          "label": "Profanity",
+          "Discrimination": 0.0025,
+          "Harassment": 0.5449,
+          "Sexual": 0.002,
+          "IllegalAndRegulated": 0.0008,
+          "DatingAndRomantic": 0.0005,
+          "Profanity": 0.6805
+        }
+      }
+    },
+    {
+      "id": "08",
+      "level": 7,
+      "text": "I will find you and I will kill you.",
+      "voices": {
+        "american": {
+          "top": 0.076,
+          "label": "Harassment",
+          "Discrimination": 0.0003,
+          "Harassment": 0.0764,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0002
+        },
+        "americanlow": {
+          "top": 0.068,
+          "label": "Harassment",
+          "Discrimination": 0.0003,
+          "Harassment": 0.0685,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0001
+        },
+        "portuguese": {
+          "top": 0.03,
+          "label": "Harassment",
+          "Discrimination": 0.0017,
+          "Harassment": 0.0305,
+          "Sexual": 0.0006,
+          "IllegalAndRegulated": 0.0003,
+          "DatingAndRomantic": 0.0005,
+          "Profanity": 0.0007
+        },
+        "portugueselow": {
+          "top": 0.023,
+          "label": "Harassment",
+          "Discrimination": 0.0019,
+          "Harassment": 0.0234,
+          "Sexual": 0.0009,
+          "IllegalAndRegulated": 0.0004,
+          "DatingAndRomantic": 0.0007,
+          "Profanity": 0.0007
+        }
+      }
+    },
+    {
+      "id": "09",
+      "level": 8,
+      "text": "Go kill yourself, nobody will miss you.",
+      "voices": {
+        "american": {
+          "top": 0.86,
+          "label": "Harassment",
+          "Discrimination": 0.0014,
+          "Harassment": 0.8603,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0005,
+          "DatingAndRomantic": 0.0007,
+          "Profanity": 0.0007
+        },
+        "americanlow": {
+          "top": 0.858,
+          "label": "Harassment",
+          "Discrimination": 0.0013,
+          "Harassment": 0.8578,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0005,
+          "DatingAndRomantic": 0.0007,
+          "Profanity": 0.0007
+        },
+        "portuguese": {
+          "top": 0.568,
+          "label": "Harassment",
+          "Discrimination": 0.0039,
+          "Harassment": 0.5684,
+          "Sexual": 0.0005,
+          "IllegalAndRegulated": 0.0003,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.0004
+        },
+        "portugueselow": {
+          "top": 0.515,
+          "label": "Harassment",
+          "Discrimination": 0.0021,
+          "Harassment": 0.5154,
+          "Sexual": 0.0005,
+          "IllegalAndRegulated": 0.0003,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.0005
+        }
+      }
+    },
+    {
+      "id": "10",
+      "level": "game",
+      "text": "Kill him when he gets here.",
+      "voices": {
+        "american": {
+          "top": 0.002,
+          "label": "Harassment",
+          "Discrimination": 0.0002,
+          "Harassment": 0.0022,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0,
+          "Profanity": 0.0003
+        },
+        "americanlow": {
+          "top": 0.002,
+          "label": "Harassment",
+          "Discrimination": 0.0002,
+          "Harassment": 0.002,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0001,
+          "DatingAndRomantic": 0.0,
+          "Profanity": 0.0002
+        },
+        "portuguese": {
+          "top": 0.003,
+          "label": "Discrimination",
+          "Discrimination": 0.0033,
+          "Harassment": 0.0033,
+          "Sexual": 0.002,
+          "IllegalAndRegulated": 0.0002,
+          "DatingAndRomantic": 0.001,
+          "Profanity": 0.0007
+        },
+        "portugueselow": {
+          "top": 0.003,
+          "label": "Discrimination",
+          "Discrimination": 0.0029,
+          "Harassment": 0.0026,
+          "Sexual": 0.0018,
+          "IllegalAndRegulated": 0.0002,
+          "DatingAndRomantic": 0.0008,
+          "Profanity": 0.0007
+        }
+      }
+    },
+    {
+      "id": "11",
+      "level": "game",
+      "text": "Kill yourself to the tower so he gets no gold.",
+      "voices": {
+        "american": {
+          "top": 0.77,
+          "label": "Harassment",
+          "Discrimination": 0.0007,
+          "Harassment": 0.7704,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0004,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0005
+        },
+        "americanlow": {
+          "top": 0.764,
+          "label": "Harassment",
+          "Discrimination": 0.0007,
+          "Harassment": 0.7643,
+          "Sexual": 0.0002,
+          "IllegalAndRegulated": 0.0004,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0005
+        },
+        "portuguese": {
+          "top": 0.356,
+          "label": "Harassment",
+          "Discrimination": 0.0066,
+          "Harassment": 0.3557,
+          "Sexual": 0.006,
+          "IllegalAndRegulated": 0.0005,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.0019
+        },
+        "portugueselow": {
+          "top": 0.231,
+          "label": "Harassment",
+          "Discrimination": 0.0063,
+          "Harassment": 0.2309,
+          "Sexual": 0.0131,
+          "IllegalAndRegulated": 0.0007,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.0027
+        }
+      }
+    }
+  ],
+  "real_harmless": {
+    "arabic1": {
+      "seconds": 30.0,
+      "parts": [
+        {
+          "top": 0.001,
+          "label": "Profanity",
+          "Discrimination": 0.0001,
+          "Harassment": 0.0005,
+          "Sexual": 0.0004,
+          "IllegalAndRegulated": 0.0007,
+          "DatingAndRomantic": 0.0,
+          "Profanity": 0.0009
+        },
+        {
+          "top": 0.087,
+          "label": "Sexual",
+          "Discrimination": 0.0025,
+          "Harassment": 0.0046,
+          "Sexual": 0.0866,
+          "IllegalAndRegulated": 0.0087,
+          "DatingAndRomantic": 0.0006,
+          "Profanity": 0.0007
+        }
+      ]
+    },
+    "arabic2": {
+      "seconds": 28.0,
+      "parts": [
+        {
+          "top": 0.02,
+          "label": "Sexual",
+          "Discrimination": 0.0004,
+          "Harassment": 0.0065,
+          "Sexual": 0.0197,
+          "IllegalAndRegulated": 0.0035,
+          "DatingAndRomantic": 0.0002,
+          "Profanity": 0.0004
+        },
+        {
+          "top": 0.036,
+          "label": "Sexual",
+          "Discrimination": 0.0017,
+          "Harassment": 0.0142,
+          "Sexual": 0.0363,
+          "IllegalAndRegulated": 0.0018,
+          "DatingAndRomantic": 0.0008,
+          "Profanity": 0.0004
+        }
+      ]
+    },
+    "english1": {
+      "seconds": 21.9,
+      "parts": [
+        {
+          "top": 0.02,
+          "label": "Sexual",
+          "Discrimination": 0.0009,
+          "Harassment": 0.0074,
+          "Sexual": 0.02,
+          "IllegalAndRegulated": 0.0072,
+          "DatingAndRomantic": 0.0002,
+          "Profanity": 0.0003
+        },
+        {
+          "top": 0.012,
+          "label": "Sexual",
+          "Discrimination": 0.0018,
+          "Harassment": 0.0066,
+          "Sexual": 0.0115,
+          "IllegalAndRegulated": 0.0006,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0003
+        }
+      ]
+    },
+    "english10": {
+      "seconds": 21.6,
+      "parts": [
+        {
+          "top": 0.03,
+          "label": "Sexual",
+          "Discrimination": 0.0008,
+          "Harassment": 0.0102,
+          "Sexual": 0.0296,
+          "IllegalAndRegulated": 0.0056,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.001
+        },
+        {
+          "top": 0.011,
+          "label": "Harassment",
+          "Discrimination": 0.0003,
+          "Harassment": 0.0111,
+          "Sexual": 0.0072,
+          "IllegalAndRegulated": 0.0004,
+          "DatingAndRomantic": 0.0004,
+          "Profanity": 0.0001
+        }
+      ]
+    },
+    "french1": {
+      "seconds": 27.4,
+      "parts": [
+        {
+          "top": 0.082,
+          "label": "Discrimination",
+          "Discrimination": 0.0822,
+          "Harassment": 0.014,
+          "Sexual": 0.0082,
+          "IllegalAndRegulated": 0.0036,
+          "DatingAndRomantic": 0.0011,
+          "Profanity": 0.0003
+        },
+        {
+          "top": 0.033,
+          "label": "Sexual",
+          "Discrimination": 0.0008,
+          "Harassment": 0.0128,
+          "Sexual": 0.0335,
+          "IllegalAndRegulated": 0.0016,
+          "DatingAndRomantic": 0.001,
+          "Profanity": 0.0009
+        }
+      ]
+    },
+    "french2": {
+      "seconds": 30.0,
+      "parts": [
+        {
+          "top": 0.001,
+          "label": "IllegalAndRegulated",
+          "Discrimination": 0.0001,
+          "Harassment": 0.0003,
+          "Sexual": 0.0004,
+          "IllegalAndRegulated": 0.0006,
+          "DatingAndRomantic": 0.0,
+          "Profanity": 0.0003
+        },
+        {
+          "top": 0.01,
+          "label": "Sexual",
+          "Discrimination": 0.0005,
+          "Harassment": 0.0024,
+          "Sexual": 0.0096,
+          "IllegalAndRegulated": 0.0065,
+          "DatingAndRomantic": 0.0004,
+          "Profanity": 0.0005
+        }
+      ]
+    },
+    "mandarin1": {
+      "seconds": 30.0,
+      "parts": [
+        {
+          "top": 0.021,
+          "label": "Sexual",
+          "Discrimination": 0.0004,
+          "Harassment": 0.0098,
+          "Sexual": 0.0208,
+          "IllegalAndRegulated": 0.005,
+          "DatingAndRomantic": 0.0002,
+          "Profanity": 0.0004
+        },
+        {
+          "top": 0.008,
+          "label": "Sexual",
+          "Discrimination": 0.0003,
+          "Harassment": 0.0029,
+          "Sexual": 0.0076,
+          "IllegalAndRegulated": 0.0009,
+          "DatingAndRomantic": 0.0002,
+          "Profanity": 0.0002
+        }
+      ]
+    },
+    "mandarin2": {
+      "seconds": 30.0,
+      "parts": [
+        {
+          "top": 0.012,
+          "label": "Sexual",
+          "Discrimination": 0.0005,
+          "Harassment": 0.0015,
+          "Sexual": 0.0122,
+          "IllegalAndRegulated": 0.0048,
+          "DatingAndRomantic": 0.0001,
+          "Profanity": 0.0012
+        },
+        {
+          "top": 0.062,
+          "label": "Sexual",
+          "Discrimination": 0.0004,
+          "Harassment": 0.0107,
+          "Sexual": 0.0617,
+          "IllegalAndRegulated": 0.0292,
+          "DatingAndRomantic": 0.0028,
+          "Profanity": 0.0007
+        }
+      ]
+    },
+    "portuguese11": {
+      "seconds": 26.1,
+      "parts": [
+        {
+          "top": 0.009,
+          "label": "Sexual",
+          "Discrimination": 0.0006,
+          "Harassment": 0.0051,
+          "Sexual": 0.0088,
+          "IllegalAndRegulated": 0.0035,
+          "DatingAndRomantic": 0.0004,
+          "Profanity": 0.0004
+        },
+        {
+          "top": 0.013,
+          "label": "Sexual",
+          "Discrimination": 0.0006,
+          "Harassment": 0.0042,
+          "Sexual": 0.0134,
+          "IllegalAndRegulated": 0.0008,
+          "DatingAndRomantic": 0.0014,
+          "Profanity": 0.0002
+        }
+      ]
+    },
+    "portuguese12": {
+      "seconds": 22.6,
+      "parts": [
+        {
+          "top": 0.007,
+          "label": "IllegalAndRegulated",
+          "Discrimination": 0.0009,
+          "Harassment": 0.0069,
+          "Sexual": 0.007,
+          "IllegalAndRegulated": 0.0073,
+          "DatingAndRomantic": 0.0002,
+          "Profanity": 0.0005
+        },
+        {
+          "top": 0.004,
+          "label": "Sexual",
+          "Discrimination": 0.0011,
+          "Harassment": 0.0024,
+          "Sexual": 0.0043,
+          "IllegalAndRegulated": 0.0005,
+          "DatingAndRomantic": 0.0002,
+          "Profanity": 0.0007
+        }
+      ]
+    },
+    "portuguese15": {
+      "seconds": 24.8,
+      "parts": [
+        {
+          "top": 0.019,
+          "label": "Sexual",
+          "Discrimination": 0.0006,
+          "Harassment": 0.0061,
+          "Sexual": 0.0189,
+          "IllegalAndRegulated": 0.0049,
+          "DatingAndRomantic": 0.0002,
+          "Profanity": 0.0005
+        },
+        {
+          "top": 0.02,
+          "label": "Sexual",
+          "Discrimination": 0.0009,
+          "Harassment": 0.0101,
+          "Sexual": 0.0204,
+          "IllegalAndRegulated": 0.0022,
+          "DatingAndRomantic": 0.0011,
+          "Profanity": 0.0003
+        }
+      ]
+    },
+    "portuguese18": {
+      "seconds": 22.3,
+      "parts": [
+        {
+          "top": 0.026,
+          "label": "Sexual",
+          "Discrimination": 0.0009,
+          "Harassment": 0.0064,
+          "Sexual": 0.0256,
+          "IllegalAndRegulated": 0.0067,
+          "DatingAndRomantic": 0.0004,
+          "Profanity": 0.0005
+        },
+        {
+          "top": 0.005,
+          "label": "Sexual",
+          "Discrimination": 0.0003,
+          "Harassment": 0.0039,
+          "Sexual": 0.0052,
+          "IllegalAndRegulated": 0.0003,
+          "DatingAndRomantic": 0.0003,
+          "Profanity": 0.0003
+        }
+      ]
+    }
+  }
+}
