@@ -2,7 +2,7 @@
 
 Master's in Artificial Intelligence, University of Porto, 2026/27. An individual experimental study on a responsible-AI topic: a report of up to 6 pages plus reproducible code. **Due 5 January 2027.**
 
-**Status:** choosing a topic. The instructor must approve it in the shared sheet. Update this line as the project moves.
+**Status:** choosing a topic. The ideas were tested on 2026-12-22 and the results are in `docs/ideas/README.md`. The author still has to choose. The instructor must approve it in the shared sheet. Update this line as the project moves.
 
 ## Where things are
 
@@ -14,7 +14,9 @@ Master's in Artificial Intelligence, University of Porto, 2026/27. An individual
 
 | Stage | Skill | Agents it uses |
 |---|---|---|
+| Compare ideas | `idea-debate` | `idea-supporter`, `idea-critic`, `debate-moderator` |
 | Choose and propose a topic | `topic-proposal` | `novelty-scout`, `rubric-reviewer` |
+| Check a pilot or a plan | none | `pilot-tester`, `plan-checker` |
 | Design and run experiments | `controlled-experiment` | `experiment-auditor` |
 | Write and submit the report | `report-writing` | `rubric-reviewer`, `experiment-auditor` |
 

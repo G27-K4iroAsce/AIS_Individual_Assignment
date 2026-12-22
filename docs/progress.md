@@ -1,15 +1,14 @@
 # Progress
 
-Read this first when resuming. The author asked on 2026-12-22, before going to sleep, for: the debate finished, promising ideas tested, a report and a step-by-step plan for each idea (starting with what was downloaded, and saying which skills and agents to use), and agents that look for errors, report them and check the fixes. Quality matters more than quantity. No questions overnight. Downloads and commits are allowed. Commits carry only the author's name. Nothing is pushed.
+Read this first when resuming. The results of the night of 22 December 2026 start at [docs/ideas](ideas/README.md).
 
 | Step | State |
 |---|---|
-| 1. Voice filter runs, first test with two voices | done, `results/pilot/voice/scores.json` |
-| 2. Debate, round 1 (openings) | done, `docs/debates/2026-12-22-topic.md` |
-| 3. Debate, rounds 2 to 4 (questions, answers, verdict) | in progress |
-| 4. Voice test with one engine and several accents (Piper l2arctic) | to do |
-| 5. Referees' mistakes, with random errors matched by call type | to do |
-| 6. Who lost us the game, and the ideas that need a language model | to do |
-| 7. Report and plan per idea, in `docs/ideas/` | to do |
-| 8. Error hunt by agents, fixes, second check | to do |
-| 9. Morning summary | to do |
+| Debate with seven agents, four rounds | done, [transcript](debates/2026-12-22-topic.md) |
+| Tests of ideas 1, 3, 4, 5, 6 and 8 | done, `pilot/` and `results/pilot/` |
+| Report and plan per idea | done, `docs/ideas/` |
+| Error hunt by agents, and fixes | done, [error log](error-log.md) |
+| Choose the idea | **the author decides** |
+| Proposal in the instructor's sheet | next: skill `topic-proposal`, step 5, then `rubric-reviewer` |
+
+Rules agreed with the author: commits carry only the author's name, work on topics stays on the branch `topic-discussion`, and nothing is pushed without asking.

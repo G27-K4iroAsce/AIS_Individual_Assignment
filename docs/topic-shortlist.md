@@ -1,5 +1,7 @@
 # Topic shortlist
 
+> **Updated on 2026-12-22, after the overnight tests.** Start with [docs/ideas](ideas/README.md): one report and plan per idea, with the newest numbers. This page keeps the history, the originality checks and the earlier pilots of D. D is idea 1 there, and E is idea 6.
+
 Round 6, 2026-12-22. The instructor has not approved anything yet. Some papers were read only as abstracts, so open each one again before citing it.
 
 **Main option, chosen by the author on 2026-12-21: D.** Not yet sent to the instructor. Backup: E. A, B and C are dropped, for the reasons below. Further alternatives, with the data for each, are in [topic-options.md](topic-options.md).
@@ -10,7 +12,7 @@ Reworked in round 6 from the author's idea: compare what sounds bad to an outsid
 
 - **Question:** after training on League chat, can a toxicity filter tell game talk from an attack on a person when both use the same word?
 - **Who is affected:** players muted for normal game talk, and players threatened without the filter noticing
-- **What changes:** the filter, before and after League training. Both are published, so no training is needed.
+- **What changes:** the filter, before and after League training. The published League filter chose its settings on the test messages, so our own version is trained with a clean split.
 - **Held fixed:** the sentences, the explanation method, and the number of false alarms at which the filters are compared
 - **Sentences:** about 80 to 100 pairs written by the author. Both sentences of a pair share a word, one as game talk and one as an attack. Two groups: violent words ("kill") and gamer words ("noob").
 - **Rules for the pairs:** "him" and "you" appear equally on both sides, lengths are similar, and the pairs are final before any filter scores them. A second player labels them without seeing the author's labels.
@@ -55,7 +57,7 @@ So the adapted filter did learn, and still misses about half of the abuse withou
 
 ### First pilot on the real models, 2026-12-22
 
-Code in `pilot/`, numbers in `results/pilot/`. Exploratory: the word lists are rough and the sentence pairs were written by the AI assistant, so the author has to replace both.
+Code in `pilot/chat/`, numbers in `results/pilot/chat/`. Exploratory: the word lists are rough and the sentence pairs were written by the AI assistant, so the author has to replace both.
 
 - **The filters reproduce.** The League filter matches the paper: 192 caught, 32 false alarms, 88 missed. The authors' stored prediction file differs on a few messages.
 - **The share of the decision on insult words hardly moves.** It rises by 3.5 points in messages with a common insult (95% interval 0.6 to 6.6) and 5.2 points in the others (2.9 to 7.8). As a main measure this is weak.
@@ -90,7 +92,7 @@ Asked for by the author on 2026-12-22. Go through every folder and look for anyt
 - predictions of six other filters and of Llama 3.2 on the same messages
 - the same chats grouped by match and by consecutive messages, which would show whether context helps
 - for each message: champion, time, report reason, and whether the writer seems to be the reported player, an ally or an enemy. Among the 280 toxic test messages, only 92 are marked as the reported player's.
-- how the decision threshold of 0.58 was chosen, and whether test messages were used for it
+- the decision threshold: their training script chooses it, and the best version of the model, on the test messages (`finetune_english_only.py`, read on 2026-12-22)
 - how and why labels were corrected (columns `old_label` and `wrongly classified`)
 - messages repeated between the training and test parts
 - the authors' browser extension, which runs the filter on web pages
@@ -101,7 +103,8 @@ Asked for by the author on 2026-12-22. Go through every folder and look for anyt
 - **What changes:** the identity in the description (star, rookie, unknown name)
 - **Measured:** how often the decision flips and in whose favour, and how often it matches the league's verdict. Unlike B, there is a correct answer to compare with.
 - **Data:** the NBA's Last Two Minute reports, 4,479 games from 2015 to 2025 ([compiled dataset, MIT](https://github.com/atlhawksfanatic/L2M))
-- **Already published:** [RefereeBench](https://arxiv.org/abs/2604.15736) tests AI models as referees from video. No study swapping identities was found in a quick search. A full originality check is still to be done.
+- **Tested on 2026-12-22:** see [idea 6](ideas/6-same-contact-different-jersey.md).
+- **Already published:** [RefereeBench](https://arxiv.org/abs/2604.15736) tests AI models as referees from video. A later search found no study that swaps players' names in a foul decision. The closest works are listed in idea 6.
 - **Main risk:** many descriptions already give the answer away, so borderline plays have to be selected by hand.
 - **Course topics:** bias and fairness, explainability through counterfactuals
 

@@ -38,6 +38,7 @@ uv run python pilot/voice/accent_test.py report
 
 ```
 uv run python pilot/referees/label_sources.py
+uv run python pilot/referees/find_mistakes.py      # can a label-cleaning tool find the referees' mistakes?
 ```
 
 `jersey_names.py` (the main test), `jersey_swap.py` (four names per group, only descriptive) and `chat/llm_check.py` ask a language model. Start it first, in another terminal, with one of the two commands at the top of `pilot/llm.py`. Then:
