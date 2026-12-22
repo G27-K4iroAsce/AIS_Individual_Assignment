@@ -69,6 +69,15 @@ The tool learned from the referees that travels are rarely called, so a missed t
 
 **Limits.** 2,489 plays without a final decision are left out. 1,639 of them are marked as visible only in enhanced video, and 1,294 are travels, so referees' real miss rate is probably higher. The league only lists plays it chose to review. The table has no positions or video, so the model mostly learns which call types are usually violations.
 
+**Originality** (search by an agent, abstracts checked). Partly done, so the proposal must say exactly what is new.
+
+- [Chong et al. (2022)](https://arxiv.org/abs/2205.12702): human label errors in text are harder to detect than artificial ones. The closest work. Must be cited.
+- [George et al. (2024)](https://arxiv.org/abs/2410.15772): compares cleaning tools on random and non-random mistakes in tables, but those mistakes come from labelling rules and not from people.
+- [Wei et al. (2021)](https://arxiv.org/abs/2110.12088): human and artificial mistakes in images, for training and not for detection.
+- [Guan and Zhou (2026)](https://arxiv.org/abs/2611.39689): the same NBA reports, about how many missed fouls exist. No cleaning tool. A score built from player positions did not separate missed fouls from correct non-calls either (AUC 0.469).
+
+New here: real decisions by experts, the same number of mistakes in every version, and a split between "the mistakes pile up in some calls" and "the mistakes are human". The private notes hold a related proposal from this year. Read it before writing yours.
+
 **For the grade.** Strong: real mistakes with a correct answer beside them, which is rare. The second question has a practical message: a cleaning tool that passes the usual test can fail on real human mistakes. Weak: a simple table by call type already shows most of the first question.
 
 ## Plan
@@ -76,7 +85,7 @@ The tool learned from the referees that travels are rarely called, so a missed t
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
 | 1 | 23 Dec | Write the proposal: "Label-cleaning tools find random mistakes. Do they find human ones?" Send it to the sheet. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text pasted in the sheet |
-| 2 | 23 to 24 Dec | Read the main papers on label cleaning and on human label mistakes. Open each page before citing. | `novelty-scout` | 6 to 8 references in `docs/sources.md` |
+| 2 | 23 to 24 Dec | Read the four papers above yourself. Look for "Tu (2026)", a study of missed calls in the same reports that Guan and Zhou cite and the agent could not find. | `novelty-scout` | 6 to 8 references in `docs/sources.md` |
 | 3 | 24 Dec | **By hand:** read 50 missed plays and note why a referee would miss them. | none, this is your expertise | a table of 50 reasons |
 | 4 | 26 to 27 Dec | Final code. One factor: where the mistakes fall. Use the official tool (cleanlab) beside the simple version, and a second model. | `controlled-experiment` | one command produces every number |
 | 5 | 28 Dec | Ask where the tool fails: compare its picks with your 50 reasons. | `controlled-experiment` | one table by call type |

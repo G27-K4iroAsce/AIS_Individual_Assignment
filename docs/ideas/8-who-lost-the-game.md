@@ -45,7 +45,7 @@ The two models are about equally accurate and still disagree in 49% of defeats.
 
 **Limits.** Final statistics are partly a result of losing. Comparing a support with any role also creates players that never exist, such as supports with a mid laner's gold.
 
-**Originality.** The principle that a Shapley explanation depends on its comparison group is known ([Merrick and Taly, 2019](https://arxiv.org/abs/1909.08128), abstract read). [PandaSkill (2025)](https://arxiv.org/html/2501.10049) already uses one model per role in League to be fair. No work measuring who gets blamed by role was found. The private notes hold a proposal from this year with nearly the same comparison in another sport.
+**Originality.** The principle that a Shapley explanation depends on its comparison group is known ([Merrick and Taly, 2019](https://arxiv.org/abs/1909.08128), abstract read). [PandaSkill (2025)](https://arxiv.org/html/2501.10049) already uses one model per role in League to be fair. No work measuring who gets blamed by role was found. The private notes hold a very similar proposal from this year.
 
 ## Plan
 
