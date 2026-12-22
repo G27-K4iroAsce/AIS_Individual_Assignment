@@ -4,7 +4,7 @@ Written in the night of 22 December 2026. One page per idea. Each starts with wh
 
 ## Recommendation
 
-**Propose [idea 6](6-same-contact-different-jersey.md). Keep [idea 5](5-referees-mistakes.md) as back-up.** The debate's moderator chose the same two. Idea 5 got a second, stronger question after the verdict, so the two are now close.
+**Propose [idea 6](6-same-contact-different-jersey.md). Keep [idea 5](5-referees-mistakes.md) as back-up.** The debate's moderator chose the same two, and an agent that marked both with the course rubric also put idea 6 first (13 to 18 points of 20, against 12 to 16.5). These are estimates by AI agents. Idea 5 got a second, stronger question after the verdict, so the two are now close.
 
 [Idea 1](1-game-talk-or-threat.md) is still good, but it needs about 240 sentences written by you, a second player to label them, and may end with "we cannot tell".
 

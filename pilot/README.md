@@ -47,6 +47,7 @@ uv run python pilot/referees/find_mistakes.py      # can a label-cleaning tool f
 
 ```
 uv run python pilot/referees/jersey_names.py 60   # 10 to 25 minutes per model
+uv run python pilot/referees/jersey_errors.py     # wrong calls caused by the name, from the saved answers (no server needed)
 uv run python pilot/referees/jersey_swap.py 100
 uv run python pilot/chat/llm_check.py
 ```

@@ -225,5 +225,10 @@
       0.0361,
       0.0439
     ]
-  }
+  },
+  "auc_gap_inside_call_types_matched_minus_referee_ci95": [
+    0.0567,
+    0.0681,
+    0.0782
+  ]
 }

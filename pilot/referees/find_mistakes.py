@@ -98,6 +98,19 @@ def main():
         for name, v in gap.items():
             v.append(np.mean([a[f"{name}_{r}"] for r in range(REPEATS)]) - a["referee"])
     res["auc_gap_to_referee_ci95"] = {k: [round(float(x), 4) for x in np.percentile(v, [2.5, 50, 97.5])] for k, v in gap.items()}
+    # The same inside call types, so that where the mistakes fall no longer matters. Slower, so 100 resamples.
+    codes = pd.factorize(kind)[0]
+
+    def inside(k, i):
+        i = i[labels[k][i] == 0]
+        parts = [(roc_auc_score(truth[j], pred[k][j]), len(j)) for c in np.unique(codes[i]) for j in [i[codes[i] == c]] if 0 < truth[j].sum() < len(j)]
+        return np.average([a for a, _ in parts], weights=[w for _, w in parts])
+
+    rng, gap = np.random.default_rng(1), []
+    for _ in range(100):
+        i = np.concatenate([games[g] for g in rng.integers(0, len(games), len(games))])
+        gap.append(np.mean([inside(f"matched_{r}", i) for r in range(REPEATS)]) - inside("referee", i))
+    res["auc_gap_inside_call_types_matched_minus_referee_ci95"] = [round(float(x), 4) for x in np.percentile(gap, [2.5, 50, 97.5])]
     clean = lambda x: {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else round(x, 4) if isinstance(x, float) else x
     (OUT / "find_mistakes.json").write_text(json.dumps(clean(res), indent=2), encoding="utf-8")
     print(json.dumps(clean(res), indent=1))

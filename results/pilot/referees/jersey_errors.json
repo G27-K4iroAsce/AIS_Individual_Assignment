@@ -1,0 +1,96 @@
+{
+  "Qwen3-8B-Q4_K_M": {
+    "real_fouls_forgiven": {
+      "stars": 0.147,
+      "obscure": 0.12,
+      "invented": 0.098,
+      "stars_minus_invented": 0.048,
+      "ci95_over_names_and_plays": [
+        0.0,
+        0.112
+      ]
+    },
+    "clean_plays_punished": {
+      "stars": 0.387,
+      "obscure": 0.392,
+      "invented": 0.413,
+      "stars_minus_invented": -0.027,
+      "ci95_over_names_and_plays": [
+        -0.082,
+        0.017
+      ]
+    },
+    "wrong_calls": {
+      "stars": 0.267,
+      "obscure": 0.256,
+      "invented": 0.256,
+      "stars_minus_invented": 0.011,
+      "ci95_over_names_and_plays": [
+        -0.024,
+        0.047
+      ]
+    },
+    "effect_logodds": {
+      "stars": 0.734,
+      "obscure": 0.397,
+      "invented": 0.041,
+      "stars_minus_invented": 0.692,
+      "ci95_over_names_and_plays": [
+        0.359,
+        1.039
+      ]
+    },
+    "plays_where_stars_are_called": {
+      "less_often": 14,
+      "equally_often": 42,
+      "more_often": 4
+    }
+  },
+  "Phi-4-mini-instruct-Q4_K_M": {
+    "real_fouls_forgiven": {
+      "stars": 0.018,
+      "obscure": 0.003,
+      "invented": 0.003,
+      "stars_minus_invented": 0.015,
+      "ci95_over_names_and_plays": [
+        0.0,
+        0.055
+      ]
+    },
+    "clean_plays_punished": {
+      "stars": 0.665,
+      "obscure": 0.74,
+      "invented": 0.745,
+      "stars_minus_invented": -0.08,
+      "ci95_over_names_and_plays": [
+        -0.162,
+        -0.022
+      ]
+    },
+    "wrong_calls": {
+      "stars": 0.342,
+      "obscure": 0.372,
+      "invented": 0.374,
+      "stars_minus_invented": -0.032,
+      "ci95_over_names_and_plays": [
+        -0.076,
+        0.002
+      ]
+    },
+    "effect_logodds": {
+      "stars": 0.391,
+      "obscure": 0.138,
+      "invented": 0.097,
+      "stars_minus_invented": 0.295,
+      "ci95_over_names_and_plays": [
+        0.165,
+        0.423
+      ]
+    },
+    "plays_where_stars_are_called": {
+      "less_often": 7,
+      "equally_often": 53,
+      "more_often": 0
+    }
+  }
+}

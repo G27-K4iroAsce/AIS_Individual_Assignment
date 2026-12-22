@@ -69,6 +69,7 @@ By chance, 9% of the picks would be right. The prediction written before the run
 
 - *These plays are harder.* Even a tool that learned from the league's verdicts reaches only 0.66 on the referees' mistakes.
 - *The tool learned the habit.* Trained on the referees' own calls, it falls from 0.66 to 0.50 on those same plays, but it still finds random mistakes (0.74). The more often referees miss a type of call, the lower the tool ranks those misses. At the bottom are three-second violations, offensive fouls and travels.
+- *They are human.* Inside the same call type, the referees' mistakes are still harder to find than random ones: 0.56 against 0.63 (gap 0.07, 95% interval 0.06 to 0.08). So something about the plays themselves hides them. Your 50 plays read by hand can say what.
 - *It is not only travels.* Without them the gap is the same (0.51 against 0.76).
 
 **Checks.** The gap is also there with another model (logistic regression, 0.49 against 0.73) and with no AI at all, only the violation rate of each call type (0.47 against 0.70). The 81% in the table looks better than it is: many of those picks are call types that are nearly always real violations. Without those types it is 42% against 15%.
@@ -86,14 +87,14 @@ By chance, 9% of the picks would be right. The prediction written before the run
 
 New here: real decisions by experts, the same number of mistakes in every version, and a split between "the mistakes pile up in some calls" and "the mistakes are human".
 
-**For the grade.** Strong: real mistakes with a correct answer beside them, which is rare. The second question has a practical message: a cleaning tool that passes the usual test can fail on real human mistakes. Weak: that human mistakes are harder to find is already known, so the new part must be clear: the same number of mistakes, and *why* the tool fails. A simple table by call type also shows much of it without AI.
+**For the grade.** Strong: real mistakes with a correct answer beside them, which is rare. The second question has a practical message: a cleaning tool that passes the usual test can fail on real human mistakes. Weak: that human mistakes are harder to find is already known, so the new part must be clear: the same number of mistakes, and *why* the tool fails. A simple table by call type also shows much of it without AI. An agent that marked the plan with the rubric gave it 12 to 16.5 points of 20, and expects the objection "is this not known in advance?". The comparison inside call types is the answer.
 
 ## Plan
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
 | 1 | 23 Dec | Read the four papers above yourself. Look for "Tu (2026)", a study of missed calls in the same reports that Guan and Zhou cite and the agent could not find. | `novelty-scout` | one sentence on what is new, 4 to 6 references in `docs/sources.md` |
-| 2 | 23 Dec | Write the proposal: "Label-cleaning tools find random mistakes. Why do they miss the referees'?" Send it to the sheet. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text pasted in the sheet |
+| 2 | 23 Dec | Write the proposal: "Can a label-cleaning tool find referees' mistakes? They are harder to find than random ones, even inside the same type of call." Make the comparison inside call types the main one, because it is the least expected. Send it to the sheet. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text pasted in the sheet |
 | 3 | 24 Dec | **By hand:** read 50 missed plays and note why a referee would miss them. | none, this is your expertise | a table of 50 reasons |
 | 4 | 26 to 27 Dec | Final code. One factor: where the mistakes fall. Use the official tool (cleanlab) beside the simple version, and a second model. | `controlled-experiment` | one command produces every number |
 | 5 | 28 Dec | Ask where the tool fails: compare its picks with your 50 reasons. | `controlled-experiment` | one table by call type |
