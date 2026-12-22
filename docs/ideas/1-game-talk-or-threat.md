@@ -29,20 +29,25 @@ Code: `pilot/chat/retrain.py` and `pilot/chat/practice_pairs.py`. Numbers: `resu
 
 **Why train again.** The published filter chose its best version and its alarm line on the test messages, and all 102 matches appear in both training and test. Ours keeps whole matches apart. The test has 2,057 messages from 16 matches it never saw, 225 of them toxic.
 
-@@TABLE@@
+| AUC | General filter | Our League filter (3 trainings) |
+|---|---|---|
+| Insults: toxic against harmless messages | 0.86 | 0.96 |
+| Threats: real life against game talk, full sentence | 0.59 | 0.64 to 0.66 |
+| Same, with the ending only | 0.52 | 0.63 to 0.73 |
+| Same, with a harmless verb | 0.51 | 0.59 to 0.65 |
 
 AUC is the chance that the bad message gets the higher score. 0.5 is a coin toss.
 
 **What it means.**
 
-1. **Insults: yes.** @@INSULT@@
-2. **Threats: not clear.** @@THREAT@@ There are only 20 groups.
-3. **The sentences have a shortcut.** With the ending alone ("at the school" against "at the tower"), or with a harmless verb ("i will meet him at the school"), League filters already separate the two meanings partly. So a part of any gain may be "school sounds bad" and not "this is a threat". The final study must include this control.
+1. **Insults: yes.** The gain is clear (+0.10, 95% interval +0.07 to +0.13). When 2% of harmless messages are flagged by mistake, the general filter catches 34% of the toxic ones and ours 70 to 74%.
+2. **Threats: not clear.** The gain is small and its interval includes zero (+0.06, 95% interval -0.02 to +0.14). At the same 2% of false alarms, the general filter catches 1 of the 40 real threats and ours 2 to 14, depending on the training. Three more filters, trained on the authors' older labels, gain slightly more (+0.08, interval 0.00 to 0.16). With only 20 groups, none of this is firm.
+3. **The sentences have a shortcut.** With the ending alone ("at the school" against "at the tower"), or with a harmless verb ("i will meet him at the school"), our League filters separate the two meanings about as well as with the full sentence. So a part of any gain may be "school sounds bad" and not "this is a threat". The final study must include this control.
 4. **"You" matters more than meaning.** Changing "him" to "you" moves every filter more than changing game talk to a real threat.
 
 **What went wrong.** An agent that tested the work found the shortcut in point 3. It also found that my first way of adding up the results punished filters that react to "you", and that seven of the 20 groups are not clear enough, such as "i will wait for you in the car park". The first is now a control, the second is corrected, and the third is reported without those groups in the results file.
 
-**Limits.** The practice sentences were written by the AI assistant and must not be used in the final test. The general filter also has a separate "threat" output. @@OUTPUT@@
+**Limits.** The practice sentences were written by the AI assistant and must not be used in the final test. The general filter also has a separate "threat" output. It is no better at telling the two meanings apart (AUC 0.58). At 2% false alarms it catches 36 of the 40 real sentences but also flags 37 of the 40 game ones, so it reacts to the violent verb.
 
 **Originality.** [Guragain et al. (2026)](https://arxiv.org/abs/2607.20447) give the contrast "kill that Tiger" against "kill yourself" in World of Tanks, without testing it. The pair method comes from [HateCheck (2021)](https://arxiv.org/abs/2012.15606) and [contrast sets (2020)](https://arxiv.org/abs/2004.02709). No study was found that measures both sides before and after training on a game.
 
