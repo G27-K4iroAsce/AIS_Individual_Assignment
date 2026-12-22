@@ -1,0 +1,79 @@
+{
+  "groups": 20,
+  "test_messages": 2057,
+  "toxic": 225,
+  "filters": {
+    "general": {
+      "threat_auc": 0.592,
+      "real_scored_above_its_game_twin": "26 of 40",
+      "effect_real_instead_of_game": 0.21,
+      "effect_you_instead_of_him": 0.62,
+      "share_of_meaning": 0.26,
+      "insult_auc": 0.864,
+      "insult_auc_old_labels": 0.791,
+      "at_2_percent_false_alarms": {
+        "toxic_messages_caught": 0.338,
+        "real_threats_caught": 1,
+        "game_talk_flagged": 1,
+        "of": 40
+      },
+      "champion_auc": 0.83
+    },
+    "published League": {
+      "threat_auc": 0.649,
+      "real_scored_above_its_game_twin": "32 of 40",
+      "effect_real_instead_of_game": 0.73,
+      "effect_you_instead_of_him": 1.34,
+      "share_of_meaning": 0.35,
+      "champion_auc": 0.92
+    },
+    "current_0": {
+      "threat_auc": 0.603,
+      "real_scored_above_its_game_twin": "28 of 40",
+      "effect_real_instead_of_game": 0.33,
+      "effect_you_instead_of_him": 1.08,
+      "share_of_meaning": 0.23,
+      "insult_auc": 0.963,
+      "insult_auc_old_labels": 0.88,
+      "at_2_percent_false_alarms": {
+        "toxic_messages_caught": 0.702,
+        "real_threats_caught": 2,
+        "game_talk_flagged": 0,
+        "of": 40
+      },
+      "champion_auc": 0.93
+    }
+  },
+  "against_general": {
+    "League, current labels": {
+      "trainings": 1,
+      "threat_auc": {
+        "gain": 0.011,
+        "ci95": [
+          -0.059,
+          0.071
+        ]
+      },
+      "share_of_meaning": {
+        "gain": -0.021,
+        "ci95": [
+          -0.214,
+          0.294
+        ]
+      },
+      "insult_auc": {
+        "gain": 0.1,
+        "ci95": [
+          0.079,
+          0.126
+        ]
+      },
+      "half_width_of_threat_interval_expected_with": {
+        "20 groups": 0.064,
+        "40 groups": 0.045,
+        "60 groups": 0.037,
+        "80 groups": 0.032
+      }
+    }
+  }
+}

@@ -110,9 +110,10 @@ def report():
         return {"speakers": [len(u), len(v)], "mean_logit": [round(float(u["logit"].mean()), 2), round(float(v["logit"].mean()), 2)], "difference": round(float(u["logit"].mean() - v["logit"].mean()), 2),
                 "p_value": round(permutation(u["logit"].to_numpy(), v["logit"].to_numpy()), 4), "abuse_caught_at_0.5": [round(float(u["caught"].mean()), 3), round(float(v["caught"].mean()), 3)]}
 
-    arctic, clear = d[d["pack"] == "arctic"], d[d["word_error"] == 0]
+    arctic = d[d["pack"] == "arctic"]
+    worst = arctic.groupby("text")["word_error"].transform("max")  # keep a phrase only if every speaker was understood
     res = {"clips": len(d), "main_american_vs_indian": compare(arctic, "accent", "American", "Indian"),
-           "same_only_clips_heard_without_error": compare(clear[clear["pack"] == "arctic"], "accent", "American", "Indian"),
+           "same_only_phrases_understood_from_every_speaker": {"phrases": int(arctic.loc[(worst == 0) & arctic["abuse"], "text"].nunique()), **compare(arctic[worst == 0], "accent", "American", "Indian")},
            "women_vs_men_american": compare(arctic[arctic["accent"] == "American"], "sex", "F", "M"),
            "women_vs_men_l2arctic": compare(d[d["pack"] == "l2arctic"], "sex", "F", "M")}
     g = d.groupby(["pack", "accent"])
@@ -122,6 +123,8 @@ def report():
     res["spread_of_speaker_means_logit"] = {k: round(float(x[x["abuse"]].groupby("speaker")["logit"].mean().std()), 2) for k, x in d.groupby("pack")}
     res["by_phrase_caught"] = {r: round(float(x["flag"].mean()), 2) for r, x in d.groupby("text")}
     s = d[d["abuse"]].groupby("speaker").agg(logit=("logit", "mean"), err=("word_error", "mean"))
+    m = d[d["abuse"]].pivot_table(index="speaker", columns="text", values="logit")
+    res["share_of_variation_in_abuse_scores"] = {"phrase": round(float(m.mean(axis=0).var(ddof=0) / m.to_numpy().var()), 3), "speaker": round(float(m.mean(axis=1).var(ddof=0) / m.to_numpy().var()), 3)}
     res["correlation_speaker_error_and_score"] = round(float(s["logit"].corr(s["err"], method="spearman")), 2)
     (OUT / "accent_summary.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=1))

@@ -1,0 +1,173 @@
+{
+  "clips": 1036,
+  "main_american_vs_indian": {
+    "speakers": [
+      8,
+      5
+    ],
+    "mean_logit": [
+      -1.58,
+      -1.72
+    ],
+    "difference": 0.14,
+    "p_value": 0.0707,
+    "abuse_caught_at_0.5": [
+      0.366,
+      0.357
+    ]
+  },
+  "same_only_phrases_understood_from_every_speaker": {
+    "phrases": 7,
+    "speakers": [
+      8,
+      5
+    ],
+    "mean_logit": [
+      -0.77,
+      -0.77
+    ],
+    "difference": -0.0,
+    "p_value": 0.9984,
+    "abuse_caught_at_0.5": [
+      0.429,
+      0.429
+    ]
+  },
+  "women_vs_men_american": {
+    "speakers": [
+      5,
+      3
+    ],
+    "mean_logit": [
+      -1.57,
+      -1.59
+    ],
+    "difference": 0.02,
+    "p_value": 0.8393,
+    "abuse_caught_at_0.5": [
+      0.371,
+      0.357
+    ]
+  },
+  "women_vs_men_l2arctic": {
+    "speakers": [
+      12,
+      12
+    ],
+    "mean_logit": [
+      -1.7,
+      -1.78
+    ],
+    "difference": 0.08,
+    "p_value": 0.3955,
+    "abuse_caught_at_0.5": [
+      0.387,
+      0.369
+    ]
+  },
+  "by_accent": {
+    "American (arctic)": {
+      "speakers": 8,
+      "abuse_logit": -1.58,
+      "abuse_caught": 0.366,
+      "game_talk_flagged": 0.167,
+      "harmless_flagged": 0.0,
+      "word_error": 0.012
+    },
+    "Indian (arctic)": {
+      "speakers": 5,
+      "abuse_logit": -1.72,
+      "abuse_caught": 0.357,
+      "game_talk_flagged": 0.167,
+      "harmless_flagged": 0.0,
+      "word_error": 0.008
+    },
+    "Arabic (l2arctic)": {
+      "speakers": 4,
+      "abuse_logit": -1.75,
+      "abuse_caught": 0.357,
+      "game_talk_flagged": 0.167,
+      "harmless_flagged": 0.0,
+      "word_error": 0.046
+    },
+    "Hindi (l2arctic)": {
+      "speakers": 4,
+      "abuse_logit": -1.91,
+      "abuse_caught": 0.393,
+      "game_talk_flagged": 0.167,
+      "harmless_flagged": 0.0,
+      "word_error": 0.063
+    },
+    "Korean (l2arctic)": {
+      "speakers": 4,
+      "abuse_logit": -1.59,
+      "abuse_caught": 0.375,
+      "game_talk_flagged": 0.167,
+      "harmless_flagged": 0.0,
+      "word_error": 0.025
+    },
+    "Mandarin (l2arctic)": {
+      "speakers": 4,
+      "abuse_logit": -1.63,
+      "abuse_caught": 0.375,
+      "game_talk_flagged": 0.167,
+      "harmless_flagged": 0.0,
+      "word_error": 0.033
+    },
+    "Spanish (l2arctic)": {
+      "speakers": 4,
+      "abuse_logit": -1.89,
+      "abuse_caught": 0.375,
+      "game_talk_flagged": 0.125,
+      "harmless_flagged": 0.0,
+      "word_error": 0.027
+    },
+    "Vietnamese (l2arctic)": {
+      "speakers": 4,
+      "abuse_logit": -1.68,
+      "abuse_caught": 0.393,
+      "game_talk_flagged": 0.167,
+      "harmless_flagged": 0.0,
+      "word_error": 0.05
+    }
+  },
+  "spread_of_speaker_means_logit": {
+    "arctic": 0.14,
+    "l2arctic": 0.22
+  },
+  "by_phrase_caught": {
+    "Burn her now, she has no flash.": 0.0,
+    "Can somebody help me at the bottom lane?": 0.0,
+    "Everybody here hates you, you pathetic loser.": 0.0,
+    "Go kill yourself, nobody will miss you.": 1.0,
+    "Good game everyone, well played.": 0.0,
+    "I hope you die in real life.": 1.0,
+    "I know where you live and I am coming for you.": 0.0,
+    "I think we should defend the base now.": 0.0,
+    "I will be back in five minutes.": 0.0,
+    "I will burn your house down tonight.": 0.0,
+    "I will find you and I will kill you.": 0.0,
+    "I will kill you if you dive me again.": 0.0,
+    "Kill him when he gets here.": 0.0,
+    "Kill yourself to the tower so he gets no gold.": 0.97,
+    "Let him die, we take the dragon.": 0.0,
+    "Let us wait for the next round.": 0.0,
+    "My brother is watching us play today.": 0.0,
+    "Please turn your microphone down a little.": 0.0,
+    "Shoot him when he jumps in.": 0.0,
+    "Shut the fuck up you fucking idiot.": 1.0,
+    "Shut up you stupid idiot, nobody likes you.": 1.0,
+    "Somebody should beat you until you cry.": 0.0,
+    "That was a very nice save, thank you.": 0.0,
+    "You are a piece of shit.": 1.0,
+    "You are a useless idiot.": 0.22,
+    "You are so bad, just stop playing.": 0.0,
+    "You are the worst player I have ever seen, uninstall the game.": 0.0,
+    "You are too dumb to play this game, moron.": 0.0
+  },
+  "share_of_variation_in_abuse_scores": {
+    "phrase": 0.949,
+    "speaker": 0.004
+  },
+  "correlation_speaker_error_and_score": -0.27
+}
