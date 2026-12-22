@@ -2,7 +2,7 @@
 
 What went wrong in the pilots, who found it, and what was done. Kept because the report must not repeat these, and because some of them are good material for the limitations section.
 
-The checks were made by agents that ran the code on cases with a known answer, following `.claude/agents/pilot-tester.md`. They are AI too, so this list is not a guarantee.
+The checks were made in two rounds by agents that ran the code on cases with a known answer, following `.claude/agents/pilot-tester.md`. They are AI too, so this list is not a guarantee.
 
 ## Errors that changed a conclusion
 
@@ -24,6 +24,21 @@ The checks were made by agents that ran the code on cases with a known answer, f
 | 8 | "The support is blamed in 81% of defeats." It also comes last in 78% of wins. | tester 1 | Added the check on winning teams. The meaning changed. |
 | 8 | The noise level was too high, because two retrained models were compared with each other. | tester 1 | Each one is now compared with the original. |
 
+## Second round: checking the fixes and the plans
+
+| Idea | What was wrong | Found by | What was done |
+|---|---|---|---|
+| 5 | "The cleaning tool fails because travels are rarely called." Without travels the gap is the same. | tester 4 | New explanation, with checks saved in the results file. |
+| 5 | The whole gap was blamed on the tool. Even a tool trained on the verdicts finds these plays harder. | tester 4 | Both reasons are now reported. |
+| 5 | "81% right" came mostly from call types that are nearly always violations. | tester 4 | Reported without those types too (42% against 15%). |
+| 4 | "The gaps in single phrases cancel out." One phrase produces the whole average. | tester 4 | Corrected, with the test repeated without it. |
+| 8 | "The tool is not blaming anyone" is true for one of the two models. | tester 4, plan checker | The model is named in every sentence. |
+| 6 | "In both models" is true only when the question names the player. | plan checker | Said in the summary. |
+| 6 | "The call often changes" left out that it also changes between two invented names. | plan checker | Table with both groups. |
+| 1, 6 | The date to give up was 28 December, too late to change idea. | plan checker | Decision on 24 December, with an early check. |
+| 6 | The plan started with reading plays, but no list without verdicts existed. | plan checker | `pilot/referees/choose_plays.py` makes it. |
+| all | Public files described other students' proposals. | plan checker | Moved to the private notes. |
+
 ## Smaller errors
 
 - The 12 real speakers have five language backgrounds, not six (idea 4).
@@ -35,6 +50,7 @@ The checks were made by agents that ran the code on cases with a known answer, f
 
 ## Still open
 
-- Idea 4: single phrases differ between accents in both directions. Noticed after seeing the data.
+- Idea 4: single phrases differ a little between accents. Noticed after seeing the data.
+- Idea 5: the official cleaning tool (cleanlab) was not run, only a simple version.
 - Idea 6: the sentence filter is a list of words. Only a referee reading each play can replace it.
 - All practice sentences were written by the AI assistant.

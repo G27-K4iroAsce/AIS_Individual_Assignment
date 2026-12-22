@@ -1,6 +1,6 @@
 # Idea 8: who lost us the game?
 
-**In short:** it looked striking at first, but a check changed the meaning. Compared with players of any role, the support comes last in 81% of defeats, and also in 78% of *wins*. So the tool is not blaming anyone for the defeat. It is marking the role down. That is a fair warning about such tools, but the instructor may call it expected, and it is close to another proposal in this course.
+**In short:** it looked striking at first, but a check changed the meaning. With logistic regression, and compared with players of any role, the support comes last in 81% of defeats, and also in 78% of *wins*. So that tool is not blaming anyone for the defeat. It is marking the role down. With boosted trees the support comes last in 58% of defeats and 35% of wins, so a part of it is about losing. That is a fair warning about such tools, but the instructor may call it expected.
 
 ## Downloaded
 
@@ -37,7 +37,7 @@ With five players, an even split would be 20% each.
 
 The two models are about equally accurate and still disagree in 49% of defeats.
 
-**What it means.** The comparison moves supports to the bottom in both models, more than noise does. With logistic regression it happens whether the team wins or loses. So it is a penalty on the role and not an explanation of the defeat.
+**What it means.** The comparison moves supports to the bottom in both models, more than noise does. With logistic regression it happens almost as often when the team wins. There it is a penalty on the role and not an explanation of the defeat. With boosted trees it is a mix of both.
 
 **The simplest tool behaves differently.** When each player is scored alone and the lowest score takes the blame, ignoring the role blames the top player most (33%) and the support 21%. So the direction of the bias depends on how the tool is built, and "supports are always blamed" would be false.
 
@@ -45,13 +45,13 @@ The two models are about equally accurate and still disagree in 49% of defeats.
 
 **Limits.** Final statistics are partly a result of losing. Comparing a support with any role also creates players that never exist, such as supports with a mid laner's gold.
 
-**Originality.** The principle that a Shapley explanation depends on its comparison group is known ([Merrick and Taly, 2019](https://arxiv.org/abs/1909.08128), abstract read). [PandaSkill (2025)](https://arxiv.org/html/2501.10049) already uses one model per role in League to be fair. No work measuring who gets blamed by role was found. The private notes hold a very similar proposal from this year.
+**Originality.** The principle that a Shapley explanation depends on its comparison group is known ([Merrick and Taly, 2019](https://arxiv.org/abs/1909.08128), abstract read). [PandaSkill (2025)](https://arxiv.org/html/2501.10049) already uses one model per role in League to be fair. No work measuring who gets blamed by role was found.
 
 ## Plan
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
-| 1 | 23 Dec | Decide if you can say, in one sentence, what this adds to the similar proposal in `notes/`. If not, stop. | `novelty-scout` | one sentence you believe |
+| 1 | 23 Dec | Decide if you can say, in one sentence, what this adds to earlier work. If not, stop. | `novelty-scout` | one sentence you believe |
 | 2 | 23 Dec | Write the proposal around the harm: "which roles does an automatic performance score punish?" | `topic-proposal`, `rubric-reviewer` | text in the sheet |
 | 3 | 24 Dec | **By hand:** choose 20 defeats and write who you would blame and why, before seeing the model's answer. | none | table of 20 |
 | 4 | 26 to 27 Dec | Final code. Keep one factor: the comparison group. Repeat with 10 trainings per model. | `controlled-experiment` | blame by role with intervals |
@@ -60,4 +60,4 @@ The two models are about equally accurate and still disagree in 49% of defeats.
 | 7 | 30 to 31 Dec | **By hand:** compare your 20 answers with the tool and write the discussion. | `report-writing` | one page in your words |
 | 8 | 1 to 4 Jan | Write, review, check the numbers, submit by the 5th. | `report-writing`, `rubric-reviewer`, `experiment-auditor` | PDF and code |
 
-**Stop if** the shift disappears without gold, because then the result is only "supports earn less gold".
+**Stop if** the shift disappears without gold, because then the result is only "supports earn less gold". A quick try by the testing agent suggests that this happens with the boosted trees and not with logistic regression.

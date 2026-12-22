@@ -113,7 +113,8 @@ def main():
            "all_violations_missed": {"referees": round(float(1 - d["referee"][y == 1].mean()), 3), **{k: summary(k, lambda n: float((pred[n][y == 1] < 0.5).mean())) for k in sources}}}
     # The 0.5 line depends on how many violations a model saw in training. Here every model may flag the same number of plays.
     top = {k: p >= np.sort(p)[::-1][int(y.sum()) - 1] for k, p in pred.items()}
-    res["missed_when_all_flag_the_same_number_of_plays"] = {"all_violations": {k: summary(k, lambda n: float((~top[n])[y == 1].mean())) for k in sources}, "travels": {k: summary(k, lambda n: float((~top[n])[travel & (y == 1)].mean())) for k in sources}}
+    res["missed_when_all_flag_the_same_number_of_plays"] = {"all_violations": {k: summary(k, lambda n: float((~top[n])[y == 1].mean())) for k in sources}, "travels": {k: summary(k, lambda n: float((~top[n])[travel & (y == 1)].mean())) for k in sources},
+                                                           "clean_travels_flagged": {k: summary(k, lambda n: float(top[n][travel & (y == 0)].mean())) for k in sources}}
     res["left_out_without_a_decision"] = NO_DECISION
     # Interval for the differences: resample whole games.
     games = list(d.groupby("bkref_id").indices.values())

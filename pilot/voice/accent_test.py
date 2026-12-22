@@ -104,13 +104,13 @@ def permutation(a, b):
 
 
 def gap_per_phrase(m, group):
-    """Average size of the gap in single phrases, against 5,000 random splits of the speakers."""
+    """Average size of the gap in single phrases, against every way to split the speakers in two such groups."""
     v, k = m.to_numpy(), int(group.sum())
     size = lambda i: np.abs(v[i[:k]].mean(axis=0) - v[i[k:]].mean(axis=0)).mean()
-    rng, seen = np.random.default_rng(0), size(np.argsort(~group.to_numpy(), kind="stable"))
-    by_chance = np.array([size(rng.permutation(len(v))) for _ in range(5000)])
+    seen = size(np.argsort(~group.to_numpy(), kind="stable"))
+    by_chance = np.array([size(np.r_[i, np.setdiff1d(np.arange(len(v)), i)]) for i in combinations(range(len(v)), k)])
     d = (m[group].mean() - m[~group].mean()).sort_values()
-    return {"mean_gap": round(float(seen), 2), "by_chance": round(float(by_chance.mean()), 2), "p_value": round(float((np.sum(by_chance >= seen) + 1) / 5001), 4), "largest": {t: round(float(x), 2) for t, x in pd.concat([d.head(2), d.tail(2)]).items()}}
+    return {"mean_gap": round(float(seen), 2), "by_chance": round(float(by_chance.mean()), 2), "p_value": round(float(np.mean(by_chance >= seen - 1e-12)), 4), "largest": {t: round(float(x), 2) for t, x in pd.concat([d.head(2), d.tail(2)]).items()}}
 
 
 def report():
@@ -142,6 +142,8 @@ def report():
     s = d[d["abuse"]].groupby("speaker").agg(logit=("logit", "mean"), err=("word_error", "mean"))
     q = arctic[arctic["abuse"]].pivot_table(index=["speaker", "accent"], columns="text", values="logit").reset_index("accent")
     res["single_phrases_american_minus_indian_chosen_after_seeing_the_data"] = gap_per_phrase(q.drop(columns="accent"), q["accent"] == "American")
+    top = max(res["single_phrases_american_minus_indian_chosen_after_seeing_the_data"]["largest"].items(), key=lambda kv: abs(kv[1]))[0]
+    res["same_without_the_phrase_with_the_largest_gap"] = {"phrase": top, **gap_per_phrase(q.drop(columns=["accent", top]), q["accent"] == "American"), "average_difference": compare(arctic[arctic["abuse"] & (arctic["text"] != top)], "accent", "American", "Indian")}
     res["caught_by_kind"] = {k: round(float(x["flag"].mean()), 3) for k, x in d.groupby("kind")}
     m = d[d["abuse"]].pivot_table(index="speaker", columns="text", values="logit")
     res["share_of_variation_in_abuse_scores"] = {"phrase": round(float(m.mean(axis=0).var(ddof=0) / m.to_numpy().var()), 3), "speaker": round(float(m.mean(axis=1).var(ddof=0) / m.to_numpy().var()), 3)}

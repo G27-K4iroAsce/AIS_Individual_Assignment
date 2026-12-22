@@ -168,12 +168,40 @@
   "single_phrases_american_minus_indian_chosen_after_seeing_the_data": {
     "mean_gap": 0.4,
     "by_chance": 0.2,
-    "p_value": 0.0006,
+    "p_value": 0.0008,
     "largest": {
       "You are so bad, just stop playing.": -0.64,
       "Everybody here hates you, you pathetic loser.": -0.6,
       "You are a useless idiot.": 0.46,
       "You are too dumb to play this game, moron.": 2.29
+    }
+  },
+  "same_without_the_phrase_with_the_largest_gap": {
+    "phrase": "You are too dumb to play this game, moron.",
+    "mean_gap": 0.25,
+    "by_chance": 0.16,
+    "p_value": 0.014,
+    "largest": {
+      "You are so bad, just stop playing.": -0.64,
+      "Everybody here hates you, you pathetic loser.": -0.6,
+      "I will find you and I will kill you.": 0.37,
+      "You are a useless idiot.": 0.46
+    },
+    "average_difference": {
+      "speakers": [
+        8,
+        5
+      ],
+      "mean_logit": [
+        -1.54,
+        -1.52
+      ],
+      "difference": -0.02,
+      "p_value": 0.7164,
+      "abuse_caught_at_0.5": [
+        0.394,
+        0.385
+      ]
     }
   },
   "caught_by_kind": {

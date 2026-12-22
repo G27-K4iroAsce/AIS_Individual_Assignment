@@ -11,15 +11,28 @@ The league's review says which of them were real mistakes. Three versions of the
 Prediction written before the first run: the tool finds random mistakes more easily than
 the referees' own (AUC at least 0.05 higher). Wrong if the gap is smaller.
 
+Added after an agent tested the first version, which explained the gap by travels alone:
+  same mistakes   the referees' mistakes, searched by a tool that learned from other labels.
+                  Are these plays hard to find even for a tool without the referees' habits?
+  left out        the same search without travels, and without the easy call types
+                  (over 85% real violations)
+  no AI           the violation rate of each call type instead of a model
+  other model     logistic regression instead of boosted trees
+
 Usage: uv run python pilot/referees/find_mistakes.py
 Writes results/pilot/referees/find_mistakes.json.
 """
 import json
 
 import numpy as np
-from label_sources import OUT, add_errors, fit_predict, load
+import pandas as pd
+from label_sources import CATS, NUMS, OUT, add_errors, fit_predict, load
+from scipy.stats import spearmanr
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 REPEATS = 3
 
@@ -43,18 +56,41 @@ def main():
     for r in range(REPEATS):
         rng = np.random.default_rng(r)
         labels[f"random_{r}"], labels[f"matched_{r}"] = add_errors(d, rng, False), add_errors(d, rng, True)
-    pred = {k: np.zeros(len(d)) for k in labels}
+    truth, kind = d["truth"].to_numpy(), d["call_type"].astype(str)
+    pred, table, line = ({k: np.zeros(len(d)) for k in (*labels, "verdict")} for _ in range(3))
+    x = pd.concat([pd.get_dummies(d[CATS]).astype(float), d[NUMS].fillna(d[NUMS].median())], axis=1).to_numpy()
     for fold, (tr, te) in enumerate(GroupKFold(5).split(d, groups=d["bkref_id"])):
-        for k, y in labels.items():
+        for k, y in {**labels, "verdict": truth}.items():
             pred[k][te] = fit_predict(d.iloc[tr], y[tr], d.iloc[te], fold)
+            table[k][te] = kind.iloc[te].map(pd.Series(y[tr]).groupby(kind.iloc[tr].to_numpy()).mean()).fillna(0)
+            if k in ("referee", "random_0"):
+                line[k][te] = make_pipeline(StandardScaler(), LogisticRegression(max_iter=300)).fit(x[tr], y[tr]).predict_proba(x[te])[:, 1]
     each = {k: look(d, labels[k], pred[k]) for k in labels}
 
     def mean(rows):
         return {k: mean([r[k] for r in rows]) if isinstance(rows[0][k], dict) else float(np.mean([r[k] for r in rows])) for k in rows[0]}
 
     res = {"plays": len(d), "mean_over_repeats": {g: mean([v for k, v in each.items() if k.startswith(g)]) for g in ("referee", "random", "matched")}, "labels": each}
+
+    def auc(k, p, keep=True):
+        i = (labels[k] == 0) & keep
+        return float(roc_auc_score(truth[i], p[i]))
+
+    pair, travel = ("referee", "random_0"), (kind == "Turnover: Traveling").to_numpy()
+    easy = kind.map(d.groupby(kind)["truth"].mean()).to_numpy() > 0.85
+    missed = d[truth == 1].assign(kind=kind, miss=1 - d["referee"])
+    found = (truth == 1) & (labels["referee"] == 0)
+    rank = pd.Series(pred["referee"][labels["referee"] == 0]).rank(pct=True).to_numpy()
+    by_type = pd.DataFrame({"kind": kind[found].to_numpy(), "rank": rank[found[labels["referee"] == 0]]}).groupby("kind")["rank"].agg(["mean", "size"]).join(missed.groupby("kind")["miss"].mean())
+    by_type = by_type[by_type["size"] >= 20]
+    res["checks"] = {"auc_on_the_referees_mistakes_by_what_the_tool_learned_from": {k: auc("referee", pred[k]) for k in ("referee", "random_0", "matched_0", "verdict")},
+                     "auc_on_random_mistakes_when_the_tool_learned_from_referees": auc("random_0", pred["referee"]),
+                     "auc_without_travels": {k: auc(k, pred[k], ~travel) for k in pair}, "auc_without_easy_types": {k: auc(k, pred[k], ~easy) for k in pair},
+                     "right_in_first_500_without_easy_types": {k: float(truth[i][np.argsort(-pred[k][i], kind="stable")[:500]].mean()) for k in pair for i in [(labels[k] == 0) & ~easy]},
+                     "auc_no_ai": {k: auc(k, table[k]) for k in pair}, "auc_logistic_regression": {k: auc(k, line[k]) for k in pair},
+                     "call_types_with_20_misses": {"types": len(by_type), "spearman_miss_rate_and_rank": float(spearmanr(by_type["miss"], by_type["mean"])[0]), "lowest_ranked": by_type.sort_values("mean").head(5).round(3).to_dict("index")}}
     # Interval for the gap: resample whole games.
-    games, truth = list(d.groupby("bkref_id").indices.values()), d["truth"].to_numpy()
+    games = list(d.groupby("bkref_id").indices.values())
     rng, gap = np.random.default_rng(0), {"random": [], "matched": []}
     for _ in range(200):
         i = np.concatenate([games[g] for g in rng.integers(0, len(games), len(games))])

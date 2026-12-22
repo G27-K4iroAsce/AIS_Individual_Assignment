@@ -1,6 +1,6 @@
 # Idea 5: referees' mistakes, and the tools that should find them
 
-**In short:** tested tonight, with a clear answer. An AI trained on referees' calls stops seeing the violations that referees let go: it misses 85% of real travels, against 3% when trained on the league's verdicts. The reason is that referees' mistakes pile up in certain calls. That also fools the tools people use to clean wrong labels: they find random mistakes, but do no better than chance on the referees' own. This is the safest back-up, because it needs nobody else and the data is good.
+**In short:** tested tonight. An AI trained on referees' calls stops seeing the violations that referees let go. When every version flags the same number of plays, it misses 85% of real travels, against 3% when trained on the league's verdicts. The same habit weakens a tool that looks for wrong labels: it finds random mistakes well (AUC 0.76) and the referees' own hardly at all (0.50). Part of that gap exists because the referees' mistakes are harder to spot for anyone. This is the safest back-up, because it needs nobody else and the data is good.
 
 ## Downloaded
 
@@ -46,16 +46,16 @@ Referees themselves missed 76% of the real travels.
 
 1. Referees' mistakes cost about 0.028 AUC (95% interval 0.026 to 0.031). The same number of random mistakes costs about 0.002.
 2. Put random mistakes in the same call types and the overall loss is almost the same as with the referees' own (difference -0.001, interval -0.002 to 0.000). So *where* the mistakes fall explains the overall loss.
-3. The AI learns the habit: if referees rarely call travels, it stops seeing them. The version trained on verdicts has the opposite fault. It flags nearly every listed travel, legal or not.
-4. Inside shooting fouls the labels hardly matter, because the table says too little about each play.
+3. The AI learns the habit: if referees rarely call travels, it stops seeing them. The version trained on verdicts has the opposite fault. It flags 97% of the real travels, but also 96% of the clean ones.
+4. Inside shooting fouls the labels hardly matter, probably because the table says too little about each play.
 
-**A choice that changes the picture.** With the usual alarm line at 0.5, random mistakes look *worse* than referees' mistakes (81% against 70% of violations missed), because they make the model shy in every call type. So the report has to say which comparison it uses, and why.
+**A choice that changes the picture.** With the usual alarm line at 0.5, random mistakes look *worse* than referees' mistakes (81% against 70% of violations missed), because they make the model flag fewer plays of every type. So the report has to say which comparison it uses, and why.
 
-**Predictions made before the test** (debate, round 3): the first two were right (matched mistakes within 0.01 AUC, shooting gap under 0.02). The third, that the model trained on referees would miss over 90% of travels, was wrong: 88% at the usual line.
+**Predictions made before the test** (debate, round 3): the first two were right (matched mistakes within 0.01 AUC, shooting gap under 0.02). The third, that the model trained on referees would miss over 90% of travels, was wrong: 88% at the usual line, against 55% when trained on the verdicts.
 
 ### Second question: can a cleaning tool find the mistakes?
 
-Label-cleaning tools train a model on the labels as they are and point at the cases where the model disagrees. They are often tested with random mistakes. Here the tool searches 55,107 plays without a call, and 4,712 of them (9%) were really missed violations.
+Label-cleaning tools train a model on the labels as they are and point at the cases where the model disagrees. They are often tested with random mistakes. This pilot uses a simple version written here, not an official tool. It searches 55,107 plays without a call, and 4,712 of them (9%) were really missed violations.
 
 | Mistakes in the labels | AUC | Right in its first 500 picks | Mistakes found with the standard rule |
 |---|---|---|---|
@@ -63,9 +63,17 @@ Label-cleaning tools train a model on the labels as they are and point at the ca
 | placed at random inside the same call types | 0.53 | 27% | 15% |
 | the referees' own | 0.50 | 18% | 9% |
 
-The tool learned from the referees that travels are rarely called, so a missed travel looks normal to it. The more people agree on a mistake, the less such a tool can see it. The prediction written before the run (a gap of at least 0.05 AUC) was right: the gap is 0.26 (95% interval 0.25 to 0.27).
+By chance, 9% of the picks would be right. The prediction written before the run (a gap of at least 0.05 AUC) was right: the gap is 0.26 (95% interval 0.25 to 0.27).
 
-**What went wrong.** The earlier throwaway pilot identified games by a column that is empty in five seasons. The new script uses another one. The old numbers (0.753, 0.748, 0.715) should not be used. A first version of this report also said that random mistakes cost almost nothing and that nothing else mattered. An agent that tested the work showed that this holds for AUC only, so the table above was added.
+**Why the gap exists.**
+
+- *These plays are harder.* Even a tool that learned from the league's verdicts reaches only 0.66 on the referees' mistakes.
+- *The tool learned the habit.* Trained on the referees' own calls, it falls from 0.66 to 0.50 on those same plays, but it still finds random mistakes (0.74). The more often referees miss a type of call, the lower the tool ranks those misses. At the bottom are three-second violations, offensive fouls and travels.
+- *It is not only travels.* Without them the gap is the same (0.51 against 0.76).
+
+**Checks.** The gap is also there with another model (logistic regression, 0.49 against 0.73) and with no AI at all, only the violation rate of each call type (0.47 against 0.70). The 81% in the table looks better than it is: many of those picks are call types that are nearly always real violations. Without those types it is 42% against 15%.
+
+**What went wrong.** The earlier throwaway pilot identified games by a column that is empty in five seasons. The new script uses another one. The old numbers (0.753, 0.748, 0.715) should not be used. A first version of this report also said that random mistakes cost almost nothing and that nothing else mattered. An agent that tested the work showed that this holds for AUC only, so the table above was added. A second agent tested the second question. It confirmed the gap, but showed that my explanation (only travels) was wrong and that a part of the gap comes from harder plays.
 
 **Limits.** 2,489 plays without a final decision are left out. 1,639 of them are marked as visible only in enhanced video, and 1,294 are travels, so referees' real miss rate is probably higher. The league only lists plays it chose to review. The table has no positions or video, so the model mostly learns which call types are usually violations.
 
@@ -76,16 +84,16 @@ The tool learned from the referees that travels are rarely called, so a missed t
 - [Wei et al. (2021)](https://arxiv.org/abs/2110.12088): human and artificial mistakes in images, for training and not for detection.
 - [Guan and Zhou (2026)](https://arxiv.org/abs/2611.39689): the same NBA reports, about how many missed fouls exist. No cleaning tool. A score built from player positions did not separate missed fouls from correct non-calls either (AUC 0.469).
 
-New here: real decisions by experts, the same number of mistakes in every version, and a split between "the mistakes pile up in some calls" and "the mistakes are human". The private notes hold a related proposal from this year. Read it before writing yours.
+New here: real decisions by experts, the same number of mistakes in every version, and a split between "the mistakes pile up in some calls" and "the mistakes are human".
 
-**For the grade.** Strong: real mistakes with a correct answer beside them, which is rare. The second question has a practical message: a cleaning tool that passes the usual test can fail on real human mistakes. Weak: a simple table by call type already shows most of the first question.
+**For the grade.** Strong: real mistakes with a correct answer beside them, which is rare. The second question has a practical message: a cleaning tool that passes the usual test can fail on real human mistakes. Weak: that human mistakes are harder to find is already known, so the new part must be clear: the same number of mistakes, and *why* the tool fails. A simple table by call type also shows much of it without AI.
 
 ## Plan
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
-| 1 | 23 Dec | Write the proposal: "Label-cleaning tools find random mistakes. Do they find human ones?" Send it to the sheet. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text pasted in the sheet |
-| 2 | 23 to 24 Dec | Read the four papers above yourself. Look for "Tu (2026)", a study of missed calls in the same reports that Guan and Zhou cite and the agent could not find. | `novelty-scout` | 6 to 8 references in `docs/sources.md` |
+| 1 | 23 Dec | Read the four papers above yourself. Look for "Tu (2026)", a study of missed calls in the same reports that Guan and Zhou cite and the agent could not find. | `novelty-scout` | one sentence on what is new, 4 to 6 references in `docs/sources.md` |
+| 2 | 23 Dec | Write the proposal: "Label-cleaning tools find random mistakes. Why do they miss the referees'?" Send it to the sheet. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text pasted in the sheet |
 | 3 | 24 Dec | **By hand:** read 50 missed plays and note why a referee would miss them. | none, this is your expertise | a table of 50 reasons |
 | 4 | 26 to 27 Dec | Final code. One factor: where the mistakes fall. Use the official tool (cleanlab) beside the simple version, and a second model. | `controlled-experiment` | one command produces every number |
 | 5 | 28 Dec | Ask where the tool fails: compare its picks with your 50 reasons. | `controlled-experiment` | one table by call type |
@@ -94,4 +102,6 @@ New here: real decisions by experts, the same number of mistakes in every versio
 | 8 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, then `rubric-reviewer` in report mode | full draft |
 | 9 | 4 Jan | Check every number and reference, then submit by the 5th. | `experiment-auditor` | clean run from an empty folder |
 
-**Stop if** the second model or the official tool does not show the same gap between random mistakes and the referees' own.
+**Short version**, if you change from idea 6 late: step 4 on 28 December with the pilot's code, step 3 on the 29th, steps 5 and 6 on the 30th, step 7 on the 31st. The rest stays the same.
+
+**If the official tool finds the referees' mistakes better than the simple one,** keep the project. The question becomes what it does differently, and that is just as useful.

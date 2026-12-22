@@ -32,7 +32,7 @@ Code: `pilot/voice/accent_test.py`. Numbers: `results/pilot/voice/accent_summary
 - The average difference is small and not clear: 0.14 (p = 0.07). On the 11 abusive phrases that a speech recogniser understood from every speaker, it is 0.13 (p = 0.18).
 - With the other six accents the filter catches between 36% and 39%. Women and men do not differ clearly either.
 - The phrase explains 95% of the variation in the scores, and the speaker 0.4%.
-- **One loose end.** Single phrases do differ, in both directions, and that cancels in the average. "You are too dumb to play this game, moron" scores higher for American speakers, and "Everybody here hates you, you pathetic loser" higher for Indian ones. The typical gap is twice what chance gives (p = 0.0006). This was noticed after seeing the data, so it is a clue and not a result.
+- **One phrase produces the whole average difference.** "You are too dumb to play this game, moron" scores much higher for American speakers. Without it the difference is -0.02 (p = 0.72). The other phrases differ less, in both directions, but still more than chance gives (p = 0.014). This was noticed after seeing the data, so it is a clue and not a result.
 
 **The filter reacts to certain phrases, not to danger.** It catches 40% of the insults, 33% of the threats and 16% of normal game talk.
 
@@ -45,7 +45,7 @@ Code: `pilot/voice/accent_test.py`. Numbers: `results/pilot/voice/accent_summary
 | "I will burn your house down tonight." | 0% |
 | "You are too dumb to play this game, moron." | 0% |
 
-**What went wrong.** The first test used one Windows voice per accent, from two different engines. It looked like a large accent gap, but the engine changed together with the accent. The first version of this report then said that the gap was zero and that the filter only hears bad words. An agent that tested the work showed that both sentences were too strong. I also told you that the 12 real speakers have six language backgrounds. It is five: English, Portuguese, Arabic, French and Mandarin.
+**What went wrong.** The first test used one Windows voice per accent, from two different engines. It looked like a large accent gap, but the engine changed together with the accent. The first version of this report then said that the gap was zero and that the filter only hears bad words. An agent that tested the work showed that both sentences were too strong. A second agent found that one phrase produces the average difference. I also told you that the 12 real speakers have six language backgrounds. It is five: English, Portuguese, Arabic, French and Mandarin.
 
 **Limits.** Synthetic accents are weaker than real ones, because the program pronounces the same sounds for everyone. So this does not show that the filter is fair to real people. No Portuguese voice exists in these packs. The two groups are not balanced by sex (5 women and 3 men against 1 and 4), and one speaker listed as male (`slp`) sounds high enough to doubt the label.
 

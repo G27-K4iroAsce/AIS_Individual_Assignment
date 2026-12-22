@@ -190,6 +190,32 @@
         "mean": 1.0,
         "sd_over_repeats": 0.0
       }
+    },
+    "clean_travels_flagged": {
+      "verdict": {
+        "mean": 0.9552,
+        "sd_over_repeats": 0.0
+      },
+      "referee": {
+        "mean": 0.0521,
+        "sd_over_repeats": 0.0
+      },
+      "random": {
+        "mean": 0.9423,
+        "sd_over_repeats": 0.0178
+      },
+      "matched": {
+        "mean": 0.0095,
+        "sd_over_repeats": 0.0052
+      },
+      "table_verdict": {
+        "mean": 1.0,
+        "sd_over_repeats": 0.0
+      },
+      "table_referee": {
+        "mean": 0.0,
+        "sd_over_repeats": 0.0
+      }
     }
   },
   "left_out_without_a_decision": {

@@ -11,12 +11,12 @@ Written in the night of 22 December 2026. One page per idea. Each starts with wh
 | | Idea | Tested? | What came out | Verdict |
 |---|---|---|---|---|
 | [6](6-same-contact-different-jersey.md) | Same contact, different jersey | yes, 2 models | Asked about a named player, both call fewer fouls on stars than on unknown names, for the same contact | **first choice** |
-| [5](5-referees-mistakes.md) | Referees' mistakes, and the tools that should find them | yes | The AI learns the referees' habits. Cleaning tools find random mistakes and not human ones | **back-up** |
+| [5](5-referees-mistakes.md) | Referees' mistakes, and the tools that should find them | yes | The AI learns the referees' habits. A label-cleaning tool finds random mistakes well and the referees' own hardly at all | **back-up** |
 | [1](1-game-talk-or-threat.md) | Game talk or real threat? (yours) | yes, new training | League training teaches insults. For threats it is unclear | only if you prefer writing chat sentences |
 | [2](2-explain-a-ban.md) | Explain a ban with XAI (yours) | earlier | Works for single cases | half a page inside idea 1 |
 | [3](3-teach-the-champions.md) | Teach the filter the champions (yours) | small test | Ten pairs are too few to tell | future work, noted as an update of the model |
 | [4](4-voice-filter-accents.md) | Voice filter and accents | yes | No clear average accent gap | dropped |
-| [8](8-who-lost-the-game.md) | Who lost us the game? | yes | The tool marks supports down in wins too | dropped |
+| [8](8-who-lost-the-game.md) | Who lost us the game? | yes | The tool marks supports down in wins too, so it is not only blame | dropped |
 | [7](7-athletic-or-intelligent.md) | Athletic or intelligent? | no | | dropped |
 | [9](9-five-smaller-ideas.md) | Five smaller ideas | no | | dropped |
 

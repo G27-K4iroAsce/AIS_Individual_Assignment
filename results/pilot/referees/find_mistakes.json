@@ -154,6 +154,66 @@
       }
     }
   },
+  "checks": {
+    "auc_on_the_referees_mistakes_by_what_the_tool_learned_from": {
+      "referee": 0.4985,
+      "random_0": 0.6563,
+      "matched_0": 0.5156,
+      "verdict": 0.659
+    },
+    "auc_on_random_mistakes_when_the_tool_learned_from_referees": 0.7382,
+    "auc_without_travels": {
+      "referee": 0.5127,
+      "random_0": 0.7626
+    },
+    "auc_without_easy_types": {
+      "referee": 0.4962,
+      "random_0": 0.7416
+    },
+    "right_in_first_500_without_easy_types": {
+      "referee": 0.146,
+      "random_0": 0.422
+    },
+    "auc_no_ai": {
+      "referee": 0.4695,
+      "random_0": 0.7012
+    },
+    "auc_logistic_regression": {
+      "referee": 0.4865,
+      "random_0": 0.7273
+    },
+    "call_types_with_20_misses": {
+      "types": 15,
+      "spearman_miss_rate_and_rank": -0.7214,
+      "lowest_ranked": {
+        "Foul: Defense 3 Second": {
+          "mean": 0.014,
+          "size": 346,
+          "miss": 0.991
+        },
+        "Turnover: 3 Second Violation": {
+          "mean": 0.059,
+          "size": 140,
+          "miss": 0.94
+        },
+        "Foul: Offensive": {
+          "mean": 0.176,
+          "size": 707,
+          "miss": 0.581
+        },
+        "Foul: Away from Play": {
+          "mean": 0.382,
+          "size": 58,
+          "miss": 0.527
+        },
+        "Turnover: Traveling": {
+          "mean": 0.385,
+          "size": 592,
+          "miss": 0.755
+        }
+      }
+    }
+  },
   "auc_gap_to_referee_ci95": {
     "random": [
       0.254,
