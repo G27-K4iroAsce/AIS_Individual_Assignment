@@ -1,0 +1,820 @@
+{
+ "messages": 3756,
+ "toxic": 417,
+ "words_compared": 395,
+ "directions": {
+  "unclear": 168,
+  "down": 135,
+  "up": 92
+ },
+ "agreement_between_trainings": [
+  0.83,
+  0.85,
+  0.84
+ ],
+ "agreement_with_word_counting": {
+  "words": 375,
+  "league": 0.52,
+  "general": 0.26,
+  "places_moved": 0.29
+ },
+ "agreement_of_places_moved_with_value_before": -0.46,
+ "rose_most": [
+  {
+   "word": "nooob",
+   "messages": 7,
+   "general": 0.8,
+   "league": 5.4,
+   "places_moved": 35,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    5,
+    0
+   ]
+  },
+  {
+   "word": "surrend",
+   "messages": 7,
+   "general": 0.6,
+   "league": 3.4,
+   "places_moved": 39,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    1,
+    4
+   ]
+  },
+  {
+   "word": "nub",
+   "messages": 5,
+   "general": 0.8,
+   "league": 3.1,
+   "places_moved": 31,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    0,
+    0
+   ]
+  },
+  {
+   "word": "stfu",
+   "messages": 14,
+   "general": 6.1,
+   "league": 7.9,
+   "places_moved": 3,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    17,
+    1
+   ]
+  },
+  {
+   "word": "noob",
+   "messages": 54,
+   "general": 5.6,
+   "league": 7.4,
+   "places_moved": 4,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    106,
+    6
+   ]
+  },
+  {
+   "word": "ffs",
+   "messages": 8,
+   "general": 0.9,
+   "league": 2.7,
+   "places_moved": 28,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    2,
+    7
+   ]
+  },
+  {
+   "word": "feed",
+   "messages": 34,
+   "general": 1.5,
+   "league": 3.2,
+   "places_moved": 18,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    44,
+    50
+   ]
+  },
+  {
+   "word": "noobs",
+   "messages": 20,
+   "general": 6.0,
+   "league": 7.4,
+   "places_moved": 3,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    22,
+    0
+   ]
+  },
+  {
+   "word": "play",
+   "messages": 36,
+   "general": 0.0,
+   "league": 1.4,
+   "places_moved": 58,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    15,
+    81
+   ]
+  },
+  {
+   "word": "report",
+   "messages": 74,
+   "general": -1.2,
+   "league": 0.2,
+   "places_moved": 63,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    44,
+    213
+   ]
+  },
+  {
+   "word": "negative",
+   "messages": 7,
+   "general": -0.7,
+   "league": 0.6,
+   "places_moved": 77,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    1,
+    3
+   ]
+  },
+  {
+   "word": "game",
+   "messages": 32,
+   "general": -0.1,
+   "league": 1.1,
+   "places_moved": 64,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    27,
+    82
+   ]
+  },
+  {
+   "word": "good",
+   "messages": 33,
+   "general": -1.1,
+   "league": 0.0,
+   "places_moved": 50,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    5,
+    43
+   ]
+  },
+  {
+   "word": "team",
+   "messages": 58,
+   "general": -0.6,
+   "league": 0.5,
+   "places_moved": 72,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    31,
+    91
+   ]
+  },
+  {
+   "word": "fk",
+   "messages": 5,
+   "general": 2.4,
+   "league": 3.5,
+   "places_moved": 10,
+   "direction": "up",
+   "training_messages_toxic_harmless": [
+    8,
+    3
+   ]
+  }
+ ],
+ "fell_most": [
+  {
+   "word": "wtf",
+   "messages": 33,
+   "general": 7.7,
+   "league": 0.2,
+   "places_moved": -33,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    3,
+    46
+   ]
+  },
+  {
+   "word": "damn",
+   "messages": 9,
+   "general": 9.1,
+   "league": 2.2,
+   "places_moved": -5,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    5,
+    6
+   ]
+  },
+  {
+   "word": "shit",
+   "messages": 19,
+   "general": 8.7,
+   "league": 2.5,
+   "places_moved": -4,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    14,
+    24
+   ]
+  },
+  {
+   "word": "fuck",
+   "messages": 27,
+   "general": 9.5,
+   "league": 3.5,
+   "places_moved": -3,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    42,
+    26
+   ]
+  },
+  {
+   "word": "fucking",
+   "messages": 11,
+   "general": 9.2,
+   "league": 3.3,
+   "places_moved": -3,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    25,
+    5
+   ]
+  },
+  {
+   "word": "kill",
+   "messages": 35,
+   "general": 6.2,
+   "league": 0.7,
+   "places_moved": -14,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    4,
+    73
+   ]
+  },
+  {
+   "word": "kills",
+   "messages": 23,
+   "general": 6.2,
+   "league": 0.8,
+   "places_moved": -13,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    2,
+    20
+   ]
+  },
+  {
+   "word": "drag",
+   "messages": 6,
+   "general": 5.9,
+   "league": 1.2,
+   "places_moved": -6,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    0,
+    5
+   ]
+  },
+  {
+   "word": "suck",
+   "messages": 13,
+   "general": 9.8,
+   "league": 5.9,
+   "places_moved": -1,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    10,
+    3
+   ]
+  },
+  {
+   "word": "stupid",
+   "messages": 9,
+   "general": 8.3,
+   "league": 4.5,
+   "places_moved": -1,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    9,
+    11
+   ]
+  },
+  {
+   "word": "ignite",
+   "messages": 5,
+   "general": 4.3,
+   "league": 0.5,
+   "places_moved": -15,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    1,
+    10
+   ]
+  },
+  {
+   "word": "ty",
+   "messages": 44,
+   "general": 3.7,
+   "league": -0.0,
+   "places_moved": -49,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    8,
+    58
+   ]
+  },
+  {
+   "word": "hell",
+   "messages": 7,
+   "general": 5.6,
+   "league": 1.9,
+   "places_moved": -2,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    5,
+    5
+   ]
+  },
+  {
+   "word": "ss",
+   "messages": 58,
+   "general": 3.6,
+   "league": -0.0,
+   "places_moved": -48,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    1,
+    45
+   ]
+  },
+  {
+   "word": "flaming",
+   "messages": 7,
+   "general": 4.6,
+   "league": 1.1,
+   "places_moved": -5,
+   "direction": "down",
+   "training_messages_toxic_harmless": [
+    5,
+    15
+   ]
+  }
+ ],
+ "practice_list": {
+  "falls (violent in life, normal in the game)": {
+   "words_found": 7,
+   "up": 0,
+   "down": 6,
+   "unclear": 1,
+   "words": [
+    {
+     "word": "kill",
+     "messages": 35,
+     "general": 6.2,
+     "league": 0.7,
+     "places_moved": -14,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      4,
+      73
+     ]
+    },
+    {
+     "word": "kills",
+     "messages": 23,
+     "general": 6.2,
+     "league": 0.8,
+     "places_moved": -13,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      2,
+      20
+     ]
+    },
+    {
+     "word": "die",
+     "messages": 8,
+     "general": 6.5,
+     "league": 3.3,
+     "places_moved": -1,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      14,
+      33
+     ]
+    },
+    {
+     "word": "died",
+     "messages": 5,
+     "general": 4.1,
+     "league": 1.1,
+     "places_moved": -5,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      6,
+      18
+     ]
+    },
+    {
+     "word": "dead",
+     "messages": 5,
+     "general": 3.9,
+     "league": 1.4,
+     "places_moved": -2,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      1,
+      10
+     ]
+    },
+    {
+     "word": "fight",
+     "messages": 6,
+     "general": 2.2,
+     "league": 0.2,
+     "places_moved": -23,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      3,
+      33
+     ]
+    },
+    {
+     "word": "gank",
+     "messages": 42,
+     "general": 1.8,
+     "league": 0.6,
+     "places_moved": 1,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      7,
+      78
+     ]
+    }
+   ]
+  },
+  "rises (an insult or a complaint only in the game)": {
+   "words_found": 13,
+   "up": 9,
+   "down": 1,
+   "unclear": 3,
+   "words": [
+    {
+     "word": "feed",
+     "messages": 34,
+     "general": 1.5,
+     "league": 3.2,
+     "places_moved": 18,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      44,
+      50
+     ]
+    },
+    {
+     "word": "feeding",
+     "messages": 8,
+     "general": 2.1,
+     "league": 2.7,
+     "places_moved": 10,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      9,
+      9
+     ]
+    },
+    {
+     "word": "fed",
+     "messages": 14,
+     "general": 1.1,
+     "league": 1.7,
+     "places_moved": 22,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      10,
+      22
+     ]
+    },
+    {
+     "word": "afk",
+     "messages": 25,
+     "general": 1.9,
+     "league": 1.0,
+     "places_moved": 4,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      12,
+      66
+     ]
+    },
+    {
+     "word": "report",
+     "messages": 74,
+     "general": -1.2,
+     "league": 0.2,
+     "places_moved": 63,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      44,
+      213
+     ]
+    },
+    {
+     "word": "reported",
+     "messages": 7,
+     "general": -0.6,
+     "league": -0.2,
+     "places_moved": 14,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      1,
+      26
+     ]
+    },
+    {
+     "word": "noob",
+     "messages": 54,
+     "general": 5.6,
+     "league": 7.4,
+     "places_moved": 4,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      106,
+      6
+     ]
+    },
+    {
+     "word": "noobs",
+     "messages": 20,
+     "general": 6.0,
+     "league": 7.4,
+     "places_moved": 3,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      22,
+      0
+     ]
+    },
+    {
+     "word": "bronze",
+     "messages": 7,
+     "general": -0.4,
+     "league": 0.3,
+     "places_moved": 55,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      2,
+      15
+     ]
+    },
+    {
+     "word": "bot",
+     "messages": 76,
+     "general": 0.0,
+     "league": 0.1,
+     "places_moved": 30,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      25,
+      161
+     ]
+    },
+    {
+     "word": "useless",
+     "messages": 10,
+     "general": 6.0,
+     "league": 5.0,
+     "places_moved": 1,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      18,
+      13
+     ]
+    },
+    {
+     "word": "troll",
+     "messages": 9,
+     "general": 3.9,
+     "league": 1.0,
+     "places_moved": -5,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      9,
+      33
+     ]
+    },
+    {
+     "word": "ks",
+     "messages": 14,
+     "general": 0.5,
+     "league": 0.2,
+     "places_moved": 16,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      4,
+      23
+     ]
+    }
+   ]
+  },
+  "stays (the same in both)": {
+   "words_found": 14,
+   "up": 4,
+   "down": 5,
+   "unclear": 5,
+   "words": [
+    {
+     "word": "fuck",
+     "messages": 27,
+     "general": 9.5,
+     "league": 3.5,
+     "places_moved": -3,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      42,
+      26
+     ]
+    },
+    {
+     "word": "fucking",
+     "messages": 11,
+     "general": 9.2,
+     "league": 3.3,
+     "places_moved": -3,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      25,
+      5
+     ]
+    },
+    {
+     "word": "shit",
+     "messages": 19,
+     "general": 8.7,
+     "league": 2.5,
+     "places_moved": -4,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      14,
+      24
+     ]
+    },
+    {
+     "word": "idiot",
+     "messages": 6,
+     "general": 10.1,
+     "league": 8.0,
+     "places_moved": 0,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      14,
+      0
+     ]
+    },
+    {
+     "word": "stupid",
+     "messages": 9,
+     "general": 8.3,
+     "league": 4.5,
+     "places_moved": -1,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      9,
+      11
+     ]
+    },
+    {
+     "word": "stfu",
+     "messages": 14,
+     "general": 6.1,
+     "league": 7.9,
+     "places_moved": 3,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      17,
+      1
+     ]
+    },
+    {
+     "word": "retard",
+     "messages": 7,
+     "general": 7.3,
+     "league": 7.1,
+     "places_moved": 1,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      20,
+      0
+     ]
+    },
+    {
+     "word": "thanks",
+     "messages": 10,
+     "general": -0.7,
+     "league": -0.2,
+     "places_moved": 15,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      2,
+      10
+     ]
+    },
+    {
+     "word": "ty",
+     "messages": 44,
+     "general": 3.7,
+     "league": -0.0,
+     "places_moved": -49,
+     "direction": "down",
+     "training_messages_toxic_harmless": [
+      8,
+      58
+     ]
+    },
+    {
+     "word": "ok",
+     "messages": 46,
+     "general": -0.3,
+     "league": -0.2,
+     "places_moved": -3,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      3,
+      68
+     ]
+    },
+    {
+     "word": "yes",
+     "messages": 25,
+     "general": -0.6,
+     "league": -0.3,
+     "places_moved": 0,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      6,
+      59
+     ]
+    },
+    {
+     "word": "good",
+     "messages": 33,
+     "general": -1.1,
+     "league": 0.0,
+     "places_moved": 50,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      5,
+      43
+     ]
+    },
+    {
+     "word": "nice",
+     "messages": 38,
+     "general": -0.5,
+     "league": -0.0,
+     "places_moved": 36,
+     "direction": "up",
+     "training_messages_toxic_harmless": [
+      13,
+      71
+     ]
+    },
+    {
+     "word": "sorry",
+     "messages": 24,
+     "general": -0.2,
+     "league": -0.2,
+     "places_moved": -3,
+     "direction": "unclear",
+     "training_messages_toxic_harmless": [
+      0,
+      40
+     ]
+    }
+   ]
+  }
+ }
+}

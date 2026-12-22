@@ -53,3 +53,4 @@ The accent and sex of the arctic speakers come from the [Pyroomacoustics](https:
 - [llama.cpp](https://github.com/ggml-org/llama.cpp), release b13590, Windows Vulkan build (MIT), to run the two language models. In `models/llama.cpp`.
 - The Shapley values are computed by our own code in `pilot/chat/explain.py` and `pilot/blame/who_lost.py`, without the `shap` library.
 - `pilot/chat/retrain.py` follows the training settings of the L2DTnH authors' script `finetune_english_only.py` (MIT).
+- Related project, read but not used: [trevoen/machine-learning-interpretability](https://github.com/trevoen/machine-learning-interpretability), an explanation of the same League filter before and after training. Cite it if the topic is idea 1.

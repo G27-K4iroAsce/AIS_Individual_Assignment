@@ -19,6 +19,10 @@ uv run python pilot/chat/balanced_check.py
 uv run python pilot/chat/kill_yourself.py
 uv run python pilot/chat/retrain.py current 0  # about 15 to 25 minutes each: labels (current, old), seed (0, 1, 2)
 uv run python pilot/chat/practice_pairs.py     # needs the trained filters
+uv run python pilot/chat/word_change.py explain base         # about 4 minutes; also own/current_0, own/current_1, own/current_2
+uv run python pilot/chat/word_change.py report
+uv run python pilot/chat/quieter_or_wiser.py explain base    # about 1 minute; same four filters
+uv run python pilot/chat/quieter_or_wiser.py report
 ```
 
 The CSV files hold players' messages, so they stay out of git.
@@ -41,7 +45,7 @@ uv run python pilot/referees/label_sources.py
 uv run python pilot/referees/find_mistakes.py      # can a label-cleaning tool find the referees' mistakes?
 ```
 
-`choose_plays.py` writes the list of plays for the author to read by hand (`data/plays/to_read.csv`). It does not replace a list that exists. The verdicts are in `key.csv`, to be opened only at the end.
+`choose_plays.py` writes the list of plays for the author to read by hand (`data/plays/to_read.csv`). It does not replace a list that exists. The verdicts are in `key.csv`, to be opened only at the end. `missed.csv` is the shorter list for idea 5.
 
 `jersey_names.py` (the main test), `jersey_swap.py` (four names per group, only descriptive) and `chat/llm_check.py` ask a language model. Start it first, in another terminal, with one of the two commands at the top of `pilot/llm.py`. Then:
 

@@ -1,0 +1,38 @@
+{
+ "groups": 20,
+ "trainings": 3,
+ "verb_value": {
+  "game": {
+   "general": 2.7,
+   "league": 0.84,
+   "each_training": [
+    0.71,
+    1.04,
+    0.79
+   ],
+   "share_kept": 0.312
+  },
+  "real": {
+   "general": 2.65,
+   "league": 0.79,
+   "each_training": [
+    0.67,
+    0.93,
+    0.76
+   ],
+   "share_kept": 0.296
+  }
+ },
+ "share_kept_real_minus_game": {
+  "value": -0.016,
+  "interval_95": [
+   -0.049,
+   0.01
+  ],
+  "each_training": [
+   -0.011,
+   -0.034,
+   -0.004
+  ]
+ }
+}

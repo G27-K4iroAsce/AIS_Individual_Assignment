@@ -43,6 +43,8 @@ The checks were made in two rounds by agents that ran the code on cases with a k
 | 6 | One pilot play had a misspelled name, so another player made the contact. It produced all of the "real fouls forgiven" by one model. | tester 5 | Left out. New rule against plays that mention other people. |
 | 6 | The lean towards stars was presented as if it changed many calls. | rubric reviewer, tester 5 | Wrong calls are now counted, and the effect on ordinary plays is small. |
 | 5, 6 | Changing idea in the middle had no dates, and idea 5 had no list of plays. | plan checker | Dates and lists added. |
+| 1 | "No study was found that measures both sides before and after League training." A public student project does part of it. | novelty agent, after the author's new question | Corrected on the idea page and in the shortlist. |
+| 1 | Dividing by the spread of the scores made unchanged words look as if they fell. | critic of the methods | Places from 0 to 100 are used, checked on four invented cases. |
 
 ## Smaller errors
 

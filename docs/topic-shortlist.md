@@ -76,7 +76,7 @@ Code in `pilot/chat/`, numbers in `results/pilot/chat/`. Exploratory: the word l
 - [Guragain et al. (2026)](https://arxiv.org/abs/2607.20447) contrast "kill that Tiger" with "kill yourself" in World of Tanks, but report no results on such pairs.
 - [HateCheck (2021)](https://arxiv.org/abs/2012.15606) and [contrast sets (2020)](https://arxiv.org/abs/2004.02709) are the source of the pair method and must be credited.
 - [Holland et al. (CHI 2026)](https://findanexpert.unimelb.edu.au/scholarlywork/2291980-explainable%20moderation%20in%20multiplayer%20games%20-%20player%20responses%20to%20explanations%20of%20an%20automated%20temporary%20ban) already asked players to judge explanations of an automatic ban. Only the abstract was read.
-- No study measuring both sides, game talk and threats, before and after game training was found, in a limited search.
+- A public [student project](https://github.com/trevoen/machine-learning-interpretability), found on 22 December, already explains the filter word by word before and after League training and tests 30 sentences. What it leaves open is listed in [idea 1](ideas/1-game-talk-or-threat.md).
 
 ### Risks
 
