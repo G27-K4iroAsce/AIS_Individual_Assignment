@@ -83,6 +83,9 @@ picks = rng.integers(0, n, (RNG_REPEATS, n))
 matches = list(test.reset_index(drop=True).groupby("chatlog_id").indices.values())  # resample whole matches, not messages
 messages = [np.concatenate([matches[k] for k in rng.integers(0, len(matches), len(matches))]) for _ in range(500)]
 res = {"groups": len(texts), "test_messages": len(test), "test_matches": len(matches), "toxic": int(y["label"].sum()), "filters": {n: describe(z, T.get(n)) | {"control_auc": {k: round(float(auc_threat(c)), 3) for k, c in CONTROL[n].items()}, "champion_auc": round(float(roc_auc_score([1] * len(C) + [0] * len(C), H[n])), 3)} for n, z in G.items()}, "against_general": {}}
+# Toxic-BERT also has an output called "threat". Same questions, judged on that one.
+z, s = Filter("base").logit(texts.ravel().tolist(), label=3).reshape(-1, 4), Filter("base").logit(test["message"].astype(str).tolist(), label=3)
+res["general_filter_threat_output"] = {k: v for k, v in describe(z, s).items() if not k.startswith("insult")}
 for name, members in means.items():
     if members:
         d_threat = [np.mean([auc_threat(G[m][i]) for m in members]) - auc_threat(G["general"][i]) for i in picks]

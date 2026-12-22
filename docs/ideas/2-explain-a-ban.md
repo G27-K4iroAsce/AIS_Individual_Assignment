@@ -23,7 +23,7 @@ Code: `pilot/chat/explain.py` (Shapley values), `pilot/chat/kill_yourself.py` (t
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
-| 1 | with idea 1, step 7 | **By hand:** pick three sentences from the final results: one correct flag, one wrong flag, one missed threat. | none | three cases |
+| 1 | with idea 1, step 8 | **By hand:** pick three sentences from the final results: one correct flag, one wrong flag, one missed threat. | none | three cases |
 | 2 | same day | Compute the word contributions for the three. | `controlled-experiment` | one small figure |
 | 3 | same day | **By hand:** as the player, write the appeal you would send with and without the highlighted words. | none | two short appeals |
 | 4 | in the report | Half a page: does the explanation let the player contest the flag? | `report-writing` | paragraph in your words |

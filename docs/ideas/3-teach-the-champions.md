@@ -52,12 +52,14 @@ As a **limit inside idea 1** (recommended):
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
 | 1 | with idea 1, step 2 | **By hand:** write 10 pairs with the same "you" or "him" on both sides, half of them with no real-world clue. | none, this is your expertise | 20 sentences |
-| 2 | with idea 1, step 6 | Score them with the same filters. Do not train on them. | `controlled-experiment` | small table |
+| 2 | with idea 1, step 8 | Score them with the same filters. Do not train on them. | `controlled-experiment` | small table |
 | 3 | in the report | One paragraph: what the filter cannot know, and what an update would need. | `report-writing` | paragraph in your words |
 
 As a **later project**, after the deadline:
 
-1. Collect the official ability descriptions from Riot's public game data. (`controlled-experiment`)
-2. **By hand**, with other players: write 300 pairs covering 50 champions.
-3. Train the filter with and without the descriptions, and test on champions it never saw. (`controlled-experiment`, `experiment-auditor`)
-4. Repeat when a new champion comes out: does the filter need new training, or only the new description?
+| Step | What to do | Skill or agent | Done when |
+|---|---|---|---|
+| 1 | Collect the official ability descriptions from Riot's public game data. | `controlled-experiment` | a table of champions and abilities |
+| 2 | **By hand**, with other players: write 300 pairs covering 50 champions. | none | 300 pairs, checked by a second player |
+| 3 | Train the filter with and without the descriptions, and test on champions it never saw. | `controlled-experiment`, `experiment-auditor` | one gain with an interval |
+| 4 | Repeat when a new champion comes out: does the filter need new training, or only the new description? | `controlled-experiment` | an answer for one new champion |

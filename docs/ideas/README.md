@@ -10,7 +10,7 @@ Written in the night of 22 December 2026. One page per idea. Each starts with wh
 
 | | Idea | Tested? | What came out | Verdict |
 |---|---|---|---|---|
-| [6](6-same-contact-different-jersey.md) | Same contact, different jersey | yes, 2 models | Both call fewer fouls on stars than on unknown names, for the same contact | **first choice** |
+| [6](6-same-contact-different-jersey.md) | Same contact, different jersey | yes, 2 models | Asked about a named player, both call fewer fouls on stars than on unknown names, for the same contact | **first choice** |
 | [5](5-referees-mistakes.md) | Referees' mistakes, and the tools that should find them | yes | The AI learns the referees' habits. Cleaning tools find random mistakes and not human ones | **back-up** |
 | [1](1-game-talk-or-threat.md) | Game talk or real threat? (yours) | yes, new training | League training teaches insults. For threats it is unclear | only if you prefer writing chat sentences |
 | [2](2-explain-a-ban.md) | Explain a ban with XAI (yours) | earlier | Works for single cases | half a page inside idea 1 |
@@ -23,6 +23,15 @@ Written in the night of 22 December 2026. One page per idea. Each starts with wh
 ## What only you can decide
 
 From 23 to 27 December, would you rather read about 300 plays as a referee, or write 240 chat sentences? The first is idea 6, the second is idea 1.
+
+## While you wait for approval
+
+The instructor may answer late at this time of the year, and there are no extensions.
+
+1. Send the proposal on 23 December, with idea 6 first and idea 5 as second option.
+2. Start the work by hand on the same day. Reading the plays helps both ideas.
+3. If there is no answer by 27 December, send a short message to the instructor and go on.
+4. If idea 6 is refused, use the short version of idea 5 (its page says how). Its tests are already done.
 
 ## Also here
 

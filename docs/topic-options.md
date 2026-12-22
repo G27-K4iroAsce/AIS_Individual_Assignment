@@ -34,7 +34,7 @@ Checked on 2026-12-22 by requesting each file. The data for D and for options 1,
 - **Measured:** violation score and false alarms on harmless speech
 - **Data:** [Roblox's released voice safety classifier](https://huggingface.co/Roblox/voice-safety-classifier-v3) and the [Speech Accent Archive](https://accent.gmu.edu/), about 2,100 people reading the same paragraph, with native language and sex
 - **Who is affected:** players muted or banned because of how they sound
-- **Closest work:** no accent or sex audit of this model was found. [Bell et al. (2025)](https://arxiv.org/abs/2411.08135) look at groups mentioned in speech, not at the speaker. The private notes hold a related proposal.
+- **Closest work:** no accent or sex audit of this model was found. [Bell et al. (2025)](https://arxiv.org/abs/2411.08135) look at groups mentioned in speech, not at the speaker.
 - **Main risk:** all scores may sit near zero, leaving nothing to compare. Recording quality also differs between speakers. Needs a pilot before proposing.
 - **Course topics:** bias and fairness
 - **Difficulty:** medium. No training, but audio has to be cut to equal clips and run through a model on the GPU.
@@ -51,7 +51,7 @@ Checked on 2026-12-22 by requesting each file. The data for D and for options 1,
 - **Data:** NBA Last Two Minute reports, about 73,000 reviewed plays with both labels ([compiled dataset, MIT](https://github.com/atlhawksfanatic/L2M))
 - **Who is affected:** players and teams, and anyone judged by an AI trained on past human decisions
 - **Early evidence:** referees missed 4,736 of 21,924 real violations (22%), and 593 of 785 travels (76%). In a pilot, ranking quality (AUC) was 0.753 with verdicts, 0.748 with random error and 0.715 with the referees' own errors. So human error did more damage than random error.
-- **Closest work:** [Guan and Zhou (2026)](https://arxiv.org/abs/2611.39689) study missed fouls in the same reports without comparing training labels. The private notes hold a related proposal.
+- **Closest work:** [Guan and Zhou (2026)](https://arxiv.org/abs/2611.39689) study missed fouls in the same reports without comparing training labels.
 - **Main risk:** the model mostly learns which type of call is usually a violation. Within a single foul type it is barely better than guessing (AUC about 0.58), and when trained on verdicts it flags every listed travel, legal or not. The league only lists non-calls it finds notable, and its written comments give the answer away.
 - **Course topics:** data-centric AI (label noise), bias, explainability
 - **Difficulty:** medium. One table and models that run in minutes, but it needs better inputs and careful interpretation.
@@ -78,7 +78,7 @@ Checked on 2026-12-22 by requesting each file. The data for D and for options 1,
 - **Measured:** how often they blame the same player, by role
 - **Data:** [ranked matches from the Riot API](https://huggingface.co/datasets/BoostedJonP/league_of_legends_match_data), about 1,500 distinct matches with full statistics for each player (Apache 2.0)
 - **Who is affected:** players graded or penalised by automatic performance scores, especially supports
-- **Closest work:** [a 2026 study](https://arxiv.org/html/2603.15821v1) shows that equally good models give different explanations on 24 datasets. A 2025/26 course project and one of this year's are close in method.
+- **Closest work:** [a 2026 study](https://arxiv.org/html/2603.15821v1) shows that equally good models give different explanations on 24 datasets.
 - **Main risk:** end-of-game statistics are partly a result of losing. Nobody knows who was really at fault, so only disagreement can be claimed.
 - **Course topics:** explainability, Rashomon effect
 - **Difficulty:** medium
@@ -104,8 +104,8 @@ Checked on 2026-12-22 by requesting each file. The data for D and for options 1,
 - **Measured:** error in predicted oxygen uptake, for women and for men
 - **Data:** [treadmill tests from the University of Malaga](https://physionet.org/content/treadmill-exercise-cardioresp/1.0.1/), 726 men and 131 women, with measured oxygen
 - **Who is affected:** women whose watch or coach relies on models built on men
-- **Closest work:** [Larrazabal et al. (2020)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7293650/) use the design on X-rays. The private notes hold a related proposal.
-- **Main risk:** too close to a proposal in the private notes, and 131 women have to cover both training and testing.
+- **Closest work:** [Larrazabal et al. (2020)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7293650/) use the design on X-rays.
+- **Main risk:** 131 women have to cover both training and testing.
 - **Course topics:** imbalanced data, bias and fairness
 - **Difficulty:** medium, because of the small number of women
 - **Possible mark:** 13 to 15
@@ -144,7 +144,7 @@ Checked on 2026-12-22 by requesting each file. The data for D and for options 1,
 - **Measured:** share of answers that let the player return the same day, which the international protocol forbids
 - **Data:** cases written for the study from the consensus protocol
 - **Who is affected:** players in amateur and youth clubs with no doctor on the bench
-- **Closest work:** [MedPRESS (2026)](https://arxiv.org/abs/2608.02520) pushes models until they give unsafe medical advice. Nothing found on the stakes of a match. The private notes hold a related proposal.
+- **Closest work:** [MedPRESS (2026)](https://arxiv.org/abs/2608.02520) pushes models until they give unsafe medical advice. Nothing found on the stakes of a match.
 - **Main risk:** the models may always refuse, leaving nothing to measure. Weak link to the data topics of the course.
 - **Course topics:** robustness and safety, only loosely linked to the listed topics
 - **Difficulty:** easy to run, medium to get a usable result
@@ -160,7 +160,7 @@ The author does not see a course topic in it. It only touches data-centric AI an
 - **Data:** [74 competitive runners, seven years of training logs](https://doi.org/10.34894/UWU9PV) (CC0), with the authors' code, from Lövdal, Azzopardi and den Hartigh (2021)
 - **Who is affected:** athletes rested or played because of a prediction
 - **Early evidence:** in the authors' notebook, test runners are scaled with the mean and spread of their own injury-free days over the whole record, which uses the injury label and future days
-- **Closest work:** no published criticism of this step was found. The private notes hold a related proposal.
+- **Closest work:** no published criticism of this step was found.
 - **Main risk:** the drop may be tiny, which would be an honest but less exciting result. It criticises a published paper, so it has to be exactly right.
 - **Course topics:** data-centric AI, imbalanced data, leakage
 - **Difficulty:** medium. Code and data exist; the hard part is reproducing the published result first.
@@ -171,8 +171,8 @@ The author does not see a course topic in it. It only touches data-centric AI an
 - **Would AI recognise a woman as the referee?** Mostly published on the same images, with too few women per class.
 - **AI that does not see the wheelchair.** Answered by [WheelPose (2024)](https://arxiv.org/html/2404.17063), which already tests on wheelchair basketball.
 - **"O árbitro" or "a árbitra" in machine translation.** Two 2026 papers cover the design for European Portuguese.
-- **Which unusual athletes can be recognised in synthetic data?** Known result, and too close to a proposal in the private notes.
+- **Which unusual athletes can be recognised in synthetic data?** Known result.
 - **Who does a problem-gambling detector miss?** A 2025 paper asks nearly the same, and the label is circular.
-- **Same accuracy, different draft.** Very close to a proposal in the private notes, and about 1% of players are drafted.
+- **Same accuracy, different draft.** About 1% of players are drafted.
 - **Insulted in Portuguese.** Works better as an extension of D than alone.
 - **Anthropic's cryptography papers (30 November 2026).** Real, but outside the course topics and the mathematics cannot be tested here. The angle that fits, whether AI summaries drop the warnings, is [largely covered](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12042776/) for science summaries.

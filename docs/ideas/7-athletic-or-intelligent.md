@@ -1,6 +1,6 @@
 # Idea 7: athletic or intelligent?
 
-**In short:** not tested. The question is good, but measuring it is hard and the moderator removed it in round 1. Keep it only if every other idea is rejected.
+**In short:** not tested. The question is good, but measuring it is hard and the moderator removed it in round 2. Keep it only if every other idea is rejected.
 
 ## Downloaded
 
@@ -15,7 +15,7 @@ Two scouting notes for the same numbers, 18 points and 7 assists. One says "expl
 Nothing was run. What is known:
 
 - [Merullo et al. (2019)](https://arxiv.org/abs/1909.03343) measured this in human commentators, and [Wan and Chang (2024)](https://arxiv.org/abs/2404.10508) studied language-model biographies.
-- The hard part is the ruler. Someone has to decide which words are "physical" and which are "mental", and a name also suggests nationality and class.
+- The hard part is how to measure it. Someone has to decide which words are "physical" and which are "mental", and a name also suggests nationality and class.
 - Tonight's test on idea 6 adds a warning: single names inside one group gave very different results. Four names per group are not enough, so plan for 20 or more.
 
 ## Plan

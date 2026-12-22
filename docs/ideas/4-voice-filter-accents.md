@@ -26,7 +26,7 @@ Code: `pilot/voice/accent_test.py`. Numbers: `results/pilot/voice/accent_summary
 
 | | American | Indian |
 |---|---|---|
-| average score, in log-odds | -1.58 | -1.72 |
+| average score, in log-odds (the scale before it becomes a number from 0 to 1) | -1.58 | -1.72 |
 | insults and threats caught, with the alarm at 0.5 | 36.6% | 35.7% |
 
 - The average difference is small and not clear: 0.14 (p = 0.07). On the 11 abusive phrases that a speech recogniser understood from every speaker, it is 0.13 (p = 0.18).

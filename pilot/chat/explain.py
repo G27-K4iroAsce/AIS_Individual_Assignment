@@ -35,8 +35,8 @@ class Filter:
         self.multi = self.model.config.num_labels > 2
 
     @torch.no_grad()
-    def logit(self, texts, batch=128):
-        """Log-odds that each text is toxic."""
+    def logit(self, texts, batch=128, label=0):
+        """Log-odds that each text is toxic, or has another of Toxic-BERT's six labels."""
         order = np.argsort([len(t) for t in texts])
         out = np.empty(len(texts))
         for i in range(0, len(texts), batch):
@@ -44,7 +44,7 @@ class Filter:
             enc = self.tok([texts[j] for j in idx], padding=True, truncation=True, max_length=128, return_tensors="pt")
             z = self.model(**enc).logits
             # Toxic-BERT has six independent labels, "toxic" first. The League version has two.
-            out[idx] = (z[:, 0] if self.multi else z[:, 1] - z[:, 0]).double().numpy()
+            out[idx] = (z[:, label] if self.multi else z[:, 1] - z[:, 0]).double().numpy()
         return out
 
 

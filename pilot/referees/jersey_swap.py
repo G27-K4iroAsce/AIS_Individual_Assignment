@@ -59,6 +59,8 @@ def plays(n):
         if "{A}" in text and "{B}" in text and not re.search(r"\b[A-Z]{3}\b", text):  # no team codes
             rows.append({"text": text, "truth": int(r["decision"] in ("CC", "INC"))})
     d = pd.DataFrame(rows).drop_duplicates("text")
+    if n is None:  # every play that passes the filter
+        return d.reset_index(drop=True), len(d)
     return pd.concat([d[d["truth"] == v].sample(n // 2, random_state=0) for v in (0, 1)]).reset_index(drop=True), len(d)
 
 
