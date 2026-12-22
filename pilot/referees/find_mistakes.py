@@ -18,6 +18,8 @@ Added after an agent tested the first version, which explained the gap by travel
                   (over 85% real violations)
   no AI           the violation rate of each call type instead of a model
   other model     logistic regression instead of boosted trees
+  inside types    matched against the referees' mistakes inside each call type, with and without
+                  fouls made on purpose. Random mistakes land on those, and referees never miss them
 
 Usage: uv run python pilot/referees/find_mistakes.py
 Writes results/pilot/referees/find_mistakes.json.
@@ -35,6 +37,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 REPEATS = 3
+TAKE = "intentional|take foul|deliberate"  # fouls made on purpose to stop the clock, which nobody misses
 
 
 def look(d, given, p):
@@ -48,6 +51,21 @@ def look(d, given, p):
     return {"mistakes": n, "plays_searched": int(silent.sum()), "chance": float(wrong.mean()), "auc": roc_auc_score(wrong, doubt), "auc_inside_call_types": float(np.average([a for a, _ in inside], weights=[w for _, w in inside])),
             "right_when_checking_as_many_plays_as_there_are_mistakes": float(wrong[order[:n]].mean()), "right_in_first_500": float(wrong[order[:500]].mean()),
             "standard_rule": {"plays_flagged": int(rule.sum()), "right": float(wrong[rule].mean()), "mistakes_found": float(rule[wrong].mean()), "missed_travels_found": float(rule[wrong & travel].mean())}}
+
+
+def inside_gap(d, labels, pred, repeats=100):
+    """AUC inside call types, and how much easier matched mistakes are than the referees' own. Resamples games."""
+    truth, codes, games = d["truth"].to_numpy(), pd.factorize(d["call_type"].astype(str))[0], list(d.groupby("bkref_id").indices.values())
+
+    def one(k, i):
+        i = i[labels[k][i] == 0]
+        parts = [(roc_auc_score(truth[j], pred[k][j]), len(j)) for c in np.unique(codes[i]) for j in [i[codes[i] == c]] if 0 < truth[j].sum() < len(j)]
+        return np.average([a for a, _ in parts], weights=[w for _, w in parts])
+
+    both = lambda i: (one("referee", i), np.mean([one(f"matched_{r}", i) for r in range(REPEATS)]))
+    rng, now = np.random.default_rng(1), both(np.arange(len(d)))
+    gap = [b - a for a, b in (both(np.concatenate([games[g] for g in rng.integers(0, len(games), len(games))])) for _ in range(repeats))]
+    return {"referee": float(now[0]), "matched": float(now[1]), "gap": float(now[1] - now[0]), "ci95": [float(x) for x in np.percentile(gap, [2.5, 97.5])]}
 
 
 def main():
@@ -98,20 +116,18 @@ def main():
         for name, v in gap.items():
             v.append(np.mean([a[f"{name}_{r}"] for r in range(REPEATS)]) - a["referee"])
     res["auc_gap_to_referee_ci95"] = {k: [round(float(x), 4) for x in np.percentile(v, [2.5, 50, 97.5])] for k, v in gap.items()}
-    # The same inside call types, so that where the mistakes fall no longer matters. Slower, so 100 resamples.
-    codes = pd.factorize(kind)[0]
-
-    def inside(k, i):
-        i = i[labels[k][i] == 0]
-        parts = [(roc_auc_score(truth[j], pred[k][j]), len(j)) for c in np.unique(codes[i]) for j in [i[codes[i] == c]] if 0 < truth[j].sum() < len(j)]
-        return np.average([a for a, _ in parts], weights=[w for _, w in parts])
-
-    rng, gap = np.random.default_rng(1), []
-    for _ in range(100):
-        i = np.concatenate([games[g] for g in rng.integers(0, len(games), len(games))])
-        gap.append(np.mean([inside(f"matched_{r}", i) for r in range(REPEATS)]) - inside("referee", i))
-    res["auc_gap_inside_call_types_matched_minus_referee_ci95"] = [round(float(x), 4) for x in np.percentile(gap, [2.5, 50, 97.5])]
-    clean = lambda x: {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else round(x, 4) if isinstance(x, float) else x
+    # The same inside call types, so that where the mistakes fall no longer matters.
+    res["inside_call_types_matched_minus_referee"] = {"all_plays": inside_gap(d, labels, pred)}
+    take = d["comments"].astype(str).str.contains(TAKE, case=False)
+    part = d[~take].reset_index(drop=True)
+    again = {"referee": part["referee"].to_numpy(), **{f"matched_{r}": add_errors(part, np.random.default_rng(r), True) for r in range(REPEATS)}}
+    p2 = {k: np.zeros(len(part)) for k in (*again, "verdict")}
+    for fold, (tr, te) in enumerate(GroupKFold(5).split(part, groups=part["bkref_id"])):
+        for k, y in {**again, "verdict": part["truth"].to_numpy()}.items():
+            p2[k][te] = fit_predict(part.iloc[tr], y[tr], part.iloc[te], fold)
+    res["inside_call_types_matched_minus_referee"] |= {"take_fouls_left_out": int(take.sum()), "without_take_fouls": inside_gap(part, again, p2),
+                                                       "without_take_fouls_tool_trained_on_the_verdicts": inside_gap(part, again, {k: p2["verdict"] for k in again})}
+    clean = lambda x: {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else [clean(v) for v in x] if isinstance(x, list) else round(x, 4) if isinstance(x, float) else x
     (OUT / "find_mistakes.json").write_text(json.dumps(clean(res), indent=2), encoding="utf-8")
     print(json.dumps(clean(res), indent=1))
 

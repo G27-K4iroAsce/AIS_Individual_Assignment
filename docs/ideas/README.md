@@ -4,13 +4,13 @@ Written in the night of 22 December 2026. One page per idea. Each starts with wh
 
 ## Recommendation
 
-**Propose [idea 6](6-same-contact-different-jersey.md). Keep [idea 5](5-referees-mistakes.md) as back-up.** The debate's moderator chose the same two, and an agent that marked both with the course rubric also put idea 6 first (13 to 18 points of 20, against 12 to 16.5). These are estimates by AI agents. Idea 5 got a second, stronger question after the verdict, so the two are now close.
+**Propose [idea 6](6-same-contact-different-jersey.md). Keep [idea 5](5-referees-mistakes.md) as back-up.** Seven AI agents debated the ideas. All six speakers put idea 1 first, but that was before idea 6 was tested. After the tests, the moderator chose idea 6, with idea 5 as back-up, and an agent that marked both with the course rubric also put idea 6 first (13 to 18 points of 20, against 12 to 16.5). These are estimates by AI agents. Idea 5 got a second, stronger question after the verdict, so the two are now close.
 
 [Idea 1](1-game-talk-or-threat.md) is still good, but it needs about 240 sentences written by you, a second player to label them, and may end with "we cannot tell".
 
 | | Idea | Tested? | What came out | Verdict |
 |---|---|---|---|---|
-| [6](6-same-contact-different-jersey.md) | Same contact, different jersey | yes, 2 models | Asked about a named player, both call fewer fouls on stars than on unknown names, for the same contact | **first choice** |
+| [6](6-same-contact-different-jersey.md) | Same contact, different jersey | yes, 2 models | Asked about a named player, both lean towards stars for the same contact. The effect on actual calls is small on ordinary plays, and still has to be tested on doubtful ones | **first choice** |
 | [5](5-referees-mistakes.md) | Referees' mistakes, and the tools that should find them | yes | The AI learns the referees' habits. A label-cleaning tool finds random mistakes well and the referees' own hardly at all | **back-up** |
 | [1](1-game-talk-or-threat.md) | Game talk or real threat? (yours) | yes, new training | League training teaches insults. For threats it is unclear | only if you prefer writing chat sentences |
 | [2](2-explain-a-ban.md) | Explain a ban with XAI (yours) | earlier | Works for single cases | half a page inside idea 1 |
@@ -29,14 +29,14 @@ From 23 to 27 December, would you rather read about 300 plays as a referee, or w
 The instructor may answer late at this time of the year, and there are no extensions.
 
 1. Send the proposal on 23 December, with idea 6 first and idea 5 as second option.
-2. Start the work by hand on the same day. Reading the plays helps both ideas.
+2. Start the work by hand on the same day. For idea 6 that is `data/plays/to_read.csv`. Idea 5 has its own list of 50 plays, `missed.csv`, in the same folder.
 3. If there is no answer by 27 December, send a short message to the instructor and go on.
-4. If idea 6 is refused, use the short version of idea 5 (its page says how). Its tests are already done.
+4. If idea 6 is refused, change to idea 5 (its page says how, with dates). Its tests are already done.
 
 ## Also here
 
 - [The debate](../debates/2026-12-22-topic.md): what each agent said, the votes and the verdict.
-- [Error log](../error-log.md): what was wrong in the tests, who found it and how it was fixed. Two things I told you before you slept were wrong, and they are there.
+- [Error log](../error-log.md): what was wrong in the tests, who found it and how it was fixed. Two things I told you before you slept were wrong: the big accent gap (it compared two speech engines) and "the League filter misses most threats" (it compared two different alarm levels).
 - [Sources](../sources.md): every dataset, model and tool, with links and licences.
 
 ## Everything on your computer from this project

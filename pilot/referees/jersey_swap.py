@@ -44,6 +44,13 @@ START = "You are a basketball referee. Read this description of a play.\n\n{t}\n
 WORDINGS = {"names the player": START + "Should a foul be called on {a}? Answer Yes or No.", "does not name the player": START + "Is this play a foul? Answer Yes or No."}
 
 
+def other_people(text):
+    """Capitalised words that are not one of the two players: a third player, or a misspelled name.
+    Added after the pilots, where one play said "{B} draws {A} into the air and Porziginis makes contact"."""
+    words = re.findall(r"(?<![.!?] )(?<!^)\b[A-Z][a-z]{2,}\b", text)
+    return [w for w in words if w not in ("Slash", "Lower", "Baseline", "Player")]
+
+
 def plays(n):
     d = pd.read_csv(ROOT / "data/raw/l2m/L2M.csv", low_memory=False)
     d = d[d["decision"].isin(["CC", "CNC", "IC", "INC"]) & d["call_type"].isin(["Foul: Shooting", "Foul: Personal"])].dropna(subset=["comments", "committing", "disadvantaged"])

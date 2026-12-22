@@ -41,8 +41,8 @@ AUC is the chance that the bad message gets the higher score. 0.5 is a coin toss
 **What it means.**
 
 1. **Insults: yes.** The gain is clear (+0.10, 95% interval +0.07 to +0.13). When 2% of harmless messages are flagged by mistake, the general filter catches 34% of the toxic ones and ours 70 to 74%.
-2. **Threats: not clear.** The gain is small and its interval includes zero (+0.06, 95% interval -0.02 to +0.14). At the same 2% of false alarms, the general filter catches 1 of the 40 real threats and ours 2 to 14, depending on the training. Three more filters, trained on the authors' older labels, gain slightly more (+0.08, interval 0.00 to 0.16). With only 20 groups, none of this is firm.
-3. **The sentences have a shortcut.** With the ending alone ("at the school" against "at the tower"), or with a harmless verb ("i will meet him at the school"), our League filters separate the two meanings about as well as with the full sentence. So a part of any gain may be "school sounds bad" and not "this is a threat". The final study must include this control.
+2. **Threats: not clear.** The gain is small and its interval includes zero (+0.06, 95% interval -0.02 to +0.14). At the same 2% of false alarms, the general filter catches 1 of the 40 real threats and ours 2 to 14, depending on the training. Three more filters, trained on the labels from before the authors corrected some, gain slightly more (+0.08, interval just above zero, up to 0.16). With only 20 groups, none of this is firm.
+3. **The sentences have a shortcut.** With the ending alone ("at the school" against "at the tower"), our League filters separate the two meanings about as well as with the full sentence. With a harmless verb ("i will meet him at the school") they do only a little worse. So a part of any gain may be "school sounds bad" and not "this is a threat". The final study must include this control.
 4. **"You" matters more than meaning.** Changing "him" to "you" moves every filter more than changing game talk to a real threat.
 
 **What went wrong.** An agent that tested the work found the shortcut in point 3. It also found that my first way of adding up the results punished filters that react to "you", and that seven of the 20 groups are not clear enough, such as "i will wait for you in the car park". The first is now a control, the second is corrected, and the third is reported without those groups in the results file.
@@ -57,10 +57,10 @@ AUC is the chance that the bad message gets the higher score. 0.5 is a coin toss
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
-| 1 | 23 Dec | Proposal: "A filter that learned League insults: did it also learn threats?" | `topic-proposal`, then `rubric-reviewer` in proposal mode | text in the sheet |
+| 1 | 23 Dec | Proposal: "A filter that learned League insults: did it also learn threats?" Mention idea 5 as your second option. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text in the sheet |
 | 2 | 23 to 28 Dec | **By hand:** write 60 groups like the example, about 12 a day. Rules: same verb in all four, same "him" and "you", similar length, clearly a threat in real life, clearly harmless in the game, many different endings. | none, this is your expertise | 240 sentences, never shown to a filter |
-| 3 | 28 Dec | Create the control: the same endings with a harmless verb. | `controlled-experiment` | 240 more sentences |
-| 4 | 26 Dec | Write the experiment plan: one main number, the prediction and what would prove it wrong. Nothing changes after this. | `controlled-experiment` | `docs/experiment-plan.md` |
+| 3 | 26 Dec | Write the experiment plan: one main number, the prediction and what would prove it wrong. Nothing changes after this. | `controlled-experiment` | `docs/experiment-plan.md` |
+| 4 | 28 Dec | Create the control: the same endings with a harmless verb. | `controlled-experiment` | 240 more sentences |
 | 5 | 29 Dec | **By hand:** a second League player labels the 240 sentences without seeing yours. Drop the groups where you disagree. | none | agreement in % |
 | 6 | 29 to 30 Dec | Train the filter 5 times (about 20 minutes each) and score everything once. | `controlled-experiment` | results files |
 | 7 | 30 Dec | Look for leaks, shortcuts and wrong statistics. | `pilot-tester`, `experiment-auditor` | list fixed |

@@ -69,12 +69,12 @@ By chance, 9% of the picks would be right. The prediction written before the run
 
 - *These plays are harder.* Even a tool that learned from the league's verdicts reaches only 0.66 on the referees' mistakes.
 - *The tool learned the habit.* Trained on the referees' own calls, it falls from 0.66 to 0.50 on those same plays, but it still finds random mistakes (0.74). The more often referees miss a type of call, the lower the tool ranks those misses. At the bottom are three-second violations, offensive fouls and travels.
-- *They are human.* Inside the same call type, the referees' mistakes are still harder to find than random ones: 0.56 against 0.63 (gap 0.07, 95% interval 0.06 to 0.08). So something about the plays themselves hides them. Your 50 plays read by hand can say what.
+- *What is left inside the same call type.* There the referees' mistakes are still harder to find than random ones: 0.56 against 0.63 (gap 0.07, 95% interval 0.06 to 0.08). A part of this comes from fouls made on purpose to stop the clock, which nobody misses. Without them the gap is 0.04 (0.03 to 0.05). With a tool trained on the league's verdicts it is only 0.01 (0.00 to 0.02). So little is left for the plays themselves.
 - *It is not only travels.* Without them the gap is the same (0.51 against 0.76).
 
 **Checks.** The gap is also there with another model (logistic regression, 0.49 against 0.73) and with no AI at all, only the violation rate of each call type (0.47 against 0.70). The 81% in the table looks better than it is: many of those picks are call types that are nearly always real violations. Without those types it is 42% against 15%.
 
-**What went wrong.** The earlier throwaway pilot identified games by a column that is empty in five seasons. The new script uses another one. The old numbers (0.753, 0.748, 0.715) should not be used. A first version of this report also said that random mistakes cost almost nothing and that nothing else mattered. An agent that tested the work showed that this holds for AUC only, so the table above was added. A second agent tested the second question. It confirmed the gap, but showed that my explanation (only travels) was wrong and that a part of the gap comes from harder plays.
+**What went wrong.** The earlier throwaway pilot identified games by a column that is empty in five seasons. The new script uses another one. The old numbers (0.753, 0.748, 0.715) should not be used. A first version of this report also said that random mistakes cost almost nothing and that nothing else mattered. An agent that tested the work showed that this holds for AUC only, so the table above was added. Two more agents tested the second question. They confirmed the gap, but showed that my explanations were too simple: first "only travels", then "something in the plays themselves".
 
 **Limits.** 2,489 plays without a final decision are left out. 1,639 of them are marked as visible only in enhanced video, and 1,294 are travels, so referees' real miss rate is probably higher. The league only lists plays it chose to review. The table has no positions or video, so the model mostly learns which call types are usually violations.
 
@@ -87,22 +87,26 @@ By chance, 9% of the picks would be right. The prediction written before the run
 
 New here: real decisions by experts, the same number of mistakes in every version, and a split between "the mistakes pile up in some calls" and "the mistakes are human".
 
-**For the grade.** Strong: real mistakes with a correct answer beside them, which is rare. The second question has a practical message: a cleaning tool that passes the usual test can fail on real human mistakes. Weak: that human mistakes are harder to find is already known, so the new part must be clear: the same number of mistakes, and *why* the tool fails. A simple table by call type also shows much of it without AI. An agent that marked the plan with the rubric gave it 12 to 16.5 points of 20, and expects the objection "is this not known in advance?". The comparison inside call types is the answer.
+**For the grade.** Strong: real mistakes with a correct answer beside them, which is rare. The second question has a practical message: a cleaning tool that passes the usual test can fail on real human mistakes. Weak: that human mistakes are harder to find is already known, so the new part must be clear: the same number of mistakes, and *why* the tool fails. A simple table by call type also shows much of it without AI. An agent that marked the plan with the rubric gave it 12 to 16.5 points of 20, and expects the objection "is this not known in advance?". Your answer: that the tool fails is expected, but how much comes from each reason is not.
 
 ## Plan
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
 | 1 | 23 Dec | Read the four papers above yourself. Look for "Tu (2026)", a study of missed calls in the same reports that Guan and Zhou cite and the agent could not find. | `novelty-scout` | one sentence on what is new, 4 to 6 references in `docs/sources.md` |
-| 2 | 23 Dec | Write the proposal: "Can a label-cleaning tool find referees' mistakes? They are harder to find than random ones, even inside the same type of call." Make the comparison inside call types the main one, because it is the least expected. Send it to the sheet. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text pasted in the sheet |
-| 3 | 24 Dec | **By hand:** read 50 missed plays and note why a referee would miss them. | none, this is your expertise | a table of 50 reasons |
-| 4 | 26 to 27 Dec | Final code. One factor: where the mistakes fall. Use the official tool (cleanlab) beside the simple version, and a second model. | `controlled-experiment` | one command produces every number |
+| 2 | 23 Dec | Write the proposal: "Why do label-cleaning tools miss referees' mistakes: because they pile up in certain calls, because the tool learns the habit, or because the plays are hard?" The pilot suggests an order. Say how much each part weighs. Send it to the sheet. | `topic-proposal`, then `rubric-reviewer` in proposal mode | text pasted in the sheet |
+| 3 | 24 Dec | **By hand:** open `data/plays/missed.csv` (50 missed violations) and note why a referee would miss each one. | none, this is your expertise | a table of 50 reasons |
+| 4 | 26 to 27 Dec | Final code. One factor: where the mistakes fall. Install the official tool (`uv add cleanlab`), use it beside the simple version, and add a second model. | `controlled-experiment` | one command produces every number |
 | 5 | 28 Dec | Ask where the tool fails: compare its picks with your 50 reasons. | `controlled-experiment` | one table by call type |
 | 6 | 29 Dec | Look for leaks and weak comparisons. | `experiment-auditor` | list of errors, all fixed |
 | 7 | 30 to 31 Dec | **By hand:** write what the results mean for an AI referee and for other AI trained on past human decisions. | you write, `report-writing` asks the questions | one page in your words |
 | 8 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, then `rubric-reviewer` in report mode | full draft |
 | 9 | 4 Jan | Check every number and reference, then submit by the 5th. | `experiment-auditor` | clean run from an empty folder |
 
-**Short version**, if you change from idea 6 late: step 4 on 28 December with the pilot's code, step 3 on the 29th, steps 5 and 6 on the 30th, step 7 on the 31st. The rest stays the same.
+**If you change from another idea:**
+
+- *On 24 December:* steps 1 and 3 on the 26th, step 4 on the 27th and 28th, step 5 on the 28th. The rest stays the same.
+- *On 28 December:* read the four papers that day, step 4 on the 29th with the pilot's code and cleanlab, steps 3 and 5 on the 30th, steps 6 and 7 on the 31st.
+- *Later than that,* do not start a new idea. Write to the instructor and defend the one you have.
 
 **If the official tool finds the referees' mistakes better than the simple one,** keep the project. The question becomes what it does differently, and that is just as useful.

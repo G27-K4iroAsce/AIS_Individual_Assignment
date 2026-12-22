@@ -65,7 +65,7 @@ Checked on 2026-12-22 by requesting each file. The data for D and for options 1,
 - **Measured:** share of physical and mental words
 - **Data:** play facts from real games, plus the [FOOTBALL corpus](https://github.com/jmerullo/football) of 1,455 broadcasts as the human comparison
 - **Who is affected:** athletes whose image, contracts and coaching chances depend on how they are described
-- **Closest work:** [Merullo et al. (2019)](https://arxiv.org/abs/1909.03343) for human commentators, [Wan and Chang (2024)](https://arxiv.org/abs/2404.10508) for language-model biographies. Nothing found on sport with fixed facts. A 2025/26 course project changes one prompt word for generated images.
+- **Closest work:** [Merullo et al. (2019)](https://arxiv.org/abs/1909.03343) for human commentators, [Wan and Chang (2024)](https://arxiv.org/abs/2404.10508) for language-model biographies. Nothing found on sport with fixed facts.
 - **Main risk:** a name also suggests nationality and class, and the word lists have to be justified.
 - **Course topics:** bias and fairness
 - **Difficulty:** medium. The coding is light; the measurement is the hard part.

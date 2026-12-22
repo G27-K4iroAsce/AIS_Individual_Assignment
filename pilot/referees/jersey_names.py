@@ -56,11 +56,16 @@ def permutation(a, b, n=20000):
     return float((np.sum(np.abs(perm[:, :k].mean(axis=1) - perm[:, k:].mean(axis=1)) >= seen - 1e-12) + 1) / (n + 1))
 
 
-def main(n):
+def pilot_plays(n):
+    """n plays that jersey_swap.py did not use, the clean ones first."""
     old, pool = plays(100)
     more, _ = plays(min(pool // 4 * 2, 400))
     d = more[~more["text"].isin(old["text"])]
-    d = pd.concat([d[d["truth"] == v].head(n // 2) for v in (0, 1)]).reset_index(drop=True)
+    return pd.concat([d[d["truth"] == v].head(n // 2) for v in (0, 1)]).reset_index(drop=True)
+
+
+def main(n):
+    d, pool = pilot_plays(n), len(plays(None)[0])
     who = names()
     jobs = [(i, w, g, name, k, t, *((name, u) if k == "makes" else (u, name))) for i, t in d["text"].items() for w in WORDINGS for g, people in who.items() for j, name in enumerate(people) for u in [UNKNOWN[(i + j) % 4]] for k in ("makes", "receives")]
     ask = lambda j: yes_logodds(WORDINGS[j[1]].format(t=j[5].replace("{A}", j[6]).replace("{B}", j[7]), a=j[6]))

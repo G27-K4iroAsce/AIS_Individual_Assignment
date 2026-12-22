@@ -226,9 +226,34 @@
       0.0439
     ]
   },
-  "auc_gap_inside_call_types_matched_minus_referee_ci95": [
-    0.0567,
-    0.0681,
-    0.0782
-  ]
+  "inside_call_types_matched_minus_referee": {
+    "all_plays": {
+      "referee": 0.5572,
+      "matched": 0.6257,
+      "gap": 0.0685,
+      "ci95": [
+        0.0567,
+        0.0782
+      ]
+    },
+    "take_fouls_left_out": 5593,
+    "without_take_fouls": {
+      "referee": 0.5495,
+      "matched": 0.5917,
+      "gap": 0.0421,
+      "ci95": [
+        0.0301,
+        0.0517
+      ]
+    },
+    "without_take_fouls_tool_trained_on_the_verdicts": {
+      "referee": 0.5825,
+      "matched": 0.5946,
+      "gap": 0.0121,
+      "ci95": [
+        0.0006,
+        0.0204
+      ]
+    }
+  }
 }

@@ -1,152 +1,152 @@
 ﻿play;verdict
-1;no foul
+1;foul
 2;no foul
 3;foul
 4;no foul
 5;foul
 6;no foul
-7;no foul
+7;foul
 8;no foul
-9;foul
-10;foul
-11;no foul
-12;no foul
+9;no foul
+10;no foul
+11;foul
+12;foul
 13;no foul
-14;foul
+14;no foul
 15;no foul
-16;no foul
+16;foul
 17;no foul
-18;foul
-19;foul
-20;no foul
+18;no foul
+19;no foul
+20;foul
 21;foul
 22;foul
-23;no foul
-24;foul
+23;foul
+24;no foul
 25;no foul
 26;foul
 27;no foul
 28;foul
 29;foul
 30;no foul
-31;no foul
-32;foul
+31;foul
+32;no foul
 33;no foul
-34;foul
+34;no foul
 35;no foul
 36;foul
-37;foul
-38;no foul
-39;no foul
+37;no foul
+38;foul
+39;foul
 40;foul
-41;foul
-42;foul
-43;no foul
+41;no foul
+42;no foul
+43;foul
 44;no foul
-45;no foul
-46;foul
+45;foul
+46;no foul
 47;no foul
-48;foul
+48;no foul
 49;foul
-50;no foul
+50;foul
 51;no foul
 52;foul
 53;no foul
 54;foul
-55;no foul
-56;no foul
+55;foul
+56;foul
 57;no foul
-58;foul
-59;foul
+58;no foul
+59;no foul
 60;no foul
 61;no foul
 62;foul
 63;foul
-64;foul
-65;no foul
+64;no foul
+65;foul
 66;foul
 67;no foul
-68;foul
-69;no foul
-70;foul
+68;no foul
+69;foul
+70;no foul
 71;foul
-72;foul
+72;no foul
 73;no foul
-74;no foul
+74;foul
 75;foul
-76;no foul
+76;foul
 77;foul
-78;no foul
+78;foul
 79;foul
 80;no foul
-81;foul
-82;foul
-83;no foul
-84;foul
+81;no foul
+82;no foul
+83;foul
+84;no foul
 85;no foul
 86;foul
-87;foul
+87;no foul
 88;no foul
-89;foul
+89;no foul
 90;foul
 91;foul
 92;no foul
-93;foul
+93;no foul
 94;foul
-95;no foul
+95;foul
 96;no foul
 97;no foul
-98;no foul
+98;foul
 99;no foul
 100;foul
-101;foul
-102;foul
+101;no foul
+102;no foul
 103;no foul
 104;no foul
 105;foul
-106;no foul
-107;no foul
+106;foul
+107;foul
 108;no foul
 109;no foul
 110;foul
 111;foul
 112;no foul
-113;foul
-114;no foul
-115;foul
-116;no foul
-117;no foul
+113;no foul
+114;foul
+115;no foul
+116;foul
+117;foul
 118;foul
-119;foul
-120;no foul
+119;no foul
+120;foul
 121;no foul
 122;foul
 123;foul
 124;foul
-125;foul
-126;no foul
+125;no foul
+126;foul
 127;no foul
-128;foul
+128;no foul
 129;foul
-130;no foul
+130;foul
 131;foul
-132;no foul
+132;foul
 133;no foul
-134;foul
+134;no foul
 135;foul
 136;foul
-137;no foul
+137;foul
 138;foul
-139;foul
+139;no foul
 140;no foul
-141;foul
-142;no foul
-143;no foul
-144;foul
-145;no foul
-146;no foul
+141;no foul
+142;foul
+143;foul
+144;no foul
+145;foul
+146;foul
 147;foul
-148;foul
+148;no foul
 149;foul
 150;foul
 151;no foul
@@ -155,247 +155,223 @@
 154;foul
 155;foul
 156;no foul
-157;no foul
+157;foul
 158;foul
 159;no foul
 160;no foul
-161;no foul
-162;no foul
-163;foul
+161;foul
+162;foul
+163;no foul
 164;foul
 165;no foul
-166;no foul
+166;foul
 167;no foul
 168;foul
 169;foul
 170;no foul
 171;no foul
-172;foul
-173;no foul
+172;no foul
+173;foul
 174;foul
 175;no foul
-176;no foul
-177;no foul
+176;foul
+177;foul
 178;foul
-179;foul
-180;no foul
-181;foul
-182;no foul
-183;foul
-184;no foul
-185;foul
+179;no foul
+180;foul
+181;no foul
+182;foul
+183;no foul
+184;foul
+185;no foul
 186;foul
 187;no foul
-188;no foul
+188;foul
 189;no foul
-190;foul
-191;foul
+190;no foul
+191;no foul
 192;no foul
-193;foul
-194;foul
-195;foul
+193;no foul
+194;no foul
+195;no foul
 196;no foul
 197;foul
 198;no foul
-199;foul
-200;no foul
-201;foul
+199;no foul
+200;foul
+201;no foul
 202;no foul
 203;foul
 204;foul
 205;no foul
 206;foul
-207;no foul
+207;foul
 208;no foul
-209;no foul
-210;no foul
+209;foul
+210;foul
 211;no foul
-212;no foul
-213;foul
-214;no foul
-215;no foul
-216;foul
-217;no foul
+212;foul
+213;no foul
+214;foul
+215;foul
+216;no foul
+217;foul
 218;no foul
-219;foul
-220;no foul
+219;no foul
+220;foul
 221;no foul
 222;foul
 223;foul
-224;no foul
+224;foul
 225;foul
-226;foul
-227;foul
+226;no foul
+227;no foul
 228;no foul
 229;foul
 230;foul
 231;no foul
-232;foul
+232;no foul
 233;no foul
-234;foul
-235;foul
+234;no foul
+235;no foul
 236;foul
 237;foul
 238;no foul
 239;foul
-240;no foul
-241;no foul
+240;foul
+241;foul
 242;foul
-243;no foul
-244;foul
-245;foul
-246;foul
-247;foul
-248;no foul
-249;no foul
+243;foul
+244;no foul
+245;no foul
+246;no foul
+247;no foul
+248;foul
+249;foul
 250;no foul
-251;foul
+251;no foul
 252;foul
-253;no foul
-254;no foul
-255;no foul
-256;no foul
-257;no foul
+253;foul
+254;foul
+255;foul
+256;foul
+257;foul
 258;foul
-259;foul
+259;no foul
 260;foul
-261;no foul
+261;foul
 262;foul
 263;no foul
-264;foul
+264;no foul
 265;foul
-266;no foul
-267;no foul
+266;foul
+267;foul
 268;foul
 269;foul
 270;foul
 271;no foul
 272;foul
-273;no foul
-274;foul
+273;foul
+274;no foul
 275;foul
-276;foul
-277;foul
-278;no foul
+276;no foul
+277;no foul
+278;foul
 279;no foul
-280;foul
-281;foul
+280;no foul
+281;no foul
 282;foul
 283;foul
-284;foul
-285;foul
+284;no foul
+285;no foul
 286;no foul
 287;foul
 288;foul
 289;no foul
-290;foul
-291;no foul
+290;no foul
+291;foul
 292;no foul
 293;foul
-294;no foul
-295;no foul
+294;foul
+295;foul
 296;no foul
-297;foul
-298;foul
-299;no foul
-300;no foul
-301;no foul
+297;no foul
+298;no foul
+299;foul
+300;foul
+301;foul
 302;foul
-303;foul
-304;foul
+303;no foul
+304;no foul
 305;no foul
 306;no foul
 307;foul
 308;no foul
-309;foul
-310;foul
+309;no foul
+310;no foul
 311;foul
 312;no foul
 313;no foul
 314;foul
 315;no foul
 316;foul
-317;foul
-318;foul
+317;no foul
+318;no foul
 319;foul
-320;foul
+320;no foul
 321;no foul
 322;no foul
-323;no foul
+323;foul
 324;no foul
-325;foul
+325;no foul
 326;foul
-327;no foul
-328;no foul
-329;no foul
-330;foul
+327;foul
+328;foul
+329;foul
+330;no foul
 331;foul
 332;no foul
 333;foul
-334;no foul
+334;foul
 335;foul
 336;no foul
-337;foul
-338;no foul
+337;no foul
+338;foul
 339;no foul
-340;foul
+340;no foul
 341;no foul
 342;no foul
-343;no foul
+343;foul
 344;foul
-345;no foul
+345;foul
 346;no foul
 347;foul
 348;foul
 349;foul
-350;foul
+350;no foul
 351;no foul
-352;foul
+352;no foul
 353;no foul
 354;foul
-355;foul
+355;no foul
 356;foul
 357;no foul
-358;no foul
-359;foul
+358;foul
+359;no foul
 360;no foul
-361;no foul
-362;no foul
-363;no foul
-364;foul
+361;foul
+362;foul
+363;foul
+364;no foul
 365;foul
 366;foul
 367;no foul
 368;no foul
 369;foul
 370;foul
-371;foul
-372;no foul
+371;no foul
+372;foul
 373;no foul
 374;no foul
-375;foul
+375;no foul
 376;no foul
-377;foul
-378;foul
-379;no foul
-380;no foul
-381;no foul
-382;foul
-383;no foul
-384;no foul
-385;foul
-386;foul
-387;foul
-388;no foul
-389;foul
-390;foul
-391;no foul
-392;no foul
-393;foul
-394;foul
-395;no foul
-396;foul
-397;no foul
-398;no foul
-399;no foul
-400;no foul

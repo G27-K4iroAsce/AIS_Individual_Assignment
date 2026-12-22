@@ -39,6 +39,11 @@ The checks were made in two rounds by agents that ran the code on cases with a k
 | 6 | The plan started with reading plays, but no list without verdicts existed. | plan checker | `pilot/referees/choose_plays.py` makes it. |
 | all | Public files described other students' proposals. | plan checker | Moved to the private notes. |
 
+| 5 | "Inside a call type, something in the plays hides the referees' mistakes." Fouls made on purpose and the learned habit explain most of it. | tester 5 | Three parts are now measured separately. |
+| 6 | One pilot play had a misspelled name, so another player made the contact. It produced all of the "real fouls forgiven" by one model. | tester 5 | Left out. New rule against plays that mention other people. |
+| 6 | The lean towards stars was presented as if it changed many calls. | rubric reviewer, tester 5 | Wrong calls are now counted, and the effect on ordinary plays is small. |
+| 5, 6 | Changing idea in the middle had no dates, and idea 5 had no list of plays. | plan checker | Dates and lists added. |
+
 ## Smaller errors
 
 - The 12 real speakers have five language backgrounds, not six (idea 4).
@@ -52,5 +57,5 @@ The checks were made in two rounds by agents that ran the code on cases with a k
 
 - Idea 4: single phrases differ a little between accents. Noticed after seeing the data.
 - Idea 5: the official cleaning tool (cleanlab) was not run, only a simple version.
-- Idea 6: the sentence filter is a list of words. Only a referee reading each play can replace it.
+- Idea 6: the wording still gives the verdict away (AUC 0.93 with a simple word count). Only a referee reading each play can choose better ones.
 - All practice sentences were written by the AI assistant.
