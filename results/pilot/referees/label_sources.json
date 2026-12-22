@@ -1,0 +1,163 @@
+{
+  "plays": 71238,
+  "games": 3682,
+  "violations": 20234,
+  "missed_by_referees": 4712,
+  "wrong_calls": 609,
+  "auc": {
+    "all": {
+      "verdict": {
+        "mean": 0.7647,
+        "sd_over_repeats": 0.0
+      },
+      "referee": {
+        "mean": 0.7362,
+        "sd_over_repeats": 0.0
+      },
+      "random": {
+        "mean": 0.7624,
+        "sd_over_repeats": 0.0004
+      },
+      "matched": {
+        "mean": 0.7353,
+        "sd_over_repeats": 0.0005
+      },
+      "table_verdict": {
+        "mean": 0.6995,
+        "sd_over_repeats": 0.0
+      },
+      "table_referee": {
+        "mean": 0.6765,
+        "sd_over_repeats": 0.0
+      }
+    },
+    "inside_call_types": {
+      "verdict": {
+        "mean": 0.6366,
+        "sd_over_repeats": 0.0
+      },
+      "referee": {
+        "mean": 0.6268,
+        "sd_over_repeats": 0.0
+      },
+      "random": {
+        "mean": 0.6352,
+        "sd_over_repeats": 0.0012
+      },
+      "matched": {
+        "mean": 0.633,
+        "sd_over_repeats": 0.0034
+      },
+      "table_verdict": {
+        "mean": 0.4791,
+        "sd_over_repeats": 0.0
+      },
+      "table_referee": {
+        "mean": 0.4858,
+        "sd_over_repeats": 0.0
+      }
+    },
+    "shooting_fouls": {
+      "verdict": {
+        "mean": 0.5913,
+        "sd_over_repeats": 0.0
+      },
+      "referee": {
+        "mean": 0.5887,
+        "sd_over_repeats": 0.0
+      },
+      "random": {
+        "mean": 0.5863,
+        "sd_over_repeats": 0.0028
+      },
+      "matched": {
+        "mean": 0.587,
+        "sd_over_repeats": 0.0008
+      },
+      "table_verdict": {
+        "mean": 0.4913,
+        "sd_over_repeats": 0.0
+      },
+      "table_referee": {
+        "mean": 0.492,
+        "sd_over_repeats": 0.0
+      }
+    }
+  },
+  "real_travels_missed": {
+    "referees": 0.755,
+    "verdict": {
+      "mean": 0.5485,
+      "sd_over_repeats": 0.0
+    },
+    "referee": {
+      "mean": 0.8814,
+      "sd_over_repeats": 0.0
+    },
+    "random": {
+      "mean": 0.7834,
+      "sd_over_repeats": 0.0173
+    },
+    "matched": {
+      "mean": 1.0,
+      "sd_over_repeats": 0.0
+    },
+    "table_verdict": {
+      "mean": 1.0,
+      "sd_over_repeats": 0.0
+    },
+    "table_referee": {
+      "mean": 1.0,
+      "sd_over_repeats": 0.0
+    }
+  },
+  "all_violations_missed": {
+    "referees": 0.233,
+    "verdict": {
+      "mean": 0.6302,
+      "sd_over_repeats": 0.0
+    },
+    "referee": {
+      "mean": 0.6981,
+      "sd_over_repeats": 0.0
+    },
+    "random": {
+      "mean": 0.8111,
+      "sd_over_repeats": 0.0021
+    },
+    "matched": {
+      "mean": 0.7313,
+      "sd_over_repeats": 0.0024
+    },
+    "table_verdict": {
+      "mean": 0.8753,
+      "sd_over_repeats": 0.0
+    },
+    "table_referee": {
+      "mean": 0.9096,
+      "sd_over_repeats": 0.0
+    }
+  },
+  "difference_ci95": {
+    "matched_minus_referee": [
+      -0.0027,
+      -0.0015,
+      -0.0003
+    ],
+    "random_minus_referee": [
+      0.0244,
+      0.0268,
+      0.0293
+    ],
+    "verdict_minus_referee": [
+      0.0264,
+      0.0285,
+      0.0309
+    ],
+    "verdict_minus_referee_shooting": [
+      -0.0024,
+      0.0027,
+      0.0077
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 """Pilot: compare how the two toxicity filters reach their decisions.
 
-Run after pilot/explain.py has been run for "base" and "lol":
-    uv run python pilot/analyse.py
-Writes results/pilot/summary.json.
+Run after pilot/chat/explain.py has been run for "base" and "lol":
+    uv run python pilot/chat/analyse.py
+Writes results/pilot/chat/summary.json.
 
 The word groups below are a rough stand-in. In the real study the author marks
 the insulting words by hand.
@@ -14,9 +14,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw/l2dtnh"
-OUT = ROOT / "results/pilot"
+OUT = ROOT / "results/pilot/chat"
 COMMON = re.compile(r"f+u+c*k|fk|shit|\bass\b|asshole|dick|idiot|stupid|noob|retard|bitch|fag|nigg|cunt|moron|dumb|gay", re.I)
 GAMER = re.compile(r"^(feed\w*|fed|report\w*|afk\w*|troll\w*|learn|bot|bots|bronze|uninstall|useless|trash|bad|worst|boosted|int|inting|suck\w*|loser\w*|quit|ks|ff|carried)$", re.I)
 VIOLENT = re.compile(r"\b(kill\w*|die[sd]?|dead|death|shoot\w*|stab\w*|murder\w*|destroy\w*|execut\w*|slaughter\w*)\b", re.I)

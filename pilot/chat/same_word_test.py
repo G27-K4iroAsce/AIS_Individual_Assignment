@@ -2,8 +2,8 @@
 
 Compares harmless and insulting sentences built around the same game word, and
 counts false alarms on real harmless messages that contain it.
-Run after pilot/analyse.py: uv run python pilot/same_word_test.py
-Writes results/pilot/same_word_test.json.
+Run after pilot/chat/analyse.py: uv run python pilot/chat/same_word_test.py
+Writes results/pilot/chat/same_word_test.json.
 """
 import json
 

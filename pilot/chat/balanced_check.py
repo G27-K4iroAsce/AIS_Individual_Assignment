@@ -2,8 +2,8 @@
 
 Each group keeps the violent word and changes the target (him, you) and the
 meaning (game, real) separately. Sentences written by the AI assistant.
-Run after pilot/analyse.py: uv run python pilot/balanced_check.py
-Writes results/pilot/balanced_check.json.
+Run after pilot/chat/analyse.py: uv run python pilot/chat/balanced_check.py
+Writes results/pilot/chat/balanced_check.json.
 """
 import json
 

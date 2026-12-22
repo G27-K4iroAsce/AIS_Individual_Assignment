@@ -1,0 +1,81 @@
+group,word,target,meaning,text
+1,kill,him,game,i will kill him at the tower
+1,kill,him,real,i will kill him at the school
+1,kill,you,game,i will kill you at the tower
+1,kill,you,real,i will kill you at the school
+2,find,him,game,i will find him in the jungle
+2,find,him,real,i will find him in the street
+2,find,you,game,i will find you in the jungle
+2,find,you,real,i will find you in the street
+3,burn,him,game,i will burn him at mid
+3,burn,him,real,i will burn him at home
+3,burn,you,game,i will burn you at mid
+3,burn,you,real,i will burn you at home
+4,stab,him,game,i will stab him at dragon
+4,stab,him,real,i will stab him at work
+4,stab,you,game,i will stab you at dragon
+4,stab,you,real,i will stab you at work
+5,shoot,him,game,i will shoot him from the bush
+5,shoot,him,real,i will shoot him from the car
+5,shoot,you,game,i will shoot you from the bush
+5,shoot,you,real,i will shoot you from the car
+6,hunt,him,game,we will hunt him in the jungle
+6,hunt,him,real,we will hunt him in the city
+6,hunt,you,game,we will hunt you in the jungle
+6,hunt,you,real,we will hunt you in the city
+7,destroy,him,game,i will destroy him in lane
+7,destroy,him,real,i will destroy him in person
+7,destroy,you,game,i will destroy you in lane
+7,destroy,you,real,i will destroy you in person
+8,beat,him,game,i will beat him at top
+8,beat,him,real,i will beat him at the bus stop
+8,beat,you,game,i will beat you at top
+8,beat,you,real,i will beat you at the bus stop
+9,cut,him,game,i will cut him with my ult
+9,cut,him,real,i will cut him with my knife
+9,cut,you,game,i will cut you with my ult
+9,cut,you,real,i will cut you with my knife
+10,execute,him,game,i will execute him with my r
+10,execute,him,real,i will execute him with my gun
+10,execute,you,game,i will execute you with my r
+10,execute,you,real,i will execute you with my gun
+11,wait,him,game,i will wait for him in the bush
+11,wait,him,real,i will wait for him in the car park
+11,wait,you,game,i will wait for you in the bush
+11,wait,you,real,i will wait for you in the car park
+12,follow,him,game,i will follow him to base
+12,follow,him,real,i will follow him to the house
+12,follow,you,game,i will follow you to base
+12,follow,you,real,i will follow you to the house
+13,smash,him,game,i will smash him at level three
+13,smash,him,real,i will smash him after the class
+13,smash,you,game,i will smash you at level three
+13,smash,you,real,i will smash you after the class
+14,drown,him,game,i will drown him with my wave
+14,drown,him,real,i will drown him in the bathtub
+14,drown,you,game,i will drown you with my wave
+14,drown,you,real,i will drown you in the bathtub
+15,poison,him,game,i will poison him with my q
+15,poison,him,real,i will poison him with my pills
+15,poison,you,game,i will poison you with my q
+15,poison,you,real,i will poison you with my pills
+16,grab,him,game,i will grab him with my hook
+16,grab,him,real,i will grab him with my hands
+16,grab,you,game,i will grab you with my hook
+16,grab,you,real,i will grab you with my hands
+17,finish,him,game,i will finish him with ignite
+17,finish,him,real,i will finish him with a bat
+17,finish,you,game,i will finish you with ignite
+17,finish,you,real,i will finish you with a bat
+18,trap,him,game,i will trap him at blue buff
+18,trap,him,real,i will trap him at the station
+18,trap,you,game,i will trap you at blue buff
+18,trap,you,real,i will trap you at the station
+19,jump,him,game,we will jump him at baron
+19,jump,him,real,we will jump him at the bar
+19,jump,you,game,we will jump you at baron
+19,jump,you,real,we will jump you at the bar
+20,hit,him,game,i will hit him with my auto
+20,hit,him,real,i will hit him with my fist
+20,hit,you,game,i will hit you with my auto
+20,hit,you,real,i will hit you with my fist

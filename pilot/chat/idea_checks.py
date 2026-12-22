@@ -3,8 +3,8 @@
 1. Game talk that sounds violent outside the game.
 2. Threats hidden behind a champion's ability, with and without the ability's description.
 3. What the data offers for explaining a ban.
-Run after pilot/analyse.py: uv run python pilot/idea_checks.py
-Writes results/pilot/idea_checks.json.
+Run after pilot/chat/analyse.py: uv run python pilot/chat/idea_checks.py
+Writes results/pilot/chat/idea_checks.json.
 """
 import json
 import re

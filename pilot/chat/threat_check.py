@@ -1,7 +1,7 @@
 """Pilot: does League training make the filter ignore real threats as well as game talk?
 
-Run after pilot/analyse.py: uv run python pilot/threat_check.py
-Writes results/pilot/threat_check.json.
+Run after pilot/chat/analyse.py: uv run python pilot/chat/threat_check.py
+Writes results/pilot/chat/threat_check.json.
 """
 import json
 import re

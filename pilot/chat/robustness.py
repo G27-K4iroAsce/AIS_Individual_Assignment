@@ -1,7 +1,7 @@
 """Pilot: uncertainty of the main differences, and how game words are labelled.
 
-Run after the other pilot scripts: uv run python pilot/robustness.py
-Writes results/pilot/robustness.json.
+Run after the other pilot scripts: uv run python pilot/chat/robustness.py
+Writes results/pilot/chat/robustness.json.
 """
 import json
 import re

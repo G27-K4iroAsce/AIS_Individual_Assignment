@@ -1,8 +1,8 @@
 """Pilot: score League messages with one toxicity filter and explain its decisions.
 
-Usage: uv run python pilot/explain.py base|lol
+Usage: uv run python pilot/chat/explain.py base|lol
 
-Writes to results/pilot/:
+Writes to results/pilot/chat/:
   predictions_<filter>.csv   toxicity score of every test message
   words_<filter>.csv         Shapley value of every word in the explained messages
   swaps_<filter>.csv         score after replacing a champion's name with another
@@ -18,9 +18,9 @@ import pandas as pd
 import torch
 from transformers import AutoModelForSequenceClassification, BertTokenizerFast
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw/l2dtnh"
-OUT = ROOT / "results/pilot"
+OUT = ROOT / "results/pilot/chat"
 FOLDER = {"base": "toxic-bert", "lol": "toxic-bert-lol"}
 EXACT_UP_TO = 8       # words; longer messages use sampled orderings
 ORDERINGS = 40

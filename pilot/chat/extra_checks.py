@@ -1,7 +1,7 @@
 """Pilot: stricter insult split, words the League filter learned, four worked examples.
 
-Run after pilot/analyse.py: uv run python pilot/extra_checks.py
-Writes results/pilot/extra_checks.json.
+Run after pilot/chat/analyse.py: uv run python pilot/chat/extra_checks.py
+Writes results/pilot/chat/extra_checks.json.
 """
 import json
 import re

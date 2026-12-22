@@ -1,7 +1,7 @@
 """Pilot: the author's example, "kill yourself" against "kill yourself in game", with close variants.
 
-Run after pilot/analyse.py: uv run python pilot/kill_yourself.py
-Writes results/pilot/kill_yourself.json.
+Run after pilot/chat/analyse.py: uv run python pilot/chat/kill_yourself.py
+Writes results/pilot/chat/kill_yourself.json.
 """
 import json
 

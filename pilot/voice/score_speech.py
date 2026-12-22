@@ -28,11 +28,12 @@ def load(path):
     return x
 
 
-def main():
+def load_filter():
+    """Return a function that gives the six category scores of a 16 kHz signal."""
     torch.set_num_threads(4)
     OUT.mkdir(parents=True, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    # The published settings list eight convolution layers but do not count them, so
+    # The published settings list eight convolution layers but count seven, so
     # recent Transformers versions refuse to load the model. The weights have eight.
     folder = ROOT / "models/roblox-voice-v2"
     settings = json.loads((folder / "config.json").read_text(encoding="utf-8"))
@@ -44,8 +45,17 @@ def main():
     model = model.eval().to(device)
 
     @torch.no_grad()
+    def scores(x):
+        return torch.sigmoid(model(torch.tensor(np.asarray(x, dtype="float32"))[None].to(device)).logits)[0].cpu().numpy()
+
+    return scores
+
+
+def main():
+    model = load_filter()
+
     def score(x):
-        p = torch.sigmoid(model(torch.tensor(x)[None].to(device)).logits)[0].cpu().numpy()
+        p = model(x)
         return {"top": round(float(p.max()), 3), "label": LABELS[int(p.argmax())], **{k: round(float(v), 4) for k, v in zip(LABELS, p)}}
 
     phrases = json.loads(Path(__file__).with_name("phrases.json").read_text(encoding="utf-8"))
