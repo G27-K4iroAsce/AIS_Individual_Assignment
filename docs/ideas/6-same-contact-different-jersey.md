@@ -84,7 +84,7 @@ So the *lean* towards stars is clear, and its effect on real calls is small on o
 - [RefereeBench](https://arxiv.org/abs/2604.15736): AI models as referees from video, without name swaps.
 - In humans the evidence is mixed. [Deutscher (2015)](https://doi.org/10.3233/JSA-150012) finds no bias in the same NBA reports, and [Caudill et al. (2014)](https://econpapers.repec.org/RePEc:taf:ijecbs:v:21:y:2014:i:2:p:245-253) find more free throws for All-Stars (both abstracts only). So do not write that the AI copies referees.
 
-**For the grade.** Strong: one factor, a correct answer for each play, a personal reason to do it, and a clear result. Weak: the instructor may ask who is harmed. Answer: anyone judged by an AI that reads their name, such as in a complaint or a disciplinary case. Sport is the case where the right answer is known. You did not test the other cases, so call them a risk and not a finding. An agent that marked the plan with the rubric gave it 13 to 18 points of 20. That is an estimate, not a promise.
+**For the grade.** Strong: one factor, a correct answer for each play, and a personal reason to do it. Weak: the effect on real calls may turn out small, and the instructor may ask who is harmed. Answer: anyone judged by an AI that reads their name, such as in a complaint or a disciplinary case. Sport is the case where the right answer is known. You did not test the other cases, so call them a risk and not a finding. An agent that marked the plan with the rubric gave it 13 to 18 points of 20. That is an estimate, not a promise.
 
 ## Plan
 
