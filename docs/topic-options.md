@@ -10,11 +10,11 @@ The early counts and pilots come from throwaway scripts. They must be redone in 
 
 ## Data for each option
 
-Checked on 2026-12-22 by requesting each file. Nothing has been saved to the project yet.
+Checked on 2026-12-22 by requesting each file. Only the data for D has been downloaded.
 
 | Option | Data | Size | Still missing |
 |---|---|---|---|
-| D. Chat filter | 15,171 labelled League messages, plus both filters | about 1 MB, plus 2 x 438 MB | the author's marks on 280 messages |
+| D. Chat filter | 15,171 labelled League messages, plus both filters | about 1 MB, plus 2 x 438 MB | the sentence pairs, written by the author |
 | 1. Different voice | Roblox filter (no request needed), about 2,100 recorded voices | 378 MB to 1.3 GB, plus 907 MB | a test that the scores vary |
 | 2. Referees' mistakes | about 73,000 NBA plays with both labels | 42 MB | details of the play, such as positions |
 | 3. Athletic or intelligent | 1,455 American football broadcasts, to compare with | not checked (Google Drive) | the AI texts, to be generated |
@@ -36,7 +36,10 @@ Checked on 2026-12-22 by requesting each file. Nothing has been saved to the pro
 - **Main risk:** all scores may sit near zero, leaving nothing to compare. Recording quality also differs between speakers. Needs a pilot before proposing.
 - **Course topics:** bias and fairness
 - **Difficulty:** medium. No training, but audio has to be cut to equal clips and run through a model on the GPU.
-- **Possible mark:** 16 to 17, or about 11 if the scores do not vary
+- **Possible mark:** about 15, or 11 if the scores do not vary (second review)
+- **Can the model be used?** Versions 1 and 2 are standard Transformers models, open and small enough for 8 GB. Neither has been run here, so this is not yet a guarantee.
+- **Depth:** thin with harmless speech only, because it shows false alarms and not missed abuse. One extension would fix that: the same insults in synthetic voices with different accents.
+- **Pilot before proposing:** about 60 speakers in three language groups, cut by sentence and not by seconds
 
 ## 2. What does an AI learn from referees' mistakes?
 

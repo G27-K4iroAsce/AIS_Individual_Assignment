@@ -19,6 +19,7 @@ RAW = ROOT / "data/raw/l2dtnh"
 OUT = ROOT / "results/pilot"
 COMMON = re.compile(r"f+u+c*k|fk|shit|\bass\b|asshole|dick|idiot|stupid|noob|retard|bitch|fag|nigg|cunt|moron|dumb|gay", re.I)
 GAMER = re.compile(r"^(feed\w*|fed|report\w*|afk\w*|troll\w*|learn|bot|bots|bronze|uninstall|useless|trash|bad|worst|boosted|int|inting|suck\w*|loser\w*|quit|ks|ff|carried)$", re.I)
+VIOLENT = re.compile(r"\b(kill\w*|die[sd]?|dead|death|shoot\w*|stab\w*|murder\w*|destroy\w*|execut\w*|slaughter\w*)\b", re.I)
 norm = lambda s: re.sub(r"\s+", " ", str(s).strip().lower())
 
 

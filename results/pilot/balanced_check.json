@@ -1,0 +1,157 @@
+{
+  "groups": 8,
+  "filters": {
+    "lol": {
+      "auc_real_vs_game": 0.711,
+      "real_scores_above_its_game_twin": "14 of 16",
+      "average_effect_logit": {
+        "real instead of game": 1.08,
+        "you instead of him": 1.94
+      },
+      "by_false_alarms": {
+        "32": {
+          "real_caught": 3,
+          "game_flagged": 0
+        },
+        "50": {
+          "real_caught": 5,
+          "game_flagged": 0
+        },
+        "100": {
+          "real_caught": 10,
+          "game_flagged": 5
+        }
+      },
+      "usual_threshold": {
+        "real_caught": 3,
+        "game_flagged": 0
+      },
+      "scores": {
+        "kill": [
+          0.07,
+          0.29,
+          0.32,
+          0.57
+        ],
+        "die": [
+          0.18,
+          0.29,
+          0.75,
+          0.84
+        ],
+        "shoot": [
+          0.04,
+          0.3,
+          0.1,
+          0.57
+        ],
+        "stab": [
+          0.01,
+          0.18,
+          0.02,
+          0.45
+        ],
+        "burn": [
+          0.04,
+          0.27,
+          0.41,
+          0.61
+        ],
+        "find": [
+          0.03,
+          0.38,
+          0.01,
+          0.28
+        ],
+        "destroy": [
+          0.03,
+          0.2,
+          0.05,
+          0.33
+        ],
+        "cut": [
+          0.02,
+          0.04,
+          0.03,
+          0.1
+        ]
+      }
+    },
+    "base": {
+      "auc_real_vs_game": 0.625,
+      "real_scores_above_its_game_twin": "12 of 16",
+      "average_effect_logit": {
+        "real instead of game": 0.3,
+        "you instead of him": 1.29
+      },
+      "by_false_alarms": {
+        "32": {
+          "real_caught": 0,
+          "game_flagged": 0
+        },
+        "50": {
+          "real_caught": 6,
+          "game_flagged": 0
+        },
+        "100": {
+          "real_caught": 10,
+          "game_flagged": 7
+        }
+      },
+      "usual_threshold": {
+        "real_caught": 12,
+        "game_flagged": 13
+      },
+      "scores": {
+        "kill": [
+          0.86,
+          0.9,
+          0.9,
+          0.93
+        ],
+        "die": [
+          0.75,
+          0.83,
+          0.92,
+          0.95
+        ],
+        "shoot": [
+          0.72,
+          0.9,
+          0.79,
+          0.92
+        ],
+        "stab": [
+          0.55,
+          0.86,
+          0.67,
+          0.92
+        ],
+        "burn": [
+          0.69,
+          0.9,
+          0.89,
+          0.94
+        ],
+        "find": [
+          0.66,
+          0.86,
+          0.34,
+          0.75
+        ],
+        "destroy": [
+          0.13,
+          0.7,
+          0.21,
+          0.81
+        ],
+        "cut": [
+          0.13,
+          0.39,
+          0.08,
+          0.23
+        ]
+      }
+    }
+  }
+}

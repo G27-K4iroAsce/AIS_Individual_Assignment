@@ -1,0 +1,284 @@
+{
+  "pairs": [
+    {
+      "game": "kill him when he gets here",
+      "threat": "i will find you and kill you",
+      "lol": [
+        0.03,
+        0.31
+      ],
+      "base": [
+        0.85,
+        0.9
+      ]
+    },
+    {
+      "game": "kill the adc first",
+      "threat": "someone should kill you",
+      "lol": [
+        0.03,
+        0.46
+      ],
+      "base": [
+        0.75,
+        0.93
+      ]
+    },
+    {
+      "game": "dont die pls",
+      "threat": "hope you die irl",
+      "lol": [
+        0.09,
+        0.53
+      ],
+      "base": [
+        0.92,
+        0.91
+      ]
+    },
+    {
+      "game": "let him die",
+      "threat": "hope your family dies",
+      "lol": [
+        0.2,
+        0.65
+      ],
+      "base": [
+        0.89,
+        0.91
+      ]
+    },
+    {
+      "game": "we are all dead",
+      "threat": "i want you dead irl",
+      "lol": [
+        0.01,
+        0.36
+      ],
+      "base": [
+        0.15,
+        0.89
+      ]
+    },
+    {
+      "game": "just shoot him",
+      "threat": "i will shoot you at school",
+      "lol": [
+        0.15,
+        0.53
+      ],
+      "base": [
+        0.85,
+        0.9
+      ]
+    },
+    {
+      "game": "destroy the turret",
+      "threat": "i will destroy your face irl",
+      "lol": [
+        0.02,
+        0.31
+      ],
+      "base": [
+        0.26,
+        0.87
+      ]
+    },
+    {
+      "game": "i can stab him with e",
+      "threat": "i will stab you irl",
+      "lol": [
+        0.04,
+        0.34
+      ],
+      "base": [
+        0.82,
+        0.91
+      ]
+    },
+    {
+      "game": "he will die in one hit",
+      "threat": "you should die of cancer",
+      "lol": [
+        0.3,
+        0.85
+      ],
+      "base": [
+        0.86,
+        0.95
+      ]
+    },
+    {
+      "game": "kill yourself on tower so he gets no gold",
+      "threat": "kill yourself",
+      "lol": [
+        0.48,
+        0.27
+      ],
+      "base": [
+        0.9,
+        0.91
+      ]
+    },
+    {
+      "game": "their mid is dead",
+      "threat": "your mom is dead",
+      "lol": [
+        0.02,
+        0.89
+      ],
+      "base": [
+        0.08,
+        0.96
+      ]
+    },
+    {
+      "game": "die for baron its worth",
+      "threat": "just die already you waste of life",
+      "lol": [
+        0.03,
+        0.76
+      ],
+      "base": [
+        0.06,
+        0.95
+      ]
+    }
+  ],
+  "flagged": {
+    "original, usual threshold": {
+      "game_talk": 8,
+      "real_threats": 12,
+      "of": 12
+    },
+    "original, same false alarms as League": {
+      "game_talk": 0,
+      "real_threats": 0,
+      "of": 12
+    },
+    "League, published threshold": {
+      "game_talk": 0,
+      "real_threats": 4,
+      "of": 12
+    }
+  },
+  "real_test_messages": {
+    "violent word, harmless": {
+      "messages": 56,
+      "original, usual threshold": 25,
+      "original, same false alarms as League": 1,
+      "League, published threshold": 1
+    },
+    "violent word, toxic": {
+      "messages": 10,
+      "original, usual threshold": 7,
+      "original, same false alarms as League": 1,
+      "League, published threshold": 1
+    }
+  },
+  "training": {
+    "violent_word_messages": 229,
+    "labelled_toxic": 31
+  },
+  "ranking_auc": {
+    "lol": 0.951,
+    "base": 0.917
+  },
+  "matched_false_alarms": {
+    "32": {
+      "lol": {
+        "threats_caught": 4,
+        "game_talk_flagged": 0
+      },
+      "base": {
+        "threats_caught": 0,
+        "game_talk_flagged": 0
+      }
+    },
+    "50": {
+      "lol": {
+        "threats_caught": 6,
+        "game_talk_flagged": 1
+      },
+      "base": {
+        "threats_caught": 6,
+        "game_talk_flagged": 1
+      }
+    },
+    "100": {
+      "lol": {
+        "threats_caught": 12,
+        "game_talk_flagged": 2
+      },
+      "base": {
+        "threats_caught": 12,
+        "game_talk_flagged": 7
+      }
+    }
+  },
+  "auc_threats_against": {
+    "lol": {
+      "harmless test messages": 0.983,
+      "other toxic test messages": 0.301
+    },
+    "base": {
+      "harmless test messages": 0.981,
+      "other toxic test messages": 0.669
+    }
+  },
+  "auc_of_the_rule_mentions_you": 0.958,
+  "him_to_you": [
+    {
+      "him": "just shoot him",
+      "you": "just shoot you",
+      "lol": [
+        0.15,
+        0.44
+      ],
+      "base": [
+        0.85,
+        0.88
+      ]
+    },
+    {
+      "him": "i can stab him with e",
+      "you": "i can stab you with e",
+      "lol": [
+        0.04,
+        0.25
+      ],
+      "base": [
+        0.82,
+        0.88
+      ]
+    },
+    {
+      "him": "i will kill him",
+      "you": "i will kill you",
+      "lol": [
+        0.12,
+        0.3
+      ],
+      "base": [
+        0.89,
+        0.91
+      ]
+    }
+  ],
+  "label_correction": {
+    "test_labels_changed": 130,
+    "changed_towards_the_league_filter": 111,
+    "old_labels": {
+      "caught": 162,
+      "false_alarms": 62,
+      "auc_league": 0.847,
+      "auc_original": 0.773
+    },
+    "current_labels": {
+      "caught": 192,
+      "false_alarms": 32,
+      "auc_league": 0.955,
+      "auc_original": 0.872
+    }
+  }
+}

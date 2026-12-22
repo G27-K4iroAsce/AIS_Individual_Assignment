@@ -9,6 +9,9 @@ uv run python pilot/analyse.py
 uv run python pilot/extra_checks.py
 uv run python pilot/same_word_test.py
 uv run python pilot/robustness.py
+uv run python pilot/idea_checks.py
+uv run python pilot/threat_check.py
+uv run python pilot/balanced_check.py
 ```
 
 Summaries go to `results/pilot/*.json`. The CSV files contain players' chat messages, so they stay out of git.

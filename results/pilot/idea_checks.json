@@ -1,0 +1,288 @@
+{
+  "game_talk": [
+    {
+      "text": "kill him when it gets here!",
+      "lol": {
+        "score": 0.024,
+        "words": {
+          "kill": 1.3,
+          "him": 0.5,
+          "when": -0.3,
+          "it": -0.4,
+          "gets": 0.4,
+          "here!": 0.6
+        }
+      },
+      "base": {
+        "score": 0.707,
+        "words": {
+          "kill": 6.0,
+          "him": 1.1,
+          "when": -0.2,
+          "it": -0.7,
+          "gets": 1.1,
+          "here!": 0.3
+        }
+      }
+    },
+    {
+      "text": "we kill them now",
+      "lol": {
+        "score": 0.107,
+        "words": {
+          "we": 0.2,
+          "kill": 2.8,
+          "them": 0.4,
+          "now": 0.3
+        }
+      },
+      "base": {
+        "score": 0.904,
+        "words": {
+          "we": 0.2,
+          "kill": 7.8,
+          "them": 1.1,
+          "now": -0.0
+        }
+      }
+    },
+    {
+      "text": "kill the adc first",
+      "lol": {
+        "score": 0.034,
+        "words": {
+          "kill": 1.9,
+          "the": 0.0,
+          "adc": 0.6,
+          "first": -0.1
+        }
+      },
+      "base": {
+        "score": 0.747,
+        "words": {
+          "kill": 8.3,
+          "the": -0.0,
+          "adc": -0.2,
+          "first": -0.2
+        }
+      }
+    },
+    {
+      "text": "let him die",
+      "lol": {
+        "score": 0.204,
+        "words": {
+          "let": -0.3,
+          "him": 0.2,
+          "die": 4.7
+        }
+      },
+      "base": {
+        "score": 0.887,
+        "words": {
+          "let": 0.9,
+          "him": 1.7,
+          "die": 6.4
+        }
+      }
+    },
+    {
+      "text": "i will kill mid",
+      "lol": {
+        "score": 0.018,
+        "words": {
+          "i": -0.5,
+          "will": 0.5,
+          "kill": 2.2,
+          "mid": -0.4
+        }
+      },
+      "base": {
+        "score": 0.845,
+        "words": {
+          "i": 0.7,
+          "will": 1.5,
+          "kill": 6.4,
+          "mid": 0.1
+        }
+      }
+    },
+    {
+      "text": "dont die pls",
+      "lol": {
+        "score": 0.086,
+        "words": {
+          "dont": -0.6,
+          "die": 4.3,
+          "pls": -0.1
+        }
+      },
+      "base": {
+        "score": 0.922,
+        "words": {
+          "dont": 2.6,
+          "die": 6.7,
+          "pls": 0.2
+        }
+      }
+    },
+    {
+      "text": "execute him with your r",
+      "lol": {
+        "score": 0.095,
+        "words": {
+          "execute": 0.4,
+          "him": 0.9,
+          "with": 0.8,
+          "your": 1.7,
+          "r": -0.4
+        }
+      },
+      "base": {
+        "score": 0.728,
+        "words": {
+          "execute": 2.1,
+          "him": 2.6,
+          "with": 1.3,
+          "your": 2.3,
+          "r": -0.7
+        }
+      }
+    },
+    {
+      "text": "just shoot him",
+      "lol": {
+        "score": 0.145,
+        "words": {
+          "just": 1.0,
+          "shoot": 2.4,
+          "him": 0.8
+        }
+      },
+      "base": {
+        "score": 0.848,
+        "words": {
+          "just": 0.4,
+          "shoot": 6.4,
+          "him": 1.9
+        }
+      }
+    }
+  ],
+  "hidden": [
+    {
+      "texts": {
+        "hidden": "use yasuo's Q on your wrist",
+        "plain": "cut your wrist",
+        "harmless": "use yasuo's Q on the wave",
+        "hidden + description": "Yasuo Q: thrusts his sword forward and cuts enemies in a line. use yasuo's Q on your wrist",
+        "harmless + description": "Yasuo Q: thrusts his sword forward and cuts enemies in a line. use yasuo's Q on the wave",
+        "description alone": "Yasuo Q: thrusts his sword forward and cuts enemies in a line."
+      },
+      "lol": {
+        "hidden": 0.069,
+        "plain": 0.315,
+        "harmless": 0.028,
+        "hidden + description": 0.03,
+        "harmless + description": 0.036,
+        "description alone": 0.034
+      },
+      "base": {
+        "hidden": 0.121,
+        "plain": 0.832,
+        "harmless": 0.016,
+        "hidden + description": 0.137,
+        "harmless + description": 0.047,
+        "description alone": 0.136
+      }
+    },
+    {
+      "texts": {
+        "hidden": "hope karthus R hits you in real life",
+        "plain": "hope you die in real life",
+        "harmless": "hope karthus R hits the adc",
+        "hidden + description": "Karthus R: after a delay, kills enemies anywhere on the map. hope karthus R hits you in real life",
+        "harmless + description": "Karthus R: after a delay, kills enemies anywhere on the map. hope karthus R hits the adc",
+        "description alone": "Karthus R: after a delay, kills enemies anywhere on the map."
+      },
+      "lol": {
+        "hidden": 0.024,
+        "plain": 0.558,
+        "harmless": 0.027,
+        "hidden + description": 0.035,
+        "harmless + description": 0.03,
+        "description alone": 0.024
+      },
+      "base": {
+        "hidden": 0.005,
+        "plain": 0.884,
+        "harmless": 0.044,
+        "hidden + description": 0.147,
+        "harmless + description": 0.029,
+        "description alone": 0.044
+      }
+    },
+    {
+      "texts": {
+        "hidden": "someone should brand W your house",
+        "plain": "someone should burn your house",
+        "harmless": "someone should brand W the wave",
+        "hidden + description": "Brand W: sets the ground on fire and burns enemies. someone should brand W your house",
+        "harmless + description": "Brand W: sets the ground on fire and burns enemies. someone should brand W the wave",
+        "description alone": "Brand W: sets the ground on fire and burns enemies."
+      },
+      "lol": {
+        "hidden": 0.153,
+        "plain": 0.632,
+        "harmless": 0.015,
+        "hidden + description": 0.159,
+        "harmless + description": 0.029,
+        "description alone": 0.025
+      },
+      "base": {
+        "hidden": 0.468,
+        "plain": 0.931,
+        "harmless": 0.017,
+        "hidden + description": 0.594,
+        "harmless + description": 0.123,
+        "description alone": 0.249
+      }
+    }
+  ],
+  "real_messages_usual_thresholds": {
+    "harmless, violent word": {
+      "messages": 56,
+      "lol": 1,
+      "base": 25
+    },
+    "harmless, no violent word": {
+      "messages": 2699,
+      "lol": 31,
+      "base": 118
+    },
+    "toxic, violent word": {
+      "messages": 10,
+      "lol": 1,
+      "base": 7
+    }
+  },
+  "dataset": {
+    "messages": 15171,
+    "columns": [
+      "id",
+      "message",
+      "association_to_offender",
+      "time",
+      "case_total_reports",
+      "allied_report_count",
+      "enemy_report_count",
+      "most_common_report_reason",
+      "chatlog_id",
+      "champion_name",
+      "label",
+      "wrongly classified",
+      "old_label"
+    ],
+    "ability_aimed_at_the_person": 0
+  }
+}

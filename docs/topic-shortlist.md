@@ -1,31 +1,47 @@
 # Topic shortlist
 
-Round 5, 2026-12-22. The instructor has not approved anything yet. Some papers were read only as abstracts, so open each one again before citing it.
+Round 6, 2026-12-22. The instructor has not approved anything yet. Some papers were read only as abstracts, so open each one again before citing it.
 
 **Main option, chosen by the author on 2026-12-21: D.** Not yet sent to the instructor. Backup: E. A, B and C are dropped, for the reasons below. Further alternatives, with the data for each, are in [topic-options.md](topic-options.md).
 
-## D. Right for the right reasons? How a chat filter learns League insults
+## D. Game talk or real threat? What a chat filter learns from League
 
-Reworked in round 4, after a fair comparison showed that the first version ("quieter or smarter?") rested on a wrong reading.
+Reworked in round 6 from the author's idea: compare what sounds bad to an outsider but is normal in League, such as "kill him when it gets here!". Five agents reviewed it separately, and the three that ranked or combined the directions chose this one. The author has not approved this version yet.
 
-- **Question:** after a toxicity filter is trained on League chat, does it flag gamer insults because of the insult itself, or because of something else in the message?
-- **Objective:** tell a game studio which abuse still gets through, and whether the filter's reasons can be trusted
-- **Who is affected:** players muted for normal game talk, and players insulted in ways the filter does not see
-- **What changes:** the filter, before and after League training. Both versions are published, so no training is needed.
-- **Held fixed:** test messages, explanation method, and the false-alarm rate at which the two are compared
-- **Measured:**
-  1. with SHAP, the share of the decision that falls on the insulting words
-  2. abuse caught at the same false-alarm rate, by type of insult
-- **The author's own contribution:** in the 280 toxic test messages (1,166 words in total), mark the insulting words and the type of insult (common, gamer, only toxic in context), without seeing the predictions. A second player marks a sample to check agreement.
+- **Question:** after training on League chat, can a toxicity filter tell game talk from an attack on a person when both use the same word?
+- **Who is affected:** players muted for normal game talk, and players threatened without the filter noticing
+- **What changes:** the filter, before and after League training. Both are published, so no training is needed.
+- **Held fixed:** the sentences, the explanation method, and the number of false alarms at which the filters are compared
+- **Sentences:** about 80 to 100 pairs written by the author. Both sentences of a pair share a word, one as game talk and one as an attack. Two groups: violent words ("kill") and gamer words ("noob").
+- **Rules for the pairs:** "him" and "you" appear equally on both sides, lengths are similar, and the pairs are final before any filter scores them. A second player labels them without seeing the author's labels.
+- **Measured:** pairs with both sentences judged correctly, at several false-alarm levels, plus ranking quality (AUC)
+- **Role of XAI:** Shapley values show which word drove each mistake: the verb, "you", or the rest
+- **Short case study (half a page):** as if we were Riot, show one correct flag, one wrong flag and one missed threat, and ask whether the highlighted words would let a player contest it. The data has no ban decisions, so this explains a flag and not a ban.
+- **Future work:** threats hidden behind a champion's ability ("use yasuo's Q on your wrist"). A text search found none in the 15,171 messages, and these filters were never trained to use ability descriptions.
 - **Data and models, League only:**
-  - L2DTnH, 15,171 League messages labelled by 8 expert players, 1,398 toxic ([repository, MIT](https://github.com/irdin-pekaric/esorics26_toxicity), [paper](https://arxiv.org/abs/2604.10175))
-  - the League-trained filter from the same repository (438 MB, stored with Git LFS, reachable on 2026-12-22)
+  - L2DTnH, 15,171 messages from 102 matches, 1,398 toxic ([repository, MIT](https://github.com/irdin-pekaric/esorics26_toxicity), [paper](https://arxiv.org/abs/2604.10175)), with its League-trained filter (438 MB)
   - the original [Toxic-BERT](https://huggingface.co/unitary/toxic-bert) (438 MB, Apache 2.0)
-- **Optional extension, only if time allows:** train the filter on smaller amounts of League chat, to see when it starts to notice gamer insults
-- **Not used:** CONDA (Dota 2). The author does not play Dota and could not defend its labels. The words marked by the author replace it.
-- **Difficulty:** medium. The marking and the analysis are the work.
+- **Not used:** CONDA (Dota 2), because the author does not play Dota
+- **Difficulty:** medium. Writing good pairs and reading the results are the work.
+- **Possible mark:** about 17 according to the `rubric-reviewer` agent, as a rough guide
 
-### Early evidence
+### Pilot of this version, 2026-12-22
+
+All sentences were written by the AI assistant, except the author's two examples, and must be replaced.
+
+- On eight game sentences such as "kill him when it gets here!", the original gives scores of 0.71 to 0.92 and the League filter 0.02 to 0.20.
+- **First test, unfair.** On 12 pairs the League filter missed 8 threats at its published threshold and the original missed none. But the original also makes 143 false alarms against 32. With equal false alarms the League filter is as good or better: 4 against 0 threats caught at 32 false alarms, and 12 each at 100.
+- **That test could also be solved without reading.** Almost only the threats said "you" or "your".
+- **Balanced test** (8 violent words, each with him/you and game/real). Swapping "him" for "you" raises the League score more (1.9 log-odds) than swapping game talk for a real threat (1.1). AUC for real against game is 0.71 for League and 0.63 for the original. So the filter seems to react to "you" more than to the threat. Eight words are too few to conclude.
+
+### Problems to handle in the study
+
+- **Corrected labels.** 130 test labels were changed by the dataset's authors, and 111 of the changes agree with their League filter. With the old labels it catches 162 with 62 false alarms, not 192 with 32. A text search of the paper found no explanation. Report both label sets.
+- **Repeats.** All 102 matches appear in both training and test, and 964 test messages repeat text from outside it.
+- **Few real threats.** Only 10 toxic test messages contain a violent word, and most are not threats. The written pairs are necessary.
+- **Number of pairs.** By the audit's estimate, 61 to 84 pairs detect a 20-point difference.
+
+### Earlier evidence
 
 From the predictions published with L2DTnH. The original Toxic-BERT is set to make as many false alarms as the adapted one (about 32 in 2,743 harmless messages). The split by type uses a rough word list. Exploratory only, to be redone in this repository.
 
@@ -37,18 +53,16 @@ From the predictions published with L2DTnH. The original Toxic-BERT is set to ma
 
 So the adapted filter did learn, and still misses about half of the abuse without an obvious insult. About a third of the test messages (964 of 3,035) also appear word for word outside the test set. On messages it had never seen, the last row is 9 and 58 of 125. The study should remove these repeats.
 
-### Pilot on the real models, 2026-12-22
+### First pilot on the real models, 2026-12-22
 
 Code in `pilot/`, numbers in `results/pilot/`. Exploratory: the word lists are rough and the sentence pairs were written by the AI assistant, so the author has to replace both.
 
-- **The filters reproduce.** The League filter gives the published result exactly: 192 caught, 32 false alarms, 88 missed.
+- **The filters reproduce.** The League filter matches the paper: 192 caught, 32 false alarms, 88 missed. The authors' stored prediction file differs on a few messages.
 - **The share of the decision on insult words hardly moves.** It rises by 3.5 points in messages with a common insult (95% interval 0.6 to 6.6) and 5.2 points in the others (2.9 to 7.8). As a main measure this is weak.
 - **Game words gain weight.** "feed", "feeder", "noob" and "learn" push the League filter towards toxic much more than the original.
 - **Context is used for most words, but not for "noob".** Ten game words or phrases were put in one harmless and one insulting sentence each. The League filter flags 9 of the 10 insults and 2 of the 10 harmless sentences, both with "noob" ("sorry im a noob"). In training, 194 of the 202 messages with "noob" are toxic.
 - **The champion's name can change the decision.** Swapping it among eight names changes 15 of 310 decisions in the League filter (p < 0.001, Cochran's Q) and 4 in the original (p = 0.11).
 - **The labels are not clean.** Of the 87 repeated texts that are labelled toxic at least once, 39 are also labelled harmless ("shut up" is toxic 11 times out of 14). Some of this may be context. Several of the 32 false alarms read as real insults.
-
-**Suggested change:** make the same-word pairs the main experiment. The author writes about 100 pairs from experience of the game, and a second player checks them. SHAP then explains the failures.
 
 ### Originality
 
@@ -57,7 +71,10 @@ Code in `pilot/`, numbers in `results/pilot/`. Exploratory: the word lists are r
 - [CONDA (2021)](https://arxiv.org/abs/2106.06213) already labels Dota 2 messages as explicitly or implicitly toxic, so the types here must build on that split.
 - [Röttger et al. (2022)](https://arxiv.org/abs/2210.11359) vary the amount of training data for hate speech across languages, not games.
 - [Kennedy et al. (2020)](https://arxiv.org/abs/2005.02439) use explanations to find hate speech classifiers that rely on identity words, not games.
-- No study combining these for game chat was found, in a limited search.
+- [Guragain et al. (2026)](https://arxiv.org/abs/2607.20447) contrast "kill that Tiger" with "kill yourself" in World of Tanks, but report no results on such pairs.
+- [HateCheck (2021)](https://arxiv.org/abs/2012.15606) and [contrast sets (2020)](https://arxiv.org/abs/2004.02709) are the source of the pair method and must be credited.
+- [Holland et al. (CHI 2026)](https://findanexpert.unimelb.edu.au/scholarlywork/2291980-explainable%20moderation%20in%20multiplayer%20games%20-%20player%20responses%20to%20explanations%20of%20an%20automated%20temporary%20ban) already asked players to judge explanations of an automatic ban. Only the abstract was read.
+- No study measuring both sides, game talk and threats, before and after game training was found, in a limited search.
 
 ### Risks
 
@@ -74,6 +91,7 @@ Asked for by the author on 2026-12-22. Go through every folder and look for anyt
 - the same chats grouped by match and by consecutive messages, which would show whether context helps
 - for each message: champion, time, report reason, and whether the writer seems to be the reported player, an ally or an enemy. Among the 280 toxic test messages, only 92 are marked as the reported player's.
 - how the decision threshold of 0.58 was chosen, and whether test messages were used for it
+- how and why labels were corrected (columns `old_label` and `wrongly classified`)
 - messages repeated between the training and test parts
 - the authors' browser extension, which runs the filter on web pages
 
