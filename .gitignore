@@ -1,0 +1,24 @@
+# Private working notes: contains other students' proposals and the instructor's comments
+notes/
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Personal Claude settings
+.claude/settings.local.json
+
+# Downloaded models and data
+models/
+data/raw/
