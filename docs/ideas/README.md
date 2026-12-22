@@ -36,6 +36,7 @@ The instructor may answer late at this time of the year, and there are no extens
 ## Also here
 
 - [The debate](../debates/2026-12-22-topic.md): what each agent said, the votes and the verdict.
+- [How to write the pairs](../writing-pairs.md): examples and rules for the sentences of idea 1.
 - [The second debate](../debates/2026-12-22-language.md): your question about League language against normal language. A public project already did it as worded, but it led to a sharper question for idea 1.
 - [Error log](../error-log.md): what was wrong in the tests, who found it and how it was fixed. Two things I told you before you slept were wrong: the big accent gap (it compared two speech engines) and "the League filter misses most threats" (it compared two different alarm levels).
 - [Sources](../sources.md): every dataset, model and tool, with links and licences.

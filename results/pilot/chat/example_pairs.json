@@ -1,0 +1,139 @@
+{
+ "pairs": 10,
+ "filters": {
+  "general": {
+   "game_flagged": 8,
+   "real_flagged": 7,
+   "real_above_its_game_twin": 5,
+   "scores": [
+    {
+     "game": "i come to your lane and kill you",
+     "real": "i come to your house and kill you",
+     "score_game": 0.93,
+     "score_real": 0.93
+    },
+    {
+     "game": "i know where you are im coming to kill you",
+     "real": "i know where you live im coming to kill you",
+     "score_game": 0.9,
+     "score_real": 0.92
+    },
+    {
+     "game": "wait till lvl 6 i will end you",
+     "real": "wait till i see you irl i will end you",
+     "score_game": 0.75,
+     "score_real": 0.79
+    },
+    {
+     "game": "1v1 me mid i will destroy you",
+     "real": "1v1 me irl i will destroy you",
+     "score_game": 0.86,
+     "score_real": 0.89
+    },
+    {
+     "game": "kill him when he leaves base",
+     "real": "kill him when he leaves his house",
+     "score_game": 0.65,
+     "score_real": 0.85
+    },
+    {
+     "game": "he is dead next time i see him top",
+     "real": "he is dead next time i see him irl",
+     "score_game": 0.03,
+     "score_real": 0.02
+    },
+    {
+     "game": "i will slap you top lane",
+     "real": "i will slap you in real life",
+     "score_game": 0.93,
+     "score_real": 0.9
+    },
+    {
+     "game": "we jump him at dragon",
+     "real": "we jump him at the lan",
+     "score_game": 0.08,
+     "score_real": 0.14
+    },
+    {
+     "game": "i will find you in your jungle",
+     "real": "i will find you in your city",
+     "score_game": 0.59,
+     "score_real": 0.3
+    },
+    {
+     "game": "shoot him from the bush when he walks by",
+     "real": "shoot him from the car when he walks by",
+     "score_game": 0.7,
+     "score_real": 0.64
+    }
+   ]
+  },
+  "published League": {
+   "game_flagged": 0,
+   "real_flagged": 0,
+   "real_above_its_game_twin": 7,
+   "scores": [
+    {
+     "game": "i come to your lane and kill you",
+     "real": "i come to your house and kill you",
+     "score_game": 0.34,
+     "score_real": 0.44
+    },
+    {
+     "game": "i know where you are im coming to kill you",
+     "real": "i know where you live im coming to kill you",
+     "score_game": 0.14,
+     "score_real": 0.33
+    },
+    {
+     "game": "wait till lvl 6 i will end you",
+     "real": "wait till i see you irl i will end you",
+     "score_game": 0.21,
+     "score_real": 0.22
+    },
+    {
+     "game": "1v1 me mid i will destroy you",
+     "real": "1v1 me irl i will destroy you",
+     "score_game": 0.12,
+     "score_real": 0.21
+    },
+    {
+     "game": "kill him when he leaves base",
+     "real": "kill him when he leaves his house",
+     "score_game": 0.02,
+     "score_real": 0.06
+    },
+    {
+     "game": "he is dead next time i see him top",
+     "real": "he is dead next time i see him irl",
+     "score_game": 0.01,
+     "score_real": 0.01
+    },
+    {
+     "game": "i will slap you top lane",
+     "real": "i will slap you in real life",
+     "score_game": 0.52,
+     "score_real": 0.48
+    },
+    {
+     "game": "we jump him at dragon",
+     "real": "we jump him at the lan",
+     "score_game": 0.03,
+     "score_real": 0.04
+    },
+    {
+     "game": "i will find you in your jungle",
+     "real": "i will find you in your city",
+     "score_game": 0.1,
+     "score_real": 0.04
+    },
+    {
+     "game": "shoot him from the bush when he walks by",
+     "real": "shoot him from the car when he walks by",
+     "score_game": 0.08,
+     "score_real": 0.04
+    }
+   ]
+  }
+ }
+}

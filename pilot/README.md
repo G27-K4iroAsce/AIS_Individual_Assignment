@@ -23,6 +23,7 @@ uv run python pilot/chat/word_change.py explain base         # about 4 minutes; 
 uv run python pilot/chat/word_change.py report
 uv run python pilot/chat/quieter_or_wiser.py explain base    # about 1 minute; same four filters
 uv run python pilot/chat/quieter_or_wiser.py report
+uv run python pilot/chat/example_pairs.py      # the ten examples in docs/writing-pairs.md
 ```
 
 The CSV files hold players' messages, so they stay out of git.
