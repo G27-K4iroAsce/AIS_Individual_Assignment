@@ -1,6 +1,6 @@
 # Idea 3: teach the filter the champions' abilities
 
-**In short:** kept, as you asked, as a future update of the model itself. It cannot be the project, because real examples are missing. Tonight's test adds something useful: describing the ability did not help the models, and the clue they use is the real-world word ("wrist", "house", "family").
+**In short:** kept, as you asked, as a future update of the model itself. It cannot be the project, because real examples are missing. Tonight's test could not show whether describing the ability helps: ten pairs are too few, and the pairs can be solved without knowing the ability.
 
 ## Downloaded
 
@@ -35,13 +35,13 @@ Code: `pilot/chat/llm_check.py` and `pilot/chat/practice_pairs.py`. Numbers: `re
 | Qwen3 8B, told that game talk is allowed | 0 | 0 | 0 |
 | Qwen3 8B, plain question | 0 | 2 | 0 |
 
-No harmless twin was ever flagged. The right description helps no more than a wrong one in three of the four rows.
+No harmless twin was ever flagged. With the right description the models catch one or two more attacks than with none in three of the four rows. Against another champion's description it is two rows better, one worse and one equal. That is inconclusive.
 
-**The chat filters.** They rank the attacks above the harmless twins fairly well (AUC 0.83 for the general filter, 0.92 for the published League one), although neither knows the abilities. The likely reason is the real-world words, which is a weakness of these ten pairs.
+**The chat filters.** They rank the attacks above the harmless twins fairly well (AUC 0.83 for the general filter, 0.92 for the published League one), although neither knows the abilities. That does not mean they understood the threat. Nine of the ten attacks say "you", "your" or "yourself" and no harmless twin does, so that word alone would reach 0.95. Real-world words such as "wrist" and "house" are a second clue.
 
-**What this means.** For the update to be tested properly, the sentences must have no real-world clue, such as "garen r yourself". Those are the cases where knowing the ability matters.
+**What this means.** To test the update properly, both sentences of a pair need the same "you" or "him" and no real-world clue. Then only knowledge of the ability can separate them.
 
-**What went wrong.** The first version of the question let the model start with an explanation, so some answers could not be read. The answer is now forced to be Yes or No.
+**What went wrong.** The first version of the question let the model start with an explanation, so some answers could not be read. The answer now has to be Yes or No. An agent that tested the work also found a wrong count and the "you" problem in this report, both corrected.
 
 **Limits.** Ten pairs, no real messages. A search of the 15,171 League messages found no threat of this kind.
 
@@ -51,7 +51,7 @@ As a **limit inside idea 1** (recommended):
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
-| 1 | with idea 1, step 2 | **By hand:** write 10 pairs, half of them with no real-world clue. | none, this is your expertise | 20 sentences |
+| 1 | with idea 1, step 2 | **By hand:** write 10 pairs with the same "you" or "him" on both sides, half of them with no real-world clue. | none, this is your expertise | 20 sentences |
 | 2 | with idea 1, step 6 | Score them with the same filters. Do not train on them. | `controlled-experiment` | small table |
 | 3 | in the report | One paragraph: what the filter cannot know, and what an update would need. | `report-writing` | paragraph in your words |
 

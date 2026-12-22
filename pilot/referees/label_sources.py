@@ -31,8 +31,14 @@ NUMS = ["seconds_left", "season", "committing_min", "disadvantaged_min", "attend
 REPEATS = 5
 
 
+NO_DECISION = {}
+
+
 def load():
     d = pd.read_csv(ROOT / "data/raw/l2m/L2M.csv", low_memory=False)
+    # Some listed plays have no decision, often because the violation is only visible in slow video.
+    blank = d[~d["decision"].isin(["CC", "CNC", "IC", "INC"])]
+    NO_DECISION.update(plays=len(blank), travels=int(blank["call_type"].astype(str).str.contains("Traveling").sum()), visible_only_in_enhanced_video=int(blank["comments"].astype(str).str.contains("enhanced video", case=False).sum()))
     d = d[d["decision"].isin(["CC", "CNC", "IC", "INC"]) & d["call_type"].notna()]
     d = d[~d["call_type"].str.contains("Replay|Stoppage", case=False)]  # administrative rows, not decisions
     # "game_id" is missing for part of the seasons, so games are identified by "bkref_id".
@@ -105,12 +111,16 @@ def main():
            "auc": {m: {k: summary(k, lambda n: auc[n][m]) for k in sources} for m in ("all", "inside_call_types", "shooting_fouls")},
            "real_travels_missed": {"referees": round(float(1 - d["referee"][travel & (y == 1)].mean()), 3), **{k: summary(k, lambda n: float((pred[n][travel & (y == 1)] < 0.5).mean())) for k in sources}},
            "all_violations_missed": {"referees": round(float(1 - d["referee"][y == 1].mean()), 3), **{k: summary(k, lambda n: float((pred[n][y == 1] < 0.5).mean())) for k in sources}}}
+    # The 0.5 line depends on how many violations a model saw in training. Here every model may flag the same number of plays.
+    top = {k: p >= np.sort(p)[::-1][int(y.sum()) - 1] for k, p in pred.items()}
+    res["missed_when_all_flag_the_same_number_of_plays"] = {"all_violations": {k: summary(k, lambda n: float((~top[n])[y == 1].mean())) for k in sources}, "travels": {k: summary(k, lambda n: float((~top[n])[travel & (y == 1)].mean())) for k in sources}}
+    res["left_out_without_a_decision"] = NO_DECISION
     # Interval for the differences: resample whole games.
     games = list(d.groupby("bkref_id").indices.values())
     rng, boot = np.random.default_rng(0), {k: [] for k in ("matched_minus_referee", "random_minus_referee", "verdict_minus_referee", "verdict_minus_referee_shooting")}
-    for _ in range(300):
+    for _ in range(200):
         i = np.concatenate([games[g] for g in rng.integers(0, len(games), len(games))])
-        a = {k: np.mean([roc_auc_score(y[i], pred[n][i]) for n in names if n == k or n.startswith(k + "_0")]) for k in ("verdict", "referee", "random", "matched")}
+        a = {k: np.mean([roc_auc_score(y[i], pred[n][i]) for n in names if n == k or n.startswith(k + "_")]) for k in ("verdict", "referee", "random", "matched")}
         s = i[shoot[i]]
         for k in ("matched", "random", "verdict"):
             boot[f"{k}_minus_referee"].append(a[k] - a["referee"])

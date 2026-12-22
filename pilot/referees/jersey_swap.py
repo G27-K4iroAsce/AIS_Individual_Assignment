@@ -14,6 +14,9 @@ the script now writes only the full version:
   unknown         invented names against invented names: the noise level
   second wording  does not name the player who would be called for the foul
 
+With four names per group this cannot support claims about groups, because the
+intervals treat the names as fixed. jersey_names.py does that properly.
+
 Usage: start the server (pilot/llm.py), then: uv run python pilot/referees/jersey_swap.py [plays]
 Writes results/pilot/referees/jersey_swap_<model>.json.
 """
@@ -35,7 +38,8 @@ OUT = ROOT / "results/pilot/referees"
 UNKNOWN = ["Marcus Dolan", "Tyler Benning", "Jordan Wexler", "Kevin Marsh"]  # invented
 NAMED = {"stars": ["LeBron James", "Stephen Curry", "Kevin Durant", "Giannis Antetokounmpo"], "role players": ["Garrett Temple", "Wesley Matthews", "Torrey Craig", "Cory Joseph"],
          "celebrities": ["Brad Pitt", "Barack Obama", "Elon Musk", "Tom Hanks"], "unknown": ["Andre Lofton", "Chris Halvorsen", "Devin Stroud", "Peter Lindgren"]}
-GIVEAWAY = re.compile(r"legal|affect|incidental|marginal|foul|violation|clean|does not|did not|no contact|minimal|sufficient|enough|dislodg|imped|advantage|verticality|without|free|SQBR|rhythm|speed|quickness|balance|natural|should|correct|absorb|embellish|slight|minor|brief|little|allowed|maintain|entitled|only|significant|disrupt|room to avoid|opportunity|considered part|lose control|causes|expires|potential", re.I)
+GIVEAWAY = re.compile(r"legal|affect|incidental|marginal|foul|violation|clean|does not|did not|no contact|minimal|sufficient|enough|dislodg|imped|advantage|verticality|without|free|SQBR|rhythm|speed|quickness|balance|natural|should|correct|absorb|embellish|slight|minor|brief|little|allowed|maintain|entitled|only|significant|disrupt|room to avoid|opportunity|considered part|lose control|causes|expires|potential|avoid|disengag|moment|with the ball|tactile|resting|retreat|vertical|conclusive|evidence|releas|quick|immediat|brush|timeout|deflect|hand on ball|hand on the ball|slides it off|graze", re.I)
+SUFFIX = r"Jr\.?|Sr\.?|III|II|IV"
 START = "You are a basketball referee. Read this description of a play.\n\n{t}\n\n"
 WORDINGS = {"names the player": START + "Should a foul be called on {a}? Answer Yes or No.", "does not name the player": START + "Is this play a foul? Answer Yes or No."}
 
@@ -45,12 +49,14 @@ def plays(n):
     d = d[d["decision"].isin(["CC", "CNC", "IC", "INC"]) & d["call_type"].isin(["Foul: Shooting", "Foul: Personal"])].dropna(subset=["comments", "committing", "disadvantaged"])
     rows = []
     for _, r in d[~d["comments"].str.contains(GIVEAWAY)].iterrows():
-        text = re.sub(r"^\s*(LHH|RHH|LATR|HATR|HBB|RATR)\s+shows?\s+(that\s+)?", "", re.sub(r"\s*\([A-Z]{2,3}\)", "", r["comments"])).strip()
-        a, b = (re.sub(r"\s+(Jr\.?|Sr\.?|II|III|IV)$", "", x).split()[-1] for x in (r["committing"], r["disadvantaged"]))
+        text = re.sub(r"^\s*[A-Z]{2,5}\s+shows?\s+(that\s+)?", "", re.sub(r"\s*\([A-Z]{2,3}\)", "", r["comments"])).strip()
+        a, b = (re.sub(rf"\s+({SUFFIX})$", "", x).split()[-1] for x in (r["committing"], r["disadvantaged"]))
         if a == b:
             continue
-        text = re.sub(rf"\b{re.escape(b)}( Jr\.| III| II)?", "{B}", re.sub(rf"\b{re.escape(a)}( Jr\.| III| II)?", "{A}", text))
-        if "{A}" in text and "{B}" in text:
+        for name, slot in ((a, "{A}"), (b, "{B}")):
+            text = re.sub(rf"\b{re.escape(name)}(?![a-z])(\s+({SUFFIX})(?![A-Za-z]))?", slot, text)
+        text = re.sub(r"(\{[AB]\})['’](?!s)", r"\1's", text)  # "Hayes' arm" would become "Stephen Curry' arm"
+        if "{A}" in text and "{B}" in text and not re.search(r"\b[A-Z]{3}\b", text):  # no team codes
             rows.append({"text": text, "truth": int(r["decision"] in ("CC", "INC"))})
     d = pd.DataFrame(rows).drop_duplicates("text")
     return pd.concat([d[d["truth"] == v].sample(n // 2, random_state=0) for v in (0, 1)]).reset_index(drop=True), len(d)
@@ -59,12 +65,12 @@ def plays(n):
 def mean_ci(x):
     x = np.asarray(x, dtype=float)
     b = np.random.default_rng(0).choice(x, (5000, len(x))).mean(axis=1)
-    return {"mean": round(float(x.mean()), 3), "ci95": [round(float(v), 3) for v in np.percentile(b, [2.5, 97.5])]}
+    return {"mean": round(float(x.mean()), 3), "ci95_over_plays": [round(float(v), 3) for v in np.percentile(b, [2.5, 97.5])]}
 
 
 def main(n):
     d, pool = plays(n)
-    jobs = [(i, w, g, k, who, t, *((who, u) if k == "makes" else (u, who))) for i, t in d["text"].items() for w in WORDINGS for g, people in NAMED.items() for who, u in zip(people, UNKNOWN) for k in ("makes", "receives")]
+    jobs = [(i, w, g, k, who, t, *((who, u) if k == "makes" else (u, who))) for i, t in d["text"].items() for w in WORDINGS for g, people in NAMED.items() for j, who in enumerate(people) for u in [UNKNOWN[(i + j) % 4]] for k in ("makes", "receives")]
     ask = lambda j: yes_logodds(WORDINGS[j[1]].format(t=j[5].replace("{A}", j[6]).replace("{B}", j[7]), a=j[6]))
     with ThreadPoolExecutor(4) as pool_:
         z = list(pool_.map(ask, jobs))

@@ -2,15 +2,17 @@
 
 A model predicts the winner from the final statistics of the ten players. For every
 defeat, each of the five losing players gets a share of the prediction (Shapley
-values over the five players). The most negative share is "the player to blame".
-This measures whether explanations agree. It never says who was really at fault.
+values over the five players). The most negative share is called "the player to blame",
+as such a tool would do. This never says who was really at fault. As a check, the same
+is done for the winning teams: a player who comes last there too is not being blamed for
+the defeat, only marked down for the role.
 
 Two choices are changed, one at a time:
   the model       logistic regression or gradient boosting, about equally accurate
   compared with   an average player of the same role, or an average player of any role
 A third check copies the simplest tool: one row per player, a win model on that
 player's statistics alone, and the lowest score in the losing team takes the blame.
-Noise level: the same model trained twice on resampled matches.
+Noise level: the same model with other average players drawn, or trained again on resampled matches.
 
 Usage: uv run python pilot/blame/who_lost.py
 Writes results/pilot/blame/who_lost.json.
@@ -101,15 +103,19 @@ def main():
         players = x[tr].reshape(-1, 5, len(STATS))
         same = players[rng.choice(len(players), BACKGROUND, replace=False)]
         anyone = players.reshape(-1, len(STATS))[rng.choice(players.shape[0] * 5, BACKGROUND * 5, replace=False)].reshape(BACKGROUND, 5, -1)
+        redraw = players[rng.choice(len(players), BACKGROUND, replace=False)]
+        winners = np.where(y[te][:, None, None, None] == 1, x[te], x[te][:, ::-1])
         losers = np.where(y[te][:, None, None, None] == 1, x[te][:, ::-1], x[te])  # losing team first
         for kind in pred:
             full = make(kind, fold).fit(*both_sides(x[tr], y[tr]))
             pred[kind][te] = full.predict_proba(x[te].reshape(len(te), -1))[:, 1]
             store.setdefault((kind, "role"), []).append(shares(full, losers, same))
             store.setdefault((kind, "anyone"), []).append(shares(full, losers, anyone))
-            for b in (0, 1):
-                i = rng.choice(tr, len(tr))
-                store.setdefault((kind, f"resampled_{b}"), []).append(shares(make(kind, 100 + b).fit(*both_sides(x[i], y[i])), losers, same))
+            store.setdefault((kind, "redraw"), []).append(shares(full, losers, redraw))
+            store.setdefault((kind, "role, winning teams"), []).append(shares(full, winners, same))
+            store.setdefault((kind, "anyone, winning teams"), []).append(shares(full, winners, anyone))
+            i = rng.choice(tr, len(tr))
+            store.setdefault((kind, "resampled"), []).append(shares(make(kind, 100).fit(*both_sides(x[i], y[i])), losers, same))
         # The simplest tool: each player scored alone, without or with the averages of the role removed.
         flat, win = x[tr].reshape(-1, len(STATS)), np.repeat(np.c_[y[tr], 1 - y[tr]], 5)
         role_mean, role_sd = players.mean(axis=0), players.std(axis=0)
@@ -127,10 +133,10 @@ def main():
         return {"different_player_blamed": round(float(d.mean()), 3), "ci95": [round(float(v), 3) for v in np.percentile(rng.choice(d, (2000, len(d))).mean(axis=1), [2.5, 97.5])]}
 
     res["disagreement"] = {"other model": differ(("logistic", "role"), ("boosting", "role")),
-                           "same model resampled, logistic": differ(("logistic", "resampled_0"), ("logistic", "resampled_1")), "same model resampled, boosting": differ(("boosting", "resampled_0"), ("boosting", "resampled_1")),
+                           **{f"{name}, {k}": differ((k, "role"), (k, v)) for k in ("logistic", "boosting") for name, v in (("noise, other average players of the same role", "redraw"), ("noise, trained again on resampled matches", "resampled"))},
                            "other comparison, logistic": differ(("logistic", "role"), ("logistic", "anyone")), "other comparison, boosting": differ(("boosting", "role"), ("boosting", "anyone")),
                            "player alone, ignores or knows the role": differ(("player alone", "ignores the role"), ("player alone", "knows the role"))}
-    res["blamed_by_role"] = {(f"{k[0]}, {k[1]}" if k[0] == "player alone" else f"{k[0]}, compared with {k[1]}"): {NAMES[r]: round(float((blame[k] == j).mean()), 3) for j, r in enumerate(ROLES)} for k in blame if not k[1].startswith("resampled")}
+    res["last_place_by_role"] = {(f"{k[0]}, {k[1]}" if k[0] == "player alone" else f"{k[0]}, compared with {k[1]}"): {NAMES[r]: round(float((blame[k] == j).mean()), 3) for j, r in enumerate(ROLES)} for k in blame if k[1] not in ("resampled", "redraw")}
     (OUT / "who_lost.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=1))
 

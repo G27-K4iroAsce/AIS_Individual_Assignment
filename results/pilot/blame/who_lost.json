@@ -18,18 +18,32 @@
         0.515
       ]
     },
-    "same model resampled, logistic": {
-      "different_player_blamed": 0.187,
+    "noise, other average players of the same role, logistic": {
+      "different_player_blamed": 0.167,
       "ci95": [
-        0.167,
-        0.208
+        0.149,
+        0.186
       ]
     },
-    "same model resampled, boosting": {
-      "different_player_blamed": 0.452,
+    "noise, trained again on resampled matches, logistic": {
+      "different_player_blamed": 0.158,
       "ci95": [
-        0.427,
-        0.478
+        0.14,
+        0.176
+      ]
+    },
+    "noise, other average players of the same role, boosting": {
+      "different_player_blamed": 0.297,
+      "ci95": [
+        0.273,
+        0.321
+      ]
+    },
+    "noise, trained again on resampled matches, boosting": {
+      "different_player_blamed": 0.375,
+      "ci95": [
+        0.349,
+        0.4
       ]
     },
     "other comparison, logistic": {
@@ -54,7 +68,7 @@
       ]
     }
   },
-  "blamed_by_role": {
+  "last_place_by_role": {
     "logistic, compared with role": {
       "top": 0.248,
       "jungle": 0.189,
@@ -69,6 +83,20 @@
       "bot": 0.028,
       "support": 0.805
     },
+    "logistic, compared with role, winning teams": {
+      "top": 0.253,
+      "jungle": 0.176,
+      "mid": 0.211,
+      "bot": 0.254,
+      "support": 0.106
+    },
+    "logistic, compared with anyone, winning teams": {
+      "top": 0.085,
+      "jungle": 0.041,
+      "mid": 0.056,
+      "bot": 0.036,
+      "support": 0.782
+    },
     "boosting, compared with role": {
       "top": 0.223,
       "jungle": 0.185,
@@ -82,6 +110,20 @@
       "mid": 0.149,
       "bot": 0.055,
       "support": 0.579
+    },
+    "boosting, compared with role, winning teams": {
+      "top": 0.243,
+      "jungle": 0.139,
+      "mid": 0.255,
+      "bot": 0.235,
+      "support": 0.128
+    },
+    "boosting, compared with anyone, winning teams": {
+      "top": 0.195,
+      "jungle": 0.102,
+      "mid": 0.214,
+      "bot": 0.141,
+      "support": 0.348
     },
     "player alone, ignores the role": {
       "top": 0.326,

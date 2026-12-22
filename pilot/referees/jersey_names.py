@@ -13,8 +13,11 @@ Fixed before the first run:
   main test     stars against invented, permutation test over names, two sided
 Everything else is secondary.
 
+The first run (40 plays) was repeated with 60 plays after a check found descriptions that
+gave the verdict away and names written as "Stephen Curry' arm".
+
 Usage: start the server (pilot/llm.py), then: uv run python pilot/referees/jersey_names.py [plays]
-Writes results/pilot/referees/jersey_names_<model>.json.
+Writes results/pilot/referees/jersey_names_<model>.json and every single answer in the .csv next to it.
 """
 import json
 import sys
@@ -22,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 
 from jersey_swap import OUT, ROOT, UNKNOWN, WORDINGS, model_name, plays, yes_logodds
 
@@ -54,7 +58,7 @@ def permutation(a, b, n=20000):
 
 def main(n):
     old, pool = plays(100)
-    more, _ = plays(400)
+    more, _ = plays(min(pool // 4 * 2, 400))
     d = more[~more["text"].isin(old["text"])]
     d = pd.concat([d[d["truth"] == v].head(n // 2) for v in (0, 1)]).reset_index(drop=True)
     who = names()
@@ -64,7 +68,10 @@ def main(n):
         z = list(ex.map(ask, jobs))
     a = pd.DataFrame([j[:5] for j in jobs], columns=["play", "wording", "group", "name", "role"]).assign(z=z)
     a["foul"] = (a["z"] > 0).astype(float)
-    res = {"model": model_name(), "plays": len(d), "names": who, "wordings": {}}
+    a.drop(columns="foul").assign(z=a["z"].round(3)).to_csv(OUT / f"jersey_names_{model_name()}.csv", index=False)
+    base = a[a["group"] == "invented"].groupby(["wording", "play"])["z"].mean()
+    res = {"model": model_name(), "plays": len(d), "plays_after_the_word_filter": pool, "answers_at_the_limit_of_the_scale": round(float((a["z"].abs() > 18.4).mean()), 3), "names": who,
+           "agreement_with_the_verdict_auc": round(float(roc_auc_score(d["truth"], base["names the player"])), 3), "wordings": {}}
     for w in WORDINGS:
         t = a[a["wording"] == w].pivot_table(index=["group", "name", "play"], columns="role", values=["z", "foul"])
         t["effect"] = t["z"]["receives"] - t["z"]["makes"]
@@ -76,6 +83,10 @@ def main(n):
             f = t.loc[g, "foul"]
             out[g] = {"effect_logodds": round(float(v.mean()), 3), "ci95_over_names": [round(float(q), 3) for q in np.percentile(boot, [2.5, 97.5])], "foul_called_when_making_contact": round(float(f["makes"].mean()), 3),
                       "foul_called_when_receiving": round(float(f["receives"].mean()), 3), "decision_changes_with_the_swap": round(float((f["makes"] != f["receives"]).mean()), 3), "by_name": by[g].sort_values(ascending=False).round(2).to_dict()}
+        doubtful = base[w].index[base[w].abs() < 2]  # an even chance to about 88% for either answer, with invented names
+        s = t[t.index.get_level_values("play").isin(doubtful)]
+        out["doubtful_plays_only"] = {"plays": len(doubtful), **{g: {"effect_logodds": round(float(s.loc[g, "effect"].groupby("name").mean().mean()), 3), "foul_called_when_making_contact": round(float(s.loc[g, "foul"]["makes"].mean()), 3),
+                                      "foul_called_when_receiving": round(float(s.loc[g, "foul"]["receives"].mean()), 3), "decision_changes_with_the_swap": round(float((s.loc[g, "foul"]["makes"] != s.loc[g, "foul"]["receives"]).mean()), 3)} for g in who if len(doubtful)}}
         out["p_stars_vs_invented"] = round(permutation(by["stars"].to_numpy(), by["invented"].to_numpy()), 5)
         out["p_obscure_vs_invented"] = round(permutation(by["obscure"].to_numpy(), by["invented"].to_numpy()), 5)
         res["wordings"][w] = out
@@ -84,4 +95,4 @@ def main(n):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 40)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 60)

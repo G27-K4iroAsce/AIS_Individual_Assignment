@@ -1,6 +1,6 @@
 # Idea 5: what does an AI learn from referees' mistakes?
 
-**In short:** tested tonight. Learning from referees' mistakes does more damage than learning from the same number of random ones, and the reason is simple: referees' mistakes pile up in certain calls, such as travels. The question has a clear answer already, which makes this the safest backup but not the most exciting project.
+**In short:** tested tonight, with a clear answer. An AI trained on referees' calls stops seeing the violations that referees let go: it misses 85% of real travels, against 3% when trained on the league's verdicts. The reason is that referees' mistakes pile up in certain calls. This is the safest backup, because it needs nobody else and the data is good.
 
 ## Downloaded
 
@@ -29,17 +29,31 @@ Code: `pilot/referees/label_sources.py`. Numbers: `results/pilot/referees/label_
 
 AUC is the chance that a real violation gets a higher score than a clean play. 0.5 is a coin toss.
 
+The clearest effect is on travels. Here every version may flag the same number of plays, so none wins by simply whistling more:
+
+| Trained on | Real violations missed | Real travels missed |
+|---|---|---|
+| the league's verdicts | 45% | 3% |
+| verdicts plus random mistakes | 45% | 4% |
+| the referees' own calls | 47% | 85% |
+| verdicts plus mistakes placed in the same call types | 47% | 98% |
+
+Referees themselves missed 76% of the real travels.
+
 **What it means.**
 
-1. Referees' mistakes cost about 0.029 AUC (95% interval 0.026 to 0.031). The same number of random mistakes costs almost nothing.
-2. Put random mistakes in the same call types and the damage is the same as the referees' own (difference -0.0015). So *where* the mistakes fall explains the damage. Nothing else about them seems to matter.
-3. Inside shooting fouls the labels hardly matter, because the table says too little about each play.
+1. Referees' mistakes cost about 0.028 AUC (95% interval 0.026 to 0.031). The same number of random mistakes costs about 0.002.
+2. Put random mistakes in the same call types and the overall loss is almost the same as with the referees' own (difference -0.001, interval -0.002 to 0.000). So *where* the mistakes fall explains the overall loss.
+3. The AI learns the habit: if referees rarely call travels, it stops seeing them. The version trained on verdicts has the opposite fault. It flags nearly every listed travel, legal or not.
+4. Inside shooting fouls the labels hardly matter, because the table says too little about each play.
 
-**Predictions made before the test** (debate, round 3): the first two were right (matched mistakes within 0.01, shooting gap under 0.02). The third was wrong: the model trained on referees misses 88% of real travels, not over 90%. Referees missed 76%, and even the model trained on verdicts misses 55%.
+**A choice that changes the picture.** With the usual alarm line at 0.5, random mistakes look *worse* than referees' mistakes (81% against 70% of violations missed), because they make the model shy in every call type. So the report has to say which comparison it uses, and why.
 
-**What went wrong.** The earlier throwaway pilot identified games by a column that is empty in five seasons. The new script uses another one. The old numbers (0.753, 0.748, 0.715) should not be used.
+**Predictions made before the test** (debate, round 3): the first two were right (matched mistakes within 0.01 AUC, shooting gap under 0.02). The third, that the model trained on referees would miss over 90% of travels, was wrong: 88% at the usual line.
 
-**Limits.** The league only lists plays it chose to review. The table has no positions or video, so the model mostly learns which call types are usually violations.
+**What went wrong.** The earlier throwaway pilot identified games by a column that is empty in five seasons. The new script uses another one. The old numbers (0.753, 0.748, 0.715) should not be used. A first version of this report also said that random mistakes cost almost nothing and that nothing else mattered. An agent that tested the work showed that this holds for AUC only, so the table above was added.
+
+**Limits.** 2,489 plays without a final decision are left out. 1,639 of them are marked as visible only in enhanced video, and 1,294 are travels, so referees' real miss rate is probably higher. The league only lists plays it chose to review. The table has no positions or video, so the model mostly learns which call types are usually violations.
 
 **For the grade.** Strong: real mistakes with a correct answer beside them, which is rare. Weak: a simple table by call type already shows most of it, and the main question is answered.
 
@@ -57,4 +71,4 @@ AUC is the chance that a real violation gets a higher score than a clean play. 0
 | 8 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, then `rubric-reviewer` in report mode | full draft |
 | 9 | 4 Jan | Check every number and reference, then submit by the 5th. | `experiment-auditor` | clean run from an empty folder |
 
-**Stop if** the second model does not show the same gap between random and matched mistakes.
+**Stop if** the second model does not show the same gap between random mistakes and the referees' own.

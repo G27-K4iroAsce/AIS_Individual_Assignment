@@ -138,26 +138,85 @@
       "sd_over_repeats": 0.0
     }
   },
+  "missed_when_all_flag_the_same_number_of_plays": {
+    "all_violations": {
+      "verdict": {
+        "mean": 0.445,
+        "sd_over_repeats": 0.0
+      },
+      "referee": {
+        "mean": 0.4651,
+        "sd_over_repeats": 0.0
+      },
+      "random": {
+        "mean": 0.4468,
+        "sd_over_repeats": 0.0007
+      },
+      "matched": {
+        "mean": 0.4703,
+        "sd_over_repeats": 0.0004
+      },
+      "table_verdict": {
+        "mean": 0.4777,
+        "sd_over_repeats": 0.0
+      },
+      "table_referee": {
+        "mean": 0.5451,
+        "sd_over_repeats": 0.0
+      }
+    },
+    "travels": {
+      "verdict": {
+        "mean": 0.0255,
+        "sd_over_repeats": 0.0
+      },
+      "referee": {
+        "mean": 0.8533,
+        "sd_over_repeats": 0.0
+      },
+      "random": {
+        "mean": 0.039,
+        "sd_over_repeats": 0.008
+      },
+      "matched": {
+        "mean": 0.9778,
+        "sd_over_repeats": 0.0071
+      },
+      "table_verdict": {
+        "mean": 0.0,
+        "sd_over_repeats": 0.0
+      },
+      "table_referee": {
+        "mean": 1.0,
+        "sd_over_repeats": 0.0
+      }
+    }
+  },
+  "left_out_without_a_decision": {
+    "plays": 2489,
+    "travels": 1294,
+    "visible_only_in_enhanced_video": 1639
+  },
   "difference_ci95": {
     "matched_minus_referee": [
-      -0.0027,
-      -0.0015,
-      -0.0003
+      -0.0018,
+      -0.0009,
+      0.0001
     ],
     "random_minus_referee": [
-      0.0244,
-      0.0268,
-      0.0293
+      0.0237,
+      0.0261,
+      0.0288
     ],
     "verdict_minus_referee": [
-      0.0264,
-      0.0285,
-      0.0309
+      0.0261,
+      0.0284,
+      0.0311
     ],
     "verdict_minus_referee_shooting": [
-      -0.0024,
-      0.0027,
-      0.0077
+      -0.0022,
+      0.0026,
+      0.0075
     ]
   }
 }
