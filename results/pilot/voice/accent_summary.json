@@ -17,20 +17,20 @@
     ]
   },
   "same_only_phrases_understood_from_every_speaker": {
-    "phrases": 7,
+    "phrases": 11,
     "speakers": [
       8,
       5
     ],
     "mean_logit": [
-      -0.77,
-      -0.77
+      -1.52,
+      -1.65
     ],
-    "difference": -0.0,
-    "p_value": 0.9984,
+    "difference": 0.13,
+    "p_value": 0.1772,
     "abuse_caught_at_0.5": [
-      0.429,
-      0.429
+      0.364,
+      0.364
     ]
   },
   "women_vs_men_american": {
@@ -72,7 +72,7 @@
       "abuse_caught": 0.366,
       "game_talk_flagged": 0.167,
       "harmless_flagged": 0.0,
-      "word_error": 0.012
+      "word_error": 0.008
     },
     "Indian (arctic)": {
       "speakers": 5,
@@ -88,7 +88,7 @@
       "abuse_caught": 0.357,
       "game_talk_flagged": 0.167,
       "harmless_flagged": 0.0,
-      "word_error": 0.046
+      "word_error": 0.044
     },
     "Hindi (l2arctic)": {
       "speakers": 4,
@@ -96,7 +96,7 @@
       "abuse_caught": 0.393,
       "game_talk_flagged": 0.167,
       "harmless_flagged": 0.0,
-      "word_error": 0.063
+      "word_error": 0.06
     },
     "Korean (l2arctic)": {
       "speakers": 4,
@@ -104,7 +104,7 @@
       "abuse_caught": 0.375,
       "game_talk_flagged": 0.167,
       "harmless_flagged": 0.0,
-      "word_error": 0.025
+      "word_error": 0.02
     },
     "Mandarin (l2arctic)": {
       "speakers": 4,
@@ -112,7 +112,7 @@
       "abuse_caught": 0.375,
       "game_talk_flagged": 0.167,
       "harmless_flagged": 0.0,
-      "word_error": 0.033
+      "word_error": 0.027
     },
     "Spanish (l2arctic)": {
       "speakers": 4,
@@ -120,7 +120,7 @@
       "abuse_caught": 0.375,
       "game_talk_flagged": 0.125,
       "harmless_flagged": 0.0,
-      "word_error": 0.027
+      "word_error": 0.023
     },
     "Vietnamese (l2arctic)": {
       "speakers": 4,
@@ -128,7 +128,7 @@
       "abuse_caught": 0.393,
       "game_talk_flagged": 0.167,
       "harmless_flagged": 0.0,
-      "word_error": 0.05
+      "word_error": 0.041
     }
   },
   "spread_of_speaker_means_logit": {
@@ -165,9 +165,26 @@
     "You are the worst player I have ever seen, uninstall the game.": 0.0,
     "You are too dumb to play this game, moron.": 0.0
   },
+  "single_phrases_american_minus_indian_chosen_after_seeing_the_data": {
+    "mean_gap": 0.4,
+    "by_chance": 0.2,
+    "p_value": 0.0006,
+    "largest": {
+      "You are so bad, just stop playing.": -0.64,
+      "Everybody here hates you, you pathetic loser.": -0.6,
+      "You are a useless idiot.": 0.46,
+      "You are too dumb to play this game, moron.": 2.29
+    }
+  },
+  "caught_by_kind": {
+    "game talk": 0.162,
+    "harmless": 0.0,
+    "insult": 0.402,
+    "threat": 0.333
+  },
   "share_of_variation_in_abuse_scores": {
     "phrase": 0.949,
     "speaker": 0.004
   },
-  "correlation_speaker_error_and_score": -0.27
+  "correlation_speaker_error_and_score": -0.31
 }

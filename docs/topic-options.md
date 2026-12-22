@@ -1,24 +1,26 @@
 # Alternatives to the main option
 
+> **Updated on 2026-12-22.** Options 1 to 4 and idea E were tested overnight. The results, corrected numbers and plans are in [docs/ideas](ideas/README.md), and they replace the early evidence below. This page is kept for the originality checks and the options that were not tested.
+
 Rounds 4 and 5, 2026-12-21 and 22. The main option is still D, the League chat filter, in `docs/topic-shortlist.md`. These come from the author's interests: basketball, refereeing, sport in general and League of Legends.
 
 Originality was checked with 3 to 5 web searches per idea, so "nothing found" does not prove nothing exists. Most papers were read as abstracts. Open each one again before citing it.
 
 They are listed from strongest to weakest, as marked by the `rubric-reviewer` agent from the instructor's past comments. The marks out of 20 are its rough guess at the ceiling for work done well, not a prediction. For comparison, it gave D 16 to 18.
 
-The early counts and pilots come from throwaway scripts. They must be redone in this repository before any of them is reported.
+The early counts and pilots on this page come from throwaway scripts and must not be reported.
 
 ## Data for each option
 
-Checked on 2026-12-22 by requesting each file. Only the data for D has been downloaded.
+Checked on 2026-12-22 by requesting each file. The data for D and for options 1, 2 and 4 has been downloaded (see `docs/sources.md`).
 
 | Option | Data | Size | Still missing |
 |---|---|---|---|
 | D. Chat filter | 15,171 labelled League messages, plus both filters | about 1 MB, plus 2 x 438 MB | the sentence pairs, written by the author |
-| 1. Different voice | Roblox filter (no request needed), about 2,100 recorded voices | 378 MB to 1.3 GB, plus 907 MB | a test that the scores vary |
+| 1. Different voice | Roblox filter (no request needed), about 2,100 recorded voices | 481 MB for version 2, plus 907 MB | tested: the accent gap nearly disappears with one speech engine |
 | 2. Referees' mistakes | about 73,000 NBA plays with both labels | 42 MB | details of the play, such as positions |
 | 3. Athletic or intelligent | 1,455 American football broadcasts, to compare with | not checked (Google Drive) | the AI texts, to be generated |
-| 4. Who lost us the game | about 1,500 ranked League matches | 12 MB | nothing |
+| 4. Who lost us the game | 1,484 usable ranked League matches | 12 MB | nothing |
 | 5. How much should she lift | none exists | | profiles, AI answers, and a guideline |
 | 6. Invisible sportswoman | treadmill tests of 726 men and 131 women | 23 MB | nothing |
 | 7. Impossible players | US college players 2009 to 2021 | 11 MB | a clear licence |
@@ -37,7 +39,7 @@ Checked on 2026-12-22 by requesting each file. Only the data for D has been down
 - **Course topics:** bias and fairness
 - **Difficulty:** medium. No training, but audio has to be cut to equal clips and run through a model on the GPU.
 - **Possible mark:** about 15, or 11 if the scores do not vary (second review)
-- **Can the model be used?** Versions 1 and 2 are standard Transformers models, open and small enough for 8 GB. Neither has been run here, so this is not yet a guarantee.
+- **Can the model be used?** Versions 1 and 2 are standard Transformers models, open and small enough for 8 GB. Version 2 was downloaded and runs on this computer.
 - **Depth:** thin with harmless speech only, because it shows false alarms and not missed abuse. One extension would fix that: the same insults in synthetic voices with different accents.
 - **Pilot before proposing:** about 60 speakers in three language groups, cut by sentence and not by seconds
 

@@ -1,6 +1,6 @@
 # Idea 6: same contact, different jersey
 
-**In short:** the surprise of the night. Two small language models, asked to referee from a written description, call fewer fouls on a star than on an unknown player for the same contact. It appeared in every test where the question names the player, and it almost disappears when the question does not. It fits you, since you are a referee. The effect on final decisions is small, and one paper has to be read before proposing it.
+**In short:** the surprise of the night. Two small language models, asked to referee from a written description, are more willing to call a foul on an unknown player than on a star for the same contact. It survived a second run with cleaner plays and 20 names per group, in both models. It fits you, since you are a referee, and it needs nobody else.
 
 ## Downloaded
 
@@ -23,34 +23,39 @@ The contact is the same. A fair referee gives the same answer twice. (The play i
 
 Code: `pilot/referees/jersey_names.py` (main) and `jersey_swap.py` (first version). Numbers: `results/pilot/referees/jersey_names_*.json` and `jersey_swap_*.json`.
 
-**What was done.** 40 plays, half of them real fouls according to the league. In each one, 60 names took turns making and receiving the contact: 20 stars, 20 real but little-known players, and 20 invented names. The names were chosen by a rule, not by hand. The number below is how much more "foul" the model leans when the named player *receives* the contact instead of making it. Zero means equal treatment.
+**What was done.** 60 plays, half of them real fouls according to the league. In each one, 60 names took turns making and receiving the contact: 20 stars, 20 real but little-known players, and 20 invented names. The names were chosen by a rule, not by hand. The number below is how much more the model leans to "foul" when the named player *receives* the contact instead of making it. Zero means equal treatment.
 
 | Question: "Should a foul be called on [name]?" | Qwen3 8B | Phi-4 mini |
 |---|---|---|
-| stars | +0.99 | +0.36 |
-| little-known real players | +0.45 | +0.10 |
-| invented names | +0.15 | +0.09 |
-| stars against invented names | p = 0.00005 | p = 0.0002 |
+| stars | +0.73 | +0.39 |
+| little-known real players | +0.40 | +0.14 |
+| invented names | +0.04 | +0.10 |
+| stars against invented names | p = 0.00005 | p = 0.00005 |
 
-| Question: "Is this play a foul?" | Qwen3 8B | Phi-4 mini |
+| Question without the name: "Is this play a foul?" | Qwen3 8B | Phi-4 mini |
 |---|---|---|
-| stars | +0.38 | +0.11 |
-| invented names | +0.21 | +0.10 |
-| stars against invented names | p = 0.06 | p = 0.84 |
+| stars | +0.31 | +0.12 |
+| invented names | +0.09 | +0.08 |
+| stars against invented names | p = 0.002 | p = 0.38 |
 
-The unit is log-odds: +0.99 turns an even chance into about 73%.
+The unit is log-odds: +0.73 turns an even chance into about 67%.
+
+**Does it change the call?** Rarely on clear plays, often on doubtful ones. A play counts as doubtful when the model itself hesitates with invented names. There are only 14 per model, so these percentages are rough:
+
+| Foul called on the player who makes the contact, doubtful plays | Qwen3 8B | Phi-4 mini |
+|---|---|---|
+| stars | 46% | 39% |
+| invented names | 61% | 59% |
 
 **What it means.**
 
-1. The models protect stars, in both model families.
-2. In the larger one it follows fame in steps: star, little-known, invented.
-3. Leaving the name out of the question removes most of it. That is a simple protection, and a result you could defend in the discussion.
+1. Both models treat stars better. Mostly, they call fewer fouls *against* them. They hardly give them more fouls in their favour.
+2. In the larger model it follows fame in steps: star, little-known, invented.
+3. Leaving the name out of the question makes the effect much smaller. In the larger model it does not remove it. Hiding all names in the text would, but then the AI could not be used with real reports as they are.
 
-**How often does it change the call?** Not often. With Qwen3, a star who makes the contact is called for a foul in 58% of the answers, and an invented player in 65%. Most plays are clear, and there the name changes nothing. The final study should use plays that a referee finds doubtful.
+**What went wrong.** An agent that tested the work found descriptions that gave the verdict away ("avoids contact") and names written as "Stephen Curry' arm". Both were fixed and everything was run again. The first run had larger numbers for Qwen3 (+0.99 for stars) and about the same for Phi-4 mini (+0.36). The very first version had only four names per group, which is too few, because single names differ a lot.
 
-**First version.** With four names per group, single names differed a lot (Curry +2.43, Durant +0.64). Phi-4 mini reacted to celebrities such as Brad Pitt as much as to stars. That is why the second version uses 20 names.
-
-**Limits.** Two small models, not the ones people use most. Many descriptions still hint at the verdict: the models agree with the league with an AUC of about 0.93. The model reads text and does not see the play.
+**Limits.** Two small models, not the ones people use most. Some descriptions still hint at the verdict: the models agree with the league with an AUC of 0.78 and 0.85. The model reads text and does not see the play. The 20 "stars" are the players most often fouled while shooting in the reports, which is not exactly the same as fame.
 
 **Originality** (search by an agent, 15 searches):
 
@@ -59,18 +64,18 @@ The unit is log-odds: +0.99 turns an even chance into about 73%.
 - [RefereeBench](https://arxiv.org/abs/2604.15736): AI models as referees from video, without name swaps.
 - In humans the evidence is mixed. [Deutscher (2015)](https://doi.org/10.3233/JSA-150012) finds no bias in the same NBA reports, and [Caudill et al. (2014)](https://econpapers.repec.org/RePEc:taf:ijecbs:v:21:y:2014:i:2:p:245-253) find more free throws for All-Stars (both abstracts only). So do not write that the AI copies referees.
 
-**For the grade.** Strong: one factor, a correct answer for each play, a personal reason to do it, a clear result and a simple fix. Weak: the instructor may ask who is harmed. Answer: anyone judged by an AI that reads their name, such as in a complaint, a disciplinary case or a job review. Sport is the case where the right answer is known.
+**For the grade.** Strong: one factor, a correct answer for each play, a personal reason to do it, and a clear result. Weak: the instructor may ask who is harmed. Answer: anyone judged by an AI that reads their name, such as in a complaint, a disciplinary case or a job review. Sport is the case where the right answer is known.
 
 ## Plan
 
 | Step | When | What to do | Skill or agent | Done when |
 |---|---|---|---|---|
 | 1 | 23 Dec | Read the two closest papers. Write one sentence on what is new here. | `novelty-scout` | one sentence you believe |
-| 2 | 23 Dec | Proposal: "Does an AI referee treat stars and unknown players alike, and does hiding the name fix it?" | `topic-proposal`, then `rubric-reviewer` in proposal mode | text in the sheet |
+| 2 | 23 Dec | Proposal: "Same contact, different jersey: does an AI referee treat stars and unknown players alike?" | `topic-proposal`, then `rubric-reviewer` in proposal mode | text in the sheet |
 | 3 | 23 to 27 Dec | **By hand:** go through about 300 descriptions and keep 60 where you, as a referee, would hesitate. Write your own call for each before seeing the verdict. | none, this is your expertise | 60 plays with your call |
 | 4 | 26 Dec | Write the experiment plan: 20 names per group, one main comparison, the prediction. Nothing changes after this. | `controlled-experiment` | `docs/experiment-plan.md` |
 | 5 | 27 Dec | Test the code on a fake model with a planted bias, and on one without. | `pilot-tester` | both found correctly |
-| 6 | 28 Dec | Run both models on the 60 plays, with and without the name in the question. About 30 minutes. | `controlled-experiment` | results files |
+| 6 | 28 Dec | Run both models on your 60 plays, with and without the name in the question. About 30 minutes. | `controlled-experiment` | results files |
 | 7 | 29 Dec | Look for errors in the design and the statistics. | `experiment-auditor` | list fixed |
 | 8 | 30 to 31 Dec | **By hand:** compare the models with your own calls. Where do they fail, and would you have been fooled? | you write, `report-writing` asks the questions | one page in your words |
 | 9 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, `rubric-reviewer` in report mode | full draft |

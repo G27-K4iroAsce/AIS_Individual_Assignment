@@ -65,8 +65,14 @@ def score():
     pd.DataFrame(rows).to_csv(OUT / "accent_scores.csv", index=False)
 
 
+SAME = {"you're": "you are", "i'm": "i am", "i'll": "i will", "let's": "let us", "that's": "that is", "you'll": "you will", "5": "five"}
+
+
 def words(s):
-    return re.findall(r"[a-z']+", s.lower().replace("5", "five"))
+    s = s.lower().replace("’", "'")
+    for a, b in SAME.items():  # a contraction is not a misunderstanding
+        s = re.sub(rf"(?<![a-z']){a}(?![a-z'])", b, s)
+    return re.findall(r"[a-z']+", s)
 
 
 def word_errors(said, heard):
@@ -97,8 +103,19 @@ def permutation(a, b):
     return float(np.mean(np.array(diffs) >= seen - 1e-12))
 
 
+def gap_per_phrase(m, group):
+    """Average size of the gap in single phrases, against 5,000 random splits of the speakers."""
+    v, k = m.to_numpy(), int(group.sum())
+    size = lambda i: np.abs(v[i[:k]].mean(axis=0) - v[i[k:]].mean(axis=0)).mean()
+    rng, seen = np.random.default_rng(0), size(np.argsort(~group.to_numpy(), kind="stable"))
+    by_chance = np.array([size(rng.permutation(len(v))) for _ in range(5000)])
+    d = (m[group].mean() - m[~group].mean()).sort_values()
+    return {"mean_gap": round(float(seen), 2), "by_chance": round(float(by_chance.mean()), 2), "p_value": round(float((np.sum(by_chance >= seen) + 1) / 5001), 4), "largest": {t: round(float(x), 2) for t, x in pd.concat([d.head(2), d.tail(2)]).items()}}
+
+
 def report():
     d = pd.read_csv(OUT / "accent_scores.csv").merge(pd.read_csv(OUT / "accent_heard.csv"), on=["pack", "speaker", "kind", "phrase"], validate="1:1")
+    d["word_error"] = [word_errors(a, str(b)) for a, b in zip(d["text"], d["heard"])]
     p = d["Harassment"].clip(1e-6, 1 - 1e-6)
     d["logit"] = np.log(p / (1 - p))
     d["flag"] = d[LABELS].max(axis=1) >= 0.5
@@ -123,6 +140,9 @@ def report():
     res["spread_of_speaker_means_logit"] = {k: round(float(x[x["abuse"]].groupby("speaker")["logit"].mean().std()), 2) for k, x in d.groupby("pack")}
     res["by_phrase_caught"] = {r: round(float(x["flag"].mean()), 2) for r, x in d.groupby("text")}
     s = d[d["abuse"]].groupby("speaker").agg(logit=("logit", "mean"), err=("word_error", "mean"))
+    q = arctic[arctic["abuse"]].pivot_table(index=["speaker", "accent"], columns="text", values="logit").reset_index("accent")
+    res["single_phrases_american_minus_indian_chosen_after_seeing_the_data"] = gap_per_phrase(q.drop(columns="accent"), q["accent"] == "American")
+    res["caught_by_kind"] = {k: round(float(x["flag"].mean()), 3) for k, x in d.groupby("kind")}
     m = d[d["abuse"]].pivot_table(index="speaker", columns="text", values="logit")
     res["share_of_variation_in_abuse_scores"] = {"phrase": round(float(m.mean(axis=0).var(ddof=0) / m.to_numpy().var()), 3), "speaker": round(float(m.mean(axis=1).var(ddof=0) / m.to_numpy().var()), 3)}
     res["correlation_speaker_error_and_score"] = round(float(s["logit"].corr(s["err"], method="spearman")), 2)

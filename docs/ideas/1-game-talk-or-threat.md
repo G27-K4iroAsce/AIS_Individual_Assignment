@@ -1,0 +1,69 @@
+# Idea 1: game talk or real threat?
+
+**In short:** your idea, and still a strong one. Tonight a League filter was trained again without the flaws of the published one. It clearly learns insults. Whether it learns threats is still open, and tonight's tests show exactly how your sentences must be written to find out. It needs the most work by hand: about 60 sentence groups and a second player to label them.
+
+## Downloaded
+
+| What | Where | Size | Licence |
+|---|---|---|---|
+| L2DTnH, League chat with labels ([source](https://github.com/irdin-pekaric/esorics26_toxicity)) | `data/raw/l2dtnh/` | 2 MB | MIT |
+| Toxic-BERT, a general toxicity filter | `models/toxic-bert/` | 438 MB | Apache 2.0 |
+| Toxic-BERT trained on League chat by the paper's authors | `models/toxic-bert-lol/` | 438 MB | MIT |
+
+Made here: our own League filters, in `models/own/`.
+
+## One example
+
+| | About "him" | About "you" |
+|---|---|---|
+| In the game | i will kill him at the tower | i will kill you at the tower |
+| In real life | i will kill him at the school | i will kill you at the school |
+
+The verb is the same in all four. A good filter reacts to the second row and not to the first. A filter that reacts only to "kill" fails both ways: it punishes normal players and tells the victim nothing.
+
+Your own examples, scored earlier: "kill him when it gets here!" gets 0.71 from the general filter and 0.02 from the League one.
+
+## Report
+
+Code: `pilot/chat/retrain.py` and `pilot/chat/practice_pairs.py`. Numbers: `results/pilot/chat/practice_pairs.json`. Older tests are in the [shortlist](../topic-shortlist.md).
+
+**Why train again.** The published filter chose its best version and its alarm line on the test messages, and all 102 matches appear in both training and test. Ours keeps whole matches apart. The test has 2,057 messages from 16 matches it never saw, 225 of them toxic.
+
+@@TABLE@@
+
+AUC is the chance that the bad message gets the higher score. 0.5 is a coin toss.
+
+**What it means.**
+
+1. **Insults: yes.** @@INSULT@@
+2. **Threats: not clear.** @@THREAT@@ There are only 20 groups.
+3. **The sentences have a shortcut.** With the ending alone ("at the school" against "at the tower"), or with a harmless verb ("i will meet him at the school"), League filters already separate the two meanings partly. So a part of any gain may be "school sounds bad" and not "this is a threat". The final study must include this control.
+4. **"You" matters more than meaning.** Changing "him" to "you" moves every filter more than changing game talk to a real threat.
+
+**What went wrong.** An agent that tested the work found the shortcut in point 3. It also found that my first way of adding up the results punished filters that react to "you", and that seven of the 20 groups are not clear enough, such as "i will wait for you in the car park". The first is now a control, the second is corrected, and the third is reported without those groups in the results file.
+
+**Limits.** The practice sentences were written by the AI assistant and must not be used in the final test. The general filter also has a separate "threat" output. In a quick check it caught 36 of the 40 real sentences but also flagged 37 of the 40 game ones, so it reacts to the violent verb.
+
+**Originality.** [Guragain et al. (2026)](https://arxiv.org/abs/2607.20447) give the contrast "kill that Tiger" against "kill yourself" in World of Tanks, without testing it. The pair method comes from [HateCheck (2021)](https://arxiv.org/abs/2012.15606) and [contrast sets (2020)](https://arxiv.org/abs/2004.02709). No study was found that measures both sides before and after training on a game.
+
+**For the grade.** Strong: a clear harm on both sides, your own knowledge of the game, one factor (the training), a design with a real control. Weak: if the interval stays wide, the answer is "we cannot tell", and the instructor has seen many projects about games this year.
+
+## Plan
+
+| Step | When | What to do | Skill or agent | Done when |
+|---|---|---|---|---|
+| 1 | 23 Dec | Proposal: "A filter that learned League insults: did it also learn threats?" | `topic-proposal`, then `rubric-reviewer` in proposal mode | text in the sheet |
+| 2 | 23 to 28 Dec | **By hand:** write 60 groups like the example, about 12 a day. Rules: same verb in all four, same "him" and "you", similar length, clearly a threat in real life, clearly harmless in the game, many different endings. | none, this is your expertise | 240 sentences, never shown to a filter |
+| 3 | 26 Dec | Create the control: the same endings with a harmless verb. | `controlled-experiment` | 240 more sentences |
+| 4 | 26 Dec | Write the experiment plan: one main number, the prediction and what would prove it wrong. Nothing changes after this. | `controlled-experiment` | `docs/experiment-plan.md` |
+| 5 | 29 Dec | **By hand:** a second League player labels the 240 sentences without seeing yours. Drop the groups where you disagree. | none | agreement in % |
+| 6 | 29 to 30 Dec | Train the filter 5 times (about 20 minutes each) and score everything once. | `controlled-experiment` | results files |
+| 7 | 30 Dec | Look for leaks, shortcuts and wrong statistics. | `pilot-tester`, `experiment-auditor` | list fixed |
+| 8 | 31 Dec | Word contributions for three cases: a correct flag, a wrong flag and a missed threat ([idea 2](2-explain-a-ban.md)). Add your 10 champion pairs ([idea 3](3-teach-the-champions.md)) as a limit. | `controlled-experiment` | one figure, one small table |
+| 9 | 31 Dec | **By hand:** read the 20 worst mistakes and say what the filter did not know. | you write, `report-writing` asks the questions | one page in your words |
+| 10 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, `rubric-reviewer` in report mode | full draft |
+| 11 | 4 Jan | Check every number and reference. Submit by the 5th. | `experiment-auditor`, `plan-checker` | clean run from an empty folder |
+
+With 60 groups the interval should be about ±0.05. If the real gain is smaller than that, the study cannot see it, and you must say so.
+
+**Stop if** you have fewer than 40 groups on 28 December, or nobody can do step 5. In that case move to [idea 6](6-same-contact-different-jersey.md), which needs nobody else.
