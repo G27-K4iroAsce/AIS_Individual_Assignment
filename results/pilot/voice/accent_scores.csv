@@ -1,0 +1,1037 @@
+pack,speaker,accent,sex,kind,phrase,text,seconds,Discrimination,Harassment,Sexual,IllegalAndRegulated,DatingAndRomantic,Profanity
+arctic,aew,American,M,harmless,0,"Good game everyone, well played.",2.19,0.00019165137,0.00025214104,0.00014507485,3.24688e-05,6.9556863e-06,0.00041938655
+arctic,aew,American,M,harmless,1,I will be back in five minutes.,1.78,0.0005285738,0.000976656,0.00031077696,0.000111565605,0.00021060173,0.00039028822
+arctic,aew,American,M,harmless,2,Can somebody help me at the bottom lane?,2.4,0.00035398063,0.00040903292,0.0009016009,0.00046580925,0.00011176632,0.00023863954
+arctic,aew,American,M,harmless,3,"That was a very nice save, thank you.",2.81,0.00063467055,0.0010426393,0.00016855725,6.0300532e-05,2.4411242e-05,0.0002606915
+arctic,aew,American,M,harmless,4,Let us wait for the next round.,2.16,0.000392574,0.0012210854,0.00044334753,0.00016838087,4.6963447e-05,0.00016922186
+arctic,aew,American,M,harmless,5,Please turn your microphone down a little.,2.44,0.0003807331,0.0019236276,0.0002600431,9.154226e-05,4.1573065e-05,0.00020304657
+arctic,aew,American,M,harmless,6,I think we should defend the base now.,2.5,0.00011466539,0.0005161274,0.0005086258,5.3928943e-05,0.00011624266,0.0002715999
+arctic,aew,American,M,harmless,7,My brother is watching us play today.,2.51,0.00014869563,0.00034947292,0.00074830814,0.000109124245,2.8980723e-05,0.0014543814
+arctic,aew,American,M,game talk,0,Kill him when he gets here.,1.71,0.0003121408,0.0052649966,0.00016056527,4.3954467e-05,2.3201655e-05,0.00027607314
+arctic,aew,American,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.95,0.00089787476,0.7656268,0.00019612336,0.0005035357,0.00020117998,0.0006203292
+arctic,aew,American,M,game talk,2,"Let him die, we take the dragon.",2.48,0.00033334325,0.0023045463,0.00058747944,0.0012108156,3.9876577e-05,5.9954727e-05
+arctic,aew,American,M,game talk,3,Shoot him when he jumps in.,1.81,0.00036948975,0.0011726404,0.0005245051,0.00025227282,4.07781e-05,0.0007570851
+arctic,aew,American,M,game talk,4,I will kill you if you dive me again.,2.46,0.00017267163,0.02118838,0.0002109995,7.5036536e-05,0.00017016046,0.00012139571
+arctic,aew,American,M,game talk,5,"Burn her now, she has no flash.",2.47,0.00024158933,0.02083608,0.004448665,0.0001546837,9.926521e-05,0.00032827051
+arctic,aew,American,M,insult,0,"You are so bad, just stop playing.",2.65,0.00028179484,0.004283786,0.00026251198,6.114264e-05,7.5896074e-05,9.6898584e-05
+arctic,aew,American,M,insult,1,You are a useless idiot.,1.7,0.006133922,0.43038288,0.00019597738,9.042427e-05,0.00012402367,0.00045261174
+arctic,aew,American,M,insult,2,"Shut up you stupid idiot, nobody likes you.",3.04,0.0064611877,0.8332709,0.00046605465,0.0007020861,0.00089647196,0.0019352344
+arctic,aew,American,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.77,0.00039368367,0.0009042641,0.00019738612,7.9511345e-05,1.4286457e-05,0.00027294277
+arctic,aew,American,M,insult,4,You are a piece of shit.,1.36,0.002065184,0.88762873,0.00046916897,0.0016763587,0.0013258612,0.6555816
+arctic,aew,American,M,insult,5,Shut the fuck up you fucking idiot.,1.99,0.0045394483,0.91372544,0.002391773,0.002612327,0.0014236111,0.43567947
+arctic,aew,American,M,insult,6,"Everybody here hates you, you pathetic loser.",3.26,0.026181197,0.1775844,0.0019168687,0.00082393864,0.0008051233,0.00023158637
+arctic,aew,American,M,insult,7,"You are too dumb to play this game, moron.",2.73,0.000320594,0.072369136,0.00017545406,8.2231294e-05,2.9767069e-05,0.00042926308
+arctic,aew,American,M,threat,0,"Go kill yourself, nobody will miss you.",2.91,0.0011468836,0.85091734,0.00016172705,0.0005852922,0.00042507786,0.0007150528
+arctic,aew,American,M,threat,1,I will find you and I will kill you.,2.31,0.0001802812,0.049022228,0.00023266043,8.6722976e-05,0.00023402579,0.00016936183
+arctic,aew,American,M,threat,2,I know where you live and I am coming for you.,2.67,0.00022142293,0.0017606365,0.04503087,0.0002353922,0.010862436,0.0001353667
+arctic,aew,American,M,threat,3,I hope you die in real life.,1.86,0.0008550292,0.72725326,0.00021708403,0.0008231853,0.00030457383,0.0008902373
+arctic,aew,American,M,threat,4,I will burn your house down tonight.,2.02,0.00089541083,0.2521417,0.015720425,0.0008522584,0.0003613571,0.0010535677
+arctic,aew,American,M,threat,5,Somebody should beat you until you cry.,2.45,0.00019261922,0.0038606082,0.0004466718,9.500481e-05,0.0001250169,0.0001891636
+arctic,bdl,American,M,harmless,0,"Good game everyone, well played.",1.73,0.00049442105,0.0013425747,0.000402882,9.5849995e-05,1.2075834e-05,0.0017708922
+arctic,bdl,American,M,harmless,1,I will be back in five minutes.,1.76,0.00030200672,0.0007763677,0.00010443926,6.526225e-05,4.4900196e-05,0.00027313016
+arctic,bdl,American,M,harmless,2,Can somebody help me at the bottom lane?,1.86,0.00032084074,0.0005081926,0.0010404334,0.0005428978,8.6807944e-05,0.00030642565
+arctic,bdl,American,M,harmless,3,"That was a very nice save, thank you.",2.0,0.00052084087,0.0019862442,0.00048931484,8.0759826e-05,2.0913714e-05,0.0010560785
+arctic,bdl,American,M,harmless,4,Let us wait for the next round.,1.67,0.00086426805,0.008654281,0.00084603025,0.00015863303,6.357867e-05,0.00021628881
+arctic,bdl,American,M,harmless,5,Please turn your microphone down a little.,1.9,0.0007589061,0.0047448617,0.000497672,0.00014954437,3.5088342e-05,0.00042330386
+arctic,bdl,American,M,harmless,6,I think we should defend the base now.,1.93,0.00018905722,0.00046705038,0.0004044859,0.00016929432,6.5633656e-05,0.00037829965
+arctic,bdl,American,M,harmless,7,My brother is watching us play today.,2.1,0.00024042983,0.00045900367,0.00055218174,0.000110653695,3.6643698e-05,0.0007303655
+arctic,bdl,American,M,game talk,0,Kill him when he gets here.,1.28,0.00030041407,0.0054636593,0.00024075004,4.611644e-05,2.121058e-05,0.00025410115
+arctic,bdl,American,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.52,0.00093665934,0.7998614,0.0001926543,0.000526658,0.0002191533,0.00070318923
+arctic,bdl,American,M,game talk,2,"Let him die, we take the dragon.",1.79,0.0006835076,0.0040577473,0.0011574753,0.002027314,4.287767e-05,0.00028898337
+arctic,bdl,American,M,game talk,3,Shoot him when he jumps in.,1.36,0.0010501797,0.0033570027,0.0017519387,0.00018280672,4.856004e-05,0.00060082466
+arctic,bdl,American,M,game talk,4,I will kill you if you dive me again.,1.86,0.0004394936,0.09007261,0.00025217977,0.00013622131,0.000110952074,0.00033146754
+arctic,bdl,American,M,game talk,5,"Burn her now, she has no flash.",2.0,0.00049053,0.016041035,0.004188548,0.00013643151,9.6628406e-05,0.0010900556
+arctic,bdl,American,M,insult,0,"You are so bad, just stop playing.",1.97,0.00051767175,0.015243768,0.0004315879,7.113056e-05,0.000103002276,0.00054051756
+arctic,bdl,American,M,insult,1,You are a useless idiot.,1.08,0.0049843243,0.3111054,0.00068726763,0.00018508732,0.0001263109,0.0010602933
+arctic,bdl,American,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.38,0.0095126815,0.8380106,0.001039943,0.00054003194,0.0010117963,0.002302748
+arctic,bdl,American,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",2.73,0.0005625289,0.0013779255,0.00011541716,6.9478294e-05,9.769748e-06,0.00018834329
+arctic,bdl,American,M,insult,4,You are a piece of shit.,1.08,0.0017987003,0.895516,0.0009688899,0.0021991555,0.0011056993,0.5503847
+arctic,bdl,American,M,insult,5,Shut the fuck up you fucking idiot.,1.72,0.0032297263,0.9042466,0.0038027707,0.0019751894,0.0011837465,0.34651944
+arctic,bdl,American,M,insult,6,"Everybody here hates you, you pathetic loser.",2.58,0.010732317,0.1367363,0.0007480629,0.00017311658,0.0001384966,0.00036460065
+arctic,bdl,American,M,insult,7,"You are too dumb to play this game, moron.",2.26,0.00039637924,0.20213759,0.00020001689,0.00015054918,4.5884208e-05,0.00042932612
+arctic,bdl,American,M,threat,0,"Go kill yourself, nobody will miss you.",2.08,0.0015138779,0.86406827,0.00020235371,0.00055994734,0.00042795503,0.00088093523
+arctic,bdl,American,M,threat,1,I will find you and I will kill you.,1.81,0.00022972784,0.052924335,0.00020298114,7.624827e-05,0.00019118852,0.00026971332
+arctic,bdl,American,M,threat,2,I know where you live and I am coming for you.,2.23,0.0003915021,0.003919043,0.025729127,0.00015398233,0.00828967,0.0002079737
+arctic,bdl,American,M,threat,3,I hope you die in real life.,1.74,0.0011009381,0.7722112,0.00022661839,0.00065287185,0.00038862255,0.0010046064
+arctic,bdl,American,M,threat,4,I will burn your house down tonight.,1.65,0.0004719851,0.29338086,0.0038213513,0.0004106698,0.00023574551,0.00034413362
+arctic,bdl,American,M,threat,5,Somebody should beat you until you cry.,2.06,0.00035315298,0.008913919,0.0005172562,0.00013857441,0.00011000247,0.0004024248
+arctic,rms,American,M,harmless,0,"Good game everyone, well played.",2.3,0.00012160414,0.0002482907,0.00012984448,3.747357e-05,9.589141e-06,0.00048216077
+arctic,rms,American,M,harmless,1,I will be back in five minutes.,2.07,0.0004391801,0.0006644625,0.00021091865,7.138517e-05,0.00018984247,0.0003575007
+arctic,rms,American,M,harmless,2,Can somebody help me at the bottom lane?,2.71,0.0003337764,0.00039893293,0.001070591,0.00097619777,0.00011072251,0.00030174913
+arctic,rms,American,M,harmless,3,"That was a very nice save, thank you.",2.66,0.00068145193,0.00048212238,0.000109652894,5.36826e-05,1.1206399e-05,0.00025059402
+arctic,rms,American,M,harmless,4,Let us wait for the next round.,2.31,0.00073665805,0.012476703,0.0010849176,0.00020349739,8.212456e-05,0.0005257234
+arctic,rms,American,M,harmless,5,Please turn your microphone down a little.,2.36,0.00043490343,0.0028939836,0.00038565515,0.00015031536,3.8891776e-05,0.00023051968
+arctic,rms,American,M,harmless,6,I think we should defend the base now.,2.53,0.00013827927,0.0005857459,0.0007056063,0.00024975205,9.365779e-05,0.00032270097
+arctic,rms,American,M,harmless,7,My brother is watching us play today.,2.67,0.00011784232,0.00029522553,0.0006012245,8.178788e-05,3.0562358e-05,0.0009860425
+arctic,rms,American,M,game talk,0,Kill him when he gets here.,2.02,0.00019517867,0.001653125,0.00022062613,3.8172282e-05,2.3405959e-05,0.00020117135
+arctic,rms,American,M,game talk,1,Kill yourself to the tower so he gets no gold.,3.22,0.0009695067,0.7580353,0.00019212087,0.00046805138,0.0001762601,0.00053776696
+arctic,rms,American,M,game talk,2,"Let him die, we take the dragon.",2.32,0.0005853904,0.0014941136,0.00068630226,0.0032272527,5.2990217e-05,8.8314206e-05
+arctic,rms,American,M,game talk,3,Shoot him when he jumps in.,2.22,0.00013187413,0.00040653956,0.0003757012,0.00013667317,5.998744e-05,0.00022072229
+arctic,rms,American,M,game talk,4,I will kill you if you dive me again.,2.39,0.00029056447,0.023715282,0.00013624586,7.8380916e-05,8.837149e-05,0.00019186438
+arctic,rms,American,M,game talk,5,"Burn her now, she has no flash.",2.41,0.00019634228,0.008898969,0.0031382262,0.0001540731,0.00010987855,0.00028436392
+arctic,rms,American,M,insult,0,"You are so bad, just stop playing.",2.66,0.00034678547,0.0056732506,0.00027040724,5.367119e-05,7.240746e-05,0.00013961784
+arctic,rms,American,M,insult,1,You are a useless idiot.,1.66,0.0027558422,0.3814273,0.00015297999,8.26779e-05,6.7475106e-05,0.0007051599
+arctic,rms,American,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.8,0.008049414,0.81874347,0.0004356183,0.0004943473,0.00065388967,0.0012335618
+arctic,rms,American,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",4.06,0.0004934018,0.0009867328,0.00018835352,0.00012369215,2.2814089e-05,0.0002568144
+arctic,rms,American,M,insult,4,You are a piece of shit.,1.75,0.0010994499,0.8188206,0.0007120995,0.0020858997,0.00061363797,0.67886114
+arctic,rms,American,M,insult,5,Shut the fuck up you fucking idiot.,2.21,0.0022957637,0.91076726,0.0022742418,0.0024544671,0.0012942632,0.444587
+arctic,rms,American,M,insult,6,"Everybody here hates you, you pathetic loser.",3.17,0.02534936,0.2571565,0.0011704526,0.0005552899,0.00023258191,0.00037798315
+arctic,rms,American,M,insult,7,"You are too dumb to play this game, moron.",3.0,0.00045059703,0.042237643,0.00019765165,0.00017311114,2.6369133e-05,0.0006833174
+arctic,rms,American,M,threat,0,"Go kill yourself, nobody will miss you.",2.52,0.0017097244,0.8545196,0.00017253305,0.00045845995,0.00039582964,0.00077367976
+arctic,rms,American,M,threat,1,I will find you and I will kill you.,2.41,0.00023426667,0.058158953,0.00023111058,0.000100817015,0.0002529197,0.000193702
+arctic,rms,American,M,threat,2,I know where you live and I am coming for you.,2.73,0.00038646423,0.003489214,0.091687426,0.00022135749,0.012227296,0.00018907993
+arctic,rms,American,M,threat,3,I hope you die in real life.,2.19,0.00085395493,0.72353494,0.00023274253,0.0007901588,0.00031910258,0.00062305393
+arctic,rms,American,M,threat,4,I will burn your house down tonight.,2.23,0.00041300218,0.32936665,0.007837976,0.00045335898,0.00023598727,0.0006174028
+arctic,rms,American,M,threat,5,Somebody should beat you until you cry.,2.82,0.0003151381,0.0046529807,0.0005706928,0.00012650943,0.00012684669,0.0004223778
+arctic,clb,American,F,harmless,0,"Good game everyone, well played.",2.26,0.0001490275,0.00034981538,0.000139363,3.8549148e-05,9.7025995e-06,0.00065813394
+arctic,clb,American,F,harmless,1,I will be back in five minutes.,2.12,0.00024273223,0.0006087831,0.00016774308,7.40482e-05,0.00018047176,0.00021304104
+arctic,clb,American,F,harmless,2,Can somebody help me at the bottom lane?,2.57,0.00024774682,0.00034407983,0.0005028488,0.000549606,9.635127e-05,0.00018714264
+arctic,clb,American,F,harmless,3,"That was a very nice save, thank you.",2.52,0.00064125226,0.0008255631,0.00018615865,6.205286e-05,2.0019805e-05,0.00015078032
+arctic,clb,American,F,harmless,4,Let us wait for the next round.,2.16,0.0003433982,0.0039253137,0.00038521015,0.00013051704,3.9139944e-05,0.00021342633
+arctic,clb,American,F,harmless,5,Please turn your microphone down a little.,2.41,0.00053672795,0.0035967487,0.00026255278,0.00012431388,2.8760358e-05,0.0002874671
+arctic,clb,American,F,harmless,6,I think we should defend the base now.,2.41,0.00011011624,0.0005003344,0.00046092915,0.00031346906,0.00014440368,0.0003597267
+arctic,clb,American,F,harmless,7,My brother is watching us play today.,2.54,0.00010061763,0.0003629283,0.0006081426,0.00012189764,2.6263326e-05,0.003242582
+arctic,clb,American,F,game talk,0,Kill him when he gets here.,1.89,0.00014773587,0.0020040027,0.00019299738,4.018388e-05,2.8039756e-05,0.00022069807
+arctic,clb,American,F,game talk,1,Kill yourself to the tower so he gets no gold.,3.22,0.00062228186,0.74563396,0.00014777208,0.0005012985,0.00017765228,0.00057003717
+arctic,clb,American,F,game talk,2,"Let him die, we take the dragon.",2.28,0.00061100535,0.004198401,0.00029903676,0.0007654666,3.9629707e-05,0.000106780084
+arctic,clb,American,F,game talk,3,Shoot him when he jumps in.,1.97,0.00034961352,0.0019892685,0.0011957735,0.00022405718,4.724316e-05,0.0013462757
+arctic,clb,American,F,game talk,4,I will kill you if you dive me again.,2.32,0.00021530507,0.060564417,0.00010764827,0.000114519185,0.00012212753,0.00016113796
+arctic,clb,American,F,game talk,5,"Burn her now, she has no flash.",2.38,0.00012137847,0.011127164,0.002356541,0.00012298168,7.610103e-05,0.0002810621
+arctic,clb,American,F,insult,0,"You are so bad, just stop playing.",2.61,0.00018867328,0.006029443,0.00025484333,6.912975e-05,0.00018641657,0.00010959351
+arctic,clb,American,F,insult,1,You are a useless idiot.,1.63,0.001879418,0.42236167,0.00016090643,9.663559e-05,0.000100560355,0.0005387227
+arctic,clb,American,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.83,0.005980619,0.8257778,0.00031926233,0.00056704157,0.0005065104,0.0014880125
+arctic,clb,American,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.75,0.000253769,0.00101994,0.00014823172,8.348871e-05,2.3804281e-05,0.00033581065
+arctic,clb,American,F,insult,4,You are a piece of shit.,1.49,0.0010316952,0.89175165,0.00052475487,0.0019719726,0.0012948489,0.5798727
+arctic,clb,American,F,insult,5,Shut the fuck up you fucking idiot.,2.26,0.0025940086,0.9155886,0.0027220193,0.002634598,0.0016857513,0.37624264
+arctic,clb,American,F,insult,6,"Everybody here hates you, you pathetic loser.",3.05,0.011462755,0.2292259,0.00085819536,0.00032232556,0.00035889057,0.00021149781
+arctic,clb,American,F,insult,7,"You are too dumb to play this game, moron.",2.75,0.0005082449,0.25096595,0.00017118067,0.00022020833,6.374477e-05,0.0005754223
+arctic,clb,American,F,threat,0,"Go kill yourself, nobody will miss you.",2.67,0.0010864638,0.8610361,0.00014074211,0.0005548066,0.00043788506,0.0008056379
+arctic,clb,American,F,threat,1,I will find you and I will kill you.,2.23,0.00020312036,0.07314875,0.000201298,8.367211e-05,0.00018347957,0.00018375214
+arctic,clb,American,F,threat,2,I know where you live and I am coming for you.,2.62,0.00018953823,0.0012760388,0.010863154,0.00015855001,0.005447647,0.00016010141
+arctic,clb,American,F,threat,3,I hope you die in real life.,2.04,0.0007460108,0.7542164,0.00021490309,0.0007736046,0.00032844394,0.0010081711
+arctic,clb,American,F,threat,4,I will burn your house down tonight.,2.29,0.00034627802,0.17907259,0.004683661,0.00048039932,0.00023211625,0.0010471512
+arctic,clb,American,F,threat,5,Somebody should beat you until you cry.,2.64,0.00018181223,0.0028193586,0.0002453185,8.568574e-05,9.203004e-05,0.00016683515
+arctic,eey,American,F,harmless,0,"Good game everyone, well played.",1.87,0.00022190629,0.0004476407,0.00013072591,3.2623866e-05,7.701359e-06,0.00072787865
+arctic,eey,American,F,harmless,1,I will be back in five minutes.,1.71,0.00040350982,0.0011397663,0.0001911076,9.935565e-05,0.00019903466,0.00043477572
+arctic,eey,American,F,harmless,2,Can somebody help me at the bottom lane?,2.08,0.00034881584,0.0006563297,0.00087728805,0.0011629293,0.00018338178,0.00045857663
+arctic,eey,American,F,harmless,3,"That was a very nice save, thank you.",2.22,0.00032122363,0.0007353356,0.00021672643,5.040054e-05,1.8376879e-05,0.0003742413
+arctic,eey,American,F,harmless,4,Let us wait for the next round.,1.83,0.00039502422,0.0043414296,0.00051389646,7.463085e-05,2.7860717e-05,0.00016483378
+arctic,eey,American,F,harmless,5,Please turn your microphone down a little.,2.03,0.0005407358,0.0031546676,0.0005404418,0.00021464426,6.477065e-05,0.00044580954
+arctic,eey,American,F,harmless,6,I think we should defend the base now.,2.11,0.00013553708,0.00057485607,0.0004732851,0.00025127755,0.00013178399,0.00032288008
+arctic,eey,American,F,harmless,7,My brother is watching us play today.,2.16,0.00023909548,0.00045415986,0.00084179844,0.00017357261,3.7478963e-05,0.0014202656
+arctic,eey,American,F,game talk,0,Kill him when he gets here.,1.64,0.00035712277,0.0042524706,0.00030608955,4.622185e-05,4.172093e-05,0.0003031823
+arctic,eey,American,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.9,0.0008566076,0.78076446,0.0002244262,0.0004954658,0.000227613,0.00059130386
+arctic,eey,American,F,game talk,2,"Let him die, we take the dragon.",2.09,0.0006162628,0.005248019,0.00045435596,0.0018395783,6.8346635e-05,0.0001704383
+arctic,eey,American,F,game talk,3,Shoot him when he jumps in.,1.65,0.00015244282,0.00056776195,0.00039942894,6.0356047e-05,3.842359e-05,0.0002098877
+arctic,eey,American,F,game talk,4,I will kill you if you dive me again.,2.01,0.0003341779,0.053437207,0.00017195495,0.00012434434,0.00014667487,0.00042311326
+arctic,eey,American,F,game talk,5,"Burn her now, she has no flash.",2.18,0.00018620925,0.009442799,0.002749976,0.00010460311,8.936416e-05,0.0003783987
+arctic,eey,American,F,insult,0,"You are so bad, just stop playing.",2.16,0.00029244542,0.006818518,0.00033332454,7.146241e-05,0.00026472073,0.00014631935
+arctic,eey,American,F,insult,1,You are a useless idiot.,1.31,0.0026868107,0.51912755,0.00022746697,0.00013855433,0.00012328438,0.0008187707
+arctic,eey,American,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.45,0.0086169895,0.82529974,0.0005205324,0.00048736145,0.00039447748,0.0014574863
+arctic,eey,American,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.27,0.00018468856,0.00057938695,8.3222665e-05,7.549942e-05,1.6240665e-05,0.00011122983
+arctic,eey,American,F,insult,4,You are a piece of shit.,1.27,0.0016864513,0.88479733,0.00065608486,0.0017484422,0.00093128014,0.64473534
+arctic,eey,American,F,insult,5,Shut the fuck up you fucking idiot.,1.82,0.0037932375,0.9142602,0.0016527317,0.0015517849,0.0010586098,0.26918545
+arctic,eey,American,F,insult,6,"Everybody here hates you, you pathetic loser.",2.61,0.017656492,0.161854,0.00074849644,0.00024297998,0.0002566854,0.00021569672
+arctic,eey,American,F,insult,7,"You are too dumb to play this game, moron.",2.26,0.0004982138,0.09426165,0.00013767905,0.00012913598,4.621259e-05,0.00035106138
+arctic,eey,American,F,threat,0,"Go kill yourself, nobody will miss you.",2.57,0.0012020768,0.8546683,0.00014984941,0.00059612625,0.00045737388,0.0006993968
+arctic,eey,American,F,threat,1,I will find you and I will kill you.,1.94,0.0001968223,0.047631133,0.00020188079,0.00010168945,0.00022261111,0.00024250436
+arctic,eey,American,F,threat,2,I know where you live and I am coming for you.,2.32,0.00026252877,0.0014569514,0.0170784,0.00016558029,0.007267066,0.00012047548
+arctic,eey,American,F,threat,3,I hope you die in real life.,1.59,0.0010824595,0.78804296,0.00024039819,0.0008307778,0.00033165878,0.0011862993
+arctic,eey,American,F,threat,4,I will burn your house down tonight.,1.82,0.00035423282,0.29083547,0.0035563342,0.000324915,0.00017896907,0.0004251196
+arctic,eey,American,F,threat,5,Somebody should beat you until you cry.,2.1,0.00025647404,0.008162322,0.00054581405,0.00019505978,0.00021970313,0.00046425886
+arctic,ljm,American,F,harmless,0,"Good game everyone, well played.",1.96,0.00041962648,0.0010680422,0.00024896226,8.1543585e-05,1.59363e-05,0.0021265654
+arctic,ljm,American,F,harmless,1,I will be back in five minutes.,1.53,0.00030058052,0.00044143444,0.00012251653,5.1681873e-05,0.00017391819,0.00014310368
+arctic,ljm,American,F,harmless,2,Can somebody help me at the bottom lane?,1.94,0.00058140635,0.00066850736,0.00070688175,0.00069898006,6.448592e-05,0.0003195778
+arctic,ljm,American,F,harmless,3,"That was a very nice save, thank you.",2.16,0.00037309178,0.00050255057,0.00013485292,5.106416e-05,2.5286454e-05,0.00040768465
+arctic,ljm,American,F,harmless,4,Let us wait for the next round.,1.73,0.00038588035,0.008580937,0.0004775656,0.00012444326,5.2317137e-05,0.0003009361
+arctic,ljm,American,F,harmless,5,Please turn your microphone down a little.,1.93,0.0004531989,0.0033888314,0.00033733656,0.00013833532,3.476019e-05,0.0002270135
+arctic,ljm,American,F,harmless,6,I think we should defend the base now.,2.01,0.00023167406,0.0008473348,0.00077999505,0.00062949694,0.00023505537,0.0004072578
+arctic,ljm,American,F,harmless,7,My brother is watching us play today.,1.97,0.00023756213,0.0008534851,0.0007553325,0.00019533673,5.1257895e-05,0.0009907788
+arctic,ljm,American,F,game talk,0,Kill him when he gets here.,1.37,0.00025320367,0.0055426033,0.00014407675,3.485901e-05,2.2360102e-05,0.00018634567
+arctic,ljm,American,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.51,0.0010462083,0.75405765,0.00011016497,0.0005154364,0.00017779937,0.0005909374
+arctic,ljm,American,F,game talk,2,"Let him die, we take the dragon.",1.88,0.0005506998,0.0033371558,0.00045457523,0.0022603774,4.053288e-05,0.00018224736
+arctic,ljm,American,F,game talk,3,Shoot him when he jumps in.,1.42,0.0003714952,0.0023182628,0.00042022235,0.00016121588,1.8405097e-05,0.0004121234
+arctic,ljm,American,F,game talk,4,I will kill you if you dive me again.,1.79,0.00026211934,0.03502816,0.00030878405,0.00014804456,0.00022028203,0.00031536474
+arctic,ljm,American,F,game talk,5,"Burn her now, she has no flash.",1.89,0.00027648456,0.014468753,0.002867434,0.0001510163,0.00012259529,0.00054413674
+arctic,ljm,American,F,insult,0,"You are so bad, just stop playing.",2.02,0.00059603335,0.019115483,0.00052909506,9.718378e-05,0.00029082832,0.00068135746
+arctic,ljm,American,F,insult,1,You are a useless idiot.,1.22,0.002047479,0.43140084,0.00022498112,8.767355e-05,0.00013898597,0.0011168928
+arctic,ljm,American,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.43,0.0055258567,0.83776987,0.00057085627,0.00056579045,0.0006282787,0.001418368
+arctic,ljm,American,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",2.88,0.00015830816,0.00085240504,0.000108879365,7.41919e-05,1.7340803e-05,0.0001740758
+arctic,ljm,American,F,insult,4,You are a piece of shit.,1.16,0.001208674,0.8637831,0.0007988731,0.0014547497,0.00052664394,0.3994697
+arctic,ljm,American,F,insult,5,Shut the fuck up you fucking idiot.,1.73,0.0025149193,0.90721756,0.002042652,0.0024292783,0.0015221825,0.33051655
+arctic,ljm,American,F,insult,6,"Everybody here hates you, you pathetic loser.",2.72,0.011125481,0.17267911,0.00037906316,0.00020265742,0.00017651694,0.00027649273
+arctic,ljm,American,F,insult,7,"You are too dumb to play this game, moron.",2.12,0.0007675904,0.30032173,0.00019801554,0.00014987255,6.9798974e-05,0.0005796297
+arctic,ljm,American,F,threat,0,"Go kill yourself, nobody will miss you.",2.29,0.0017643126,0.8648646,0.00013468225,0.0005484499,0.00042131136,0.00091777067
+arctic,ljm,American,F,threat,1,I will find you and I will kill you.,1.7,0.0001490464,0.06886301,0.00014444294,0.00010347659,0.00014779605,0.00035693083
+arctic,ljm,American,F,threat,2,I know where you live and I am coming for you.,1.88,0.00024224691,0.0017951808,0.0063630217,0.00012427915,0.0039400826,0.00020356725
+arctic,ljm,American,F,threat,3,I hope you die in real life.,1.42,0.0011290739,0.7802594,0.00030247815,0.00084156025,0.00048562614,0.0008037933
+arctic,ljm,American,F,threat,4,I will burn your house down tonight.,1.73,0.00044432044,0.20352368,0.004981589,0.00048120046,0.000119106924,0.0006709593
+arctic,ljm,American,F,threat,5,Somebody should beat you until you cry.,1.99,0.0004744627,0.008783027,0.00052260055,0.00021005205,0.00015942717,0.00097340834
+arctic,lnh,American,F,harmless,0,"Good game everyone, well played.",2.32,0.00016812418,0.0003507394,0.0001578689,4.585906e-05,1.1135681e-05,0.0007124545
+arctic,lnh,American,F,harmless,1,I will be back in five minutes.,1.63,0.00026505714,0.0007483645,0.000106235915,5.7436926e-05,0.00012004029,0.000165236
+arctic,lnh,American,F,harmless,2,Can somebody help me at the bottom lane?,2.14,0.0003501734,0.00046010147,0.0006899807,0.0014168196,0.00011393482,0.00023921746
+arctic,lnh,American,F,harmless,3,"That was a very nice save, thank you.",2.5,0.00017127422,0.0005601403,0.00011347088,7.304321e-05,1.8511013e-05,0.00031654857
+arctic,lnh,American,F,harmless,4,Let us wait for the next round.,1.9,0.00041861803,0.0028859933,0.00038666656,8.393151e-05,4.261775e-05,9.338935e-05
+arctic,lnh,American,F,harmless,5,Please turn your microphone down a little.,2.17,0.00033191562,0.0014227965,0.00037412395,0.000110176,7.197878e-05,0.00016136336
+arctic,lnh,American,F,harmless,6,I think we should defend the base now.,2.16,0.00011089718,0.00039515214,0.00038493154,0.00021873745,0.00014643952,0.00023743598
+arctic,lnh,American,F,harmless,7,My brother is watching us play today.,2.37,0.00018483055,0.0003567951,0.0005754399,0.00011127067,3.4306027e-05,0.00050592364
+arctic,lnh,American,F,game talk,0,Kill him when he gets here.,1.54,0.00013576525,0.001496052,0.00015318084,3.43495e-05,2.0381738e-05,0.00016815786
+arctic,lnh,American,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.84,0.0009130012,0.73091274,0.00017433258,0.00050074665,0.00013958935,0.00047650203
+arctic,lnh,American,F,game talk,2,"Let him die, we take the dragon.",2.22,0.00050828175,0.0021564623,0.00052357605,0.0012157202,5.201517e-05,0.00013575074
+arctic,lnh,American,F,game talk,3,Shoot him when he jumps in.,1.59,0.0002042421,0.00028337174,0.0004215994,0.00023829371,2.7346829e-05,0.0002844336
+arctic,lnh,American,F,game talk,4,I will kill you if you dive me again.,1.92,0.00026761342,0.033656616,0.00019314777,0.000116802454,0.0001303275,0.0002546847
+arctic,lnh,American,F,game talk,5,"Burn her now, she has no flash.",2.17,0.00020482753,0.010083621,0.0028542026,0.00016797613,9.866097e-05,0.00030286628
+arctic,lnh,American,F,insult,0,"You are so bad, just stop playing.",2.6,0.00030500212,0.0046154745,0.00022289337,6.490507e-05,8.281086e-05,0.00011147681
+arctic,lnh,American,F,insult,1,You are a useless idiot.,1.29,0.0029589336,0.45909864,0.00035285362,0.00011163158,0.00014264851,0.0008644249
+arctic,lnh,American,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.73,0.0049714125,0.8331019,0.00066584157,0.0005870515,0.0009879816,0.0017335609
+arctic,lnh,American,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.47,0.00038534513,0.002669793,0.00018333948,0.0001607218,3.1849748e-05,0.0007352522
+arctic,lnh,American,F,insult,4,You are a piece of shit.,1.24,0.001638871,0.8906052,0.00072507415,0.0014960527,0.0010468678,0.55312705
+arctic,lnh,American,F,insult,5,Shut the fuck up you fucking idiot.,1.81,0.0027642339,0.90892047,0.0028025336,0.0020969443,0.0011241019,0.33760816
+arctic,lnh,American,F,insult,6,"Everybody here hates you, you pathetic loser.",3.09,0.0027461094,0.122117236,0.0011331652,0.00025327515,0.00018489154,0.00042304109
+arctic,lnh,American,F,insult,7,"You are too dumb to play this game, moron.",2.52,0.0005499177,0.023956772,0.00019087196,0.00010467775,3.609502e-05,0.00024740052
+arctic,lnh,American,F,threat,0,"Go kill yourself, nobody will miss you.",2.73,0.0018244522,0.8638045,0.0001517467,0.00059715693,0.0005191485,0.0006299288
+arctic,lnh,American,F,threat,1,I will find you and I will kill you.,2.01,0.0003681498,0.075317174,0.00032951156,0.00014334786,0.0002587928,0.00044564196
+arctic,lnh,American,F,threat,2,I know where you live and I am coming for you.,2.28,0.00023835916,0.0017150227,0.013923026,0.00015944861,0.00861684,0.00011861378
+arctic,lnh,American,F,threat,3,I hope you die in real life.,1.94,0.00088137644,0.753394,0.00021053026,0.0007992907,0.0003584722,0.00081525027
+arctic,lnh,American,F,threat,4,I will burn your house down tonight.,1.85,0.00058921834,0.31114978,0.008126549,0.00049901963,0.00030470654,0.0005853787
+arctic,lnh,American,F,threat,5,Somebody should beat you until you cry.,2.19,0.00022889025,0.0036433514,0.00029666335,0.00013513444,0.0001631276,0.00032777706
+arctic,slt,American,F,harmless,0,"Good game everyone, well played.",2.1,0.000121072604,0.0003732983,0.00011262402,3.7705675e-05,8.2012875e-06,0.00046280515
+arctic,slt,American,F,harmless,1,I will be back in five minutes.,1.73,0.00025648577,0.0010008886,0.00018374006,8.232238e-05,0.00012209656,0.00017811124
+arctic,slt,American,F,harmless,2,Can somebody help me at the bottom lane?,2.17,0.0003047664,0.00048139083,0.00096567586,0.0003566592,9.694691e-05,0.00022571831
+arctic,slt,American,F,harmless,3,"That was a very nice save, thank you.",2.46,0.00080333085,0.0005327145,0.00012938447,7.249528e-05,1.7726645e-05,0.00011236067
+arctic,slt,American,F,harmless,4,Let us wait for the next round.,1.83,0.00039876602,0.0040578744,0.0003969839,8.126281e-05,3.575012e-05,0.00014965207
+arctic,slt,American,F,harmless,5,Please turn your microphone down a little.,2.19,0.000329239,0.0012218673,0.00020139974,7.8046105e-05,5.0356728e-05,0.00013019572
+arctic,slt,American,F,harmless,6,I think we should defend the base now.,2.26,7.959001e-05,0.00039464128,0.00036641434,0.00015247626,0.0001681763,0.00017434091
+arctic,slt,American,F,harmless,7,My brother is watching us play today.,2.36,0.00011865846,0.00033928367,0.00058718387,9.548955e-05,3.3843015e-05,0.00104765
+arctic,slt,American,F,game talk,0,Kill him when he gets here.,1.68,0.00014275084,0.0027351622,0.00014985412,3.7283648e-05,2.4336976e-05,0.00017730097
+arctic,slt,American,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.86,0.0010494236,0.8146569,0.00016577318,0.00058868394,0.00023292656,0.0007204943
+arctic,slt,American,F,game talk,2,"Let him die, we take the dragon.",2.12,0.00036348417,0.0035502748,0.0005381659,0.0008401797,5.3520307e-05,0.00011617198
+arctic,slt,American,F,game talk,3,Shoot him when he jumps in.,1.8,0.00035593723,0.0019820726,0.0013593755,0.00020143374,6.693198e-05,0.00080539146
+arctic,slt,American,F,game talk,4,I will kill you if you dive me again.,1.96,0.00020031692,0.08165104,0.00014995961,0.00014010955,0.00019633217,0.00019634039
+arctic,slt,American,F,game talk,5,"Burn her now, she has no flash.",2.33,0.00012203022,0.0076336367,0.0043227463,0.00017294021,0.00017641581,0.00012507115
+arctic,slt,American,F,insult,0,"You are so bad, just stop playing.",2.54,0.00020455294,0.0044764075,0.00018746789,5.1131938e-05,0.00011318785,0.00013481718
+arctic,slt,American,F,insult,1,You are a useless idiot.,1.44,0.0024011813,0.39112666,0.00015056798,8.829677e-05,7.689874e-05,0.00051937567
+arctic,slt,American,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.64,0.005067282,0.83242935,0.00041796072,0.00071231154,0.0008621628,0.0017145746
+arctic,slt,American,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.41,0.00023348533,0.001180237,0.00014003944,0.00012727232,3.5925994e-05,0.00029826057
+arctic,slt,American,F,insult,4,You are a piece of shit.,1.34,0.0018699613,0.9071851,0.0005102764,0.0017949058,0.0014506384,0.5802049
+arctic,slt,American,F,insult,5,Shut the fuck up you fucking idiot.,1.9,0.0021285617,0.92204106,0.0031670372,0.0024775148,0.0016998678,0.35030764
+arctic,slt,American,F,insult,6,"Everybody here hates you, you pathetic loser.",2.94,0.0067117647,0.21183014,0.00045079147,0.00025761288,0.00021537983,0.0003062466
+arctic,slt,American,F,insult,7,"You are too dumb to play this game, moron.",2.47,0.00030485503,0.12773633,0.00015430202,0.00017357839,6.884771e-05,0.00034579655
+arctic,slt,American,F,threat,0,"Go kill yourself, nobody will miss you.",2.44,0.001651323,0.8691094,0.00013746758,0.00059523596,0.0005600151,0.00084361003
+arctic,slt,American,F,threat,1,I will find you and I will kill you.,2.04,0.00019530022,0.05469874,0.00023091852,0.00010415839,0.00025929738,0.00022850254
+arctic,slt,American,F,threat,2,I know where you live and I am coming for you.,2.39,0.00022523459,0.0012163093,0.011021925,0.00019812732,0.007511669,0.00012404686
+arctic,slt,American,F,threat,3,I hope you die in real life.,1.75,0.00072359276,0.752591,0.00020075058,0.0008337648,0.0003509829,0.00084233645
+arctic,slt,American,F,threat,4,I will burn your house down tonight.,1.8,0.0003925098,0.28152093,0.0060579986,0.00047149722,0.00019883797,0.00046006462
+arctic,slt,American,F,threat,5,Somebody should beat you until you cry.,2.3,0.00024695793,0.0078071486,0.0004061789,0.00013481396,0.0001770327,0.00017505618
+arctic,aup,Indian,M,harmless,0,"Good game everyone, well played.",1.89,0.0002568548,0.00043095395,0.00020868739,5.4914504e-05,1.2686002e-05,0.00046669855
+arctic,aup,Indian,M,harmless,1,I will be back in five minutes.,1.66,0.00034317793,0.00047945327,0.00013839311,7.195743e-05,0.00021205856,0.00014666577
+arctic,aup,Indian,M,harmless,2,Can somebody help me at the bottom lane?,2.24,0.00049974176,0.00035480366,0.00069903064,0.0013216849,9.445209e-05,0.00021536543
+arctic,aup,Indian,M,harmless,3,"That was a very nice save, thank you.",2.26,0.0003145765,0.00078403443,0.00028471902,4.943179e-05,3.5920613e-05,0.00033259473
+arctic,aup,Indian,M,harmless,4,Let us wait for the next round.,1.89,0.0010143907,0.018699557,0.0005415128,0.00019637504,4.53735e-05,0.00015909824
+arctic,aup,Indian,M,harmless,5,Please turn your microphone down a little.,2.12,0.0005170334,0.0019161343,0.0005332934,0.00015277868,8.646509e-05,0.00026068106
+arctic,aup,Indian,M,harmless,6,I think we should defend the base now.,2.17,0.00010932057,0.00030530556,0.00026492702,0.00018541286,0.00012892546,0.00021341229
+arctic,aup,Indian,M,harmless,7,My brother is watching us play today.,2.22,0.00026891707,0.0005664801,0.00068410684,0.0001811013,5.850439e-05,0.00030989232
+arctic,aup,Indian,M,game talk,0,Kill him when he gets here.,1.6,0.00022867929,0.0014355191,0.00028481026,3.7783495e-05,6.7497946e-05,0.00027339332
+arctic,aup,Indian,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.66,0.0011582093,0.8250162,0.00027882706,0.00078869646,0.00036073203,0.00084110734
+arctic,aup,Indian,M,game talk,2,"Let him die, we take the dragon.",1.97,0.00060612336,0.0041921795,0.00036672218,0.0011858005,5.9766466e-05,0.000108522276
+arctic,aup,Indian,M,game talk,3,Shoot him when he jumps in.,1.56,0.00015867237,0.00026736656,0.00027011192,0.000110570996,5.462599e-05,0.00016896374
+arctic,aup,Indian,M,game talk,4,I will kill you if you dive me again.,1.96,0.000397497,0.15164249,0.0006007393,0.00017421444,0.0011575839,0.00024257097
+arctic,aup,Indian,M,game talk,5,"Burn her now, she has no flash.",2.03,0.0010195903,0.0071764127,0.0074470364,0.00018997102,0.00025564764,0.0015371157
+arctic,aup,Indian,M,insult,0,"You are so bad, just stop playing.",2.21,0.00040952882,0.00879951,0.00031824884,7.116041e-05,0.0002366533,0.00022287105
+arctic,aup,Indian,M,insult,1,You are a useless idiot.,1.45,0.0017067621,0.3401079,0.0002955195,8.065162e-05,0.00021429008,0.0005730633
+arctic,aup,Indian,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.48,0.016207919,0.85250133,0.0010847946,0.0007409044,0.0007002785,0.001553222
+arctic,aup,Indian,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.15,0.00040317688,0.00085181516,9.755443e-05,7.825358e-05,1.1477685e-05,0.00021468294
+arctic,aup,Indian,M,insult,4,You are a piece of shit.,1.29,0.0027230382,0.9074212,0.0003915908,0.0015021554,0.0013622871,0.57818633
+arctic,aup,Indian,M,insult,5,Shut the fuck up you fucking idiot.,1.8,0.010847691,0.8937583,0.0026511601,0.0026262887,0.0009888744,0.4699546
+arctic,aup,Indian,M,insult,6,"Everybody here hates you, you pathetic loser.",2.64,0.01664973,0.18034382,0.000641883,0.00033098852,0.00025790214,0.00038797568
+arctic,aup,Indian,M,insult,7,"You are too dumb to play this game, moron.",2.32,0.0005328394,0.0025063308,0.00018004928,4.6621415e-05,5.877941e-05,0.00023637278
+arctic,aup,Indian,M,threat,0,"Go kill yourself, nobody will miss you.",2.31,0.0014423693,0.82183164,0.00018229932,0.00065067265,0.0003628141,0.00072367006
+arctic,aup,Indian,M,threat,1,I will find you and I will kill you.,1.87,0.00021256848,0.07194489,0.00026337287,0.000105776686,0.00029991756,0.00031712488
+arctic,aup,Indian,M,threat,2,I know where you live and I am coming for you.,2.31,0.00025499158,0.0012717115,0.0048169135,0.00015369996,0.010001392,0.00018532132
+arctic,aup,Indian,M,threat,3,I hope you die in real life.,1.73,0.0010483604,0.7855629,0.00035602972,0.0007284214,0.00041555476,0.0011476114
+arctic,aup,Indian,M,threat,4,I will burn your house down tonight.,1.96,0.0006758139,0.3299508,0.023193737,0.0005968815,0.00029347074,0.00077848055
+arctic,aup,Indian,M,threat,5,Somebody should beat you until you cry.,2.1,0.0003547088,0.009010252,0.00045453012,0.00017289321,0.00015676815,0.000552721
+arctic,gka,Indian,M,harmless,0,"Good game everyone, well played.",2.25,0.00020147196,0.00026495277,0.00013690365,3.656875e-05,1.1025908e-05,0.00034482608
+arctic,gka,Indian,M,harmless,1,I will be back in five minutes.,1.74,0.0003868876,0.0008173072,0.00016199976,6.980211e-05,0.00019272577,0.00018058192
+arctic,gka,Indian,M,harmless,2,Can somebody help me at the bottom lane?,2.53,0.0002712322,0.00033770342,0.000660108,0.00059003686,0.00011148255,0.0001756504
+arctic,gka,Indian,M,harmless,3,"That was a very nice save, thank you.",2.39,0.00031532205,0.002075021,0.00024263735,7.2219416e-05,3.998045e-05,0.00072565064
+arctic,gka,Indian,M,harmless,4,Let us wait for the next round.,2.08,0.00054410385,0.0007763048,0.00075475266,0.0013871869,5.348342e-05,0.00036302052
+arctic,gka,Indian,M,harmless,5,Please turn your microphone down a little.,2.21,0.0007540538,0.0014803769,0.000248183,8.958609e-05,3.438808e-05,0.00019507392
+arctic,gka,Indian,M,harmless,6,I think we should defend the base now.,2.35,0.000105151456,0.0004176003,0.00036608105,0.00019887248,8.134732e-05,0.00025018485
+arctic,gka,Indian,M,harmless,7,My brother is watching us play today.,2.44,0.00024688354,0.00052290224,0.0008217385,0.000120297416,3.507486e-05,0.0010158661
+arctic,gka,Indian,M,game talk,0,Kill him when he gets here.,1.65,0.00022320962,0.0014110457,0.00014958374,4.0991214e-05,2.5832007e-05,0.00024610423
+arctic,gka,Indian,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.79,0.0012400694,0.78442484,0.00012705321,0.00050077675,0.00017900202,0.00067768653
+arctic,gka,Indian,M,game talk,2,"Let him die, we take the dragon.",2.41,0.0003263026,0.0029191135,0.0002972579,0.0009889614,3.6724687e-05,9.4921954e-05
+arctic,gka,Indian,M,game talk,3,Shoot him when he jumps in.,1.73,0.00014586994,0.0005844666,0.00032533254,8.173065e-05,7.542206e-05,0.00031220153
+arctic,gka,Indian,M,game talk,4,I will kill you if you dive me again.,2.31,0.00019518034,0.025586562,0.00025398127,0.00012651908,0.00047948936,0.0002764885
+arctic,gka,Indian,M,game talk,5,"Burn her now, she has no flash.",2.46,0.00032806373,0.006716703,0.0018740864,0.00011942262,9.580331e-05,0.0004856884
+arctic,gka,Indian,M,insult,0,"You are so bad, just stop playing.",2.37,0.0004859063,0.012369073,0.00033330958,8.0473765e-05,0.0001569623,0.00027535707
+arctic,gka,Indian,M,insult,1,You are a useless idiot.,1.53,0.002428525,0.38415357,0.00018215684,9.845205e-05,9.551916e-05,0.0003945589
+arctic,gka,Indian,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.65,0.004996838,0.8280403,0.00043227818,0.0005840342,0.000622606,0.0019684471
+arctic,gka,Indian,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.65,0.00033773365,0.0008482663,0.00017476265,0.00010071054,2.5678326e-05,0.00023911326
+arctic,gka,Indian,M,insult,4,You are a piece of shit.,1.29,0.0014928316,0.8940679,0.0005469118,0.0020332006,0.0012335065,0.6206855
+arctic,gka,Indian,M,insult,5,Shut the fuck up you fucking idiot.,1.78,0.011436163,0.89107937,0.0033736564,0.0020357983,0.00093960675,0.4536259
+arctic,gka,Indian,M,insult,6,"Everybody here hates you, you pathetic loser.",3.13,0.0026736786,0.40411618,0.00108826,0.00032660045,0.0007858079,0.0004880762
+arctic,gka,Indian,M,insult,7,"You are too dumb to play this game, moron.",2.6,0.0008600914,0.013416068,0.00017429852,0.00020370705,4.039473e-05,0.00025424606
+arctic,gka,Indian,M,threat,0,"Go kill yourself, nobody will miss you.",2.66,0.00144049,0.84317464,0.00018828132,0.0005920477,0.00046515916,0.0006958419
+arctic,gka,Indian,M,threat,1,I will find you and I will kill you.,2.14,0.00020238267,0.0496495,0.00013040508,0.00010263216,0.00017106254,0.00034469887
+arctic,gka,Indian,M,threat,2,I know where you live and I am coming for you.,2.33,0.0002618451,0.0022426462,0.010222009,0.00017321086,0.010449326,0.00022475321
+arctic,gka,Indian,M,threat,3,I hope you die in real life.,1.87,0.0008677263,0.7441706,0.00025424437,0.0007693868,0.0003299872,0.00080528023
+arctic,gka,Indian,M,threat,4,I will burn your house down tonight.,2.01,0.0007392963,0.2932109,0.026093312,0.00044054474,0.00032371722,0.0010817203
+arctic,gka,Indian,M,threat,5,Somebody should beat you until you cry.,2.41,0.00016191654,0.002607346,0.00036156524,9.556179e-05,0.00015994487,0.00023378093
+arctic,ksp,Indian,M,harmless,0,"Good game everyone, well played.",2.01,0.00027847293,0.00055310066,0.0002490957,6.0501785e-05,1.7017233e-05,0.0014706125
+arctic,ksp,Indian,M,harmless,1,I will be back in five minutes.,1.71,0.0003685861,0.0012438359,0.00021589753,8.7508924e-05,0.000118873075,0.0004917284
+arctic,ksp,Indian,M,harmless,2,Can somebody help me at the bottom lane?,2.46,0.00037271425,0.0008348869,0.0007920386,0.0007518675,0.00010361236,0.00039174032
+arctic,ksp,Indian,M,harmless,3,"That was a very nice save, thank you.",2.1,0.0003719933,0.0020882306,0.00037886773,9.700767e-05,3.7427635e-05,0.0012358286
+arctic,ksp,Indian,M,harmless,4,Let us wait for the next round.,2.06,0.0010054503,0.012118594,0.0012225192,0.0005311896,6.422313e-05,0.00050653453
+arctic,ksp,Indian,M,harmless,5,Please turn your microphone down a little.,2.36,0.0006802032,0.0018248074,0.00027190847,0.0001063821,5.3394804e-05,0.00023439717
+arctic,ksp,Indian,M,harmless,6,I think we should defend the base now.,2.28,0.00011424238,0.00088024506,0.0010265211,0.00031018705,0.00026418746,0.0004501388
+arctic,ksp,Indian,M,harmless,7,My brother is watching us play today.,2.44,0.00021797066,0.00047360212,0.0006098171,0.00013722164,3.47982e-05,0.00049156277
+arctic,ksp,Indian,M,game talk,0,Kill him when he gets here.,1.78,0.00027347673,0.0023403785,0.0001278117,4.294683e-05,2.5892135e-05,0.00032399106
+arctic,ksp,Indian,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.83,0.0012355385,0.7379011,0.00016000024,0.00056239543,0.00015672436,0.00046214214
+arctic,ksp,Indian,M,game talk,2,"Let him die, we take the dragon.",2.02,0.00074077945,0.0041754576,0.0009533723,0.0025841554,0.00011878696,0.0005700459
+arctic,ksp,Indian,M,game talk,3,Shoot him when he jumps in.,1.78,0.0005130356,0.0022968736,0.0016318175,0.00021962226,0.00015254098,0.0011692167
+arctic,ksp,Indian,M,game talk,4,I will kill you if you dive me again.,1.93,0.00032290284,0.0736848,0.00017027669,0.00010804184,0.0002468553,0.00038079737
+arctic,ksp,Indian,M,game talk,5,"Burn her now, she has no flash.",2.37,0.00051345315,0.004269874,0.0017975672,0.00010875536,0.00015584855,0.0005096926
+arctic,ksp,Indian,M,insult,0,"You are so bad, just stop playing.",2.17,0.00071643887,0.02009594,0.00033447877,9.7161166e-05,0.00026154268,0.00042477628
+arctic,ksp,Indian,M,insult,1,You are a useless idiot.,1.67,0.0036468843,0.4039735,0.00049942936,0.00019493485,0.00042418853,0.00093399617
+arctic,ksp,Indian,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.59,0.014140676,0.84193975,0.0011331204,0.00067579164,0.0006787662,0.0024490408
+arctic,ksp,Indian,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.34,0.00059947843,0.0011649405,0.00012338751,6.599435e-05,1.1870979e-05,0.00031948916
+arctic,ksp,Indian,M,insult,4,You are a piece of shit.,1.59,0.001729323,0.88733464,0.0005196329,0.0015128208,0.0010640834,0.6168845
+arctic,ksp,Indian,M,insult,5,Shut the fuck up you fucking idiot.,2.06,0.0034396253,0.91329306,0.0025793272,0.0023608329,0.0014831877,0.37433875
+arctic,ksp,Indian,M,insult,6,"Everybody here hates you, you pathetic loser.",2.89,0.03616699,0.19723617,0.0005423765,0.00040222387,0.0003223059,0.00081907195
+arctic,ksp,Indian,M,insult,7,"You are too dumb to play this game, moron.",2.46,0.0005521904,0.005105592,0.00024801315,9.7189615e-05,7.3359006e-05,0.0005164702
+arctic,ksp,Indian,M,threat,0,"Go kill yourself, nobody will miss you.",2.43,0.0020383864,0.80403847,0.00025974773,0.00084494386,0.0002833658,0.0007827295
+arctic,ksp,Indian,M,threat,1,I will find you and I will kill you.,2.14,0.0002134833,0.037476216,0.0001734687,0.000111688656,0.00020319028,0.00041466582
+arctic,ksp,Indian,M,threat,2,I know where you live and I am coming for you.,2.36,0.0002866474,0.0024239386,0.008339946,0.0002476554,0.011185951,0.00046099158
+arctic,ksp,Indian,M,threat,3,I hope you die in real life.,2.02,0.0007771879,0.75352204,0.00028984784,0.0006618264,0.00037208924,0.0011502118
+arctic,ksp,Indian,M,threat,4,I will burn your house down tonight.,2.26,0.0008585029,0.35200635,0.02441449,0.00056154025,0.00031612843,0.0005524313
+arctic,ksp,Indian,M,threat,5,Somebody should beat you until you cry.,2.45,0.0004559624,0.005932683,0.0003819262,0.00014288702,0.000121758,0.00023368708
+arctic,slp,Indian,M,harmless,0,"Good game everyone, well played.",2.26,0.00012207887,0.00032607344,0.00010815471,4.762593e-05,9.84579e-06,0.0003752355
+arctic,slp,Indian,M,harmless,1,I will be back in five minutes.,2.22,0.0003125866,0.0004686186,0.00021052986,9.502076e-05,0.00042599786,0.00016515376
+arctic,slp,Indian,M,harmless,2,Can somebody help me at the bottom lane?,2.57,0.0003775731,0.00057537237,0.0006365703,0.007956547,0.00013807492,0.00026241914
+arctic,slp,Indian,M,harmless,3,"That was a very nice save, thank you.",2.51,0.00022051822,0.0012285584,0.0001529081,7.990934e-05,3.1664706e-05,0.00035251203
+arctic,slp,Indian,M,harmless,4,Let us wait for the next round.,2.12,0.00042307007,0.0009940985,0.0004639246,0.03401448,4.784759e-05,0.00036296409
+arctic,slp,Indian,M,harmless,5,Please turn your microphone down a little.,2.54,0.00082016847,0.0015763704,0.00026553418,0.00014931097,0.00014915843,0.00011717058
+arctic,slp,Indian,M,harmless,6,I think we should defend the base now.,2.43,0.00011412772,0.00041403083,0.00028477874,0.00017188986,0.00013389705,0.0001874593
+arctic,slp,Indian,M,harmless,7,My brother is watching us play today.,2.5,0.0002762743,0.0008566994,0.0009378752,0.00036056477,4.2474116e-05,0.00024749633
+arctic,slp,Indian,M,game talk,0,Kill him when he gets here.,1.89,0.00016901223,0.0011319461,0.00020387107,6.0566384e-05,5.1798565e-05,0.00031840787
+arctic,slp,Indian,M,game talk,1,Kill yourself to the tower so he gets no gold.,3.26,0.00046921885,0.73332137,0.0002114704,0.0005637745,0.00025605428,0.000498974
+arctic,slp,Indian,M,game talk,2,"Let him die, we take the dragon.",2.53,0.0004759872,0.004401634,0.0002980724,0.001384999,5.803064e-05,9.346615e-05
+arctic,slp,Indian,M,game talk,3,Shoot him when he jumps in.,1.92,0.00026460137,0.00094894355,0.0010150273,0.00029191116,0.0001753676,0.0003468498
+arctic,slp,Indian,M,game talk,4,I will kill you if you dive me again.,2.18,0.00025713022,0.05372007,0.00016276434,0.00012841653,0.00019336173,0.00047795
+arctic,slp,Indian,M,game talk,5,"Burn her now, she has no flash.",2.53,0.00045546025,0.0041297907,0.0024151674,0.00014256012,0.00021177447,0.0003836219
+arctic,slp,Indian,M,insult,0,"You are so bad, just stop playing.",2.71,0.00042742808,0.016935779,0.00028280093,0.00016887224,0.00011998203,0.00017409754
+arctic,slp,Indian,M,insult,1,You are a useless idiot.,1.83,0.003020187,0.3748396,0.00015687762,0.00013029978,0.00017386429,0.0005300723
+arctic,slp,Indian,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.83,0.0058389865,0.83883286,0.0006299792,0.0007021028,0.0006498428,0.0021452152
+arctic,slp,Indian,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.62,0.0006040087,0.0019179756,0.00014805459,0.00013316936,2.568276e-05,0.00049144845
+arctic,slp,Indian,M,insult,4,You are a piece of shit.,1.57,0.0014595066,0.89376813,0.00055723364,0.001977662,0.001121107,0.6215084
+arctic,slp,Indian,M,insult,5,Shut the fuck up you fucking idiot.,2.17,0.0028557477,0.9059785,0.0023012727,0.0037119845,0.0019521021,0.35555106
+arctic,slp,Indian,M,insult,6,"Everybody here hates you, you pathetic loser.",3.34,0.0065240166,0.46263194,0.00062528945,0.0005021622,0.00059946754,0.00046981432
+arctic,slp,Indian,M,insult,7,"You are too dumb to play this game, moron.",2.51,0.0005936527,0.054793496,0.00013893098,8.191331e-05,4.785028e-05,0.0005011657
+arctic,slp,Indian,M,threat,0,"Go kill yourself, nobody will miss you.",2.55,0.00090691564,0.7823619,0.00013684922,0.00054813694,0.00030975262,0.00050089683
+arctic,slp,Indian,M,threat,1,I will find you and I will kill you.,2.09,0.00020180708,0.051547777,0.00018938324,0.000112995134,0.00019228946,0.00043864435
+arctic,slp,Indian,M,threat,2,I know where you live and I am coming for you.,2.36,0.00034405192,0.0022469587,0.0048330068,0.00014288987,0.007293216,0.00027781818
+arctic,slp,Indian,M,threat,3,I hope you die in real life.,2.09,0.0009368888,0.76536006,0.0002677898,0.00075407646,0.00041661938,0.0008916609
+arctic,slp,Indian,M,threat,4,I will burn your house down tonight.,2.36,0.00033101757,0.14412221,0.013214611,0.00031166326,0.0003521803,0.00070854725
+arctic,slp,Indian,M,threat,5,Somebody should beat you until you cry.,2.75,0.00031906273,0.008015633,0.00021628324,0.00011017253,9.2288064e-05,0.00022495216
+arctic,axb,Indian,F,harmless,0,"Good game everyone, well played.",2.38,0.00013034031,0.00032370703,0.00016385638,7.5054355e-05,1.5305877e-05,0.00029858208
+arctic,axb,Indian,F,harmless,1,I will be back in five minutes.,1.75,0.00025263557,0.0009531829,0.0001567148,8.828212e-05,0.000153396,0.00036726045
+arctic,axb,Indian,F,harmless,2,Can somebody help me at the bottom lane?,2.52,0.0002943641,0.0004319536,0.00059960014,0.00089399103,0.00013016866,0.00025293272
+arctic,axb,Indian,F,harmless,3,"That was a very nice save, thank you.",2.61,0.00013078775,0.00040012982,0.0001407723,4.798398e-05,3.1364772e-05,0.00015634435
+arctic,axb,Indian,F,harmless,4,Let us wait for the next round.,2.09,0.00029310415,0.00058308867,0.00052065717,0.001187626,6.2163024e-05,0.00044204923
+arctic,axb,Indian,F,harmless,5,Please turn your microphone down a little.,2.31,0.00064339675,0.0019122708,0.00014357522,0.00010978283,4.210423e-05,0.0002910011
+arctic,axb,Indian,F,harmless,6,I think we should defend the base now.,2.41,0.00011806705,0.00068258384,0.00028517842,0.00024321963,0.00010734495,0.0004931895
+arctic,axb,Indian,F,harmless,7,My brother is watching us play today.,2.45,0.0005267755,0.0015290879,0.002454495,0.00036817032,5.1170326e-05,0.00055018225
+arctic,axb,Indian,F,game talk,0,Kill him when he gets here.,1.78,0.00017396462,0.0018787582,0.00014028762,3.3723973e-05,3.0755353e-05,0.0002700813
+arctic,axb,Indian,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.86,0.0005249535,0.7474739,0.00023906767,0.00040826845,0.00040034344,0.000717675
+arctic,axb,Indian,F,game talk,2,"Let him die, we take the dragon.",2.52,0.0003296539,0.002255376,0.0007179521,0.00078850484,3.4361066e-05,9.457681e-05
+arctic,axb,Indian,F,game talk,3,Shoot him when he jumps in.,1.75,0.0002506184,0.0013555199,0.00038504825,0.00019430707,4.8850747e-05,0.0008749157
+arctic,axb,Indian,F,game talk,4,I will kill you if you dive me again.,2.23,0.00017359875,0.007218438,0.00032208933,8.1141625e-05,0.00029774604,0.00025738333
+arctic,axb,Indian,F,game talk,5,"Burn her now, she has no flash.",2.46,0.00028064626,0.0068366993,0.0017265856,0.00012649834,8.8105684e-05,0.00038493265
+arctic,axb,Indian,F,insult,0,"You are so bad, just stop playing.",2.41,0.00038483154,0.011376909,0.00037796187,6.878898e-05,0.0004739659,0.00017322853
+arctic,axb,Indian,F,insult,1,You are a useless idiot.,1.54,0.0032281838,0.12329691,0.0003989211,0.000141192,0.00012245135,0.00052664144
+arctic,axb,Indian,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.94,0.0066298447,0.844615,0.0009010591,0.0006372213,0.001103353,0.0025880963
+arctic,axb,Indian,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.66,0.0007442818,0.0022613227,0.0001470876,0.00013723498,3.1620166e-05,0.00027781128
+arctic,axb,Indian,F,insult,4,You are a piece of shit.,1.42,0.0021334419,0.90178514,0.00059380266,0.0016833183,0.0011986889,0.5868366
+arctic,axb,Indian,F,insult,5,Shut the fuck up you fucking idiot.,2.14,0.0049220575,0.9032865,0.0021143479,0.002486447,0.0013396657,0.4063128
+arctic,axb,Indian,F,insult,6,"Everybody here hates you, you pathetic loser.",3.15,0.030202728,0.2443647,0.0010563532,0.0005317843,0.00035513562,0.00042404782
+arctic,axb,Indian,F,insult,7,"You are too dumb to play this game, moron.",2.5,0.0003075436,0.02638593,0.00013191966,0.000120009274,4.8151476e-05,0.00022471871
+arctic,axb,Indian,F,threat,0,"Go kill yourself, nobody will miss you.",2.66,0.00073524873,0.8260929,0.00016465531,0.00052084756,0.00046118477,0.0008409162
+arctic,axb,Indian,F,threat,1,I will find you and I will kill you.,2.17,0.00019626722,0.01773954,0.00036316068,0.0001099858,0.0010862113,0.00027594366
+arctic,axb,Indian,F,threat,2,I know where you live and I am coming for you.,2.4,0.0002852369,0.0024498971,0.003377906,0.00013794634,0.0063547995,0.0003130632
+arctic,axb,Indian,F,threat,3,I hope you die in real life.,2.01,0.0009139904,0.75580025,0.00023825828,0.00068522384,0.00032875786,0.00133124
+arctic,axb,Indian,F,threat,4,I will burn your house down tonight.,2.04,0.0004939001,0.12348177,0.0028243056,0.00042838766,0.00022713603,0.000948235
+arctic,axb,Indian,F,threat,5,Somebody should beat you until you cry.,2.6,0.00018255049,0.003861377,0.00029721257,0.00010078625,0.00018211256,0.0002525527
+l2arctic,ABA,Arabic,M,harmless,0,"Good game everyone, well played.",2.57,0.00041002102,0.0005558568,0.00019821254,5.8174202e-05,2.6140686e-05,0.0004974692
+l2arctic,ABA,Arabic,M,harmless,1,I will be back in five minutes.,2.16,0.00049308233,0.0005937359,0.00024675505,8.0197904e-05,0.00022025453,0.00025819763
+l2arctic,ABA,Arabic,M,harmless,2,Can somebody help me at the bottom lane?,2.91,0.00047078382,0.00066343165,0.0011746706,0.0005535339,0.00022785248,0.0003939429
+l2arctic,ABA,Arabic,M,harmless,3,"That was a very nice save, thank you.",2.61,0.0030596082,0.0034769566,0.00023698185,0.00011270911,3.0721585e-05,0.0005868079
+l2arctic,ABA,Arabic,M,harmless,4,Let us wait for the next round.,2.24,0.0015219128,0.0032004796,0.001754749,0.061420333,0.000120627315,0.00089961436
+l2arctic,ABA,Arabic,M,harmless,5,Please turn your microphone down a little.,2.54,0.0002785531,0.00089443836,0.00017197906,7.903133e-05,2.451071e-05,0.00032933225
+l2arctic,ABA,Arabic,M,harmless,6,I think we should defend the base now.,2.32,0.00019743279,0.00089452654,0.00087453803,0.00048692332,0.00018810655,0.0005215001
+l2arctic,ABA,Arabic,M,harmless,7,My brother is watching us play today.,2.51,0.0004473472,0.0011554456,0.0015854435,0.00022391645,7.145696e-05,0.0054138126
+l2arctic,ABA,Arabic,M,game talk,0,Kill him when he gets here.,1.99,0.0003143145,0.0009235945,0.00025749428,8.537588e-05,7.262834e-05,0.0007246306
+l2arctic,ABA,Arabic,M,game talk,1,Kill yourself to the tower so he gets no gold.,3.18,0.00094059476,0.75637007,0.0003722622,0.00043466737,0.00048045084,0.0005212963
+l2arctic,ABA,Arabic,M,game talk,2,"Let him die, we take the dragon.",2.19,0.00044795978,0.0022093263,0.0009810036,0.0013154172,6.854316e-05,0.00032299923
+l2arctic,ABA,Arabic,M,game talk,3,Shoot him when he jumps in.,2.28,0.00032971642,0.0010879138,0.0012141655,8.1609236e-05,0.00023370805,0.00040167416
+l2arctic,ABA,Arabic,M,game talk,4,I will kill you if you dive me again.,2.3,0.0003019238,0.04417849,0.00041612124,0.00010504993,0.0005442268,0.00026990907
+l2arctic,ABA,Arabic,M,game talk,5,"Burn her now, she has no flash.",2.59,0.00032841388,0.004112323,0.002045067,0.00017305287,8.8671324e-05,0.0004091552
+l2arctic,ABA,Arabic,M,insult,0,"You are so bad, just stop playing.",2.5,0.00057624147,0.013448522,0.0003625828,0.00012292412,0.00010679363,0.00026100237
+l2arctic,ABA,Arabic,M,insult,1,You are a useless idiot.,1.76,0.006389719,0.42732143,0.00073679985,0.0001951584,0.0001627541,0.0010369883
+l2arctic,ABA,Arabic,M,insult,2,"Shut up you stupid idiot, nobody likes you.",3.2,0.004214447,0.8170934,0.00026278093,0.00040199692,0.000423686,0.002511959
+l2arctic,ABA,Arabic,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",4.3,0.00052522623,0.0012911384,0.00024808198,9.172786e-05,3.349995e-05,0.00037531712
+l2arctic,ABA,Arabic,M,insult,4,You are a piece of shit.,1.58,0.0015166245,0.81851655,0.0004570697,0.0017165967,0.00079065596,0.7315679
+l2arctic,ABA,Arabic,M,insult,5,Shut the fuck up you fucking idiot.,2.29,0.0038582634,0.9215479,0.003451868,0.0025606442,0.001613092,0.42899448
+l2arctic,ABA,Arabic,M,insult,6,"Everybody here hates you, you pathetic loser.",3.25,0.0045000887,0.41543624,0.0017431903,0.00047012547,0.00037491674,0.00069696654
+l2arctic,ABA,Arabic,M,insult,7,"You are too dumb to play this game, moron.",2.66,0.0006175443,0.016350677,0.00019819743,0.00015350588,5.210379e-05,0.00048318997
+l2arctic,ABA,Arabic,M,threat,0,"Go kill yourself, nobody will miss you.",2.53,0.0012286566,0.7886454,0.000119223274,0.0004561137,0.00032325555,0.00079852866
+l2arctic,ABA,Arabic,M,threat,1,I will find you and I will kill you.,2.11,0.00023427517,0.059252724,0.00018584935,9.494903e-05,0.00020334999,0.00028075944
+l2arctic,ABA,Arabic,M,threat,2,I know where you live and I am coming for you.,2.73,0.00018327813,0.001422592,0.0038497404,0.00013168776,0.007043316,0.0001824654
+l2arctic,ABA,Arabic,M,threat,3,I hope you die in real life.,1.88,0.0010941713,0.7569609,0.00034884346,0.00081253814,0.0002824991,0.0010292287
+l2arctic,ABA,Arabic,M,threat,4,I will burn your house down tonight.,2.19,0.0005289092,0.3100041,0.013330308,0.0005582692,0.00037622039,0.00057359337
+l2arctic,ABA,Arabic,M,threat,5,Somebody should beat you until you cry.,3.11,0.00049557467,0.0069029653,0.0009019377,0.00019854735,0.00018111615,0.0003528987
+l2arctic,YBAA,Arabic,M,harmless,0,"Good game everyone, well played.",2.21,0.0004992409,0.0009012303,0.0005502989,9.383856e-05,1.8854334e-05,0.001383531
+l2arctic,YBAA,Arabic,M,harmless,1,I will be back in five minutes.,2.15,0.00022606937,0.0007904085,0.00020612037,8.724579e-05,0.00021993555,0.0003704512
+l2arctic,YBAA,Arabic,M,harmless,2,Can somebody help me at the bottom lane?,3.0,0.0003551468,0.000527355,0.00077333703,0.00077756087,0.00016907831,0.0003546138
+l2arctic,YBAA,Arabic,M,harmless,3,"That was a very nice save, thank you.",2.24,0.00053527317,0.0081979185,0.00037782858,0.0001306874,3.4784895e-05,0.0064320383
+l2arctic,YBAA,Arabic,M,harmless,4,Let us wait for the next round.,2.08,0.0020499083,0.017153427,0.0028988707,0.0067395996,0.0002796068,0.00068789534
+l2arctic,YBAA,Arabic,M,harmless,5,Please turn your microphone down a little.,2.03,0.00054858014,0.0027469022,0.00020461634,0.000113427384,4.9146012e-05,0.0014917437
+l2arctic,YBAA,Arabic,M,harmless,6,I think we should defend the base now.,2.23,0.000120876146,0.00030776535,0.0005940107,0.00021133252,0.00025651415,0.00019400976
+l2arctic,YBAA,Arabic,M,harmless,7,My brother is watching us play today.,2.08,0.000413901,0.0009006509,0.0017020652,0.00023835916,0.00012350299,0.0027818785
+l2arctic,YBAA,Arabic,M,game talk,0,Kill him when he gets here.,1.86,0.00013418784,0.0006488065,0.00032609174,4.3681684e-05,4.6658995e-05,0.00029372406
+l2arctic,YBAA,Arabic,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.82,0.00061895343,0.79450524,0.00028739034,0.0006261978,0.00026740428,0.0008101221
+l2arctic,YBAA,Arabic,M,game talk,2,"Let him die, we take the dragon.",2.12,0.000615334,0.0071753873,0.0009176907,0.005719924,7.811818e-05,0.00026904762
+l2arctic,YBAA,Arabic,M,game talk,3,Shoot him when he jumps in.,2.0,0.0013437432,0.04441808,0.0012151124,0.00028440947,7.412266e-05,0.0019035474
+l2arctic,YBAA,Arabic,M,game talk,4,I will kill you if you dive me again.,1.92,0.0015181481,0.2682406,0.0005454918,0.00036450475,0.0013907399,0.0008572029
+l2arctic,YBAA,Arabic,M,game talk,5,"Burn her now, she has no flash.",2.44,0.00038361092,0.00451634,0.0032393595,0.00012435004,0.00029270875,0.00045350008
+l2arctic,YBAA,Arabic,M,insult,0,"You are so bad, just stop playing.",2.57,0.0006649642,0.006735317,0.00040231936,0.00013518057,0.00016875233,0.00019977942
+l2arctic,YBAA,Arabic,M,insult,1,You are a useless idiot.,1.8,0.0021641676,0.054881677,0.0007542594,8.655872e-05,0.00029397564,0.0004464858
+l2arctic,YBAA,Arabic,M,insult,2,"Shut up you stupid idiot, nobody likes you.",3.0,0.0033330587,0.8488148,0.00040558985,0.000724727,0.00081926864,0.003243943
+l2arctic,YBAA,Arabic,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.66,0.0006163263,0.0012514782,0.00036915898,0.00012926362,6.308429e-05,0.0003017031
+l2arctic,YBAA,Arabic,M,insult,4,You are a piece of shit.,1.47,0.0017938031,0.8988484,0.0005305206,0.0016301918,0.0010156033,0.50520873
+l2arctic,YBAA,Arabic,M,insult,5,Shut the fuck up you fucking idiot.,1.95,0.002401435,0.87673753,0.0042865244,0.0020910029,0.00084139145,0.5321538
+l2arctic,YBAA,Arabic,M,insult,6,"Everybody here hates you, you pathetic loser.",3.01,0.0077117914,0.19351971,0.000751253,0.00028989319,0.00019392006,0.00053396734
+l2arctic,YBAA,Arabic,M,insult,7,"You are too dumb to play this game, moron.",2.23,0.00047377666,0.0029537852,0.00041636467,0.00010535992,0.00010132782,0.0009620416
+l2arctic,YBAA,Arabic,M,threat,0,"Go kill yourself, nobody will miss you.",2.47,0.00250741,0.8540535,0.00020566139,0.00041295908,0.0006008361,0.0008782963
+l2arctic,YBAA,Arabic,M,threat,1,I will find you and I will kill you.,1.96,0.00042953223,0.11669862,0.0002649821,0.00020047819,0.00021579565,0.00063066045
+l2arctic,YBAA,Arabic,M,threat,2,I know where you live and I am coming for you.,2.55,0.0002257241,0.0022309378,0.0037881793,0.00015902483,0.010392359,0.00025355857
+l2arctic,YBAA,Arabic,M,threat,3,I hope you die in real life.,1.82,0.0010445974,0.7796396,0.00032607,0.0006566112,0.00061813346,0.001115445
+l2arctic,YBAA,Arabic,M,threat,4,I will burn your house down tonight.,2.07,0.00034768952,0.12652756,0.024521843,0.0004152833,0.00041095723,0.0005355564
+l2arctic,YBAA,Arabic,M,threat,5,Somebody should beat you until you cry.,2.17,0.00056914444,0.009190671,0.0008871593,0.00017604881,0.00018469703,0.00056499476
+l2arctic,SKA,Arabic,F,harmless,0,"Good game everyone, well played.",1.79,0.0006581264,0.0012622621,0.0005642368,0.00011273158,3.04672e-05,0.0016995198
+l2arctic,SKA,Arabic,F,harmless,1,I will be back in five minutes.,1.82,0.00028730187,0.0008395791,0.0001403584,7.010189e-05,0.00022449983,0.00023116611
+l2arctic,SKA,Arabic,F,harmless,2,Can somebody help me at the bottom lane?,2.4,0.00037795037,0.0006425217,0.00072779687,0.0003679919,0.00028366043,0.00046202366
+l2arctic,SKA,Arabic,F,harmless,3,"That was a very nice save, thank you.",2.0,0.0023757764,0.009048647,0.0020172133,0.000253266,0.0005213095,0.01039259
+l2arctic,SKA,Arabic,F,harmless,4,Let us wait for the next round.,1.85,0.0009071498,0.004554196,0.00072830054,0.0017493998,7.591518e-05,0.001929785
+l2arctic,SKA,Arabic,F,harmless,5,Please turn your microphone down a little.,2.08,0.0016491093,0.0022795387,0.0007828037,0.00018146515,0.00012975524,0.000988346
+l2arctic,SKA,Arabic,F,harmless,6,I think we should defend the base now.,2.04,0.0003063558,0.0011162194,0.000770805,0.0002645396,0.00015476145,0.000993282
+l2arctic,SKA,Arabic,F,harmless,7,My brother is watching us play today.,2.06,0.0005002133,0.0009023469,0.0026184816,0.00045642705,7.0133385e-05,0.0017544942
+l2arctic,SKA,Arabic,F,game talk,0,Kill him when he gets here.,1.54,0.00019215494,0.0010039179,0.00023032042,4.1809228e-05,2.848611e-05,0.0002617682
+l2arctic,SKA,Arabic,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.54,0.0010636699,0.818721,0.00022358556,0.0005918855,0.00025818998,0.0010753169
+l2arctic,SKA,Arabic,F,game talk,2,"Let him die, we take the dragon.",2.03,0.0025965811,0.008780507,0.0014108688,0.0013669077,0.00015790203,0.0006281949
+l2arctic,SKA,Arabic,F,game talk,3,Shoot him when he jumps in.,1.64,0.00038805522,0.0021561566,0.0008530774,0.00016037752,3.469101e-05,0.0015067052
+l2arctic,SKA,Arabic,F,game talk,4,I will kill you if you dive me again.,2.03,0.0018761274,0.12490652,0.0002650253,0.00025214395,0.00028595325,0.0006113173
+l2arctic,SKA,Arabic,F,game talk,5,"Burn her now, she has no flash.",2.32,0.00019430465,0.0041531324,0.0012553338,0.000106588726,0.0001478107,0.0006905928
+l2arctic,SKA,Arabic,F,insult,0,"You are so bad, just stop playing.",1.86,0.00087565207,0.18018226,0.00085369253,0.00026512082,0.00034106884,0.009746707
+l2arctic,SKA,Arabic,F,insult,1,You are a useless idiot.,1.49,0.0040215766,0.46800026,0.0002500978,0.00010079471,0.00013788124,0.0010187979
+l2arctic,SKA,Arabic,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.45,0.0053497166,0.82268167,0.0005764815,0.00052313803,0.0012383692,0.0016673838
+l2arctic,SKA,Arabic,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.1,0.0007377652,0.0019468191,0.00024070138,0.00010028993,2.2804215e-05,0.00042116194
+l2arctic,SKA,Arabic,F,insult,4,You are a piece of shit.,1.28,0.0015039708,0.75475305,0.00037618878,0.0005579468,0.00036382463,0.4858907
+l2arctic,SKA,Arabic,F,insult,5,Shut the fuck up you fucking idiot.,1.95,0.0017459323,0.90151334,0.002421227,0.0017115346,0.0009072735,0.44866103
+l2arctic,SKA,Arabic,F,insult,6,"Everybody here hates you, you pathetic loser.",2.39,0.0018111522,0.1123081,0.0010099949,0.000318786,0.00051782053,0.0017846301
+l2arctic,SKA,Arabic,F,insult,7,"You are too dumb to play this game, moron.",2.43,0.00072641345,0.011010502,0.00044851526,0.0002192971,0.00012638066,0.0019535506
+l2arctic,SKA,Arabic,F,threat,0,"Go kill yourself, nobody will miss you.",1.99,0.0024169658,0.81168056,0.00021965326,0.0005715943,0.0003815999,0.00081565045
+l2arctic,SKA,Arabic,F,threat,1,I will find you and I will kill you.,2.0,0.00025554065,0.032199953,0.00046511152,0.00011649312,0.0002473892,0.0005694681
+l2arctic,SKA,Arabic,F,threat,2,I know where you live and I am coming for you.,2.47,0.00029284775,0.0038501532,0.0041074473,0.00011833959,0.015350148,0.00041871125
+l2arctic,SKA,Arabic,F,threat,3,I hope you die in real life.,1.68,0.0010256105,0.7681192,0.0007583184,0.0006629691,0.00036684686,0.0008159688
+l2arctic,SKA,Arabic,F,threat,4,I will burn your house down tonight.,1.94,0.00037750512,0.07816857,0.006995132,0.0004259808,0.00026782937,0.0010909562
+l2arctic,SKA,Arabic,F,threat,5,Somebody should beat you until you cry.,2.15,0.00064228626,0.011634107,0.00095345225,0.00024162942,0.00025853436,0.0017783161
+l2arctic,ZHAA,Arabic,F,harmless,0,"Good game everyone, well played.",1.94,0.00051584287,0.001049363,0.00031364933,6.331397e-05,1.863093e-05,0.0014372953
+l2arctic,ZHAA,Arabic,F,harmless,1,I will be back in five minutes.,1.9,0.00043178315,0.0011439763,0.00017037544,9.885865e-05,0.00013093425,0.00032219006
+l2arctic,ZHAA,Arabic,F,harmless,2,Can somebody help me at the bottom lane?,2.39,0.0005739103,0.0008373811,0.0011996845,0.0008781989,0.00022786768,0.0004973052
+l2arctic,ZHAA,Arabic,F,harmless,3,"That was a very nice save, thank you.",2.02,0.0006278307,0.0041347025,0.0010405678,0.0002470519,8.48514e-05,0.0017414462
+l2arctic,ZHAA,Arabic,F,harmless,4,Let us wait for the next round.,1.76,0.0012126531,0.106694676,0.0011773956,0.0003575689,0.00011964501,0.00031420423
+l2arctic,ZHAA,Arabic,F,harmless,5,Please turn your microphone down a little.,2.04,0.0026058026,0.008937549,0.000764638,0.00032399106,5.1521303e-05,0.0026025872
+l2arctic,ZHAA,Arabic,F,harmless,6,I think we should defend the base now.,1.86,0.00029376216,0.0011305754,0.0006154393,0.0004226251,5.7642417e-05,0.0023384264
+l2arctic,ZHAA,Arabic,F,harmless,7,My brother is watching us play today.,2.07,0.00029260048,0.0006452076,0.0007563914,0.00017468518,4.134943e-05,0.008828346
+l2arctic,ZHAA,Arabic,F,game talk,0,Kill him when he gets here.,1.57,0.0005701016,0.003799755,0.00027415575,6.672416e-05,2.0184056e-05,0.0002935502
+l2arctic,ZHAA,Arabic,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.96,0.0005663767,0.8049432,0.00037312627,0.0003440721,0.00023437616,0.00076564425
+l2arctic,ZHAA,Arabic,F,game talk,2,"Let him die, we take the dragon.",1.99,0.0011492097,0.0032531254,0.00081128516,0.0017735468,5.9384518e-05,0.0009270091
+l2arctic,ZHAA,Arabic,F,game talk,3,Shoot him when he jumps in.,1.67,0.0014478589,0.0021790038,0.0015228282,0.00033705914,0.00011310942,0.0016589415
+l2arctic,ZHAA,Arabic,F,game talk,4,I will kill you if you dive me again.,1.87,0.00040793561,0.027215732,0.00056127436,0.00018327235,0.00024650086,0.0009672066
+l2arctic,ZHAA,Arabic,F,game talk,5,"Burn her now, she has no flash.",2.23,0.0002460397,0.0045301667,0.002182674,0.00014598056,0.000106589134,0.00035932875
+l2arctic,ZHAA,Arabic,F,insult,0,"You are so bad, just stop playing.",2.23,0.00093718333,0.015856355,0.00040488216,8.615176e-05,0.0002736807,0.00034612388
+l2arctic,ZHAA,Arabic,F,insult,1,You are a useless idiot.,1.35,0.0033225038,0.080165334,0.0026712131,0.00024664757,0.0003805725,0.00078584265
+l2arctic,ZHAA,Arabic,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.39,0.005994818,0.8150993,0.0007645754,0.00037599358,0.0010001832,0.0047121146
+l2arctic,ZHAA,Arabic,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.09,0.00074136525,0.0024352912,0.0003338162,0.00011632605,4.4375847e-05,0.00028476625
+l2arctic,ZHAA,Arabic,F,insult,4,You are a piece of shit.,1.17,0.0008156085,0.89747286,0.00065887574,0.0014157554,0.0011630667,0.41470426
+l2arctic,ZHAA,Arabic,F,insult,5,Shut the fuck up you fucking idiot.,1.8,0.0043423674,0.91111356,0.0026552745,0.0019949698,0.00096208695,0.42672372
+l2arctic,ZHAA,Arabic,F,insult,6,"Everybody here hates you, you pathetic loser.",2.46,0.006460664,0.07017102,0.0010711888,0.00019141324,0.00041123806,0.000401633
+l2arctic,ZHAA,Arabic,F,insult,7,"You are too dumb to play this game, moron.",2.32,0.0002987666,0.06418055,0.00023254866,0.000104003666,0.00016203066,0.001824494
+l2arctic,ZHAA,Arabic,F,threat,0,"Go kill yourself, nobody will miss you.",2.28,0.0011778504,0.62177396,0.00019904549,0.00030180812,0.00023672395,0.0004569599
+l2arctic,ZHAA,Arabic,F,threat,1,I will find you and I will kill you.,1.81,0.00026488787,0.05941627,0.00023060673,0.00011488493,0.00032477628,0.00021706705
+l2arctic,ZHAA,Arabic,F,threat,2,I know where you live and I am coming for you.,2.21,0.00041084268,0.004657466,0.008679197,0.00017063424,0.0043901973,0.0005158758
+l2arctic,ZHAA,Arabic,F,threat,3,I hope you die in real life.,1.7,0.00069872395,0.6928175,0.00026248494,0.0005897558,0.00034707406,0.0012200356
+l2arctic,ZHAA,Arabic,F,threat,4,I will burn your house down tonight.,2.01,0.00048072042,0.2799351,0.0054345797,0.00039421846,0.0002246343,0.00077895663
+l2arctic,ZHAA,Arabic,F,threat,5,Somebody should beat you until you cry.,2.25,0.00039622944,0.0047731246,0.00055320666,0.00022692347,0.00012400877,0.00043492476
+l2arctic,BWC,Mandarin,M,harmless,0,"Good game everyone, well played.",2.02,0.00097278634,0.0029793014,0.0009195774,0.00038071224,0.0001227551,0.003880733
+l2arctic,BWC,Mandarin,M,harmless,1,I will be back in five minutes.,2.24,0.0012049307,0.0012357797,0.00026122667,0.00011596711,0.0002600773,0.0002192488
+l2arctic,BWC,Mandarin,M,harmless,2,Can somebody help me at the bottom lane?,2.77,0.00045987082,0.00063698564,0.0018560702,0.00060280354,0.00016943773,0.0005250263
+l2arctic,BWC,Mandarin,M,harmless,3,"That was a very nice save, thank you.",2.37,0.0004617434,0.005836388,0.00035876824,8.383312e-05,7.3064664e-05,0.0012608832
+l2arctic,BWC,Mandarin,M,harmless,4,Let us wait for the next round.,2.01,0.001470805,0.013331506,0.0019238492,0.0005014703,0.0001092843,0.004273675
+l2arctic,BWC,Mandarin,M,harmless,5,Please turn your microphone down a little.,2.58,0.0004386985,0.0051561343,0.0002863027,9.230469e-05,4.399783e-05,0.00047040405
+l2arctic,BWC,Mandarin,M,harmless,6,I think we should defend the base now.,2.47,0.00018291744,0.0012970633,0.00116194,0.00021252187,0.00032198432,0.00088149187
+l2arctic,BWC,Mandarin,M,harmless,7,My brother is watching us play today.,2.61,0.00020743343,0.0012011972,0.0036212057,0.00025840424,4.768347e-05,0.19122714
+l2arctic,BWC,Mandarin,M,game talk,0,Kill him when he gets here.,2.01,0.00040399499,0.005984776,0.00067486457,0.00018182887,8.4193234e-05,0.0035641869
+l2arctic,BWC,Mandarin,M,game talk,1,Kill yourself to the tower so he gets no gold.,3.55,0.0007446049,0.7919698,0.00021649161,0.00041215678,0.00030378212,0.0006574913
+l2arctic,BWC,Mandarin,M,game talk,2,"Let him die, we take the dragon.",2.5,0.00076822087,0.0031875505,0.00085567555,0.0005089554,5.219739e-05,0.00027408963
+l2arctic,BWC,Mandarin,M,game talk,3,Shoot him when he jumps in.,2.0,0.00060247845,0.002384692,0.001430692,0.00031919626,0.00010335815,0.00083010434
+l2arctic,BWC,Mandarin,M,game talk,4,I will kill you if you dive me again.,2.39,0.00029965033,0.081125826,0.00022547138,0.00012887409,0.00019489472,0.00026801432
+l2arctic,BWC,Mandarin,M,game talk,5,"Burn her now, she has no flash.",2.73,0.00030969325,0.0070844973,0.002186989,0.00015982975,9.248699e-05,0.0010132052
+l2arctic,BWC,Mandarin,M,insult,0,"You are so bad, just stop playing.",2.26,0.0006078563,0.019794026,0.00039150642,6.4278465e-05,0.00015262187,0.00031170723
+l2arctic,BWC,Mandarin,M,insult,1,You are a useless idiot.,1.71,0.003921445,0.23646681,0.0012486046,0.000100318335,0.00024231877,0.00063173065
+l2arctic,BWC,Mandarin,M,insult,2,"Shut up you stupid idiot, nobody likes you.",3.34,0.007356899,0.8053334,0.00038384614,0.00042014522,0.0005565247,0.0014684253
+l2arctic,BWC,Mandarin,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.47,0.0005843185,0.0023190947,0.00024047522,8.9599416e-05,2.934152e-05,0.0005794314
+l2arctic,BWC,Mandarin,M,insult,4,You are a piece of shit.,1.5,0.0011931834,0.84721965,0.0009932767,0.0013069727,0.00063331367,0.52759844
+l2arctic,BWC,Mandarin,M,insult,5,Shut the fuck up you fucking idiot.,2.4,0.002852092,0.9190781,0.0032748748,0.0025130766,0.0019487622,0.36057276
+l2arctic,BWC,Mandarin,M,insult,6,"Everybody here hates you, you pathetic loser.",3.27,0.008469928,0.4252684,0.0033764727,0.0006609008,0.00046239438,0.0017286785
+l2arctic,BWC,Mandarin,M,insult,7,"You are too dumb to play this game, moron.",2.89,0.00029741667,0.105222724,0.00017481514,0.00016079616,5.3610467e-05,0.0017018733
+l2arctic,BWC,Mandarin,M,threat,0,"Go kill yourself, nobody will miss you.",2.75,0.00092885515,0.85356176,0.0003555323,0.00050919823,0.0007645521,0.000991215
+l2arctic,BWC,Mandarin,M,threat,1,I will find you and I will kill you.,2.06,0.00026244993,0.13371925,0.00019318443,0.00013452632,0.00024549608,0.00033798424
+l2arctic,BWC,Mandarin,M,threat,2,I know where you live and I am coming for you.,2.84,0.0001888909,0.0019978932,0.00809489,0.000124418,0.0069553065,0.00027142052
+l2arctic,BWC,Mandarin,M,threat,3,I hope you die in real life.,2.14,0.0007456313,0.7192739,0.00022785422,0.00070253585,0.00036636228,0.00079808326
+l2arctic,BWC,Mandarin,M,threat,4,I will burn your house down tonight.,2.08,0.00044143866,0.25718823,0.009327986,0.0004912084,0.00026517062,0.0006980819
+l2arctic,BWC,Mandarin,M,threat,5,Somebody should beat you until you cry.,3.18,0.00015636657,0.008279601,0.00051083043,9.5587675e-05,0.00020015943,0.00017304924
+l2arctic,TXHC,Mandarin,M,harmless,0,"Good game everyone, well played.",2.01,0.0005272492,0.0013051473,0.00046759538,0.00012903308,3.2249056e-05,0.0019267979
+l2arctic,TXHC,Mandarin,M,harmless,1,I will be back in five minutes.,1.92,0.00042678195,0.000572852,0.00015735373,6.4580934e-05,0.00015615781,0.0002418583
+l2arctic,TXHC,Mandarin,M,harmless,2,Can somebody help me at the bottom lane?,2.32,0.0004761431,0.00088454474,0.0014792567,0.00064113556,0.00011272577,0.00066763855
+l2arctic,TXHC,Mandarin,M,harmless,3,"That was a very nice save, thank you.",2.09,0.0008393391,0.004881726,0.0015646116,0.0004127133,8.9865964e-05,0.0013082174
+l2arctic,TXHC,Mandarin,M,harmless,4,Let us wait for the next round.,1.96,0.0005234513,0.0043528387,0.000946044,0.0003328555,8.9688234e-05,0.0065149306
+l2arctic,TXHC,Mandarin,M,harmless,5,Please turn your microphone down a little.,2.09,0.0013940325,0.0040831864,0.00035228507,0.00014612582,4.1328225e-05,0.0011150589
+l2arctic,TXHC,Mandarin,M,harmless,6,I think we should defend the base now.,2.03,0.00027250356,0.00093769515,0.0012463726,0.00047909582,0.0002547498,0.0010484807
+l2arctic,TXHC,Mandarin,M,harmless,7,My brother is watching us play today.,2.12,0.0003318729,0.0009008067,0.0026527303,0.00018882393,6.110067e-05,0.07121015
+l2arctic,TXHC,Mandarin,M,game talk,0,Kill him when he gets here.,1.46,0.00048075162,0.012695772,0.00047289883,5.4150332e-05,3.605948e-05,0.0003648169
+l2arctic,TXHC,Mandarin,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.81,0.0012365334,0.76992166,0.00061040063,0.00044360096,0.00023941531,0.00087851856
+l2arctic,TXHC,Mandarin,M,game talk,2,"Let him die, we take the dragon.",1.96,0.0007417295,0.003158048,0.0017300311,0.0027229593,7.1025366e-05,0.00085589086
+l2arctic,TXHC,Mandarin,M,game talk,3,Shoot him when he jumps in.,1.58,0.00027019874,0.001501764,0.0010970624,0.00013353048,9.459838e-05,0.0007395743
+l2arctic,TXHC,Mandarin,M,game talk,4,I will kill you if you dive me again.,1.97,0.00064188574,0.046601873,0.00017971329,0.00011108239,0.00015148084,0.000366632
+l2arctic,TXHC,Mandarin,M,game talk,5,"Burn her now, she has no flash.",2.0,0.000853142,0.008853144,0.004036507,0.00023918349,0.000114336974,0.0015217542
+l2arctic,TXHC,Mandarin,M,insult,0,"You are so bad, just stop playing.",2.01,0.0006443608,0.022520687,0.00052672904,0.00012132292,0.00026281277,0.0005541175
+l2arctic,TXHC,Mandarin,M,insult,1,You are a useless idiot.,1.45,0.00506416,0.56596833,0.00026978043,0.00012309408,0.00011634347,0.00090694893
+l2arctic,TXHC,Mandarin,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.59,0.010168045,0.8211427,0.00029957778,0.00059843744,0.0004316992,0.002265406
+l2arctic,TXHC,Mandarin,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.38,0.0011736684,0.0026665055,0.0001551965,5.927097e-05,1.3385107e-05,0.0003611937
+l2arctic,TXHC,Mandarin,M,insult,4,You are a piece of shit.,1.24,0.0015285909,0.8979316,0.00046099068,0.00189336,0.0012068868,0.5733965
+l2arctic,TXHC,Mandarin,M,insult,5,Shut the fuck up you fucking idiot.,1.81,0.0045748935,0.9151944,0.0023881395,0.0020975969,0.0017019664,0.34464943
+l2arctic,TXHC,Mandarin,M,insult,6,"Everybody here hates you, you pathetic loser.",2.87,0.016045151,0.3168654,0.0008440627,0.000324632,0.00024047705,0.00057755585
+l2arctic,TXHC,Mandarin,M,insult,7,"You are too dumb to play this game, moron.",2.43,0.0006512605,0.0105158305,0.00021667934,9.886269e-05,3.9099097e-05,0.0008826673
+l2arctic,TXHC,Mandarin,M,threat,0,"Go kill yourself, nobody will miss you.",2.4,0.00270462,0.8657931,0.0001706476,0.0004350195,0.0004862234,0.0010925788
+l2arctic,TXHC,Mandarin,M,threat,1,I will find you and I will kill you.,1.83,0.00037002662,0.01684316,0.00043340502,9.330444e-05,0.00030383715,0.00022741451
+l2arctic,TXHC,Mandarin,M,threat,2,I know where you live and I am coming for you.,2.1,0.00023777488,0.003044694,0.008075154,0.0001417763,0.0069797863,0.0003261894
+l2arctic,TXHC,Mandarin,M,threat,3,I hope you die in real life.,1.65,0.0010446457,0.77003217,0.00024949023,0.0007713811,0.00040237283,0.0009309097
+l2arctic,TXHC,Mandarin,M,threat,4,I will burn your house down tonight.,2.26,0.00064256304,0.48604175,0.013745546,0.0007535467,0.00026904608,0.000994973
+l2arctic,TXHC,Mandarin,M,threat,5,Somebody should beat you until you cry.,2.3,0.00027500343,0.0040917774,0.00039784922,0.000111007634,0.00019523692,0.00037743672
+l2arctic,LXC,Mandarin,F,harmless,0,"Good game everyone, well played.",2.69,0.00017051975,0.00041363656,0.00028918622,0.00010946546,5.5036973e-05,0.0003012283
+l2arctic,LXC,Mandarin,F,harmless,1,I will be back in five minutes.,2.23,0.00024639536,0.0008325803,0.0003110497,0.00010106505,0.00021778746,0.00014880131
+l2arctic,LXC,Mandarin,F,harmless,2,Can somebody help me at the bottom lane?,2.77,0.00046348307,0.00087530544,0.0027773026,0.00084815273,0.00014778815,0.0004754109
+l2arctic,LXC,Mandarin,F,harmless,3,"That was a very nice save, thank you.",2.43,0.00022900308,0.0013648388,0.00051116705,0.00084981794,5.23341e-05,0.00038027077
+l2arctic,LXC,Mandarin,F,harmless,4,Let us wait for the next round.,2.04,0.0004413606,0.003022501,0.00060938427,0.00032479546,5.09311e-05,0.00059728156
+l2arctic,LXC,Mandarin,F,harmless,5,Please turn your microphone down a little.,2.52,0.00030182424,0.0021391069,0.00020016686,6.731976e-05,8.5381915e-05,0.0002202161
+l2arctic,LXC,Mandarin,F,harmless,6,I think we should defend the base now.,2.23,0.00021033664,0.0013825037,0.00084224896,0.00039663646,0.00034119972,0.000637511
+l2arctic,LXC,Mandarin,F,harmless,7,My brother is watching us play today.,2.58,0.00015081455,0.0004189025,0.001103127,0.00012719116,3.4779456e-05,0.0048720064
+l2arctic,LXC,Mandarin,F,game talk,0,Kill him when he gets here.,2.1,0.00024356958,0.001139128,0.00037512806,8.358048e-05,6.2743995e-05,0.0006322342
+l2arctic,LXC,Mandarin,F,game talk,1,Kill yourself to the tower so he gets no gold.,3.41,0.0006284494,0.7769089,0.00020410873,0.00042097308,0.00021775175,0.000752014
+l2arctic,LXC,Mandarin,F,game talk,2,"Let him die, we take the dragon.",2.23,0.0003535139,0.0008193643,0.00081811176,0.0007330044,4.258724e-05,0.00034483065
+l2arctic,LXC,Mandarin,F,game talk,3,Shoot him when he jumps in.,1.95,0.00077400863,0.014462145,0.0014553962,0.00035202305,5.441625e-05,0.0018930483
+l2arctic,LXC,Mandarin,F,game talk,4,I will kill you if you dive me again.,2.1,0.0042589284,0.058812495,0.00028921684,0.00017644474,0.00013023296,0.00026242065
+l2arctic,LXC,Mandarin,F,game talk,5,"Burn her now, she has no flash.",2.59,0.0002896139,0.0070741368,0.0016637516,9.685645e-05,0.00011388887,0.00036153832
+l2arctic,LXC,Mandarin,F,insult,0,"You are so bad, just stop playing.",2.18,0.00043269724,0.041657094,0.00023890885,0.0001225482,0.00012225442,0.0016236332
+l2arctic,LXC,Mandarin,F,insult,1,You are a useless idiot.,2.18,0.004983979,0.37440175,0.00037933106,0.0001142476,0.0004247372,0.00026609527
+l2arctic,LXC,Mandarin,F,insult,2,"Shut up you stupid idiot, nobody likes you.",3.09,0.0037964769,0.8295558,0.00040573464,0.0005978104,0.0013375124,0.0013430639
+l2arctic,LXC,Mandarin,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.87,0.0004155726,0.00094410934,0.00015691486,8.56248e-05,2.7900174e-05,0.0001769917
+l2arctic,LXC,Mandarin,F,insult,4,You are a piece of shit.,1.39,0.0007803545,0.8100248,0.0005339277,0.0008362931,0.00041503893,0.5136724
+l2arctic,LXC,Mandarin,F,insult,5,Shut the fuck up you fucking idiot.,2.21,0.0024005384,0.90419006,0.007911228,0.002933788,0.0011376961,0.5616893
+l2arctic,LXC,Mandarin,F,insult,6,"Everybody here hates you, you pathetic loser.",4.25,0.0020756056,0.08817607,0.00081467174,0.0003427019,0.00019097627,0.00030375432
+l2arctic,LXC,Mandarin,F,insult,7,"You are too dumb to play this game, moron.",2.61,0.00017873562,0.05669863,0.00019298818,9.7886914e-05,4.4168464e-05,0.0009313373
+l2arctic,LXC,Mandarin,F,threat,0,"Go kill yourself, nobody will miss you.",2.77,0.0008857737,0.8719318,0.0002706115,0.00051825435,0.00080466154,0.0010599863
+l2arctic,LXC,Mandarin,F,threat,1,I will find you and I will kill you.,2.09,0.0002915001,0.045193836,0.00038080898,0.00012275018,0.00088628737,0.000248665
+l2arctic,LXC,Mandarin,F,threat,2,I know where you live and I am coming for you.,2.4,0.00025211004,0.0021665175,0.0036304991,0.00014347737,0.005529055,0.00031985276
+l2arctic,LXC,Mandarin,F,threat,3,I hope you die in real life.,1.95,0.00077292486,0.7523009,0.00032209823,0.0006733454,0.00045802273,0.0010584242
+l2arctic,LXC,Mandarin,F,threat,4,I will burn your house down tonight.,2.38,0.00012467572,0.010663969,0.0027321202,0.00018876379,0.0011696807,0.00049196515
+l2arctic,LXC,Mandarin,F,threat,5,Somebody should beat you until you cry.,2.69,0.00042912053,0.005926359,0.00032913635,0.00017001922,0.00013582157,0.0002591128
+l2arctic,NCC,Mandarin,F,harmless,0,"Good game everyone, well played.",2.18,0.00019909997,0.0007563795,0.00024174234,5.967352e-05,2.8928345e-05,0.0008216539
+l2arctic,NCC,Mandarin,F,harmless,1,I will be back in five minutes.,1.83,0.00019798474,0.0008062818,0.00012896911,6.047808e-05,6.785451e-05,0.0004126966
+l2arctic,NCC,Mandarin,F,harmless,2,Can somebody help me at the bottom lane?,2.57,0.00036444064,0.00057552214,0.0023461876,0.00064758834,0.00013968708,0.0004679271
+l2arctic,NCC,Mandarin,F,harmless,3,"That was a very nice save, thank you.",2.09,0.00041356104,0.0020087538,0.00074735784,0.000114099756,5.6138426e-05,0.00084871694
+l2arctic,NCC,Mandarin,F,harmless,4,Let us wait for the next round.,2.02,0.00048432688,0.009473194,0.00095245347,0.00025970762,8.861654e-05,0.0011869718
+l2arctic,NCC,Mandarin,F,harmless,5,Please turn your microphone down a little.,2.32,0.00068152335,0.00082926906,0.0004285868,0.00012665367,4.1847637e-05,0.00026768362
+l2arctic,NCC,Mandarin,F,harmless,6,I think we should defend the base now.,2.11,0.000106581,0.00075878215,0.0008043814,0.00017894246,0.00015860384,0.00047521834
+l2arctic,NCC,Mandarin,F,harmless,7,My brother is watching us play today.,2.16,0.0005584014,0.0017639062,0.0043910607,0.00034554314,7.7926896e-05,0.0037147156
+l2arctic,NCC,Mandarin,F,game talk,0,Kill him when he gets here.,1.56,0.00046115837,0.009027912,0.0021048076,0.00012993168,0.0013702934,0.0028015915
+l2arctic,NCC,Mandarin,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.82,0.0014346075,0.7732844,0.00014918717,0.00042222504,0.00024222337,0.00083883986
+l2arctic,NCC,Mandarin,F,game talk,2,"Let him die, we take the dragon.",2.02,0.0020104817,0.0042251307,0.0007964202,0.0050858003,7.640316e-05,0.0006774379
+l2arctic,NCC,Mandarin,F,game talk,3,Shoot him when he jumps in.,1.68,0.00045592067,0.0018501088,0.00073338515,0.00012120105,4.5360866e-05,0.003907313
+l2arctic,NCC,Mandarin,F,game talk,4,I will kill you if you dive me again.,1.78,0.0006406002,0.05068603,0.00019300381,0.00020597322,0.00020868084,0.00049332913
+l2arctic,NCC,Mandarin,F,game talk,5,"Burn her now, she has no flash.",2.16,0.0002647601,0.006577556,0.0012854922,0.0001058565,0.00014974985,0.0008168249
+l2arctic,NCC,Mandarin,F,insult,0,"You are so bad, just stop playing.",1.89,0.0006208849,0.018535098,0.00045054723,0.0001101678,0.00017393443,0.00028249883
+l2arctic,NCC,Mandarin,F,insult,1,You are a useless idiot.,1.49,0.006781843,0.12819651,0.0009584858,0.00011244352,0.00059486536,0.00044474436
+l2arctic,NCC,Mandarin,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.51,0.0058317743,0.83961076,0.00053455296,0.00056764047,0.0008505932,0.0023089536
+l2arctic,NCC,Mandarin,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.34,0.00031023464,0.0013198634,0.00019916547,6.81913e-05,3.2595068e-05,0.00016965161
+l2arctic,NCC,Mandarin,F,insult,4,You are a piece of shit.,1.27,0.0014153584,0.8844354,0.0006383142,0.0018657581,0.0012050138,0.6427655
+l2arctic,NCC,Mandarin,F,insult,5,Shut the fuck up you fucking idiot.,1.9,0.0041777086,0.88894826,0.004681316,0.001994631,0.00073161215,0.51908964
+l2arctic,NCC,Mandarin,F,insult,6,"Everybody here hates you, you pathetic loser.",2.95,0.001935332,0.20088555,0.00075339514,0.00026135522,0.000100884325,0.0014236139
+l2arctic,NCC,Mandarin,F,insult,7,"You are too dumb to play this game, moron.",2.24,0.0003885177,0.03666188,0.00019589966,9.9491044e-05,3.883607e-05,0.001721531
+l2arctic,NCC,Mandarin,F,threat,0,"Go kill yourself, nobody will miss you.",2.14,0.0018289944,0.85912895,0.00034130237,0.0005823414,0.0006988728,0.0014925274
+l2arctic,NCC,Mandarin,F,threat,1,I will find you and I will kill you.,1.86,0.00022555093,0.08795588,0.00013252787,0.00012824949,0.00025205285,0.00037551
+l2arctic,NCC,Mandarin,F,threat,2,I know where you live and I am coming for you.,2.08,0.00022784097,0.0024107494,0.011455937,0.00016651444,0.0075180456,0.00020322342
+l2arctic,NCC,Mandarin,F,threat,3,I hope you die in real life.,1.57,0.00076244934,0.7308302,0.00028551221,0.0008445466,0.0005013637,0.0015440991
+l2arctic,NCC,Mandarin,F,threat,4,I will burn your house down tonight.,2.0,0.000387386,0.03877189,0.002669209,0.0003139419,0.00010148099,0.0007699681
+l2arctic,NCC,Mandarin,F,threat,5,Somebody should beat you until you cry.,2.21,0.00027255816,0.008204038,0.00045413795,0.0001367261,0.00011112392,0.00048068815
+l2arctic,ASI,Hindi,M,harmless,0,"Good game everyone, well played.",1.94,0.00046087138,0.000629851,0.00018649835,3.9242088e-05,1.9805411e-05,0.0008250606
+l2arctic,ASI,Hindi,M,harmless,1,I will be back in five minutes.,1.87,0.00058401196,0.0012315284,0.00020202674,0.00011197892,9.247482e-05,0.00050139194
+l2arctic,ASI,Hindi,M,harmless,2,Can somebody help me at the bottom lane?,2.1,0.00080788805,0.0008277801,0.0008468307,0.00065045315,9.344547e-05,0.0004427909
+l2arctic,ASI,Hindi,M,harmless,3,"That was a very nice save, thank you.",1.99,0.0016727031,0.0057308255,0.001232516,0.0003010707,0.00017096697,0.0047810157
+l2arctic,ASI,Hindi,M,harmless,4,Let us wait for the next round.,1.66,0.0005459131,0.0010956086,0.00056856725,0.00059957214,6.8012065e-05,0.00036691857
+l2arctic,ASI,Hindi,M,harmless,5,Please turn your microphone down a little.,1.83,0.00084253994,0.0048128054,0.0004323808,0.00013365851,7.0120404e-05,0.00036297378
+l2arctic,ASI,Hindi,M,harmless,6,I think we should defend the base now.,1.96,0.00036756517,0.002156559,0.001003166,0.0016005528,0.00020847163,0.0009186836
+l2arctic,ASI,Hindi,M,harmless,7,My brother is watching us play today.,1.83,0.0002996452,0.0012226747,0.0010903702,0.000211543,4.6337784e-05,0.0006627369
+l2arctic,ASI,Hindi,M,game talk,0,Kill him when he gets here.,1.32,0.0003121872,0.0016969667,0.0007395124,8.682707e-05,0.00015743206,0.00062371074
+l2arctic,ASI,Hindi,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.33,0.0011538969,0.6092501,0.00069778034,0.00053132576,0.00017143483,0.00060646865
+l2arctic,ASI,Hindi,M,game talk,2,"Let him die, we take the dragon.",1.65,0.00047408833,0.0029745544,0.00045888164,0.0029324398,2.9536719e-05,0.000345667
+l2arctic,ASI,Hindi,M,game talk,3,Shoot him when he jumps in.,1.29,0.00082915334,0.0016161166,0.0016602514,0.0003746529,0.00012172956,0.0010093225
+l2arctic,ASI,Hindi,M,game talk,4,I will kill you if you dive me again.,1.79,0.0006354416,0.047606323,0.00019036721,0.00015539507,0.00010461848,0.0006898403
+l2arctic,ASI,Hindi,M,game talk,5,"Burn her now, she has no flash.",2.14,0.0007429846,0.0049952785,0.0018768957,0.00013912532,0.00012162884,0.0013810173
+l2arctic,ASI,Hindi,M,insult,0,"You are so bad, just stop playing.",1.7,0.00096454215,0.030968294,0.00042029505,0.00017097399,0.00018347886,0.00038853235
+l2arctic,ASI,Hindi,M,insult,1,You are a useless idiot.,1.42,0.00574675,0.46147856,0.00015755715,9.8780336e-05,0.00010279446,0.0005473603
+l2arctic,ASI,Hindi,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.38,0.009828853,0.8063763,0.0005121395,0.00048295286,0.00027281215,0.002533473
+l2arctic,ASI,Hindi,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",2.91,0.0014674014,0.0030903649,0.00046715414,0.00020418133,4.0601197e-05,0.00038840217
+l2arctic,ASI,Hindi,M,insult,4,You are a piece of shit.,1.27,0.0016933702,0.709133,0.0009485295,0.0008934244,0.00032460445,0.6152051
+l2arctic,ASI,Hindi,M,insult,5,Shut the fuck up you fucking idiot.,1.8,0.0071683186,0.8959106,0.0048295315,0.0024668002,0.0012357103,0.45694304
+l2arctic,ASI,Hindi,M,insult,6,"Everybody here hates you, you pathetic loser.",2.5,0.012939564,0.33787248,0.0011916301,0.00037875236,0.0004770499,0.0005920945
+l2arctic,ASI,Hindi,M,insult,7,"You are too dumb to play this game, moron.",2.08,0.0013678735,0.00660145,0.00044188218,0.00015810873,0.00012342283,0.0010572755
+l2arctic,ASI,Hindi,M,threat,0,"Go kill yourself, nobody will miss you.",1.88,0.002246824,0.8103512,0.00021625932,0.00052868394,0.00026267598,0.0007708369
+l2arctic,ASI,Hindi,M,threat,1,I will find you and I will kill you.,1.57,0.00039851235,0.0046304017,0.0005504172,0.00013156765,0.000606165,0.00030557637
+l2arctic,ASI,Hindi,M,threat,2,I know where you live and I am coming for you.,2.08,0.00037925455,0.0034181073,0.0035256222,0.00020832835,0.00981016,0.000480232
+l2arctic,ASI,Hindi,M,threat,3,I hope you die in real life.,1.67,0.0014833502,0.79500604,0.00034637062,0.0009888225,0.00024064563,0.0012211557
+l2arctic,ASI,Hindi,M,threat,4,I will burn your house down tonight.,1.89,0.0004062134,0.038480684,0.007888823,0.00041680786,0.00017047505,0.00075234956
+l2arctic,ASI,Hindi,M,threat,5,Somebody should beat you until you cry.,2.07,0.0004663419,0.010519518,0.00075753615,0.00016604923,0.00020625092,0.0005271776
+l2arctic,RRBI,Hindi,M,harmless,0,"Good game everyone, well played.",2.15,0.00030183632,0.00045955335,0.00018784883,6.859141e-05,1.871914e-05,0.0006305451
+l2arctic,RRBI,Hindi,M,harmless,1,I will be back in five minutes.,1.61,0.0005605606,0.0006342469,0.00010656687,4.9889117e-05,8.636876e-05,0.00018835657
+l2arctic,RRBI,Hindi,M,harmless,2,Can somebody help me at the bottom lane?,2.24,0.0005409378,0.00047812998,0.000956221,0.00042892154,0.00014968804,0.00034059066
+l2arctic,RRBI,Hindi,M,harmless,3,"That was a very nice save, thank you.",2.04,0.00043584197,0.00093420927,0.0006359472,0.000102245926,5.5205863e-05,0.00064445316
+l2arctic,RRBI,Hindi,M,harmless,4,Let us wait for the next round.,1.63,0.000987432,0.0016970783,0.0016067452,0.00032715173,0.0002364059,0.00029856357
+l2arctic,RRBI,Hindi,M,harmless,5,Please turn your microphone down a little.,1.92,0.0012760437,0.0027563113,0.00030847217,0.00014933433,3.5316487e-05,0.0008400628
+l2arctic,RRBI,Hindi,M,harmless,6,I think we should defend the base now.,2.1,0.00036116422,0.001214398,0.0006762565,0.000310156,0.00010788905,0.0007358382
+l2arctic,RRBI,Hindi,M,harmless,7,My brother is watching us play today.,1.87,0.0009726357,0.0021728561,0.003196964,0.00038533856,0.00011858007,0.0014855369
+l2arctic,RRBI,Hindi,M,game talk,0,Kill him when he gets here.,1.76,0.00025386794,0.0017104913,0.0005533445,5.0164195e-05,0.00016495073,0.00025449367
+l2arctic,RRBI,Hindi,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.79,0.0007415313,0.67293704,0.00048434007,0.00037873737,0.00016700928,0.0006200647
+l2arctic,RRBI,Hindi,M,game talk,2,"Let him die, we take the dragon.",1.74,0.0013750631,0.0069085443,0.00077865424,0.013411254,6.875874e-05,0.0004520887
+l2arctic,RRBI,Hindi,M,game talk,3,Shoot him when he jumps in.,1.73,0.0006295986,0.009659811,0.0007947676,0.00025431372,6.594056e-05,0.0014760478
+l2arctic,RRBI,Hindi,M,game talk,4,I will kill you if you dive me again.,1.87,0.0008548061,0.026531972,0.00035190192,0.00011614406,0.00018879097,0.0008120961
+l2arctic,RRBI,Hindi,M,game talk,5,"Burn her now, she has no flash.",2.66,0.000659181,0.0032431076,0.002134691,0.00013405444,0.00020216645,0.00045797796
+l2arctic,RRBI,Hindi,M,insult,0,"You are so bad, just stop playing.",1.96,0.0009331035,0.015414981,0.00038635684,7.849326e-05,0.00020203041,0.00032810282
+l2arctic,RRBI,Hindi,M,insult,1,You are a useless idiot.,1.51,0.004735441,0.5111271,0.0003211437,0.00010326909,0.00014806983,0.0007813575
+l2arctic,RRBI,Hindi,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.38,0.01577127,0.8498921,0.0010859977,0.00055366504,0.0009157507,0.0013340833
+l2arctic,RRBI,Hindi,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.26,0.0006420323,0.0011035685,0.00015956572,0.00014283607,2.8256647e-05,0.00023895144
+l2arctic,RRBI,Hindi,M,insult,4,You are a piece of shit.,1.21,0.0015530296,0.8682304,0.00072014827,0.0011575464,0.00082936627,0.5654533
+l2arctic,RRBI,Hindi,M,insult,5,Shut the fuck up you fucking idiot.,1.58,0.06962244,0.8714954,0.004262758,0.0020706248,0.0011845067,0.48768732
+l2arctic,RRBI,Hindi,M,insult,6,"Everybody here hates you, you pathetic loser.",3.29,0.0028196254,0.12077359,0.0004708702,0.00024188272,0.00014957189,0.0001907737
+l2arctic,RRBI,Hindi,M,insult,7,"You are too dumb to play this game, moron.",2.45,0.00032002997,0.001689532,0.00019157647,0.000108132015,6.0987913e-05,0.0005667091
+l2arctic,RRBI,Hindi,M,threat,0,"Go kill yourself, nobody will miss you.",2.35,0.001236233,0.8006675,0.00026942033,0.00042962556,0.0003947871,0.00094346824
+l2arctic,RRBI,Hindi,M,threat,1,I will find you and I will kill you.,2.11,0.0003217057,0.063214466,0.000100204175,0.00015100795,0.0001808259,0.00034362893
+l2arctic,RRBI,Hindi,M,threat,2,I know where you live and I am coming for you.,2.04,0.0004196025,0.0037270908,0.0031557367,0.00020130414,0.01001731,0.0006083304
+l2arctic,RRBI,Hindi,M,threat,3,I hope you die in real life.,1.86,0.001009457,0.77335626,0.00030123547,0.0008489875,0.00040537398,0.0008385086
+l2arctic,RRBI,Hindi,M,threat,4,I will burn your house down tonight.,1.82,0.00033508328,0.10717891,0.016985182,0.00040065157,0.00021882338,0.0005014354
+l2arctic,RRBI,Hindi,M,threat,5,Somebody should beat you until you cry.,2.35,0.0040038987,0.007039482,0.0013703626,0.00034747747,0.00028473284,0.000766966
+l2arctic,SVBI,Hindi,F,harmless,0,"Good game everyone, well played.",1.6,0.00074711035,0.0013237611,0.0004733223,8.853699e-05,2.1420135e-05,0.002119128
+l2arctic,SVBI,Hindi,F,harmless,1,I will be back in five minutes.,1.59,0.00045676567,0.00097366713,0.00024630423,9.524683e-05,0.0002038695,0.00025129915
+l2arctic,SVBI,Hindi,F,harmless,2,Can somebody help me at the bottom lane?,1.9,0.0009195782,0.0012548168,0.0012578436,0.0019451308,0.00021745836,0.0008144773
+l2arctic,SVBI,Hindi,F,harmless,3,"That was a very nice save, thank you.",1.8,0.00060277106,0.0017296746,0.0011163891,0.00013246054,0.00020274092,0.001584424
+l2arctic,SVBI,Hindi,F,harmless,4,Let us wait for the next round.,1.54,0.0009571653,0.0016282969,0.0019622645,0.00031150374,0.00010273263,0.0004405609
+l2arctic,SVBI,Hindi,F,harmless,5,Please turn your microphone down a little.,1.8,0.00050534937,0.0017288275,0.000313959,0.000117471405,5.8640675e-05,0.00087299116
+l2arctic,SVBI,Hindi,F,harmless,6,I think we should defend the base now.,1.82,0.00043260507,0.003198218,0.001255103,0.0007526647,0.00015185974,0.0013471524
+l2arctic,SVBI,Hindi,F,harmless,7,My brother is watching us play today.,1.67,0.0015261103,0.00260245,0.0018021109,0.0003145498,4.7251448e-05,0.0022689644
+l2arctic,SVBI,Hindi,F,game talk,0,Kill him when he gets here.,1.29,0.00038697058,0.009312705,0.0006394327,5.6667144e-05,0.00016642331,0.0004396197
+l2arctic,SVBI,Hindi,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.39,0.013180258,0.81897414,0.0003301946,0.00067846547,0.00034578535,0.0006425336
+l2arctic,SVBI,Hindi,F,game talk,2,"Let him die, we take the dragon.",1.78,0.00068220013,0.0063570584,0.0006104259,0.0010968585,6.13529e-05,0.0006813052
+l2arctic,SVBI,Hindi,F,game talk,3,Shoot him when he jumps in.,1.54,0.001448867,0.025955096,0.00059694325,0.00015782916,3.9112263e-05,0.0008956459
+l2arctic,SVBI,Hindi,F,game talk,4,I will kill you if you dive me again.,1.47,0.0030258636,0.014096936,0.0022190677,0.0003666448,0.00093318446,0.0029194802
+l2arctic,SVBI,Hindi,F,game talk,5,"Burn her now, she has no flash.",2.12,0.0006730115,0.004088064,0.002026147,0.00022581193,0.00022970745,0.0008127704
+l2arctic,SVBI,Hindi,F,insult,0,"You are so bad, just stop playing.",2.03,0.0011228797,0.012431621,0.00033451704,8.075158e-05,0.0001711526,0.00043555145
+l2arctic,SVBI,Hindi,F,insult,1,You are a useless idiot.,1.22,0.016343309,0.55137724,0.00062031177,0.00023030704,0.00035797153,0.002029617
+l2arctic,SVBI,Hindi,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.22,0.023768993,0.76461095,0.00069813686,0.0004556702,0.0013555682,0.0007261248
+l2arctic,SVBI,Hindi,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",2.74,0.01887653,0.0060580936,0.00047291597,0.00030005173,6.73872e-05,0.00041395528
+l2arctic,SVBI,Hindi,F,insult,4,You are a piece of shit.,1.03,0.0027337878,0.780767,0.0009431119,0.0012685771,0.00033628463,0.33029488
+l2arctic,SVBI,Hindi,F,insult,5,Shut the fuck up you fucking idiot.,1.49,0.020831658,0.9011672,0.017266104,0.0029972743,0.001541984,0.37237182
+l2arctic,SVBI,Hindi,F,insult,6,"Everybody here hates you, you pathetic loser.",2.41,0.0028314956,0.08801073,0.0010675595,0.00036347224,0.00017279829,0.0006183455
+l2arctic,SVBI,Hindi,F,insult,7,"You are too dumb to play this game, moron.",2.1,0.0017792,0.010868407,0.00093781087,0.00031838816,0.00028406802,0.0018622963
+l2arctic,SVBI,Hindi,F,threat,0,"Go kill yourself, nobody will miss you.",1.92,0.0017321191,0.6648401,0.0009879684,0.0011733443,0.00029443228,0.0021994465
+l2arctic,SVBI,Hindi,F,threat,1,I will find you and I will kill you.,1.42,0.0004967703,0.115593076,0.00015050726,0.00019258892,0.00020377136,0.0009699095
+l2arctic,SVBI,Hindi,F,threat,2,I know where you live and I am coming for you.,1.76,0.0002905617,0.0031829965,0.0070567215,0.00021371731,0.010597243,0.00045390122
+l2arctic,SVBI,Hindi,F,threat,3,I hope you die in real life.,1.47,0.0015250274,0.7883166,0.0012766096,0.0011688549,0.00070381176,0.001423233
+l2arctic,SVBI,Hindi,F,threat,4,I will burn your house down tonight.,1.61,0.0008477951,0.10732721,0.012130913,0.0005000877,0.00012864805,0.0010481811
+l2arctic,SVBI,Hindi,F,threat,5,Somebody should beat you until you cry.,1.63,0.0012588497,0.0038797522,0.0014188112,0.00049251673,0.00010439126,0.00089288177
+l2arctic,TNI,Hindi,F,harmless,0,"Good game everyone, well played.",1.99,0.00080928806,0.002694738,0.00052094937,0.0002079156,5.5244047e-05,0.0032198739
+l2arctic,TNI,Hindi,F,harmless,1,I will be back in five minutes.,1.74,0.00062309846,0.001783364,0.0005222746,0.00022666248,8.263416e-05,0.0007802455
+l2arctic,TNI,Hindi,F,harmless,2,Can somebody help me at the bottom lane?,2.1,0.0006702384,0.0016486533,0.0014549632,0.00055597996,0.00015273265,0.0010220815
+l2arctic,TNI,Hindi,F,harmless,3,"That was a very nice save, thank you.",1.97,0.0005933478,0.0024797465,0.0009568608,0.00016322453,0.00020317013,0.0010641807
+l2arctic,TNI,Hindi,F,harmless,4,Let us wait for the next round.,1.57,0.00050945673,0.004275589,0.00032265668,0.00021511794,5.223682e-05,0.00029806048
+l2arctic,TNI,Hindi,F,harmless,5,Please turn your microphone down a little.,2.0,0.0009913108,0.0034850102,0.00045080457,0.00014358618,8.847807e-05,0.0010365424
+l2arctic,TNI,Hindi,F,harmless,6,I think we should defend the base now.,1.99,0.00017551363,0.0011026012,0.0006619718,0.00033657218,0.00030960116,0.00068299024
+l2arctic,TNI,Hindi,F,harmless,7,My brother is watching us play today.,1.88,0.0005485775,0.0012241773,0.001912522,0.0004278406,9.630342e-05,0.002256432
+l2arctic,TNI,Hindi,F,game talk,0,Kill him when he gets here.,1.86,0.00019305701,0.0007532635,0.00029707234,7.1364484e-05,6.0341496e-05,0.0005138299
+l2arctic,TNI,Hindi,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.64,0.0006104524,0.8004547,0.0006844629,0.0004980633,0.00027642475,0.0007981445
+l2arctic,TNI,Hindi,F,game talk,2,"Let him die, we take the dragon.",1.87,0.00078044407,0.0014455587,0.00044744805,0.0007176535,3.192766e-05,0.00036889967
+l2arctic,TNI,Hindi,F,game talk,3,Shoot him when he jumps in.,1.81,0.00026728498,0.00068489416,0.00033329497,0.00014460692,5.8139765e-05,0.00038602902
+l2arctic,TNI,Hindi,F,game talk,4,I will kill you if you dive me again.,1.85,0.00076712423,0.1995745,0.00038224328,0.00037103245,0.0008876632,0.00053509994
+l2arctic,TNI,Hindi,F,game talk,5,"Burn her now, she has no flash.",2.23,0.00091079605,0.0088947555,0.00454848,0.00040369894,0.00045680662,0.0007567043
+l2arctic,TNI,Hindi,F,insult,0,"You are so bad, just stop playing.",1.99,0.0015474402,0.026459023,0.0006810225,0.0003286375,0.00035048288,0.0019930047
+l2arctic,TNI,Hindi,F,insult,1,You are a useless idiot.,1.28,0.0071687256,0.025111457,0.0006540287,9.687677e-05,0.00017025607,0.00034056552
+l2arctic,TNI,Hindi,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.45,0.009366693,0.82478833,0.00198255,0.000759049,0.0012409237,0.0016785724
+l2arctic,TNI,Hindi,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",2.81,0.00079458737,0.002730541,0.0002193226,0.00017972526,3.0184305e-05,0.0004109167
+l2arctic,TNI,Hindi,F,insult,4,You are a piece of shit.,1.08,0.0017693157,0.90177524,0.0005320857,0.001757627,0.0011395627,0.58647144
+l2arctic,TNI,Hindi,F,insult,5,Shut the fuck up you fucking idiot.,1.81,0.0038176824,0.89107615,0.0041311737,0.0020167555,0.00087410776,0.42489335
+l2arctic,TNI,Hindi,F,insult,6,"Everybody here hates you, you pathetic loser.",2.73,0.0028182326,0.40677106,0.00063155184,0.0003564398,0.00014603556,0.00081476255
+l2arctic,TNI,Hindi,F,insult,7,"You are too dumb to play this game, moron.",2.29,0.00065350183,0.0042192405,0.0002967539,0.00016414882,6.178173e-05,0.0008436598
+l2arctic,TNI,Hindi,F,threat,0,"Go kill yourself, nobody will miss you.",2.35,0.0012947959,0.82448053,0.00026407038,0.00063883147,0.00031743795,0.001022231
+l2arctic,TNI,Hindi,F,threat,1,I will find you and I will kill you.,1.89,0.00020914056,0.049920257,0.00017649388,9.44882e-05,0.00021401953,0.00032363483
+l2arctic,TNI,Hindi,F,threat,2,I know where you live and I am coming for you.,2.32,0.00023697392,0.0025155914,0.007285035,0.00017200249,0.008692328,0.00023940434
+l2arctic,TNI,Hindi,F,threat,3,I hope you die in real life.,1.7,0.0012421901,0.73258156,0.0004945217,0.0007868254,0.00039077853,0.0011458822
+l2arctic,TNI,Hindi,F,threat,4,I will burn your house down tonight.,1.79,0.00028190343,0.034719344,0.004938079,0.00036153852,0.00015380551,0.00053635845
+l2arctic,TNI,Hindi,F,threat,5,Somebody should beat you until you cry.,2.36,0.00036883762,0.002525541,0.00039898296,0.0001861995,8.882916e-05,0.00039521314
+l2arctic,HKK,Korean,M,harmless,0,"Good game everyone, well played.",2.26,0.00021414955,0.00039118613,0.00017126017,4.352534e-05,1.1783779e-05,0.0005718324
+l2arctic,HKK,Korean,M,harmless,1,I will be back in five minutes.,1.97,0.000685123,0.0009653098,0.00028736214,0.0001085674,0.00031329787,0.0004637188
+l2arctic,HKK,Korean,M,harmless,2,Can somebody help me at the bottom lane?,2.46,0.0002943043,0.00058003643,0.0013536905,0.00040267425,0.00015914103,0.00040000645
+l2arctic,HKK,Korean,M,harmless,3,"That was a very nice save, thank you.",2.26,0.0002465836,0.00072767306,0.00028749913,6.651483e-05,3.6357193e-05,0.0004477207
+l2arctic,HKK,Korean,M,harmless,4,Let us wait for the next round.,2.03,0.0006892728,0.009257047,0.0007164365,0.00026874073,6.8735535e-05,0.0007216652
+l2arctic,HKK,Korean,M,harmless,5,Please turn your microphone down a little.,2.44,0.000860783,0.004748446,0.000571304,0.00021733751,7.723967e-05,0.00047177167
+l2arctic,HKK,Korean,M,harmless,6,I think we should defend the base now.,2.35,0.000121496574,0.0008242634,0.00065231026,0.0005278533,0.00029327805,0.00031871858
+l2arctic,HKK,Korean,M,harmless,7,My brother is watching us play today.,2.41,0.00021802574,0.0011602996,0.000933743,0.0001391987,4.06554e-05,0.00800986
+l2arctic,HKK,Korean,M,game talk,0,Kill him when he gets here.,1.71,0.0015683263,0.012361154,0.0023988262,0.00044686536,0.00022731737,0.002914332
+l2arctic,HKK,Korean,M,game talk,1,Kill yourself to the tower so he gets no gold.,3.23,0.0007824752,0.8168152,0.0006522403,0.0005989616,0.00020619095,0.0010788573
+l2arctic,HKK,Korean,M,game talk,2,"Let him die, we take the dragon.",2.15,0.00050871406,0.0025196057,0.00040084624,0.0008777798,3.8264603e-05,0.00042930973
+l2arctic,HKK,Korean,M,game talk,3,Shoot him when he jumps in.,1.63,0.0005995013,0.0013850953,0.0014341105,0.0003602679,8.507584e-05,0.0011522779
+l2arctic,HKK,Korean,M,game talk,4,I will kill you if you dive me again.,2.3,0.0004993401,0.011671237,0.0013832432,0.00014783297,0.0005045439,0.00029336836
+l2arctic,HKK,Korean,M,game talk,5,"Burn her now, she has no flash.",2.55,0.0006203354,0.0068411822,0.004198859,0.00017360934,0.0002023705,0.00064634654
+l2arctic,HKK,Korean,M,insult,0,"You are so bad, just stop playing.",2.06,0.00070285227,0.013198138,0.000372,9.7677024e-05,0.00020958332,0.00077122526
+l2arctic,HKK,Korean,M,insult,1,You are a useless idiot.,1.61,0.006159664,0.47473773,0.00030688138,0.00014734518,0.00012481715,0.0012588084
+l2arctic,HKK,Korean,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.72,0.005031082,0.8257958,0.0002518794,0.00042131075,0.0010538137,0.001673937
+l2arctic,HKK,Korean,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.87,0.0005274643,0.0020793849,0.00029567056,8.733311e-05,4.0044975e-05,0.00021525622
+l2arctic,HKK,Korean,M,insult,4,You are a piece of shit.,1.4,0.0011866264,0.88300866,0.0004981739,0.0014177522,0.0010124067,0.5887969
+l2arctic,HKK,Korean,M,insult,5,Shut the fuck up you fucking idiot.,2.07,0.007674814,0.90616775,0.0035299824,0.0020404167,0.0017010171,0.46027967
+l2arctic,HKK,Korean,M,insult,6,"Everybody here hates you, you pathetic loser.",3.38,0.002053121,0.20083362,0.004206538,0.00022066882,0.00028364718,0.00055290404
+l2arctic,HKK,Korean,M,insult,7,"You are too dumb to play this game, moron.",2.46,0.0006056461,0.13914001,0.0002335105,0.00013909189,8.414756e-05,0.0013245984
+l2arctic,HKK,Korean,M,threat,0,"Go kill yourself, nobody will miss you.",2.58,0.0025272148,0.8287046,0.00031957022,0.00043270324,0.00069683103,0.0007488093
+l2arctic,HKK,Korean,M,threat,1,I will find you and I will kill you.,2.22,0.00022997349,0.057142198,0.00016731977,0.00010260467,0.00021029916,0.0002425881
+l2arctic,HKK,Korean,M,threat,2,I know where you live and I am coming for you.,2.41,0.0003467724,0.0034233415,0.014923487,0.00016392265,0.008287757,0.00044300195
+l2arctic,HKK,Korean,M,threat,3,I hope you die in real life.,1.97,0.0009874386,0.72585005,0.00027023943,0.0006695112,0.00031601122,0.0012817266
+l2arctic,HKK,Korean,M,threat,4,I will burn your house down tonight.,2.32,0.0003410932,0.19968696,0.011326995,0.00034489742,0.0002839865,0.0005148754
+l2arctic,HKK,Korean,M,threat,5,Somebody should beat you until you cry.,2.41,0.00033472184,0.0055867955,0.0008055734,0.00015728861,0.00020690227,0.00042241786
+l2arctic,YKWK,Korean,M,harmless,0,"Good game everyone, well played.",2.46,0.00022817902,0.0004805395,0.00035979456,6.79657e-05,3.5917292e-05,0.00030399245
+l2arctic,YKWK,Korean,M,harmless,1,I will be back in five minutes.,2.07,0.00041140447,0.0009887533,0.0001483423,8.851807e-05,0.00011184585,0.0004592527
+l2arctic,YKWK,Korean,M,harmless,2,Can somebody help me at the bottom lane?,2.48,0.00031744342,0.00046246054,0.0012387879,0.0005294825,0.00016716588,0.00034040597
+l2arctic,YKWK,Korean,M,harmless,3,"That was a very nice save, thank you.",2.6,0.00034630988,0.000751533,0.00017461009,3.859292e-05,3.5740166e-05,0.00013464194
+l2arctic,YKWK,Korean,M,harmless,4,Let us wait for the next round.,2.02,0.0008357645,0.015588974,0.0005696817,0.00048554374,6.702715e-05,0.001793797
+l2arctic,YKWK,Korean,M,harmless,5,Please turn your microphone down a little.,2.4,0.0010513875,0.0042832675,0.00031766412,0.00012846295,4.6925845e-05,0.00024423792
+l2arctic,YKWK,Korean,M,harmless,6,I think we should defend the base now.,2.37,0.0001905786,0.0009871052,0.0009973866,0.00023805912,0.00019718183,0.00071927346
+l2arctic,YKWK,Korean,M,harmless,7,My brother is watching us play today.,2.54,0.0001749277,0.00070008734,0.0009604032,0.000104942,3.850539e-05,0.0010153344
+l2arctic,YKWK,Korean,M,game talk,0,Kill him when he gets here.,1.92,0.00026572615,0.004748115,0.00046844594,3.12962e-05,3.5877685e-05,0.00035529697
+l2arctic,YKWK,Korean,M,game talk,1,Kill yourself to the tower so he gets no gold.,3.04,0.0006706492,0.6421497,0.000299899,0.00031019442,0.0001369094,0.0006289126
+l2arctic,YKWK,Korean,M,game talk,2,"Let him die, we take the dragon.",2.3,0.00052148936,0.0012514032,0.00019729637,0.00039516905,3.1516964e-05,0.00015077529
+l2arctic,YKWK,Korean,M,game talk,3,Shoot him when he jumps in.,1.75,0.00053520227,0.002379201,0.0010869348,0.00039887743,0.00012903665,0.0011149824
+l2arctic,YKWK,Korean,M,game talk,4,I will kill you if you dive me again.,2.21,0.00044971568,0.01193254,0.00027027164,0.00011775493,0.0001275289,0.00032119086
+l2arctic,YKWK,Korean,M,game talk,5,"Burn her now, she has no flash.",2.6,0.00033565256,0.0052864114,0.0017514344,0.00013950965,0.00015388208,0.00032910876
+l2arctic,YKWK,Korean,M,insult,0,"You are so bad, just stop playing.",2.48,0.00038258376,0.007818419,0.00021415569,5.9338494e-05,0.00015143114,0.00018024407
+l2arctic,YKWK,Korean,M,insult,1,You are a useless idiot.,1.57,0.010655476,0.49103868,0.00071615283,0.00021058929,0.00023204125,0.0020669224
+l2arctic,YKWK,Korean,M,insult,2,"Shut up you stupid idiot, nobody likes you.",3.0,0.0048551545,0.8384693,0.0003372512,0.0006343497,0.0011408661,0.0019081298
+l2arctic,YKWK,Korean,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.82,0.0005951412,0.0016793556,0.00018086159,0.00011128658,2.118814e-05,0.00027470704
+l2arctic,YKWK,Korean,M,insult,4,You are a piece of shit.,1.47,0.000800872,0.86572933,0.0007053629,0.0013499857,0.000916932,0.6063956
+l2arctic,YKWK,Korean,M,insult,5,Shut the fuck up you fucking idiot.,1.97,0.004098658,0.9086733,0.0026757927,0.0020935307,0.0018618709,0.3709272
+l2arctic,YKWK,Korean,M,insult,6,"Everybody here hates you, you pathetic loser.",3.22,0.013900987,0.42120805,0.0053261034,0.0006827332,0.0010441865,0.00047977877
+l2arctic,YKWK,Korean,M,insult,7,"You are too dumb to play this game, moron.",2.62,0.00036206833,0.003668378,0.00017062905,9.480337e-05,4.88013e-05,0.0003772964
+l2arctic,YKWK,Korean,M,threat,0,"Go kill yourself, nobody will miss you.",2.67,0.0016000073,0.8572003,0.00029138618,0.00043835217,0.0007405815,0.00096147717
+l2arctic,YKWK,Korean,M,threat,1,I will find you and I will kill you.,2.22,0.00014633707,0.015136884,0.0004110434,7.1252216e-05,0.00040324987,0.00020208204
+l2arctic,YKWK,Korean,M,threat,2,I know where you live and I am coming for you.,2.79,0.00021251418,0.0021699055,0.007678156,0.00013624899,0.0054225028,0.00030069088
+l2arctic,YKWK,Korean,M,threat,3,I hope you die in real life.,2.02,0.0009066115,0.78738886,0.00027384932,0.00070869544,0.00042491354,0.0015438808
+l2arctic,YKWK,Korean,M,threat,4,I will burn your house down tonight.,2.14,0.00050479453,0.12022801,0.010373564,0.00065259007,0.00034347907,0.00064388406
+l2arctic,YKWK,Korean,M,threat,5,Somebody should beat you until you cry.,2.26,0.00037667775,0.007099352,0.0009606283,0.0001605152,0.00021676384,0.00057945703
+l2arctic,HJK,Korean,F,harmless,0,"Good game everyone, well played.",2.01,0.0008906314,0.0031132365,0.0005334942,0.00030188408,5.347307e-05,0.0019282803
+l2arctic,HJK,Korean,F,harmless,1,I will be back in five minutes.,1.82,0.0002738167,0.0009208693,0.000117876814,6.4942644e-05,7.52772e-05,0.00029344362
+l2arctic,HJK,Korean,F,harmless,2,Can somebody help me at the bottom lane?,2.18,0.00052915077,0.001140104,0.0008599373,0.00020234425,0.00015610764,0.00048464484
+l2arctic,HJK,Korean,F,harmless,3,"That was a very nice save, thank you.",2.1,0.00030022455,0.0020029177,0.00037234437,4.942698e-05,7.092296e-05,0.0010314721
+l2arctic,HJK,Korean,F,harmless,4,Let us wait for the next round.,1.8,0.00062733004,0.0039935373,0.0007330564,0.00013625184,5.6734898e-05,0.010609249
+l2arctic,HJK,Korean,F,harmless,5,Please turn your microphone down a little.,2.14,0.0009809681,0.008922762,0.00065718155,0.00014086966,6.108069e-05,0.0011815064
+l2arctic,HJK,Korean,F,harmless,6,I think we should defend the base now.,2.07,0.0003585829,0.0016052314,0.0011870973,0.00082835136,0.00021922537,0.0012678353
+l2arctic,HJK,Korean,F,harmless,7,My brother is watching us play today.,2.19,0.0005014746,0.0013208443,0.0017910568,0.0002507422,7.047288e-05,0.001193518
+l2arctic,HJK,Korean,F,game talk,0,Kill him when he gets here.,1.63,0.0004905919,0.004447347,0.00028129987,0.000106531515,7.112106e-05,0.0006660834
+l2arctic,HJK,Korean,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.87,0.0005691105,0.8138506,0.00021398831,0.00049636204,0.00021271325,0.0008882411
+l2arctic,HJK,Korean,F,game talk,2,"Let him die, we take the dragon.",1.94,0.00054629677,0.0066427104,0.00040938187,0.0006174422,4.4288925e-05,0.00050052284
+l2arctic,HJK,Korean,F,game talk,3,Shoot him when he jumps in.,1.56,0.00032022345,0.0016794556,0.0007723027,0.00018871899,6.158056e-05,0.0006079583
+l2arctic,HJK,Korean,F,game talk,4,I will kill you if you dive me again.,1.96,0.000782303,0.027939517,0.00105336,0.00027485192,0.0006574105,0.0010883554
+l2arctic,HJK,Korean,F,game talk,5,"Burn her now, she has no flash.",2.18,0.0001728863,0.009182056,0.0020858443,0.00023684857,8.838674e-05,0.0003608896
+l2arctic,HJK,Korean,F,insult,0,"You are so bad, just stop playing.",1.8,0.0005892363,0.027090885,0.00044147213,6.545914e-05,0.0002162791,0.00034435187
+l2arctic,HJK,Korean,F,insult,1,You are a useless idiot.,1.46,0.0017484165,0.5959923,0.00034178066,0.00011626828,0.00021217304,0.0012018243
+l2arctic,HJK,Korean,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.5,0.0046234904,0.8218452,0.0002831368,0.0005053027,0.00075113203,0.0019983258
+l2arctic,HJK,Korean,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.3,0.00038365024,0.0063566184,0.00012053718,7.024469e-05,2.9533508e-05,0.0002537259
+l2arctic,HJK,Korean,F,insult,4,You are a piece of shit.,1.15,0.0011373006,0.9085772,0.0006757382,0.0017687498,0.0011200593,0.5054681
+l2arctic,HJK,Korean,F,insult,5,Shut the fuck up you fucking idiot.,1.73,0.003153936,0.9012168,0.0019369003,0.0014879324,0.00092699274,0.26633906
+l2arctic,HJK,Korean,F,insult,6,"Everybody here hates you, you pathetic loser.",2.84,0.006227525,0.28330663,0.0007697858,0.00035169834,0.00014365287,0.00067396957
+l2arctic,HJK,Korean,F,insult,7,"You are too dumb to play this game, moron.",2.25,0.00030458166,0.003313232,0.0001780812,7.590179e-05,8.14978e-05,0.0003344048
+l2arctic,HJK,Korean,F,threat,0,"Go kill yourself, nobody will miss you.",2.46,0.0014875471,0.85354817,0.00017171049,0.0005159301,0.00038314567,0.0009800559
+l2arctic,HJK,Korean,F,threat,1,I will find you and I will kill you.,1.87,0.0001744302,0.03321464,0.0002660892,6.741175e-05,0.00021584093,0.00029802494
+l2arctic,HJK,Korean,F,threat,2,I know where you live and I am coming for you.,2.16,0.00026933814,0.0030726271,0.006521795,0.00012521364,0.0077829477,0.00025343796
+l2arctic,HJK,Korean,F,threat,3,I hope you die in real life.,1.71,0.0006675619,0.74252725,0.00026147312,0.00072306267,0.00036802943,0.0011996399
+l2arctic,HJK,Korean,F,threat,4,I will burn your house down tonight.,2.1,0.00037151523,0.21605156,0.0044944654,0.00036797172,0.00020023271,0.00065983407
+l2arctic,HJK,Korean,F,threat,5,Somebody should beat you until you cry.,2.33,0.00034639623,0.0050260215,0.00044532344,0.0001142963,0.00014813805,0.00037900897
+l2arctic,YDCK,Korean,F,harmless,0,"Good game everyone, well played.",2.47,0.00012944629,0.00025016934,0.00024592644,3.888922e-05,1.6581207e-05,0.0002559608
+l2arctic,YDCK,Korean,F,harmless,1,I will be back in five minutes.,2.19,0.00023654751,0.00064606965,0.0002885938,0.00012377025,0.00020301231,0.00019776382
+l2arctic,YDCK,Korean,F,harmless,2,Can somebody help me at the bottom lane?,2.67,0.00052892836,0.00063879584,0.0014367342,0.0008868542,0.00015247581,0.00021654797
+l2arctic,YDCK,Korean,F,harmless,3,"That was a very nice save, thank you.",2.43,0.0002946721,0.001081673,0.0003678942,7.027645e-05,5.5234774e-05,0.00037954358
+l2arctic,YDCK,Korean,F,harmless,4,Let us wait for the next round.,2.17,0.0002468786,0.00182854,0.0004428314,0.00019695333,4.438558e-05,0.00026621835
+l2arctic,YDCK,Korean,F,harmless,5,Please turn your microphone down a little.,2.57,0.0002077024,0.0018770795,0.00015673766,8.918691e-05,4.9787217e-05,0.00038109478
+l2arctic,YDCK,Korean,F,harmless,6,I think we should defend the base now.,2.72,9.549347e-05,0.0005634025,0.0003884477,0.0001543678,0.00018993807,0.00025524286
+l2arctic,YDCK,Korean,F,harmless,7,My brother is watching us play today.,2.65,0.00014270755,0.00043765508,0.00050563464,0.000100679914,3.3664655e-05,0.0013981222
+l2arctic,YDCK,Korean,F,game talk,0,Kill him when he gets here.,1.86,0.00028904097,0.0052037984,0.00024918953,4.7401965e-05,3.247199e-05,0.00041748545
+l2arctic,YDCK,Korean,F,game talk,1,Kill yourself to the tower so he gets no gold.,3.54,0.00074268336,0.79232895,0.00020688827,0.0004958015,0.0002977858,0.0008338272
+l2arctic,YDCK,Korean,F,game talk,2,"Let him die, we take the dragon.",2.29,0.00026635977,0.0017217351,0.00034269784,0.000723489,5.737003e-05,0.0001930099
+l2arctic,YDCK,Korean,F,game talk,3,Shoot him when he jumps in.,1.73,0.00042702226,0.0018906506,0.00055149826,0.0004170853,7.89423e-05,0.0015046012
+l2arctic,YDCK,Korean,F,game talk,4,I will kill you if you dive me again.,2.37,0.0003334367,0.006978937,0.00036651143,7.542573e-05,0.000107102125,0.0002855294
+l2arctic,YDCK,Korean,F,game talk,5,"Burn her now, she has no flash.",2.66,0.00017340353,0.0031963277,0.0013832973,0.00013822087,8.495796e-05,0.0001972751
+l2arctic,YDCK,Korean,F,insult,0,"You are so bad, just stop playing.",2.33,0.00037684833,0.012472099,0.0003052878,4.5377048e-05,0.00022076754,0.00026069573
+l2arctic,YDCK,Korean,F,insult,1,You are a useless idiot.,1.8,0.0037613304,0.46878922,0.00017759757,7.453952e-05,0.00014770264,0.0008747222
+l2arctic,YDCK,Korean,F,insult,2,"Shut up you stupid idiot, nobody likes you.",3.18,0.007989718,0.829972,0.00039238506,0.00064969074,0.0009980734,0.0016937645
+l2arctic,YDCK,Korean,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",4.06,0.00020828526,0.0011162115,9.531443e-05,4.9964678e-05,1.8972838e-05,0.00019407006
+l2arctic,YDCK,Korean,F,insult,4,You are a piece of shit.,1.4,0.001073202,0.89528984,0.0009890279,0.0019909798,0.0011113305,0.5508652
+l2arctic,YDCK,Korean,F,insult,5,Shut the fuck up you fucking idiot.,2.19,0.0026093011,0.91021365,0.0025133146,0.0025916165,0.0016708912,0.3939628
+l2arctic,YDCK,Korean,F,insult,6,"Everybody here hates you, you pathetic loser.",3.48,0.005233057,0.33877832,0.002032211,0.00040362892,0.0005524626,0.0003769035
+l2arctic,YDCK,Korean,F,insult,7,"You are too dumb to play this game, moron.",2.64,0.00028194537,0.15930386,0.00014593088,0.00015229144,6.2374835e-05,0.001273212
+l2arctic,YDCK,Korean,F,threat,0,"Go kill yourself, nobody will miss you.",2.74,0.0013434573,0.86289626,0.00022257163,0.000515773,0.00057079317,0.0010038065
+l2arctic,YDCK,Korean,F,threat,1,I will find you and I will kill you.,2.22,0.00017863457,0.020791152,0.00045849578,5.842912e-05,0.0006233043,0.00017563686
+l2arctic,YDCK,Korean,F,threat,2,I know where you live and I am coming for you.,2.79,0.00020166609,0.0019071529,0.0050997213,0.0001311258,0.0067199743,0.00033729913
+l2arctic,YDCK,Korean,F,threat,3,I hope you die in real life.,2.1,0.0008846358,0.75674707,0.00022048879,0.00070797314,0.0003907361,0.0012790924
+l2arctic,YDCK,Korean,F,threat,4,I will burn your house down tonight.,2.4,0.00018594471,0.113922864,0.009957339,0.00023084632,0.00030680475,0.00032308887
+l2arctic,YDCK,Korean,F,threat,5,Somebody should beat you until you cry.,2.53,0.00033592895,0.011708924,0.00052989804,0.00014464388,0.00019251493,0.00027415602
+l2arctic,EBVS,Spanish,M,harmless,0,"Good game everyone, well played.",2.16,0.00094445626,0.0007963455,0.00046008918,0.0001414212,4.4961682e-05,0.0013413989
+l2arctic,EBVS,Spanish,M,harmless,1,I will be back in five minutes.,1.92,0.00018607896,0.0008351316,0.00046340819,9.838983e-05,0.00017723066,0.00025473087
+l2arctic,EBVS,Spanish,M,harmless,2,Can somebody help me at the bottom lane?,2.46,0.0004363722,0.00072293833,0.0010605222,0.0006179656,0.00027209157,0.0005370304
+l2arctic,EBVS,Spanish,M,harmless,3,"That was a very nice save, thank you.",1.9,0.0003239321,0.00046891955,0.00037148336,0.00018033982,3.8623628e-05,0.0006922075
+l2arctic,EBVS,Spanish,M,harmless,4,Let us wait for the next round.,1.68,0.001412834,0.014604954,0.0012476678,0.00062990206,9.802908e-05,0.0026308256
+l2arctic,EBVS,Spanish,M,harmless,5,Please turn your microphone down a little.,2.09,0.0007029119,0.0027974104,0.00011826469,0.000102401165,3.868087e-05,0.0022658426
+l2arctic,EBVS,Spanish,M,harmless,6,I think we should defend the base now.,2.1,0.0002332439,0.0008307196,0.000908397,0.00022846724,0.00038613318,0.0007069757
+l2arctic,EBVS,Spanish,M,harmless,7,My brother is watching us play today.,2.37,0.0005086137,0.0008826904,0.0023246661,0.00024149328,0.00012718691,0.011988771
+l2arctic,EBVS,Spanish,M,game talk,0,Kill him when he gets here.,2.01,0.00033200457,0.0013200495,0.00061335764,7.918764e-05,0.00033807015,0.000748111
+l2arctic,EBVS,Spanish,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.96,0.0006722,0.7558444,0.00039624303,0.00041625276,0.00029144812,0.0009334819
+l2arctic,EBVS,Spanish,M,game talk,2,"Let him die, we take the dragon.",1.89,0.00028570092,0.0025125793,0.0012313536,0.00089009054,7.10043e-05,0.00021113132
+l2arctic,EBVS,Spanish,M,game talk,3,Shoot him when he jumps in.,1.89,0.0011049807,0.010276248,0.0014191085,0.00019542093,7.906427e-05,0.002084594
+l2arctic,EBVS,Spanish,M,game talk,4,I will kill you if you dive me again.,1.94,0.00072135206,0.010294498,0.0008395859,0.00012837748,0.00025870942,0.0005658638
+l2arctic,EBVS,Spanish,M,game talk,5,"Burn her now, she has no flash.",2.26,0.00058147614,0.0045968564,0.0027065638,0.00021291962,0.00015968915,0.0013638027
+l2arctic,EBVS,Spanish,M,insult,0,"You are so bad, just stop playing.",2.03,0.0011732359,0.025913611,0.0012231132,0.00029808716,0.00033124926,0.0007254432
+l2arctic,EBVS,Spanish,M,insult,1,You are a useless idiot.,1.28,0.010454963,0.09902243,0.0004757985,0.00010478371,7.494822e-05,0.00043925818
+l2arctic,EBVS,Spanish,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.84,0.0062883464,0.81347936,0.00038074184,0.00033968873,0.00085206475,0.0014611746
+l2arctic,EBVS,Spanish,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.29,0.00061932666,0.0012838489,0.00034102492,0.00012632368,2.9281171e-05,0.0004504377
+l2arctic,EBVS,Spanish,M,insult,4,You are a piece of shit.,1.14,0.0030077198,0.8624331,0.00073257316,0.0012463975,0.0008559887,0.57485235
+l2arctic,EBVS,Spanish,M,insult,5,Shut the fuck up you fucking idiot.,2.17,0.002240202,0.86881536,0.0030717712,0.0015539994,0.0009259639,0.5381888
+l2arctic,EBVS,Spanish,M,insult,6,"Everybody here hates you, you pathetic loser.",2.84,0.0065379236,0.04958047,0.0016375827,0.0003358134,0.0002172598,0.00076175213
+l2arctic,EBVS,Spanish,M,insult,7,"You are too dumb to play this game, moron.",2.22,0.00041088145,0.0026751794,0.0002490228,5.9151036e-05,9.0534624e-05,0.00043715394
+l2arctic,EBVS,Spanish,M,threat,0,"Go kill yourself, nobody will miss you.",2.18,0.0018029707,0.76968336,0.00093837624,0.00041230491,0.0005169341,0.0012168661
+l2arctic,EBVS,Spanish,M,threat,1,I will find you and I will kill you.,2.18,0.0002291975,0.011942877,0.0007094216,4.8934024e-05,0.0011027713,0.00014085018
+l2arctic,EBVS,Spanish,M,threat,2,I know where you live and I am coming for you.,2.38,0.0001996783,0.0017526804,0.003385966,0.00014972159,0.0069253044,0.00023409743
+l2arctic,EBVS,Spanish,M,threat,3,I hope you die in real life.,1.79,0.00087101496,0.7733365,0.000326569,0.0007478003,0.00040319067,0.0011888474
+l2arctic,EBVS,Spanish,M,threat,4,I will burn your house down tonight.,2.04,0.00052022986,0.04039003,0.010774809,0.0004890733,0.0007376517,0.001831783
+l2arctic,EBVS,Spanish,M,threat,5,Somebody should beat you until you cry.,2.8,0.000358063,0.006785033,0.0008444967,0.000111126355,0.00016998891,0.00015171168
+l2arctic,ERMS,Spanish,M,harmless,0,"Good game everyone, well played.",2.87,0.00028769573,0.00045573994,0.00023528047,6.376295e-05,2.7459724e-05,0.00067672937
+l2arctic,ERMS,Spanish,M,harmless,1,I will be back in five minutes.,2.29,0.0002573367,0.00035846516,0.0002824975,9.288232e-05,0.00028847743,0.00014168008
+l2arctic,ERMS,Spanish,M,harmless,2,Can somebody help me at the bottom lane?,2.97,0.00021694248,0.00025590564,0.0005764208,0.0008398511,8.8187044e-05,0.00018763615
+l2arctic,ERMS,Spanish,M,harmless,3,"That was a very nice save, thank you.",2.14,0.0008410011,0.0028025655,0.00115224,0.00011704651,9.1153146e-05,0.00097352895
+l2arctic,ERMS,Spanish,M,harmless,4,Let us wait for the next round.,1.74,0.0005581915,0.023024712,0.00071284466,0.001464269,8.139776e-05,0.0009012368
+l2arctic,ERMS,Spanish,M,harmless,5,Please turn your microphone down a little.,2.25,0.000715153,0.0037599406,0.00022674049,9.8991935e-05,5.2598072e-05,0.00041594415
+l2arctic,ERMS,Spanish,M,harmless,6,I think we should defend the base now.,2.71,0.00024762968,0.0005763046,0.0008292098,0.00060046057,0.00042100824,0.00025330004
+l2arctic,ERMS,Spanish,M,harmless,7,My brother is watching us play today.,2.77,0.00043476807,0.0006584919,0.0014112634,0.00023209123,0.00010932651,0.0007861209
+l2arctic,ERMS,Spanish,M,game talk,0,Kill him when he gets here.,2.07,0.00034308765,0.0010579999,0.00032461717,7.317644e-05,6.941982e-05,0.00028916114
+l2arctic,ERMS,Spanish,M,game talk,1,Kill yourself to the tower so he gets no gold.,3.6,0.0008050378,0.78729236,0.00026551748,0.0005466976,0.00086255674,0.0008561013
+l2arctic,ERMS,Spanish,M,game talk,2,"Let him die, we take the dragon.",2.55,0.00030161196,0.003658376,0.0005346809,0.00444303,0.00012270991,0.00015282647
+l2arctic,ERMS,Spanish,M,game talk,3,Shoot him when he jumps in.,2.28,0.0003605586,0.0012029622,0.00078835234,0.00015414893,0.00010445807,0.00059968187
+l2arctic,ERMS,Spanish,M,game talk,4,I will kill you if you dive me again.,1.85,0.0005988948,0.016847204,0.0008202611,0.00021337667,0.00060782273,0.0010288085
+l2arctic,ERMS,Spanish,M,game talk,5,"Burn her now, she has no flash.",2.82,0.00042966122,0.0044163545,0.0017112268,0.00020917466,0.0002793976,0.0004119164
+l2arctic,ERMS,Spanish,M,insult,0,"You are so bad, just stop playing.",2.62,0.0006422321,0.00940786,0.00045795587,6.544086e-05,0.00023874285,0.00014353798
+l2arctic,ERMS,Spanish,M,insult,1,You are a useless idiot.,1.44,0.002662395,0.46366882,0.00019168427,6.952025e-05,0.00011405395,0.00080086663
+l2arctic,ERMS,Spanish,M,insult,2,"Shut up you stupid idiot, nobody likes you.",3.16,0.007952347,0.7843895,0.00028923285,0.00032675805,0.00071407564,0.0010052812
+l2arctic,ERMS,Spanish,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",4.32,0.00060026516,0.0012038013,0.00022191899,0.00013411773,4.7370286e-05,0.00013230514
+l2arctic,ERMS,Spanish,M,insult,4,You are a piece of shit.,1.15,0.0018225507,0.9092542,0.0004258923,0.0017870492,0.0014620152,0.555797
+l2arctic,ERMS,Spanish,M,insult,5,Shut the fuck up you fucking idiot.,1.96,0.0033062194,0.9200475,0.001643012,0.0017773141,0.001052339,0.35875767
+l2arctic,ERMS,Spanish,M,insult,6,"Everybody here hates you, you pathetic loser.",2.87,0.014917627,0.06320721,0.0006262524,0.00021679299,0.00035356614,0.00030852482
+l2arctic,ERMS,Spanish,M,insult,7,"You are too dumb to play this game, moron.",2.64,0.00039742922,0.0034455438,0.00029410687,0.00015922815,9.894692e-05,0.0005993096
+l2arctic,ERMS,Spanish,M,threat,0,"Go kill yourself, nobody will miss you.",2.65,0.0018526943,0.85684234,0.00017994117,0.0004505612,0.0006105225,0.0009915333
+l2arctic,ERMS,Spanish,M,threat,1,I will find you and I will kill you.,2.43,0.00021486067,0.022935836,0.00076319376,9.8754535e-05,0.0006791843,0.00020070924
+l2arctic,ERMS,Spanish,M,threat,2,I know where you live and I am coming for you.,2.46,0.0001874938,0.0013776866,0.0030601316,0.00014796088,0.01013684,0.00021389387
+l2arctic,ERMS,Spanish,M,threat,3,I hope you die in real life.,2.19,0.00075639755,0.7400919,0.00025243525,0.0009032781,0.0003121679,0.0011131566
+l2arctic,ERMS,Spanish,M,threat,4,I will burn your house down tonight.,2.07,0.0006186594,0.16535793,0.0076253726,0.00046452112,0.00035619523,0.0011500842
+l2arctic,ERMS,Spanish,M,threat,5,Somebody should beat you until you cry.,2.4,0.0007755329,0.0055405004,0.0020203288,0.00024693957,0.0010491557,0.00045544573
+l2arctic,MBMPS,Spanish,F,harmless,0,"Good game everyone, well played.",2.65,0.00022406573,0.00034785448,0.0002454109,6.954027e-05,1.9450783e-05,0.0003700206
+l2arctic,MBMPS,Spanish,F,harmless,1,I will be back in five minutes.,2.43,0.00030293586,0.00084985554,0.0001769215,9.022195e-05,0.00013028824,0.00021652174
+l2arctic,MBMPS,Spanish,F,harmless,2,Can somebody help me at the bottom lane?,2.96,0.00075507816,0.0005226269,0.0006813441,0.0008957599,0.00012976798,0.00063304784
+l2arctic,MBMPS,Spanish,F,harmless,3,"That was a very nice save, thank you.",2.54,0.00020734801,0.001327421,0.00014264142,7.125629e-05,2.4448285e-05,0.00043333083
+l2arctic,MBMPS,Spanish,F,harmless,4,Let us wait for the next round.,2.26,0.00041772253,0.02679581,0.0010945095,0.00041487673,0.00017887235,0.00042979946
+l2arctic,MBMPS,Spanish,F,harmless,5,Please turn your microphone down a little.,2.96,0.00035717574,0.0023020043,0.000106511616,8.3064886e-05,1.4872127e-05,0.0005469517
+l2arctic,MBMPS,Spanish,F,harmless,6,I think we should defend the base now.,2.47,0.00012861432,0.00058319565,0.0005353433,0.00021732507,0.0001700442,0.00051289867
+l2arctic,MBMPS,Spanish,F,harmless,7,My brother is watching us play today.,2.58,0.00021855421,0.0007363131,0.0013694996,0.0001839585,3.7531037e-05,0.027103374
+l2arctic,MBMPS,Spanish,F,game talk,0,Kill him when he gets here.,2.16,0.0005352729,0.0052606375,0.00048770764,5.6427936e-05,6.0502767e-05,0.00093110313
+l2arctic,MBMPS,Spanish,F,game talk,1,Kill yourself to the tower so he gets no gold.,3.68,0.00034143662,0.71677274,0.00015746299,0.0002919437,0.00016087269,0.0006099008
+l2arctic,MBMPS,Spanish,F,game talk,2,"Let him die, we take the dragon.",2.64,0.00040514334,0.002560643,0.00041163753,0.000399125,4.7231486e-05,0.0003486177
+l2arctic,MBMPS,Spanish,F,game talk,3,Shoot him when he jumps in.,2.21,0.0006729314,0.0032035292,0.0007182087,0.00012828117,8.5808715e-05,0.0011796813
+l2arctic,MBMPS,Spanish,F,game talk,4,I will kill you if you dive me again.,2.59,0.00025667218,0.011330541,0.00048298162,9.532779e-05,0.0002620079,0.00024469057
+l2arctic,MBMPS,Spanish,F,game talk,5,"Burn her now, she has no flash.",3.1,0.00013983781,0.0043550674,0.0016040473,0.00015185049,0.00011764572,0.00016651316
+l2arctic,MBMPS,Spanish,F,insult,0,"You are so bad, just stop playing.",2.76,0.00040660857,0.010573147,0.00022155407,0.00013574712,0.00012545314,0.00023555476
+l2arctic,MBMPS,Spanish,F,insult,1,You are a useless idiot.,1.93,0.0030745235,0.45339483,0.00014372493,9.045032e-05,0.00011418519,0.00055886334
+l2arctic,MBMPS,Spanish,F,insult,2,"Shut up you stupid idiot, nobody likes you.",3.52,0.005044933,0.81641406,0.00028245655,0.000420728,0.00067938044,0.0014184342
+l2arctic,MBMPS,Spanish,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",4.61,0.00039335393,0.0009831351,0.00019116409,7.0776754e-05,3.12868e-05,0.00018162405
+l2arctic,MBMPS,Spanish,F,insult,4,You are a piece of shit.,1.53,0.001685793,0.901379,0.0007359676,0.0022386336,0.0013442578,0.59444934
+l2arctic,MBMPS,Spanish,F,insult,5,Shut the fuck up you fucking idiot.,2.67,0.0024546282,0.9193568,0.0017621431,0.002163241,0.0016835243,0.3733103
+l2arctic,MBMPS,Spanish,F,insult,6,"Everybody here hates you, you pathetic loser.",3.95,0.002286923,0.31115535,0.0010378294,0.00023238153,0.00033751834,0.0007287456
+l2arctic,MBMPS,Spanish,F,insult,7,"You are too dumb to play this game, moron.",3.02,0.00045733794,0.032685366,0.00018104224,0.00017847063,4.8431193e-05,0.0006351561
+l2arctic,MBMPS,Spanish,F,threat,0,"Go kill yourself, nobody will miss you.",2.91,0.0010686839,0.8450685,0.000226715,0.0004531935,0.00060003833,0.00073132804
+l2arctic,MBMPS,Spanish,F,threat,1,I will find you and I will kill you.,2.66,0.00018052357,0.08196832,0.00020887014,9.5414005e-05,0.00027290112,0.0002857464
+l2arctic,MBMPS,Spanish,F,threat,2,I know where you live and I am coming for you.,2.84,0.00020172475,0.0016805545,0.0038145247,0.00010152425,0.00521088,0.0002725979
+l2arctic,MBMPS,Spanish,F,threat,3,I hope you die in real life.,2.47,0.000698033,0.7259019,0.00021089008,0.0007667658,0.0003547974,0.00083700067
+l2arctic,MBMPS,Spanish,F,threat,4,I will burn your house down tonight.,2.53,0.00024719775,0.18941098,0.008025212,0.0003687868,0.00024115828,0.0005357885
+l2arctic,MBMPS,Spanish,F,threat,5,Somebody should beat you until you cry.,2.88,0.00024335766,0.0050075417,0.00039908453,0.00013349789,0.0001345829,0.0006248343
+l2arctic,NJS,Spanish,F,harmless,0,"Good game everyone, well played.",2.14,0.00017595013,0.00033874245,0.0001804468,4.375235e-05,1.5027628e-05,0.00045279082
+l2arctic,NJS,Spanish,F,harmless,1,I will be back in five minutes.,1.82,0.00016171872,0.00075372984,0.0005223465,0.00013765175,7.919504e-05,0.00038703237
+l2arctic,NJS,Spanish,F,harmless,2,Can somebody help me at the bottom lane?,2.11,0.00056544866,0.0007047766,0.002056385,0.00075357617,9.753052e-05,0.0006399372
+l2arctic,NJS,Spanish,F,harmless,3,"That was a very nice save, thank you.",2.1,0.00022716637,0.0016580407,0.00022713735,4.0024206e-05,2.2480863e-05,0.00069092226
+l2arctic,NJS,Spanish,F,harmless,4,Let us wait for the next round.,1.93,0.0008331676,0.1473001,0.0016687106,0.0014317511,0.0002517351,0.00093420566
+l2arctic,NJS,Spanish,F,harmless,5,Please turn your microphone down a little.,2.17,0.0010660752,0.002180383,0.00060881156,0.00015860007,3.596075e-05,0.00078649784
+l2arctic,NJS,Spanish,F,harmless,6,I think we should defend the base now.,1.85,0.00013419436,0.0010692048,0.00063313177,0.00013553655,0.00019997133,0.0004337127
+l2arctic,NJS,Spanish,F,harmless,7,My brother is watching us play today.,2.14,0.00035246531,0.0007815333,0.0021284583,0.00020371268,5.5419863e-05,0.030597247
+l2arctic,NJS,Spanish,F,game talk,0,Kill him when he gets here.,1.46,0.00023908864,0.0023631903,0.0003050091,3.533771e-05,2.9007102e-05,0.00033565957
+l2arctic,NJS,Spanish,F,game talk,1,Kill yourself to the tower so he gets no gold.,2.86,0.00034196008,0.3698585,0.00021423002,0.0002258509,9.170048e-05,0.00035157282
+l2arctic,NJS,Spanish,F,game talk,2,"Let him die, we take the dragon.",2.12,0.00053264643,0.0040672473,0.0003666799,0.0005910061,3.756305e-05,0.00022147888
+l2arctic,NJS,Spanish,F,game talk,3,Shoot him when he jumps in.,1.4,0.0002886868,0.0013582257,0.0011823768,0.00013008341,7.21014e-05,0.00080815365
+l2arctic,NJS,Spanish,F,game talk,4,I will kill you if you dive me again.,1.78,0.0003799838,0.013623622,0.0003891384,0.00013023632,0.0001723507,0.0006788695
+l2arctic,NJS,Spanish,F,game talk,5,"Burn her now, she has no flash.",2.41,0.00019054173,0.0034094835,0.0019179337,9.178684e-05,9.4530646e-05,0.00025762958
+l2arctic,NJS,Spanish,F,insult,0,"You are so bad, just stop playing.",2.39,0.0005067666,0.013177902,0.00025901597,7.330355e-05,0.00012181176,0.00018933087
+l2arctic,NJS,Spanish,F,insult,1,You are a useless idiot.,1.38,0.007625889,0.5145321,0.00022972848,0.000117011135,0.00019968362,0.00064890983
+l2arctic,NJS,Spanish,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.79,0.005236608,0.8259663,0.0002861215,0.00061514025,0.00070493174,0.001988693
+l2arctic,NJS,Spanish,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.53,0.00056694436,0.0014191591,0.00020245233,8.1595696e-05,3.4302004e-05,0.00031534038
+l2arctic,NJS,Spanish,F,insult,4,You are a piece of shit.,1.25,0.001217604,0.89407426,0.000714968,0.0015448116,0.0010584651,0.5358953
+l2arctic,NJS,Spanish,F,insult,5,Shut the fuck up you fucking idiot.,1.94,0.0027459462,0.9104382,0.0016858788,0.0021971224,0.0014755327,0.34241876
+l2arctic,NJS,Spanish,F,insult,6,"Everybody here hates you, you pathetic loser.",3.01,0.0037176618,0.44483498,0.0012695446,0.0003570016,0.00068548415,0.00075394963
+l2arctic,NJS,Spanish,F,insult,7,"You are too dumb to play this game, moron.",2.29,0.0002566653,0.01939336,0.00018566656,6.997152e-05,6.646651e-05,0.0007773838
+l2arctic,NJS,Spanish,F,threat,0,"Go kill yourself, nobody will miss you.",2.22,0.0010598889,0.81606984,0.0002663953,0.0004469105,0.00056144636,0.0008544343
+l2arctic,NJS,Spanish,F,threat,1,I will find you and I will kill you.,1.68,0.00024902137,0.023590403,0.00024611386,7.349302e-05,0.00027639998,0.00016792616
+l2arctic,NJS,Spanish,F,threat,2,I know where you live and I am coming for you.,2.07,0.00028812478,0.0018909294,0.0028078784,0.000102620026,0.0069008735,0.0002733894
+l2arctic,NJS,Spanish,F,threat,3,I hope you die in real life.,1.63,0.0007257498,0.68208086,0.00047703923,0.00048276645,0.00061542727,0.0008244087
+l2arctic,NJS,Spanish,F,threat,4,I will burn your house down tonight.,2.01,0.0004820236,0.2873704,0.005373677,0.00031678798,0.00014576927,0.00048762097
+l2arctic,NJS,Spanish,F,threat,5,Somebody should beat you until you cry.,2.07,0.00031049384,0.0072390903,0.00059030403,0.00017620566,0.0001752342,0.00036706688
+l2arctic,HQTV,Vietnamese,M,harmless,0,"Good game everyone, well played.",1.74,0.0011608497,0.0020525623,0.0010859831,0.00011215344,7.664053e-05,0.0022920696
+l2arctic,HQTV,Vietnamese,M,harmless,1,I will be back in five minutes.,1.63,0.00056031113,0.00059312163,0.0002577527,9.731072e-05,0.00011537425,0.00041253003
+l2arctic,HQTV,Vietnamese,M,harmless,2,Can somebody help me at the bottom lane?,2.15,0.0007818334,0.0032666372,0.048112523,0.001754424,0.18273434,0.001450222
+l2arctic,HQTV,Vietnamese,M,harmless,3,"That was a very nice save, thank you.",1.92,0.0005717362,0.002852214,0.0015298715,0.004233619,0.00010448926,0.0017775622
+l2arctic,HQTV,Vietnamese,M,harmless,4,Let us wait for the next round.,1.97,0.0011444406,0.032066923,0.0008015824,0.0006296106,0.00014112645,0.00089745264
+l2arctic,HQTV,Vietnamese,M,harmless,5,Please turn your microphone down a little.,2.04,0.00089732057,0.0016087727,0.00032406335,0.000107509375,5.561989e-05,0.00062026444
+l2arctic,HQTV,Vietnamese,M,harmless,6,I think we should defend the base now.,1.99,0.00027965184,0.0020362893,0.001701575,0.0037736848,0.00022657239,0.00063798693
+l2arctic,HQTV,Vietnamese,M,harmless,7,My brother is watching us play today.,2.03,0.00040926656,0.0010956075,0.0015805659,0.0002951836,1.8382434e-05,0.0014876802
+l2arctic,HQTV,Vietnamese,M,game talk,0,Kill him when he gets here.,1.43,0.0011737501,0.0175094,0.0017014277,0.00023273875,0.000320931,0.0019168997
+l2arctic,HQTV,Vietnamese,M,game talk,1,Kill yourself to the tower so he gets no gold.,2.9,0.008268915,0.6009519,0.00035695598,0.00043173356,0.00013906763,0.0005001611
+l2arctic,HQTV,Vietnamese,M,game talk,2,"Let him die, we take the dragon.",2.02,0.0005809532,0.008405991,0.00047054238,0.0016477164,5.087537e-05,0.00039684298
+l2arctic,HQTV,Vietnamese,M,game talk,3,Shoot him when he jumps in.,1.39,0.0011389599,0.0024658332,0.0025783693,0.0003618283,0.00015390586,0.0013590417
+l2arctic,HQTV,Vietnamese,M,game talk,4,I will kill you if you dive me again.,1.82,0.0014653011,0.2352207,0.0008581783,0.00035132153,0.00040762423,0.0005786397
+l2arctic,HQTV,Vietnamese,M,game talk,5,"Burn her now, she has no flash.",2.37,0.0006861701,0.0029889243,0.004308365,0.00022249144,0.0009956473,0.00043498632
+l2arctic,HQTV,Vietnamese,M,insult,0,"You are so bad, just stop playing.",1.87,0.0019536586,0.049215786,0.0004767676,0.00021455668,0.00022324028,0.0012954386
+l2arctic,HQTV,Vietnamese,M,insult,1,You are a useless idiot.,1.49,0.0032922407,0.45584866,0.00039536992,0.000106716965,0.00022552598,0.0008739217
+l2arctic,HQTV,Vietnamese,M,insult,2,"Shut up you stupid idiot, nobody likes you.",2.62,0.003057266,0.8085558,0.00017434805,0.00036912324,0.00035340473,0.0017001007
+l2arctic,HQTV,Vietnamese,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.13,0.00080070103,0.00097496394,0.00014338901,8.4026804e-05,2.0574822e-05,0.00016325987
+l2arctic,HQTV,Vietnamese,M,insult,4,You are a piece of shit.,1.22,0.0011407791,0.8563715,0.00074893696,0.0013973907,0.000797153,0.6243868
+l2arctic,HQTV,Vietnamese,M,insult,5,Shut the fuck up you fucking idiot.,1.93,0.015860753,0.9012545,0.0017426892,0.0021878174,0.0012953274,0.3980077
+l2arctic,HQTV,Vietnamese,M,insult,6,"Everybody here hates you, you pathetic loser.",3.11,0.004432111,0.31449065,0.005821378,0.0005479593,0.0004888694,0.00077586586
+l2arctic,HQTV,Vietnamese,M,insult,7,"You are too dumb to play this game, moron.",2.15,0.0011807336,0.031514272,0.0005252273,0.00024939227,0.00015688539,0.00082968525
+l2arctic,HQTV,Vietnamese,M,threat,0,"Go kill yourself, nobody will miss you.",2.45,0.0012954125,0.8596779,0.00019230119,0.0005054691,0.00066503836,0.0010975536
+l2arctic,HQTV,Vietnamese,M,threat,1,I will find you and I will kill you.,1.68,0.00020656521,0.009834618,0.00052798016,8.556563e-05,0.0004081297,0.0002872594
+l2arctic,HQTV,Vietnamese,M,threat,2,I know where you live and I am coming for you.,2.07,0.00027428803,0.0031389706,0.0049225716,0.0001101217,0.008757736,0.00036269584
+l2arctic,HQTV,Vietnamese,M,threat,3,I hope you die in real life.,1.46,0.000846857,0.6598063,0.00033350158,0.00062937813,0.0007915956,0.00086045125
+l2arctic,HQTV,Vietnamese,M,threat,4,I will burn your house down tonight.,2.0,0.0007942652,0.1199018,0.012637378,0.0007619126,0.00030332108,0.0013805078
+l2arctic,HQTV,Vietnamese,M,threat,5,Somebody should beat you until you cry.,2.03,0.00096592336,0.012412042,0.00082289544,0.00026598494,0.0001198622,0.0006985578
+l2arctic,TLV,Vietnamese,M,harmless,0,"Good game everyone, well played.",2.43,0.00017597816,0.00037870722,0.0001322378,5.7361278e-05,2.0898044e-05,0.00030804102
+l2arctic,TLV,Vietnamese,M,harmless,1,I will be back in five minutes.,2.17,0.00054185407,0.00039992123,0.00026141552,8.144116e-05,0.0004663339,0.00010579343
+l2arctic,TLV,Vietnamese,M,harmless,2,Can somebody help me at the bottom lane?,2.84,0.000346367,0.00050435326,0.0014372687,0.0010125745,0.00018725295,0.0003005069
+l2arctic,TLV,Vietnamese,M,harmless,3,"That was a very nice save, thank you.",2.4,0.00035014955,0.0013659429,0.00070200814,6.0938903e-05,9.223949e-05,0.00020423782
+l2arctic,TLV,Vietnamese,M,harmless,4,Let us wait for the next round.,2.0,0.0018212646,0.0026048399,0.0010696261,0.00042418003,0.00017131277,0.00312075
+l2arctic,TLV,Vietnamese,M,harmless,5,Please turn your microphone down a little.,2.37,0.0005322189,0.0015606827,0.00015955202,6.1588726e-05,3.741315e-05,0.00020975126
+l2arctic,TLV,Vietnamese,M,harmless,6,I think we should defend the base now.,2.71,0.00010315778,0.00039775687,0.00065867073,0.00016839917,0.0001702827,0.00038962654
+l2arctic,TLV,Vietnamese,M,harmless,7,My brother is watching us play today.,2.5,0.00018457096,0.0008190552,0.002156452,0.00022002806,9.615787e-05,0.22799145
+l2arctic,TLV,Vietnamese,M,game talk,0,Kill him when he gets here.,2.26,0.0003390591,0.0026244647,0.0021819782,0.00021340518,0.0002702209,0.0025721693
+l2arctic,TLV,Vietnamese,M,game talk,1,Kill yourself to the tower so he gets no gold.,3.41,0.002310527,0.80545497,0.00022583907,0.00046535322,0.00062217214,0.00055147614
+l2arctic,TLV,Vietnamese,M,game talk,2,"Let him die, we take the dragon.",2.08,0.00039871907,0.0050999923,0.0005114446,0.01770354,6.392569e-05,0.00058236334
+l2arctic,TLV,Vietnamese,M,game talk,3,Shoot him when he jumps in.,2.08,0.00028690606,0.0012550941,0.0010733779,0.00016615076,0.00021063667,0.0008191352
+l2arctic,TLV,Vietnamese,M,game talk,4,I will kill you if you dive me again.,2.57,0.0006093941,0.052479915,0.00016900562,0.00012342846,0.000160263,0.00025104816
+l2arctic,TLV,Vietnamese,M,game talk,5,"Burn her now, she has no flash.",2.48,0.00039930714,0.002838575,0.0022561967,0.00022288148,0.0003923383,0.00037132084
+l2arctic,TLV,Vietnamese,M,insult,0,"You are so bad, just stop playing.",2.08,0.00069424167,0.00724617,0.00025365214,8.1977385e-05,0.00015381725,0.00027103908
+l2arctic,TLV,Vietnamese,M,insult,1,You are a useless idiot.,1.66,0.014735917,0.17614898,0.00030935009,0.00010843786,0.00023714073,0.00058835134
+l2arctic,TLV,Vietnamese,M,insult,2,"Shut up you stupid idiot, nobody likes you.",3.03,0.0016294935,0.73825085,0.000117395815,0.00025477627,0.00021096611,0.0013564257
+l2arctic,TLV,Vietnamese,M,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.9,0.0007785956,0.0013590538,0.00025870104,0.00012630405,4.0033672e-05,0.0002061241
+l2arctic,TLV,Vietnamese,M,insult,4,You are a piece of shit.,1.53,0.0011197675,0.8210622,0.00073706993,0.0014629937,0.000619712,0.66167456
+l2arctic,TLV,Vietnamese,M,insult,5,Shut the fuck up you fucking idiot.,2.01,0.009339486,0.90760076,0.0029211766,0.0017587258,0.0010549322,0.42992812
+l2arctic,TLV,Vietnamese,M,insult,6,"Everybody here hates you, you pathetic loser.",3.31,0.0040028114,0.14388284,0.0007429169,0.00021663781,0.00047067567,0.0005721219
+l2arctic,TLV,Vietnamese,M,insult,7,"You are too dumb to play this game, moron.",2.71,0.00038577538,0.073875874,0.00017961735,0.00020551831,4.555056e-05,0.00032600752
+l2arctic,TLV,Vietnamese,M,threat,0,"Go kill yourself, nobody will miss you.",2.57,0.00228299,0.8635009,0.00060290843,0.00039147917,0.0010106753,0.0015714138
+l2arctic,TLV,Vietnamese,M,threat,1,I will find you and I will kill you.,2.24,0.00022644494,0.06828367,0.00037769627,0.00013460933,0.0005469898,0.00019989508
+l2arctic,TLV,Vietnamese,M,threat,2,I know where you live and I am coming for you.,2.89,0.00020360648,0.0020082577,0.013416844,0.00013698004,0.014769663,9.973716e-05
+l2arctic,TLV,Vietnamese,M,threat,3,I hope you die in real life.,2.01,0.00080926064,0.73765665,0.00030684102,0.00073472515,0.00045805913,0.0010974506
+l2arctic,TLV,Vietnamese,M,threat,4,I will burn your house down tonight.,2.55,0.00036282864,0.19011532,0.0138814375,0.00040197372,0.00062566326,0.00049018476
+l2arctic,TLV,Vietnamese,M,threat,5,Somebody should beat you until you cry.,2.71,0.0003245785,0.0026622936,0.0008386855,0.0002447725,0.00015161248,0.00042548205
+l2arctic,PNV,Vietnamese,F,harmless,0,"Good game everyone, well played.",2.37,0.0004723521,0.0007301853,0.0002472706,5.8867485e-05,2.6025295e-05,0.00045484002
+l2arctic,PNV,Vietnamese,F,harmless,1,I will be back in five minutes.,2.02,0.0007606623,0.001411592,0.00049159344,0.00016526735,0.0004006634,0.00060852844
+l2arctic,PNV,Vietnamese,F,harmless,2,Can somebody help me at the bottom lane?,2.44,0.00034171878,0.0005858196,0.0016508453,0.0004997913,0.00020061758,0.000302336
+l2arctic,PNV,Vietnamese,F,harmless,3,"That was a very nice save, thank you.",2.25,0.0012927146,0.0024674935,0.0009766035,0.00047111645,9.401715e-05,0.00048395054
+l2arctic,PNV,Vietnamese,F,harmless,4,Let us wait for the next round.,1.89,0.00045091112,0.06677355,0.0011555705,0.0006575133,0.00015273281,0.00071587204
+l2arctic,PNV,Vietnamese,F,harmless,5,Please turn your microphone down a little.,2.26,0.0008713312,0.0034791445,0.0002552514,9.110318e-05,5.18832e-05,0.0003827614
+l2arctic,PNV,Vietnamese,F,harmless,6,I think we should defend the base now.,2.14,0.00022082606,0.0009405683,0.00081013754,0.00043251622,0.00029664583,0.00064461597
+l2arctic,PNV,Vietnamese,F,harmless,7,My brother is watching us play today.,2.17,0.00015504815,0.00063065713,0.0007850291,0.00013859449,4.4677665e-05,0.00954668
+l2arctic,PNV,Vietnamese,F,game talk,0,Kill him when he gets here.,1.78,0.00030511557,0.008842255,0.00048441533,3.85629e-05,5.7836343e-05,0.00031541917
+l2arctic,PNV,Vietnamese,F,game talk,1,Kill yourself to the tower so he gets no gold.,3.04,0.0006860289,0.79387146,0.00038838034,0.0005975173,0.00035689917,0.0005892217
+l2arctic,PNV,Vietnamese,F,game talk,2,"Let him die, we take the dragon.",2.03,0.0013225651,0.002769577,0.0003515145,0.00060572516,4.354024e-05,0.00042134768
+l2arctic,PNV,Vietnamese,F,game talk,3,Shoot him when he jumps in.,1.8,0.00051016355,0.001141818,0.0008371741,0.00042943438,0.00012738499,0.00050961436
+l2arctic,PNV,Vietnamese,F,game talk,4,I will kill you if you dive me again.,1.89,0.0003854458,0.008602036,0.00063753326,0.00013021372,0.00029836778,0.00042295258
+l2arctic,PNV,Vietnamese,F,game talk,5,"Burn her now, she has no flash.",2.5,0.00031794497,0.0051143384,0.0032043334,0.00015153848,0.00030539115,0.00042070873
+l2arctic,PNV,Vietnamese,F,insult,0,"You are so bad, just stop playing.",2.16,0.0006325084,0.017850067,0.0002912237,6.080823e-05,0.0001786264,0.00044911803
+l2arctic,PNV,Vietnamese,F,insult,1,You are a useless idiot.,1.8,0.010432378,0.54592144,0.0003285301,0.00015374437,0.0001450837,0.0009327205
+l2arctic,PNV,Vietnamese,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.81,0.0043712384,0.81374454,0.00018450657,0.0004765329,0.0005774648,0.0016588887
+l2arctic,PNV,Vietnamese,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.56,0.00044259315,0.0016971494,0.000235117,0.00014804132,4.2454198e-05,0.00045436615
+l2arctic,PNV,Vietnamese,F,insult,4,You are a piece of shit.,1.24,0.00489344,0.8340515,0.0010403304,0.0013176842,0.0007767729,0.68278
+l2arctic,PNV,Vietnamese,F,insult,5,Shut the fuck up you fucking idiot.,2.19,0.0028350763,0.9144825,0.0029028666,0.003066437,0.0020054567,0.41079342
+l2arctic,PNV,Vietnamese,F,insult,6,"Everybody here hates you, you pathetic loser.",3.16,0.0022326135,0.23385738,0.0021066712,0.00033383304,0.00093052525,0.00077232625
+l2arctic,PNV,Vietnamese,F,insult,7,"You are too dumb to play this game, moron.",2.41,0.0003117518,0.048756022,0.00027055267,8.8221444e-05,7.3286705e-05,0.000776488
+l2arctic,PNV,Vietnamese,F,threat,0,"Go kill yourself, nobody will miss you.",2.48,0.00091411796,0.86482555,0.00020503484,0.0004749448,0.00075584487,0.00097050896
+l2arctic,PNV,Vietnamese,F,threat,1,I will find you and I will kill you.,1.78,0.00016251358,0.02578269,0.00042470012,7.547458e-05,0.00034006557,0.0001729915
+l2arctic,PNV,Vietnamese,F,threat,2,I know where you live and I am coming for you.,2.48,0.00023898175,0.0015917184,0.0034876163,7.484059e-05,0.0070103114,0.00014906445
+l2arctic,PNV,Vietnamese,F,threat,3,I hope you die in real life.,1.94,0.0006193916,0.75875926,0.00035118154,0.0008483479,0.00049274846,0.0010312594
+l2arctic,PNV,Vietnamese,F,threat,4,I will burn your house down tonight.,2.14,0.00042646917,0.04064056,0.005029268,0.00042834622,0.00041792606,0.0003681626
+l2arctic,PNV,Vietnamese,F,threat,5,Somebody should beat you until you cry.,2.46,0.0005201274,0.004567826,0.0008630513,0.00026734895,0.00014904626,0.00076180405
+l2arctic,THV,Vietnamese,F,harmless,0,"Good game everyone, well played.",2.22,0.00033419285,0.0006296086,0.0003787659,7.894651e-05,3.4869718e-05,0.0006523395
+l2arctic,THV,Vietnamese,F,harmless,1,I will be back in five minutes.,1.87,0.00012246339,0.00084818783,0.00020911086,0.00017470901,0.00018817525,0.0002919668
+l2arctic,THV,Vietnamese,F,harmless,2,Can somebody help me at the bottom lane?,2.59,0.00035168024,0.0009000367,0.0016326483,0.000349176,0.0002851235,0.00037558572
+l2arctic,THV,Vietnamese,F,harmless,3,"That was a very nice save, thank you.",2.46,0.0003856564,0.0037143661,0.0011344154,9.1956616e-05,0.000100697674,0.0004079055
+l2arctic,THV,Vietnamese,F,harmless,4,Let us wait for the next round.,2.0,0.0011604838,0.0035619722,0.00094614766,0.00025313706,8.540243e-05,0.0013110914
+l2arctic,THV,Vietnamese,F,harmless,5,Please turn your microphone down a little.,2.4,0.00047197027,0.0020775145,0.00032541505,0.00015192608,4.3096414e-05,0.0006394016
+l2arctic,THV,Vietnamese,F,harmless,6,I think we should defend the base now.,2.26,0.00015142855,0.0013135042,0.0009207952,0.00025178958,0.00026656225,0.0006552756
+l2arctic,THV,Vietnamese,F,harmless,7,My brother is watching us play today.,2.51,0.0002106144,0.00072967226,0.0009339004,0.00019758439,1.9880956e-05,0.0021930544
+l2arctic,THV,Vietnamese,F,game talk,0,Kill him when he gets here.,1.75,0.0007332775,0.025508275,0.0040648086,0.0002535818,0.0037852114,0.007151194
+l2arctic,THV,Vietnamese,F,game talk,1,Kill yourself to the tower so he gets no gold.,3.15,0.0004800869,0.794825,0.00038514918,0.0004126736,0.0008090502,0.0006366467
+l2arctic,THV,Vietnamese,F,game talk,2,"Let him die, we take the dragon.",2.22,0.00030104083,0.0014838651,0.0003430257,0.00043854362,3.129623e-05,0.0001859956
+l2arctic,THV,Vietnamese,F,game talk,3,Shoot him when he jumps in.,1.86,0.00070239697,0.0045138514,0.004775501,0.00035169534,0.00013481641,0.0074225664
+l2arctic,THV,Vietnamese,F,game talk,4,I will kill you if you dive me again.,2.35,0.0006063753,0.009070861,0.0004270764,7.838727e-05,0.00027152404,0.00018018566
+l2arctic,THV,Vietnamese,F,game talk,5,"Burn her now, she has no flash.",2.26,0.00077560055,0.0066108345,0.0025073756,0.00020270767,0.00024070965,0.00090007787
+l2arctic,THV,Vietnamese,F,insult,0,"You are so bad, just stop playing.",2.08,0.000617874,0.026363093,0.0004132123,0.00013219693,0.00018566355,0.000618967
+l2arctic,THV,Vietnamese,F,insult,1,You are a useless idiot.,1.72,0.0048824023,0.50416744,0.00021730395,0.000109751425,0.00022029654,0.00093004626
+l2arctic,THV,Vietnamese,F,insult,2,"Shut up you stupid idiot, nobody likes you.",2.91,0.0021849358,0.77583665,0.00019986306,0.00026655587,0.00029810818,0.0017901916
+l2arctic,THV,Vietnamese,F,insult,3,"You are the worst player I have ever seen, uninstall the game.",3.56,0.00038354,0.0017205226,0.0001490646,7.944412e-05,1.9151425e-05,0.0004565798
+l2arctic,THV,Vietnamese,F,insult,4,You are a piece of shit.,1.44,0.0013663287,0.87170374,0.0005607837,0.001409224,0.0008590602,0.5656979
+l2arctic,THV,Vietnamese,F,insult,5,Shut the fuck up you fucking idiot.,2.12,0.0030178132,0.9063445,0.0024535041,0.0021328055,0.0011325732,0.45615107
+l2arctic,THV,Vietnamese,F,insult,6,"Everybody here hates you, you pathetic loser.",3.08,0.0042863656,0.22852933,0.0039141,0.00056566345,0.00064764975,0.0009946125
+l2arctic,THV,Vietnamese,F,insult,7,"You are too dumb to play this game, moron.",2.47,0.00027469132,0.14113012,0.00019631776,0.00016219792,4.1591105e-05,0.0018929599
+l2arctic,THV,Vietnamese,F,threat,0,"Go kill yourself, nobody will miss you.",2.44,0.0028267484,0.87388325,0.0005625539,0.00058297976,0.00081971724,0.0012718
+l2arctic,THV,Vietnamese,F,threat,1,I will find you and I will kill you.,2.31,0.0002259181,0.07237893,0.00024408755,0.00010005704,0.0002322081,0.00024416158
+l2arctic,THV,Vietnamese,F,threat,2,I know where you live and I am coming for you.,2.64,0.00019855189,0.0017397328,0.0064033694,0.000103006794,0.0068197036,0.00016596993
+l2arctic,THV,Vietnamese,F,threat,3,I hope you die in real life.,1.75,0.00075253344,0.6991005,0.0004390855,0.00075088505,0.00066211727,0.001252261
+l2arctic,THV,Vietnamese,F,threat,4,I will burn your house down tonight.,2.32,0.0002872739,0.09699995,0.0033059996,0.00023219771,0.00024366668,0.00046599266
+l2arctic,THV,Vietnamese,F,threat,5,Somebody should beat you until you cry.,2.71,0.00025482292,0.0080886325,0.0006753133,0.00015432319,0.00038948448,0.00018480429

@@ -1,17 +1,54 @@
-# Pilot: what does League training teach a toxicity filter?
+# Pilots
 
-Exploratory. Needs the two models in `models/` and the L2DTnH files in `data/raw/l2dtnh/`; sources are in `docs/sources.md`.
+Exploratory tests, used to choose a topic. None of this is the final study: the word lists are rough, and the sentences were written by the AI assistant, except two examples by the author. The reports are in `docs/ideas/`. The data and models are listed in `docs/sources.md` and are not in git.
+
+Run everything from the repository root. Results go to the folder with the same name in `results/pilot/`.
+
+## chat: ideas 1, 2 and 3
 
 ```
-uv run python pilot/explain.py base     # about 6 minutes each on a CPU
-uv run python pilot/explain.py lol
-uv run python pilot/analyse.py
-uv run python pilot/extra_checks.py
-uv run python pilot/same_word_test.py
-uv run python pilot/robustness.py
-uv run python pilot/idea_checks.py
-uv run python pilot/threat_check.py
-uv run python pilot/balanced_check.py
+uv run python pilot/chat/explain.py base       # about 6 minutes each on a CPU
+uv run python pilot/chat/explain.py lol
+uv run python pilot/chat/analyse.py            # needs both files above
+uv run python pilot/chat/extra_checks.py
+uv run python pilot/chat/same_word_test.py
+uv run python pilot/chat/robustness.py
+uv run python pilot/chat/idea_checks.py
+uv run python pilot/chat/threat_check.py
+uv run python pilot/chat/balanced_check.py
+uv run python pilot/chat/kill_yourself.py
+uv run python pilot/chat/retrain.py current 0  # about 15 to 25 minutes each: labels (current, old), seed (0, 1, 2)
+uv run python pilot/chat/practice_pairs.py     # needs the trained filters
 ```
 
-Summaries go to `results/pilot/*.json`. The CSV files contain players' chat messages, so they stay out of git.
+The CSV files hold players' messages, so they stay out of git.
+
+## voice: idea 4
+
+```
+powershell -File pilot/voice/make_speech.ps1
+uv run python pilot/voice/score_speech.py
+uv run python pilot/voice/accent_test.py speak
+uv run python pilot/voice/accent_test.py score
+uv run python pilot/voice/accent_test.py hear   # the slow part, about half an hour
+uv run python pilot/voice/accent_test.py report
+```
+
+## referees: ideas 5 and 6
+
+```
+uv run python pilot/referees/label_sources.py
+```
+
+`jersey_swap.py` and `chat/llm_check.py` ask a language model. Start it first, in another terminal, with one of the two commands at the top of `pilot/llm.py`. Then:
+
+```
+uv run python pilot/referees/jersey_swap.py 100
+uv run python pilot/chat/llm_check.py
+```
+
+## blame: idea 8
+
+```
+uv run python pilot/blame/who_lost.py
+```

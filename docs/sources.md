@@ -8,19 +8,48 @@ Everything external that enters the project goes here when it is first used: dat
 |---|---|---|
 | 2026-12-21 | Claude Code (Claude Opus 5.6) | Set up project instructions; suggested candidate topics; searched for related work, checked dataset availability, ran exploratory counts and pilots, and marked the ideas against the rubric |
 | 2026-12-22 | Claude Code (Claude Opus 5.6) | Wrote and ran the pilot in `pilot/`, including all its sentence pairs except two examples by the author. Five agents reviewed the possible directions (instructor's view, methods audit, game moderation, and two originality searches) |
+| 2026-12-22 | Claude Code (Claude Opus 5.6), overnight | A debate between seven agents (`docs/debates/`), originality searches, all pilots in `pilot/`, the practice sentences, champion sentences and voice phrases, the reports and plans in `docs/ideas/`, and an error check by separate agents |
+| 2026-12-22 | Qwen3 8B and Phi-4 mini, run on this computer | Tested as referees and as chat moderators. They are the object of the pilots, not writing tools |
 
 ## Datasets
 
-Used in the pilot, downloaded on 2026-12-22 and kept out of git:
+Downloaded on 2026-12-22. All are kept out of git, in `data/raw/`.
 
-- L2DTnH training and test messages, with the published predictions ([repository, MIT](https://github.com/irdin-pekaric/esorics26_toxicity))
+| Data | Folder | Size | Licence |
+|---|---|---|---|
+| L2DTnH League chat: training and test messages, published predictions ([repository](https://github.com/irdin-pekaric/esorics26_toxicity)) | `l2dtnh` | 2 MB | MIT |
+| NBA Last Two Minute reports ([repository](https://github.com/atlhawksfanatic/L2M)) | `l2m` | 39 MB | MIT |
+| League of Legends ranked matches ([page](https://huggingface.co/datasets/BoostedJonP/league_of_legends_match_data)) | `lol-matches` | 12 MB | Apache 2.0 |
+| Speech Accent Archive, 12 recordings: 2 English, 4 Portuguese, 2 Arabic, 2 French, 2 Mandarin ([site](https://accent.gmu.edu/)) | `speech-accent` | 6 MB | CC BY-NC-SA 4.0 |
 
-Consulted while choosing a topic, with links in `docs/topic-shortlist.md`: L2DTnH and its published model predictions, CONDA, League of Legends Tribunal chat logs, NBA Last Two Minute reports, Sports Roster Data. Round 4 added: football-data.co.uk results, the Malaga treadmill database (PhysioNet), the Lövdal et al. runner data and notebook, `BoostedJonP/league_of_legends_match_data`, model cards of the Roblox voice safety classifiers, and catalogue pages for the Speech Accent Archive, FACET, the FOOTBALL corpus and college basketball statistics. Links are in `docs/topic-options.md`. On 2026-12-22 every file was requested to check access, without saving any of them.
+Made here, not downloaded: `voice-synth` (48 clips with the Windows voices Zira and Helia) and `voice-accent` (1,036 clips with the Piper voices).
+
+Consulted while choosing a topic, without being downloaded: CONDA, League of Legends Tribunal chat logs, Sports Roster Data, football-data.co.uk, the Malaga treadmill database (PhysioNet), the Lövdal et al. runner data and notebook, and catalogue pages for FACET, the FOOTBALL corpus and college basketball statistics. Links are in `docs/topic-shortlist.md` and `docs/topic-options.md`.
 
 Also read the README of [requenams/sloan-llm-scout-audit](https://github.com/requenams/sloan-llm-scout-audit) (football scouting audit), which is why idea B was dropped.
 
+## Models
+
+Kept out of git, in `models/`.
+
+| Model | Folder | Size | Licence |
+|---|---|---|---|
+| [Toxic-BERT](https://huggingface.co/unitary/toxic-bert) | `toxic-bert` | 438 MB | Apache 2.0 |
+| Toxic-BERT trained on League chat, from the L2DTnH repository | `toxic-bert-lol` | 438 MB | MIT |
+| [Roblox voice safety classifier v2](https://huggingface.co/Roblox/voice-safety-classifier-v2) | `roblox-voice-v2` | 481 MB | CC BY-SA 3.0 |
+| Piper voice `en_US-arctic-medium`, 18 speakers | `piper` | 77 MB | 7 speakers free for any use, 11 without a licence statement |
+| Piper voice `en_US-l2arctic-medium`, 24 non-native speakers | `piper` | 77 MB | CC BY-NC 4.0 |
+| [Whisper small.en](https://huggingface.co/Systran/faster-whisper-small.en), speech recogniser | `whisper` | 464 MB | MIT |
+| [Qwen3 8B](https://huggingface.co/Qwen/Qwen3-8B-GGUF), 4 bit | `qwen3-8b` | 5.0 GB | Apache 2.0 |
+| [Phi-4 mini](https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF), 4 bit | `phi4-mini` | 2.5 GB | MIT |
+
+Made here: `own`, our own League filters, trained with a clean split.
+
+The accent and sex of the arctic speakers come from the [Pyroomacoustics](https://github.com/LCAV/pyroomacoustics) source code. Those of the l2arctic speakers come from the corpus documentation.
+
 ## Libraries and code
 
-- Models: [Toxic-BERT](https://huggingface.co/unitary/toxic-bert) (Apache 2.0) and the League-trained version from the L2DTnH repository (MIT)
-- Libraries: PyTorch, Transformers, pandas, NumPy, SciPy, scikit-learn. Exact versions are in `uv.lock`.
-- The Shapley values are computed by our own code in `pilot/explain.py`, without the `shap` library
+- PyTorch, Transformers, pandas, NumPy, SciPy, scikit-learn, soundfile, piper-tts and faster-whisper. Exact versions are in `uv.lock`.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp), release b13590, Windows Vulkan build (MIT), to run the two language models. In `models/llama.cpp`.
+- The Shapley values are computed by our own code in `pilot/chat/explain.py` and `pilot/blame/who_lost.py`, without the `shap` library.
+- `pilot/chat/retrain.py` follows the training settings of the L2DTnH authors' script `finetune_english_only.py` (MIT).

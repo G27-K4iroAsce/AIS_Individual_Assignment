@@ -1,0 +1,101 @@
+{
+  "matches": 1484,
+  "model": {
+    "logistic": {
+      "accuracy": 0.969,
+      "auc": 0.996
+    },
+    "boosting": {
+      "accuracy": 0.963,
+      "auc": 0.994
+    }
+  },
+  "disagreement": {
+    "other model": {
+      "different_player_blamed": 0.49,
+      "ci95": [
+        0.464,
+        0.515
+      ]
+    },
+    "same model resampled, logistic": {
+      "different_player_blamed": 0.187,
+      "ci95": [
+        0.167,
+        0.208
+      ]
+    },
+    "same model resampled, boosting": {
+      "different_player_blamed": 0.452,
+      "ci95": [
+        0.427,
+        0.478
+      ]
+    },
+    "other comparison, logistic": {
+      "different_player_blamed": 0.746,
+      "ci95": [
+        0.723,
+        0.77
+      ]
+    },
+    "other comparison, boosting": {
+      "different_player_blamed": 0.452,
+      "ci95": [
+        0.427,
+        0.479
+      ]
+    },
+    "player alone, ignores or knows the role": {
+      "different_player_blamed": 0.201,
+      "ci95": [
+        0.18,
+        0.221
+      ]
+    }
+  },
+  "blamed_by_role": {
+    "logistic, compared with role": {
+      "top": 0.248,
+      "jungle": 0.189,
+      "mid": 0.226,
+      "bot": 0.253,
+      "support": 0.084
+    },
+    "logistic, compared with anyone": {
+      "top": 0.073,
+      "jungle": 0.031,
+      "mid": 0.063,
+      "bot": 0.028,
+      "support": 0.805
+    },
+    "boosting, compared with role": {
+      "top": 0.223,
+      "jungle": 0.185,
+      "mid": 0.211,
+      "bot": 0.162,
+      "support": 0.218
+    },
+    "boosting, compared with anyone": {
+      "top": 0.12,
+      "jungle": 0.098,
+      "mid": 0.149,
+      "bot": 0.055,
+      "support": 0.579
+    },
+    "player alone, ignores the role": {
+      "top": 0.326,
+      "jungle": 0.132,
+      "mid": 0.199,
+      "bot": 0.13,
+      "support": 0.213
+    },
+    "player alone, knows the role": {
+      "top": 0.201,
+      "jungle": 0.19,
+      "mid": 0.195,
+      "bot": 0.173,
+      "support": 0.241
+    }
+  }
+}

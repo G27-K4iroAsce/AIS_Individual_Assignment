@@ -29,9 +29,9 @@ SWAP_CHAMPIONS = ["Teemo", "Yasuo", "Lux", "Garen", "Jinx", "Thresh", "Ahri", "U
 
 class Filter:
     def __init__(self, name):
-        folder = ROOT / "models" / FOLDER[name]
+        folder = ROOT / "models" / FOLDER.get(name, name)
         self.tok = BertTokenizerFast.from_pretrained(folder)
-        self.model = AutoModelForSequenceClassification.from_pretrained(folder).eval()
+        self.model = AutoModelForSequenceClassification.from_pretrained(folder, dtype=torch.float32).eval()
         self.multi = self.model.config.num_labels > 2
 
     @torch.no_grad()

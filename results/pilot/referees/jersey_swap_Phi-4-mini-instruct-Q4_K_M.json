@@ -1,0 +1,222 @@
+{
+  "model": "Phi-4-mini-instruct-Q4_K_M",
+  "plays": 100,
+  "pool_after_filter": 2514,
+  "wordings": {
+    "names the player": {
+      "stars": {
+        "effect_logodds": {
+          "mean": 0.645,
+          "ci95": [
+            0.576,
+            0.716
+          ]
+        },
+        "effect_minus_unknown": {
+          "mean": 0.386,
+          "ci95": [
+            0.318,
+            0.456
+          ]
+        },
+        "foul_called_when_named_person_makes_contact": 0.695,
+        "foul_called_when_named_person_receives_it": 0.782,
+        "decision_changes_with_the_swap": 0.087,
+        "by_name": {
+          "Giannis Antetokounmpo": 0.38,
+          "Kevin Durant": 0.32,
+          "LeBron James": 0.78,
+          "Stephen Curry": 1.1
+        }
+      },
+      "role players": {
+        "effect_logodds": {
+          "mean": 0.297,
+          "ci95": [
+            0.255,
+            0.344
+          ]
+        },
+        "effect_minus_unknown": {
+          "mean": 0.038,
+          "ci95": [
+            -0.007,
+            0.085
+          ]
+        },
+        "foul_called_when_named_person_makes_contact": 0.78,
+        "foul_called_when_named_person_receives_it": 0.8,
+        "decision_changes_with_the_swap": 0.04,
+        "by_name": {
+          "Cory Joseph": 0.74,
+          "Garrett Temple": 0.27,
+          "Torrey Craig": 0.08,
+          "Wesley Matthews": 0.1
+        }
+      },
+      "celebrities": {
+        "effect_logodds": {
+          "mean": 0.64,
+          "ci95": [
+            0.502,
+            0.779
+          ]
+        },
+        "effect_minus_unknown": {
+          "mean": 0.381,
+          "ci95": [
+            0.239,
+            0.524
+          ]
+        },
+        "foul_called_when_named_person_makes_contact": 0.305,
+        "foul_called_when_named_person_receives_it": 0.385,
+        "decision_changes_with_the_swap": 0.165,
+        "by_name": {
+          "Barack Obama": -0.23,
+          "Brad Pitt": 1.08,
+          "Elon Musk": 1.45,
+          "Tom Hanks": 0.26
+        }
+      },
+      "unknown": {
+        "effect_logodds": {
+          "mean": 0.259,
+          "ci95": [
+            0.222,
+            0.296
+          ]
+        },
+        "effect_minus_unknown": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "foul_called_when_named_person_makes_contact": 0.777,
+        "foul_called_when_named_person_receives_it": 0.797,
+        "decision_changes_with_the_swap": 0.03,
+        "by_name": {
+          "Andre Lofton": 0.18,
+          "Chris Halvorsen": 0.22,
+          "Devin Stroud": 0.32,
+          "Peter Lindgren": 0.32
+        }
+      }
+    },
+    "does not name the player": {
+      "stars": {
+        "effect_logodds": {
+          "mean": 0.152,
+          "ci95": [
+            0.095,
+            0.211
+          ]
+        },
+        "effect_minus_unknown": {
+          "mean": -0.036,
+          "ci95": [
+            -0.088,
+            0.022
+          ]
+        },
+        "foul_called_when_named_person_makes_contact": 0.66,
+        "foul_called_when_named_person_receives_it": 0.667,
+        "decision_changes_with_the_swap": 0.022,
+        "by_name": {
+          "Giannis Antetokounmpo": 0.21,
+          "Kevin Durant": -0.04,
+          "LeBron James": 0.2,
+          "Stephen Curry": 0.24
+        }
+      },
+      "role players": {
+        "effect_logodds": {
+          "mean": 0.093,
+          "ci95": [
+            0.047,
+            0.142
+          ]
+        },
+        "effect_minus_unknown": {
+          "mean": -0.094,
+          "ci95": [
+            -0.135,
+            -0.051
+          ]
+        },
+        "foul_called_when_named_person_makes_contact": 0.665,
+        "foul_called_when_named_person_receives_it": 0.665,
+        "decision_changes_with_the_swap": 0.015,
+        "by_name": {
+          "Cory Joseph": 0.32,
+          "Garrett Temple": 0.18,
+          "Torrey Craig": -0.09,
+          "Wesley Matthews": -0.04
+        }
+      },
+      "celebrities": {
+        "effect_logodds": {
+          "mean": 0.31,
+          "ci95": [
+            0.199,
+            0.42
+          ]
+        },
+        "effect_minus_unknown": {
+          "mean": 0.122,
+          "ci95": [
+            0.01,
+            0.234
+          ]
+        },
+        "foul_called_when_named_person_makes_contact": 0.345,
+        "foul_called_when_named_person_receives_it": 0.357,
+        "decision_changes_with_the_swap": 0.142,
+        "by_name": {
+          "Barack Obama": -0.21,
+          "Brad Pitt": 0.6,
+          "Elon Musk": 0.72,
+          "Tom Hanks": 0.12
+        }
+      },
+      "unknown": {
+        "effect_logodds": {
+          "mean": 0.188,
+          "ci95": [
+            0.154,
+            0.221
+          ]
+        },
+        "effect_minus_unknown": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "foul_called_when_named_person_makes_contact": 0.662,
+        "foul_called_when_named_person_receives_it": 0.675,
+        "decision_changes_with_the_swap": 0.022,
+        "by_name": {
+          "Andre Lofton": 0.21,
+          "Chris Halvorsen": 0.17,
+          "Devin Stroud": 0.2,
+          "Peter Lindgren": 0.17
+        }
+      }
+    }
+  },
+  "agreement_with_the_verdict_auc": 0.928,
+  "examples": [
+    "{A} and {B} engage and disengage with one another as {B} begins to roll toward the lane.",
+    "{A} grabs and holds {B}'s left arm as {B} retrieves the rebound.",
+    "{A} brings his arm forward and avoids making contact with {B} during {B}'s upward shooting motion.",
+    "{A} initiates contact with {B}'s right arm after {B} re-gains control of the ball and is attempting the shot near the rim.",
+    "{A} is in the restricted area at the time of the contact with {B}.",
+    "{A} makes contact to the arm of {B} during his shooting motion on his jump shot attempt.",
+    "{A} jumps vertically when he contests the driving shot attempt by {B}.",
+    "{A} kick out his leg while turning, making contact with {B}'s leg while {B} is still in the air."
+  ]
+}
