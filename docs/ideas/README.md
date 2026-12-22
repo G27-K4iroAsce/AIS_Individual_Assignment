@@ -6,7 +6,7 @@ Written in the night of 22 December 2026. One page per idea. Each starts with wh
 
 **Propose [idea 6](6-same-contact-different-jersey.md). Keep [idea 5](5-referees-mistakes.md) as back-up.** Seven AI agents debated the ideas. All six speakers put idea 1 first, but that was before idea 6 was tested. After the tests, the moderator chose idea 6, with idea 5 as back-up, and an agent that marked both with the course rubric also put idea 6 first (13 to 18 points of 20, against 12 to 16.5). These are estimates by AI agents. Idea 5 got a second, stronger question after the verdict, so the two are now close.
 
-[Idea 1](1-game-talk-or-threat.md) is still good, but it needs about 240 sentences written by you, a second player to label them, and may end with "we cannot tell".
+[Idea 1](1-game-talk-or-threat.md) is still good, but it needs 40 pairs of short messages written by you, a second player to label them, and may end with "we cannot tell".
 
 | | Idea | Tested? | What came out | Verdict |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Written in the night of 22 December 2026. One page per idea. Each starts with wh
 
 ## What only you can decide
 
-From 23 to 27 December, would you rather read about 300 plays as a referee, or write 240 chat sentences? The first is idea 6, the second is idea 1.
+From 23 to 27 December, would you rather read about 300 plays as a referee, or write 40 pairs of chat messages? To try the first, make a call on five plays and compare with [the answers](../../data/plays/try_five_answers.md). The first is idea 6, the second is idea 1.
 
 ## While you wait for approval
 
