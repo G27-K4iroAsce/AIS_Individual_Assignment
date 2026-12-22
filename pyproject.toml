@@ -1,10 +1,12 @@
 [project]
 name = "ais-individual-assignment"
 version = "0.1.0"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.13"
 dependencies = [
+    "faster-whisper>=1.2.1",
     "numpy>=2.4.6",
     "pandas>=3.1.2",
+    "piper-tts>=1.9.2",
     "scikit-learn>=1.9.1",
     "scipy>=1.17.1",
     "soundfile>=0.14.0",
