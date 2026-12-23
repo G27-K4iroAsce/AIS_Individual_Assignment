@@ -69,4 +69,6 @@ Code: `pilot/voice/accent_test.py`. Numbers: `results/pilot/voice/accent_summary
 | 4 | 29 Dec | Check recording quality as another explanation. | `experiment-auditor` | list fixed |
 | 5 | 30 Dec to 4 Jan | Interpret **by hand**, write, check, submit by the 5th. | `report-writing`, `rubric-reviewer`, `experiment-auditor` | PDF and code |
 
-**Stop if** step 1 finds no such recordings. I expect that it will not.
+**Stop if** step 1 finds no such recordings.
+
+**Found on 23 December, not downloaded:** [PolySpeechTox](https://huggingface.co/datasets/loinchenmingzi/PolySpeechTox) ([paper](https://aclanthology.org/2026.findings-acl.439/), ACL Findings 2026, licence AFL-3.0) has English clips labelled toxic or safe: 287 American, 180 British and 270 Nigerian. Two problems. Part of the voices are synthetic, and the list of files does not say which. The clips are comments from social media, so each accent probably says different things, and a gap could come from the words and not from the accent. The Nigerian example in the paper is partly Pidgin.

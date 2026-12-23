@@ -16,6 +16,10 @@ The second is about basketball, where I am a referee. I like the question, but I
 
 What do you think of each one, and which would you choose? Both are described below.
 
+I also thought about whether voice chat filters treat people with different accents differently, but I am not sure the data is good enough. The only open collection of toxic English speech with different accents I found (https://huggingface.co/datasets/loinchenmingzi/PolySpeechTox) has three accents (American, British and Nigerian), and part of the voices are made by a computer. If you know a better one, I would be happy to look at it.
+
+If none of these ideas seems interesting to you, please tell me and I will look for another topic.
+
 Thank you,
 Rui Alvarilhão
 
