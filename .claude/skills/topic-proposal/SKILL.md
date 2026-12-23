@@ -52,7 +52,7 @@ The sheet needs a title and a brief description. Aim for 120 to 220 words that c
 6. The hypothesis, worded so it could turn out wrong
 7. Which course topics it connects
 
-Write in plain first person, the way the user would say it to the instructor. Leave out optional extras: the instructor tends to cut them, and they make the core harder to see.
+Write in plain first person, the way the user would say it to the instructor. Use two or three paragraphs of prose without labels such as "Question:" or "Data:", because the other entries in the sheet are prose. The list above is for checking that nothing is missing. Leave out optional extras: the instructor tends to cut them, and they make the core harder to see.
 
 Before showing it, run the `rubric-reviewer` agent in proposal mode and fix what it finds.
 
