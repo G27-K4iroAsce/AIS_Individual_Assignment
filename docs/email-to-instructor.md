@@ -16,7 +16,7 @@ The second is about basketball, where I am a referee. I like the question, but I
 
 What do you think of each one, and which would you choose? Both are described below.
 
-I also thought about whether voice chat filters treat people with different accents differently. I did a simple test with computer voices saying the same sentences, and the results were very similar for American and Indian accents. However, computer accents are weaker than real ones, so this does not say much about real people. If you know good open recordings of real people with different accents, I would be happy to look at them.
+I also thought about whether voice chat filters treat people with different accents differently. I did a simple test with computer voices saying the same sentences, and the results were very similar for American and Indian accents. However, computer accents are weaker than real ones, so this does not say much about real people. If you know open recordings of toxic English speech by real people with different accents, I would be happy to look at them.
 
 If none of these ideas seems interesting to you, please tell me and I will look for another topic.
 
