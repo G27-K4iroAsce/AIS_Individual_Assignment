@@ -82,7 +82,7 @@ Rewritten on 22 December for the question the author chose: **with more League c
 | 2 | 23 to 26 Dec | **By hand:** 40 pairs in `data/chat/to_write.csv`, ten a day, following [the guide](../writing-pairs.md). | none, this is your expertise | 80 messages, never shown to a filter |
 | 3 | 26 Dec | Write the experiment plan: one main number, the prediction, what would prove it wrong. Nothing changes after this. | `controlled-experiment` | `docs/experiment-plan.md` |
 | 4 | 27 Dec | **By hand:** the second player labels the messages without seeing yours. Drop the pairs where you disagree. | none | agreement in % |
-| 5 | 27 Dec | Make the other "you" or "him" version of each pair, and the control with a harmless verb. Test the code on cases with a known answer. | `pilot-tester` | all known cases correct |
+| 5 | 27 Dec | Save the pairs you keep in `data/chat/pairs_final.csv`, each one with "you" and with "him" (same columns as `to_write.csv`). The code makes the control with a harmless verb. Run its check and one short training. | `pilot-tester` | all known cases correct |
 | 6 | night of 27 to 28 Dec | Run everything, one training at a time (see below). | `controlled-experiment` | one results file per training |
 | 7 | 28 Dec | Look for leaks, shortcuts and wrong statistics. The next night is free for a second run. | `experiment-auditor` | list fixed |
 | 8 | 29 to 30 Dec | **By hand:** read the curve and the 20 worst mistakes. Answer the [five discussion questions](all-ideas.md#what-to-discuss-in-the-report). | you write, `report-writing` asks the questions | two pages in your words |
@@ -94,7 +94,14 @@ Rewritten on 22 December for the question the author chose: **with more League c
 - **The main number.** How often a real threat scores above game talk (AUC), apart for "him" and "you", then averaged. 0.5 is a coin toss. It does not depend on an alarm line.
 - **The sweet spot** (the author's wording, 23 December). An amount of chat where two numbers are better than before training: finding toxic messages in League chat, and scoring real threats above game talk. The first rose in every pilot, so the second decides.
 - **What counts as a real threat.** The proposal says "threats and death wishes", because "i hope you die irl" is a wish and not a threat. Say it the same way in the report and to the second player.
-- **The margin.** How much must that number rise before you say "it learned the difference"? In the pilots, full training raised it by 0.05 to 0.06, and the published League filter by 0.09. With a margin of 0.10, even that filter would not count. You choose it and have to defend it. If the interval is too wide to say, the answer is "cannot tell".
+- **The margin and the three possible answers.** The auditor recommends 0.10 and these rules, fixed before any score is seen. You choose and have to defend it.
+  1. *Hypothesis wrong:* at some size, both numbers rise and both intervals are above zero.
+  2. *No useful sweet spot:* that does not happen, and the threat number rises by less than 0.10 at every size, even at the top of its interval.
+  3. *Cannot tell:* anything else.
+
+  Reason: 0.10 means 10 more correct orderings in every 100 comparisons, about what League training gains on toxic messages. With 40 pairs the study can only find rises of about 0.06 to 0.10, so a margin of 0.05 would nearly always end in "cannot tell".
+- **The step.** Always measure after step 128. Small sets are already overtrained by then, so also report the step with the best validation loss, as one extra check. Never choose the step by looking at the pairs.
+- **What the main number compares.** Every threat with every game sentence, not only with its twin. Report how often a threat beats its own twin as a second number.
 - **The alarm line,** only for the second number (how many threats are flagged). The auditor suggests the line that flags 5% of harmless messages. You decide if 1 in 20 is acceptable for a studio.
 - **What explains the change.** The verb's push must be compared with the push of the other words and of plain insults, because the whole sentence can get quieter.
 - **Choose verbs the filter reacts to.** In the practice pairs, "find", "wait", "follow", "grab" and "finish" had almost no push. Test verbs alone, never inside your pairs.
@@ -104,14 +111,45 @@ Rewritten on 22 December for the question the author chose: **with more League c
 
 **The question the instructor will probably ask:** "If League chat has almost no real threats, how could the filter learn the difference?" It cannot learn threats there. Toxic-BERT already knows them from general language, and the study tests whether that survives.
 
-@@NIGHT@@
+**Rehearsal of 23 December.** One training per size, on the 80 practice sentences written by the assistant. It tests the code and the plan. It is not evidence for the report. Numbers: `results/pilot/chat/amount.json`.
+
+| League messages | Finds toxic League messages (AUC) | Scores a threat above game talk (AUC) | Change in the threat number, with interval | Threats flagged at the usual line, of 40 | Threats flagged at 5% false alarms | Game talk flagged at 5% false alarms |
+|---|---|---|---|---|---|---|
+| 0 | 0.864 | 0.593 | | 31 | 27 | 27 |
+| 125 | 0.884 | 0.590 | -0.003 (-0.060 to +0.065) | 25 | 27 | 23 |
+| 250 | 0.904 | 0.615 | +0.022 (-0.040 to +0.088) | 13 | 26 | 23 |
+| 500 | 0.911 | 0.586 | -0.006 (-0.063 to +0.065) | 6 | 24 | 17 |
+| 1,000 | 0.915 | 0.594 | +0.001 (-0.075 to +0.074) | 1 | 12 | 7 |
+| 2,000 | 0.927 | 0.613 | +0.020 (-0.085 to +0.110) | 2 | 13 | 9 |
+| 7,981 | 0.938 | 0.633 | +0.040 (-0.019 to +0.113) | 1 | 21 | 10 |
+
+The interval is wider than the usual 95%, because "at some size" gives the result six chances.
+
+- **The language of the game:** better at every size.
+- **Real threats against game talk:** no clear change at any size. The largest is with all the messages, but one training cannot separate it from chance. The interval covers other sentences like these, not the luck of a training.
+- **The clearest harm:** at the usual line, the filter goes from flagging 31 of 40 threats to 1. At 5% false alarms with all the messages, game talk falls more than threats. That could be the start of a sweet spot, but it is not clear, because the line comes from only 15 matches.
+
+How much weight each part keeps after training:
+
+| League messages | Violent verb, game talk | Violent verb, real threat | Other words, game talk | Other words, real threat | A plain insult |
+|---|---|---|---|---|---|
+| 125 | 115% | 115% | 96% | 101% | 125% |
+| 250 | 80% | 81% | 80% | 87% | 123% |
+| 500 | 69% | 71% | 60% | 66% | 152% |
+| 1,000 | 62% | 62% | 56% | 60% | 128% |
+| 2,000 | 53% | 51% | 78% | 82% | 114% |
+| 7,981 | 34% | 35% | 40% | 44% | 88% |
+
+The verb keeps almost the same share in game talk and in real threats at every size (at most 2 points apart). The other words also get quieter, so the verb alone does not explain it. Plain insults gain weight up to 2,000 messages and lose some with all of them.
+
+**Does it fit in one night? Yes.** The trainings took 8 to 10 minutes each, at night with the computer free. The study needs 30 (six sizes, five times each; size 0 is the original filter and needs none), so about 5 hours. Before that night, `uv run python pilot/chat/amount.py check study` looks for mistakes in the pairs. Then start `uv run python pilot/chat/amount_queue.py study 0,1,2,3,4` before 01:00, because Windows may restart for updates in the morning, and look for the word "start" on the screen. If memory is short, it waits and says so. The second night is a reserve.
 
 Rules for that night:
 
 - One training at a time. Each one uses about 3.4 GB of memory, and two at once nearly filled the 16 GB while other programs were open.
 - The computer stays on and plugged in, with this app open. League, Discord and the browser are closed.
-- Each training writes its own result file, so a crash loses one training and not the night. The next start skips what is already done.
-- Each trained filter is deleted after it is measured. Keeping all 25 would take about 5.5 GB, and the disk has 5.7 GB free.
+- Each training writes its own result file, so a crash loses one training and not the night. The next start skips what is already done, and the queue waits if League is in a match.
+- Each trained filter is deleted after it is measured. Keeping all 30 would take about 6.6 GB, and the disk has about 7 GB free.
 - The pairs must be final before the night starts, because the filters are deleted.
 
 **Extra check, only if there is time:** the same 80 messages through five other ready-made toxicity filters, without training. It shows whether the problem before training is only in Toxic-BERT. They are listed in [sources.md](../sources.md).

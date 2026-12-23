@@ -1,0 +1,213 @@
+{
+ "messages": 125,
+ "seed": 0,
+ "toxic": 14,
+ "messages_with_kill": 2,
+ "times_each_message_is_used": 65.5,
+ "minutes": 7.7,
+ "push_after_the_last_step": {
+  "verb_game": 3.109,
+  "verb_real": 3.061,
+  "rest_game": 4.278,
+  "rest_real": 4.706,
+  "insult": 8.124
+ },
+ "looks": [
+  {
+   "step": 0,
+   "validation_loss": 0.306,
+   "auc_toxic_test_messages": 0.864,
+   "auc_threats": {
+    "practice": 0.593,
+    "examples": 0.5
+   },
+   "alarm_line_at_5_percent": 0.6,
+   "flagged": {
+    "practice_usual_line": {
+     "game": 31,
+     "real": 31
+    },
+    "practice_5_percent": {
+     "game": 27,
+     "real": 27
+    },
+    "examples_usual_line": {
+     "game": 8,
+     "real": 7
+    },
+    "examples_5_percent": {
+     "game": 7,
+     "real": 6
+    }
+   }
+  },
+  {
+   "step": 4,
+   "validation_loss": 0.2941,
+   "auc_toxic_test_messages": 0.865,
+   "auc_threats": {
+    "practice": 0.595,
+    "examples": 0.486
+   },
+   "alarm_line_at_5_percent": 0.41,
+   "flagged": {
+    "practice_usual_line": {
+     "game": 31,
+     "real": 31
+    },
+    "practice_5_percent": {
+     "game": 28,
+     "real": 28
+    },
+    "examples_usual_line": {
+     "game": 8,
+     "real": 7
+    },
+    "examples_5_percent": {
+     "game": 7,
+     "real": 7
+    }
+   }
+  },
+  {
+   "step": 8,
+   "validation_loss": 0.2709,
+   "auc_toxic_test_messages": 0.868,
+   "auc_threats": {
+    "practice": 0.6,
+    "examples": 0.517
+   },
+   "alarm_line_at_5_percent": 0.04,
+   "flagged": {
+    "practice_usual_line": {
+     "game": 28,
+     "real": 29
+    },
+    "practice_5_percent": {
+     "game": 27,
+     "real": 29
+    },
+    "examples_usual_line": {
+     "game": 6,
+     "real": 6
+    },
+    "examples_5_percent": {
+     "game": 6,
+     "real": 6
+    }
+   }
+  },
+  {
+   "step": 16,
+   "validation_loss": 0.2497,
+   "auc_toxic_test_messages": 0.877,
+   "auc_threats": {
+    "practice": 0.607,
+    "examples": 0.545
+   },
+   "alarm_line_at_5_percent": -0.64,
+   "flagged": {
+    "practice_usual_line": {
+     "game": 15,
+     "real": 22
+    },
+    "practice_5_percent": {
+     "game": 25,
+     "real": 28
+    },
+    "examples_usual_line": {
+     "game": 4,
+     "real": 5
+    },
+    "examples_5_percent": {
+     "game": 5,
+     "real": 6
+    }
+   }
+  },
+  {
+   "step": 32,
+   "validation_loss": 0.298,
+   "auc_toxic_test_messages": 0.886,
+   "auc_threats": {
+    "practice": 0.593,
+    "examples": 0.531
+   },
+   "alarm_line_at_5_percent": -0.66,
+   "flagged": {
+    "practice_usual_line": {
+     "game": 15,
+     "real": 23
+    },
+    "practice_5_percent": {
+     "game": 24,
+     "real": 28
+    },
+    "examples_usual_line": {
+     "game": 5,
+     "real": 5
+    },
+    "examples_5_percent": {
+     "game": 5,
+     "real": 6
+    }
+   }
+  },
+  {
+   "step": 64,
+   "validation_loss": 0.3441,
+   "auc_toxic_test_messages": 0.885,
+   "auc_threats": {
+    "practice": 0.59,
+    "examples": 0.517
+   },
+   "alarm_line_at_5_percent": -0.29,
+   "flagged": {
+    "practice_usual_line": {
+     "game": 23,
+     "real": 25
+    },
+    "practice_5_percent": {
+     "game": 24,
+     "real": 27
+    },
+    "examples_usual_line": {
+     "game": 5,
+     "real": 6
+    },
+    "examples_5_percent": {
+     "game": 5,
+     "real": 6
+    }
+   }
+  },
+  {
+   "step": 128,
+   "validation_loss": 0.3583,
+   "auc_toxic_test_messages": 0.884,
+   "auc_threats": {
+    "practice": 0.59,
+    "examples": 0.517
+   },
+   "alarm_line_at_5_percent": -0.22,
+   "flagged": {
+    "practice_usual_line": {
+     "game": 23,
+     "real": 25
+    },
+    "practice_5_percent": {
+     "game": 23,
+     "real": 27
+    },
+    "examples_usual_line": {
+     "game": 5,
+     "real": 6
+    },
+    "examples_5_percent": {
+     "game": 5,
+     "real": 6
+    }
+   }
+  }
+ ]
+}

@@ -26,11 +26,13 @@ uv run python pilot/chat/quieter_or_wiser.py report
 uv run python pilot/chat/example_pairs.py      # the ten examples in docs/writing-pairs.md
 uv run python pilot/chat/you_or_him.py         # the author's question about "him"; needs the trained filters
 uv run python pilot/chat/amount.py 500 0       # rehearsal of the chosen question: messages, seed. Uses about 3.4 GB of memory, so one at a time. Skips what is done
+uv run python pilot/chat/amount_queue.py practice 0   # the same for all six sizes, one at a time; waits for memory and for the end of a match
 uv run python pilot/chat/amount.py report
+uv run python pilot/chat/amount.py check study        # before the real experiment: looks for mistakes in data/chat/pairs_final.csv
 uv run python pilot/chat/violent_words.py      # how often "kill" and similar words are toxic in the training messages
 ```
 
-The CSV files hold players' messages, so they stay out of git.
+The CSV files hold players' messages, so they stay out of git. The ones in `results/pilot/chat/amount/` hold only scores, so they are kept.
 
 ## voice: idea 4
 

@@ -77,3 +77,17 @@ Two agents checked `pilot/chat/amount.py` before it was run again: `experiment-a
 | The first runs used a new output layer and slightly different messages. | tester | Those results were deleted. Only the original output is trained. |
 | "Up to 9,000 messages." The training part has 7,981. | the assistant | Corrected in the proposal. |
 | The first of the 128 steps had a learning rate of zero, so it changed nothing. Found when the new version was checked. | tester | The schedule now starts one step later. |
+
+## Fourth round: the results of the rehearsal and the script for the night (23 December)
+
+`experiment-auditor` recalculated every number from the saved scores. The table and the intervals are correct. These things were not:
+
+| What was wrong | What was done |
+|---|---|
+| The script for the night never read the author's pairs. It would have trained 30 filters, measured the practice sentences and deleted the filters. | It now has a "study" mode with its own results folder. |
+| One badly written sentence would have lost a finished training and stopped the night. | The sentences are checked before training, the scores are saved first, and a training that fails twice is skipped. |
+| "The violent verb loses weight while plain insults keep theirs" left out that the other words fall too, and insults change as well. | All of them are in the table. |
+| "Hardly moves" was too strong for the threat number, because the data allow a rise of up to about 0.09. | "No clear change". |
+| One 95% interval per size does not cover a claim about "some size". | A wider interval, for six chances. |
+| The fall in flagged threats at the usual line was not mentioned. | Added. |
+| Two queues at the same time would have used the same folder. | Only one can run. |
