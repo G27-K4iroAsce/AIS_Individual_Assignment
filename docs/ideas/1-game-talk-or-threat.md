@@ -92,6 +92,8 @@ Rewritten on 22 December for the question the author chose: **with more League c
 **To settle in the experiment plan (step 3),** from the review of the proposal and the audit of the training:
 
 - **The main number.** How often a real threat scores above game talk (AUC), apart for "him" and "you", then averaged. 0.5 is a coin toss. It does not depend on an alarm line.
+- **The sweet spot** (the author's wording, 23 December). An amount of chat where two numbers are better than before training: finding toxic messages in League chat, and scoring real threats above game talk. The first rose in every pilot, so the second decides.
+- **What counts as a real threat.** The proposal says "threats and death wishes", because "i hope you die irl" is a wish and not a threat. Say it the same way in the report and to the second player.
 - **The margin.** How much must that number rise before you say "it learned the difference"? In the pilots, full training raised it by 0.05 to 0.06, and the published League filter by 0.09. With a margin of 0.10, even that filter would not count. You choose it and have to defend it. If the interval is too wide to say, the answer is "cannot tell".
 - **The alarm line,** only for the second number (how many threats are flagged). The auditor suggests the line that flags 5% of harmless messages. You decide if 1 in 20 is acceptable for a studio.
 - **What explains the change.** The verb's push must be compared with the push of the other words and of plain insults, because the whole sentence can get quieter.
