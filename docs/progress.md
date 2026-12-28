@@ -1,14 +1,14 @@
 # Progress
 
-Read this first when resuming. The results of the night of 22 December 2026 start at [docs/ideas](ideas/README.md).
+Read this first when resuming. What to do each day is in the [experiment plan](experiment-plan.md).
 
-| Step | State |
+| Step | State on 28 December 2026 |
 |---|---|
-| Debate with seven agents, four rounds | done, [transcript](debates/2026-12-22-topic.md) |
-| Tests of ideas 1, 3, 4, 5, 6 and 8 | done, `pilot/` and `results/pilot/` |
-| Report and plan per idea | done, `docs/ideas/` |
-| Error hunt by agents, and fixes | done: five testing agents, two plan checks, one rubric check. [Error log](error-log.md) |
-| Choose the idea | **the author decides** |
-| Proposal in the instructor's sheet | next: skill `topic-proposal`, step 5, then `rubric-reviewer` |
+| Topic | idea 1, chosen by the author |
+| Approval by the professor | no answer yet. The author decided on 28 December to go on as if she had accepted |
+| Rehearsal with the practice sentences | done, [results](ideas/1-game-talk-or-threat.md#rehearsal-of-23-december) |
+| The 40 pairs | **not written yet**, in `data/chat/to_write.csv` |
+| The 30 trainings | ready to start, they do not need the pairs |
+| Report | first draft of [the section on the training](../report/training.md) |
 
 Rules agreed with the author: commits carry only the author's name, work on topics stays on the branch `topic-discussion`, and nothing is pushed without asking.

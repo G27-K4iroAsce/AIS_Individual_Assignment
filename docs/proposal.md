@@ -1,6 +1,6 @@
 # Proposals
 
-**Status:** drafts of 22 December 2026. Not sent. The author sends both by email, with League of Legends as the first choice, and pastes the approved one into the shared sheet. The email is in [email-to-instructor.md](email-to-instructor.md).
+**Status (28 December 2026):** the author sent both by email, with League of Legends as the first choice. No answer yet. The approved one still has to be pasted into the shared sheet. The email is in [email-to-instructor.md](email-to-instructor.md).
 
 # 1. League of Legends (first choice)
 
@@ -32,4 +32,4 @@ My hypothesis is that both models call fewer fouls on stars. I am wrong if, in e
 
 # Comments from the instructor and decisions
 
-None yet.
+- **28 December 2026:** no answer yet to the email. The author decided to go on with the League topic as if it were accepted.

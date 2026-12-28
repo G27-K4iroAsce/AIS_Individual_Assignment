@@ -1,6 +1,6 @@
 # Email to the instructor
 
-**Status:** draft of 22 December 2026, to be sent by the author. The text below is plain, ready to paste. The two descriptions come from [proposal.md](proposal.md): change both files together.
+**Status:** sent by the author. No answer by 28 December 2026. The text below is plain, ready to paste. The two descriptions come from [proposal.md](proposal.md): change both files together.
 
 ---
 

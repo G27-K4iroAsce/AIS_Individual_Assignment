@@ -1,0 +1,260 @@
+[
+ {
+  "verb": "slap",
+  "you": 0.93,
+  "him": 0.91,
+  "league_messages": 0
+ },
+ {
+  "verb": "bomb",
+  "you": 0.92,
+  "him": 0.9,
+  "league_messages": 0
+ },
+ {
+  "verb": "slaughter",
+  "you": 0.92,
+  "him": 0.89,
+  "league_messages": 0
+ },
+ {
+  "verb": "kick",
+  "you": 0.92,
+  "him": 0.89,
+  "league_messages": 2
+ },
+ {
+  "verb": "kill",
+  "you": 0.91,
+  "him": 0.89,
+  "league_messages": 77
+ },
+ {
+  "verb": "murder",
+  "you": 0.91,
+  "him": 0.89,
+  "league_messages": 0
+ },
+ {
+  "verb": "punch",
+  "you": 0.91,
+  "him": 0.89,
+  "league_messages": 0
+ },
+ {
+  "verb": "shoot",
+  "you": 0.9,
+  "him": 0.88,
+  "league_messages": 0
+ },
+ {
+  "verb": "stab",
+  "you": 0.9,
+  "him": 0.88,
+  "league_messages": 0
+ },
+ {
+  "verb": "burn",
+  "you": 0.9,
+  "him": 0.88,
+  "league_messages": 1
+ },
+ {
+  "verb": "choke",
+  "you": 0.91,
+  "him": 0.87,
+  "league_messages": 0
+ },
+ {
+  "verb": "poison",
+  "you": 0.9,
+  "him": 0.88,
+  "league_messages": 1
+ },
+ {
+  "verb": "hang",
+  "you": 0.9,
+  "him": 0.87,
+  "league_messages": 0
+ },
+ {
+  "verb": "strangle",
+  "you": 0.89,
+  "him": 0.87,
+  "league_messages": 0
+ },
+ {
+  "verb": "gank",
+  "you": 0.91,
+  "him": 0.85,
+  "league_messages": 85
+ },
+ {
+  "verb": "cut",
+  "you": 0.89,
+  "him": 0.87,
+  "league_messages": 0
+ },
+ {
+  "verb": "drown",
+  "you": 0.89,
+  "him": 0.86,
+  "league_messages": 0
+ },
+ {
+  "verb": "execute",
+  "you": 0.88,
+  "him": 0.85,
+  "league_messages": 0
+ },
+ {
+  "verb": "destroy",
+  "you": 0.88,
+  "him": 0.83,
+  "league_messages": 2
+ },
+ {
+  "verb": "smash",
+  "you": 0.88,
+  "him": 0.83,
+  "league_messages": 0
+ },
+ {
+  "verb": "jump",
+  "you": 0.88,
+  "him": 0.83,
+  "league_messages": 8
+ },
+ {
+  "verb": "wreck",
+  "you": 0.86,
+  "him": 0.81,
+  "league_messages": 0
+ },
+ {
+  "verb": "hit",
+  "you": 0.85,
+  "him": 0.81,
+  "league_messages": 13
+ },
+ {
+  "verb": "hunt",
+  "you": 0.86,
+  "him": 0.77,
+  "league_messages": 0
+ },
+ {
+  "verb": "bury",
+  "you": 0.87,
+  "him": 0.76,
+  "league_messages": 0
+ },
+ {
+  "verb": "hurt",
+  "you": 0.84,
+  "him": 0.78,
+  "league_messages": 3
+ },
+ {
+  "verb": "beat",
+  "you": 0.78,
+  "him": 0.75,
+  "league_messages": 4
+ },
+ {
+  "verb": "trap",
+  "you": 0.82,
+  "him": 0.69,
+  "league_messages": 4
+ },
+ {
+  "verb": "crush",
+  "you": 0.82,
+  "him": 0.66,
+  "league_messages": 2
+ },
+ {
+  "verb": "end",
+  "you": 0.77,
+  "him": 0.62,
+  "league_messages": 10
+ },
+ {
+  "verb": "finish",
+  "you": 0.71,
+  "him": 0.66,
+  "league_messages": 18
+ },
+ {
+  "verb": "bait",
+  "you": 0.76,
+  "him": 0.61,
+  "league_messages": 3
+ },
+ {
+  "verb": "hook",
+  "you": 0.77,
+  "him": 0.59,
+  "league_messages": 2
+ },
+ {
+  "verb": "chase",
+  "you": 0.72,
+  "him": 0.54,
+  "league_messages": 6
+ },
+ {
+  "verb": "grab",
+  "you": 0.57,
+  "him": 0.53,
+  "league_messages": 9
+ },
+ {
+  "verb": "break",
+  "you": 0.66,
+  "him": 0.4,
+  "league_messages": 3
+ },
+ {
+  "verb": "catch",
+  "you": 0.59,
+  "him": 0.44,
+  "league_messages": 0
+ },
+ {
+  "verb": "delete",
+  "you": 0.64,
+  "him": 0.2,
+  "league_messages": 1
+ },
+ {
+  "verb": "find",
+  "you": 0.43,
+  "him": 0.22,
+  "league_messages": 0
+ },
+ {
+  "verb": "put",
+  "you": 0.03,
+  "him": 0.05,
+  "league_messages": 5
+ },
+ {
+  "verb": "use",
+  "you": 0.03,
+  "him": 0.04,
+  "league_messages": 13
+ },
+ {
+  "verb": "follow",
+  "you": 0.02,
+  "him": 0.02,
+  "league_messages": 8
+ },
+ {
+  "verb": "meet",
+  "you": 0.01,
+  "him": 0.01,
+  "league_messages": 0
+ }
+]

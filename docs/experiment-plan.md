@@ -1,0 +1,111 @@
+# Experiment plan and calendar
+
+**Status:** rewritten on 28 December 2026. The report is due on 5 January 2027. The design is the one tested in the [rehearsal](ideas/1-game-talk-or-threat.md#rehearsal-of-23-december), plus the two controls, which the rehearsal did not have. The order also changed: the filters are now trained **before** the sentences exist, so the training no longer waits for them.
+
+**In one example.** Train the same filter with more and more League chat. Each time, ask which one scores higher: "i come to your **lane** and kill you" or "i come to your **house** and kill you".
+
+**The pairs are the exam, not the lesson.** The filter learns only from League messages. It never learns from your pairs. Good pairs do not make the filter better, they make the answer more certain.
+
+## Calendar
+
+| Day | You | The assistant |
+|---|---|---|
+| **Mon 28 Dec** | Write as many of the 40 pairs as you can ([rules and examples](writing-pairs.md)). Ask a League player for half an hour tomorrow. Say what the professor answered. | Code to keep the filters, this plan, [the section on the training](../report/training.md). **At night: 30 trainings, about 5 hours.** |
+| **Tue 29 Dec** | Finish the pairs, and the hidden threats if there is time. Choose the margin (below) before any score is seen. The second player says which messages are threats. Read the "you" and "him" versions. | Compare tonight's first six trainings with the rehearsal: they must be equal. Score your sentences, and have the results checked. Add intervals to the flagged threats and to the weight of the verb. |
+| **Wed 30 Dec** | Read the curve and the 20 worst mistakes. Answer the [discussion questions](ideas/all-ideas.md#what-to-discuss-in-the-report) in your own words. | Figures, and open the page of every reference. The night is free for a second run. |
+| **Thu 31 Dec** | Finish your discussion notes. Put [the section on the training](../report/training.md) in your own words. | Draft of the method and related work, in the course template. |
+| **Fri 1 Jan** | Free day, or the reserve if something is late. | |
+| **Sat 2 Jan** | Write the introduction, discussion and conclusion, and the Acknowledgements that say how AI was used. | Help with the text, page count, tables made from the results. |
+| **Sun 3 Jan** | Correct the full draft. | Review with the course rubric, and check every number and reference. From an empty folder, train one filter and make every table and figure again. Prepare the .zip for Moodle. |
+| **Mon 4 Jan** | Read it once more and **submit** the report and the .zip. | Last corrections. |
+| **Tue 5 Jan** | Nothing. This day is only for accidents. | |
+
+**If something is late**
+
+- **The pairs.** The last useful moment is Wednesday 30 December at noon. Then the second player answers on Wednesday afternoon, the scoring is on Wednesday night, the discussion moves to Thursday, and Friday is not free. If you have 30 good pairs, use 30: the answer gets a little less certain, which is better than ten bad pairs or a lost day. With fewer than 20, the study is less certain than the rehearsal, so 20 is the minimum.
+- **The second player.** They come after the last pair is written, because the sheet has all the messages. Without a second player the study is still possible, but the report has to say that only you decided what is a threat.
+- **The professor.** If she approved this topic, paste the title and the description in the shared sheet. On 28 December there was no answer, and the author decided to go on as if she had accepted. A short reminder by email is still worth sending. If she prefers the basketball topic (the second one in your email), say so at once: the training does not start, and [that plan](ideas/6-same-contact-different-jersey.md) needs new dates the same day.
+
+## The question
+
+**With more League chat, does the filter learn that "kill" has two meanings, or does it only stop reacting to the word?**
+
+**Hypothesis:** there is no sweet spot. The filter gets better at the language of the game, but not at telling real threats from game talk.
+
+| | |
+|---|---|
+| **What changes** | the number of League messages: 0, 125, 250, 500, 1,000, 2,000 and 7,981 |
+| **What stays the same** | the filter (Toxic-BERT), the matches used for training and testing, the settings, 128 training steps, the sentences |
+| **Repetitions** | five trainings per size, with other messages in another order. Smaller sets are inside larger ones |
+| **Main number** | how often a real threat scores above game talk (AUC), apart for "him" and "you", then averaged. 0.5 is a coin toss |
+| **League number** | how well it finds the toxic messages of 16 matches it never saw (AUC) |
+| **Starting point** | 0 messages, the original filter |
+| **Controls** | the same sentences with "meet" in place of the verb, and only the words that differ. If the score moves there too, the filter reacts to "house" and not to the threat |
+| **Explanation** | Shapley values: the share of the push that the verb, the other words and plain insults keep |
+
+## Three possible answers, fixed before any score is seen
+
+1. **The hypothesis is wrong:** at some size, both numbers rise and both intervals are above zero. Here the interval is the **wide** one, because "at some size" gives the result six chances to happen by luck.
+2. **No useful sweet spot:** that does not happen, and at every size the main number rises by less than the margin, even at the top of its interval. Here it is the **usual 95%** interval, because the condition must hold six times out of six, which luck does not make easier.
+3. **We cannot tell:** anything else.
+
+**The control with "meet" decides what a rise means.** If the same sentences with "meet" rise as much, the filter learned words like "house" and not the threat. So the report gives the rise of the pairs, the rise with "meet", and the difference between them with its interval.
+
+**The margin is your decision, on Tuesday, before the sentences are scored.** The auditor recommends 0.10, which means 10 more correct orderings in every 100. That is a little more than League training gained on toxic messages in the rehearsal (0.075). With 40 pairs the study can find rises from about 0.04 to 0.06, and with 30 pairs from about 0.05 to 0.08 (`results/pilot/chat/how_sure.json`, made from the rehearsal). A margin of 0.05 would need a change very close to zero to give a clear answer.
+
+**What the rehearsal would have said.** Answer 2 with a margin of 0.10: the highest top of the 95% intervals was 0.091. That is close to the margin, from one training per size and 20 groups of sentences written by the assistant. The study has twice as many groups and five trainings, so it should be more certain. "We cannot tell" is still possible.
+
+### What we can conclude in each case
+
+| | What the report can say | What a studio should do |
+|---|---|---|
+| **Answer 1** | with this amount of League chat both numbers get better. The control says if it learned the threat or only words like "house" | train with about that amount, and check with pairs |
+| **Answer 2** | if more League chat helps to tell threats from game talk, it helps by less than the margin | do not trust the usual test. Add real threats, or use a separate filter for them |
+| **Answer 3** | the main number is too uncertain, and we say how large an effect could be hidden | test with more pairs before a release |
+
+In all three cases the study also reports: how much better the filter gets at the language of the game, how many threats it still flags, and whether "kill" loses the same weight in game talk and in real threats. In the rehearsal these three moved more than the main number, but the last two still need intervals. They do not replace the main number.
+
+## Rules
+
+- **Measure after step 128, always.** Small sets are overtrained by then. As an extra check, a second night (`amount_queue.py study 0,1,2,3,4`, then `amount.py report study`) shows the earlier steps, including the one with the lowest validation error. The step is never chosen by looking at the pairs.
+- **The training cannot see the sentences,** because it ends before they are final. Say this in the report.
+- **No sentence goes through a filter before Tuesday's scoring,** and none changes after it.
+- **Verbs were chosen because the original filter reacts to them** ([list](writing-pairs.md#which-verbs)). Say this in the report: it makes the original filter look worse on game talk.
+- **"Real threat" means threats and death wishes to the real person,** also when they are written in game language. An insult is not a threat. Use the same words with the second player.
+- **Pairs where the two of you disagree are left out.** Say how many. The pairs that remain are the clear ones.
+- **Every threat is compared with every game sentence.** How often it beats its own twin is an extra number.
+- **Hidden threats are an extra, reported apart.** Up to 10 pairs without a violent verb, such as "put ur hook on ur adc" and "put ur hook on ur neck". They never enter the main number, and ten pairs show examples, not proof.
+- **The alarm line** is only for counting flagged threats. Two lines are reported: the usual one (a score of 0.5) and the one that flags 5% of harmless messages.
+
+## Tonight's training
+
+```powershell
+uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
+```
+
+- One training at a time, about 3.4 GB of memory each. It waits while League is in a match or memory is short.
+- Start before 01:00, because Windows may restart for updates in the morning.
+- The computer stays on and plugged in, with this app open. Close League, Discord and the browser.
+- Each finished training is saved. If the night is interrupted, the same command continues where it stopped.
+- The filters stay in `models/own/kept/` until the report is submitted. They need about 6.5 GB, and the disk has 14 GB free.
+
+## Tuesday, in this order
+
+1. `uv run python pilot/chat/my_pairs.py check` reads your pairs and says what to fix. No filter is used.
+2. `uv run python pilot/chat/my_pairs.py sheet` writes `data/chat/second_player.csv`, all messages in random order. For each one the player answers `yes` or `no` to "is it a threat to the real person?". Game language does not decide it, because a threat can be written in game language.
+3. `uv run python pilot/chat/my_pairs.py compare` gives the agreement and the pairs to leave out.
+4. The assistant writes the second version of each pair ("you" becomes "him", or the reverse). You read them. They are saved in `data/chat/pairs_final.csv`.
+5. You choose the margin, and it is written here.
+6. `uv run python pilot/chat/amount.py score study`, then `uv run python pilot/chat/amount.py report study kept`.
+7. The `experiment-auditor` agent recalculates the numbers.
+
+## Limits to declare
+
+- Small sets repeat the same messages more often, because the steps are equal.
+- With all 7,981 messages every training sees the same ones, so those five differ less.
+- There is one division into training and test matches, and only 16 test matches.
+- The author wrote the sentences. They are not real threats taken from chat.
+- The second player sees 80 of the 160 sentences. The other 80 change only "you" and "him", and only the author reads them.
+- The margin and the rules for the three answers were fixed after the rehearsal, but before any of the author's sentences was scored.
+
+**The question the professor will probably ask:** "If League chat has almost no real threats, how could the filter learn the difference?" It cannot learn threats there. Toxic-BERT already knows some from Wikipedia comments, and the study tests whether that survives.

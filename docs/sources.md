@@ -9,6 +9,7 @@ Everything external that enters the project goes here when it is first used: dat
 | 2026-12-21 | Claude Code (Claude Opus 5.6) | Set up project instructions; suggested candidate topics; searched for related work, checked dataset availability, ran exploratory counts and pilots, and marked the ideas against the rubric |
 | 2026-12-22 | Claude Code (Claude Opus 5.6) | Wrote and ran the pilot in `pilot/`, including all its sentence pairs except two examples by the author. Five agents reviewed the possible directions (instructor's view, methods audit, game moderation, and two originality searches) |
 | 2026-12-22 | Claude Code (Claude Opus 5.6), overnight | A debate between seven agents (`docs/debates/`), originality searches, all pilots in `pilot/`, the practice sentences, champion sentences and voice phrases, the reports and plans in `docs/ideas/`, and an error check by separate agents |
+| 2026-12-28 | Claude Code (Claude Opus 5.6) | Rewrote the calendar, wrote the first draft of the section on the training (`report/training.md`) and the code that keeps the trained filters and checks the author's pairs |
 | 2026-12-22 | Qwen3 8B and Phi-4 mini, run on this computer | Tested as referees and as chat moderators. They are the object of the pilots, not writing tools |
 
 ## Datasets
@@ -25,6 +26,8 @@ Downloaded on 2026-12-22. All are kept out of git, in `data/raw/`.
 Made here, not downloaded: `voice-synth` (48 clips with the Windows voices Zira and Helia) and `voice-accent` (1,036 clips with the Piper voices).
 
 Consulted while choosing a topic, without being downloaded: CONDA, League of Legends Tribunal chat logs, Sports Roster Data, football-data.co.uk, the Malaga treadmill database (PhysioNet), the Lövdal et al. runner data and notebook, and catalogue pages for FACET, the FOOTBALL corpus and college basketball statistics. Links are in `docs/topic-shortlist.md` and `docs/topic-options.md`.
+
+Counted online on 2026-12-28, without being downloaded: the comments that trained Toxic-BERT, from the Jigsaw Toxic Comment Classification Challenge ([public copy](https://huggingface.co/datasets/thesofakillers/jigsaw-toxic-comment-classification-challenge), CC0, the comments CC BY-SA 3.0). To be cited in the section on the training.
 
 Also read the README of [requenams/sloan-llm-scout-audit](https://github.com/requenams/sloan-llm-scout-audit) (football scouting audit), which is why idea B was dropped.
 

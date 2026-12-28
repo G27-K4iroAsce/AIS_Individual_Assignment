@@ -2,15 +2,18 @@
 stops its own training if a match starts, to begin that one again later. Touches no other program.
 
 Usage: uv run python pilot/chat/amount_queue.py study 0,1,2,3,4     (sentences and seeds; finished trainings are skipped)
+       uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4      (trains before the sentences exist and keeps the filters, about 6.5 GB)
 """
 import ctypes, pathlib, shutil, socket, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SET, FOLDER = sys.argv[1], ROOT / {"practice": "results/pilot/chat/amount", "study": "results/study/amount"}[sys.argv[1]]
+SET, FOLDER = sys.argv[1], ROOT / {"practice": "results/pilot/chat/amount", "study": "results/study/amount", "keep": "results/study/training"}[sys.argv[1]]
 RUNS = [(n, int(seed)) for seed in sys.argv[2].split(",") for n in (125, 500, 7981, 250, 1000, 2000)]
 class M(ctypes.Structure):
     _fields_ = [("n", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [(k, ctypes.c_ulonglong) for k in "abcdefg"]
 def free():
     m = M(); m.n = ctypes.sizeof(m); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)); return m.b / 2**30
+def disk():
+    return shutil.disk_usage(ROOT).free / 2**30
 def game():
     return "League of Legends.exe" in subprocess.run(["tasklist", "/FI", "IMAGENAME eq League of Legends.exe"], capture_output=True, text=True, errors="ignore").stdout
 say = lambda *t: print(time.strftime("%H:%M"), *t, flush=True)
@@ -28,7 +31,9 @@ for n, seed in RUNS:
             if not told: say("waiting: game" if game() else f"waiting: only {free():.1f} GB free"); told = True
             if time.time() > end: say("gave up waiting"); sys.exit(1)
             time.sleep(30)
-        say("start", n, seed, f"{free():.1f} GB free")
+        if disk() < 2:
+            say(f"stopped: only {disk():.1f} GB left on the disk"); sys.exit(1)
+        say("start", n, seed, f"{free():.1f} GB of memory and {disk():.1f} GB of disk free")
         p = subprocess.Popen([str(ROOT / ".venv/Scripts/python.exe"), "pilot/chat/amount.py", str(n), str(seed), SET], cwd=ROOT, stdout=sys.stdout, stderr=subprocess.STDOUT, creationflags=0x4000)  # below normal priority
         stopped = False
         while p.poll() is None:

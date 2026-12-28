@@ -14,12 +14,18 @@ author's pairs in data/chat/pairs_final.csv (pair;about;verb;game;real, the form
 pair once with "you" and once with "him". From every set come two controls: the same sentences with "meet"
 in place of the verb, and only the words that differ between the two sides.
 
-Usage: uv run python pilot/chat/amount.py N SEED [practice|study]     (skips a run that is already done)
+A third way, "keep", needs no sentences: it trains, keeps the filter in models/own/kept/ and measures the League
+messages. When the author's pairs are ready, "score" reads the kept filters and measures the sentences in minutes.
+It gives step 0 and the last step only, because the filters of the steps between are not kept.
+
+Usage: uv run python pilot/chat/amount.py N SEED [practice|study|keep]     (skips a run that is already done)
+       uv run python pilot/chat/amount.py score [practice|study]      (measures the sentences with the kept filters)
        uv run python pilot/chat/amount.py check [practice|study]      (looks for problems in the sentences)
-       uv run python pilot/chat/amount.py report [practice|study]
+       uv run python pilot/chat/amount.py report [practice|study] [kept]     (kept: the results of "score")
 Writes to results/pilot/chat/amount/ or results/study/amount/: <N>_<SEED>.csv has the score of every message
 and sentence at every step, <N>_<SEED>_push.csv the weight of the marked word in every sentence, and
-<N>_<SEED>.json the summary. The trained filter is deleted. "report" writes amount.json next to the folder.
+<N>_<SEED>.json the summary. The trained filter is deleted. "keep" writes the same, without sentences, to
+results/study/training/, and "score" writes to the folder kept/ instead of amount/. "report" writes a .json next to the folder.
 """
 import difflib
 import json
@@ -42,8 +48,9 @@ from retrain import BASE, BATCH, data
 STEPS, WARM_UP = 128, 13
 LOOK = (0, 4, 8, 16, 32, 64, 128)
 FALSE_ALARMS = 0.05  # share of harmless validation messages above the alarm line
-SET = next((a for a in sys.argv[1:] if a in ("practice", "study")), "practice")
-FOLDER = OUT / "amount" if SET == "practice" else ROOT / "results/study/amount"
+SET = next((a for a in sys.argv[1:] if a in ("practice", "study", "keep")), "practice")
+KEPT, TRAINED = ROOT / "models/own/kept", ROOT / "results/study/training"
+FOLDER = TRAINED if SET == "keep" else (OUT if SET == "practice" else ROOT / "results/study") / ("kept" if {"score", "kept"} & set(sys.argv[1:]) else "amount")
 FINAL = ROOT / "data/chat/pairs_final.csv"
 wc.EXACT_UP_TO, wc.ORDERINGS = 9, 40  # words. Exact Shapley values up to 9 words, 40 orderings for longer sentences
 
@@ -132,13 +139,27 @@ def loss_of(z, y, weight=torch.tensor([1.15, 1.0])):
     return F.binary_cross_entropy_with_logits(z, y.float(), weight=weight[y], reduction="sum") / weight[y].sum()
 
 
+def measure(step, z, parts):
+    """The summary of one step. z has the log-odds of toxic of every row of every part. "keep" has no sentences."""
+    val, test = parts["validation"], parts["test"]
+    line = float(np.quantile(z["validation"][(val["y"] == 0).to_numpy()], 1 - FALSE_ALARMS))
+    r = {"step": step, "validation_loss": round(float(loss_of(torch.tensor(z["validation"]), torch.tensor(val["y"].to_numpy()))), 4),
+         "auc_toxic_test_messages": round(float(roc_auc_score(test["y"], z["test"])), 3), "auc_threats": {k: round(threat_auc(parts[k], z[k]), 3) for k in (SET, "harmless_verb", "differing_words", "examples") if k in parts},
+         "alarm_line_at_5_percent": round(line, 2), "flagged": {}}
+    for k in (SET, "examples"):
+        for name, at in (("usual_line", 0.0), ("5_percent", line)):
+            if k in parts:
+                r["flagged"][f"{k}_{name}"] = {m: int((z[k][(parts[k]["meaning"] == m).to_numpy()] > at).sum()) for m in ("game", "real")}
+    return r
+
+
 def train(n, seed):
-    out = FOLDER / f"{n}_{seed}.json"
+    out, keep = FOLDER / f"{n}_{seed}.json", SET == "keep"
     if out.exists():
         return print(out.name, "is already done")
-    if problems(pairs()):
+    if not keep and problems(pairs()):
         raise SystemExit("\n".join(problems(pairs())))
-    start, FOLDER_MODEL = time.time(), ROOT / f"models/own/amount_{n}_{seed}"
+    start, FOLDER_MODEL = time.time(), KEPT / f"{n}_{seed}" if keep else ROOT / f"models/own/amount_{n}_{seed}"
     # Separate random numbers for the messages, the batches and the dropout, so that one does not move the others.
     pick, order = np.random.default_rng([seed, 0]), np.random.default_rng([seed, 1])
     tok, model = BertTokenizerFast.from_pretrained(BASE), AutoModelForSequenceClassification.from_pretrained(BASE)
@@ -148,7 +169,7 @@ def train(n, seed):
     fit = subset(fit, n, pick)
     texts, y = fit["text"].tolist(), torch.tensor(fit["y"].to_numpy())
     encode = lambda t: tok(list(t), padding=True, truncation=True, max_length=192, return_tensors="pt")
-    parts = {"validation": val, "test": test, **sentences()}
+    parts = {"validation": val, "test": test, **({"insults": read(ROOT / "pilot/chat/insults_control.csv")} if keep else sentences())}
     table = pd.concat([pd.DataFrame({"part": k, "row": range(len(d))}) for k, d in parts.items()], ignore_index=True)
     everything = [t for d in parts.values() for t in d["text"]]
 
@@ -166,15 +187,7 @@ def train(n, seed):
 
     def look(step):
         z = table[f"step_{step}"] = scores()
-        z = {k: z[(table["part"] == k).to_numpy()] for k in parts}
-        z = {k: np.asarray(v) for k, v in z.items()}
-        line = float(np.quantile(z["validation"][(val["y"] == 0).to_numpy()], 1 - FALSE_ALARMS))
-        r = {"step": step, "validation_loss": round(float(loss_of(torch.tensor(z["validation"]), torch.tensor(val["y"].to_numpy()))), 4),
-             "auc_toxic_test_messages": round(float(roc_auc_score(test["y"], z["test"])), 3), "auc_threats": {k: round(threat_auc(parts[k], z[k]), 3) for k in (SET, "harmless_verb", "differing_words", "examples")},
-             "alarm_line_at_5_percent": round(line, 2), "flagged": {}}
-        for k in (SET, "examples"):
-            for name, at in (("usual_line", 0.0), ("5_percent", line)):
-                r["flagged"][f"{k}_{name}"] = {m: int((z[k][(parts[k]["meaning"] == m).to_numpy()] > at).sum()) for m in ("game", "real")}
+        r = measure(step, {k: np.asarray(z[(table["part"] == k).to_numpy()]) for k in parts}, parts)
         looks.append(r)
         print(n, seed, r, f"{time.time() - start:.0f}s", flush=True)
 
@@ -194,12 +207,42 @@ def train(n, seed):
     model.half().save_pretrained(FOLDER_MODEL)
     tok.save_pretrained(FOLDER_MODEL)
     del model, opt
-    pushes = explain(f"own/{FOLDER_MODEL.name}")
-    shutil.rmtree(FOLDER_MODEL)  # made above, and too large to keep one per run
-    pushes.round(4).to_csv(FOLDER / f"{n}_{seed}_push.csv", index=False)
     res = {"messages": n, "seed": seed, "toxic": int(y.sum()), "messages_with_kill": int(fit["text"].str.contains(r"\bkill", case=False).sum()), "times_each_message_is_used": round(STEPS * BATCH / n, 1),
-           "minutes": round((time.time() - start) / 60, 1), "push_after_the_last_step": {k: round(float(v), 3) for k, v in averages(pushes).items()}, "looks": looks}
-    out.write_text(json.dumps(res, indent=1), encoding="utf-8")
+           "minutes": round((time.time() - start) / 60, 1), "looks": looks}
+    if not keep:
+        res["push_after_the_last_step"] = save_push(n, seed, f"own/{FOLDER_MODEL.name}")
+        shutil.rmtree(FOLDER_MODEL)  # made above, and too large to keep one per run
+        res["minutes"] = round((time.time() - start) / 60, 1)
+    out.write_text(json.dumps(res, indent=1), encoding="utf-8")  # last, because this file says that the run is done
+
+
+def save_push(n, seed, name):
+    pushes = explain(name)
+    pushes.round(4).to_csv(FOLDER / f"{n}_{seed}_push.csv", index=False)
+    return {k: round(float(v), 3) for k, v in averages(pushes).items()}
+
+
+def score():
+    """Measures the sentences with every kept filter. The League messages were measured when it was trained."""
+    if problems(pairs()):
+        raise SystemExit("\n".join(problems(pairs())))
+    todo = [f for f in sorted(TRAINED.glob("*_*.json")) if not (FOLDER / f.name).exists()]
+    d, (_, val, test) = sentences(), data("current")
+    parts, everything = {"validation": val, "test": test, **d}, [t for x in d.values() for t in x["text"]]
+    table = pd.concat([pd.DataFrame({"part": k, "row": range(len(x))}) for k, x in d.items()], ignore_index=True)
+    before = Filter("base").logit(everything)
+    FOLDER.mkdir(parents=True, exist_ok=True)
+    for f in todo:
+        start, r = time.time(), json.loads(f.read_text(encoding="utf-8"))
+        n, seed, name = r["messages"], r["seed"], f"own/kept/{f.stem}"
+        league = pd.read_csv(f.with_suffix(".csv"))
+        league = league.loc[league["part"].isin(["validation", "test"]), ["part", "row", "step_0", f"step_{STEPS}"]]
+        t = pd.concat([league, table.assign(step_0=before, **{f"step_{STEPS}": Filter(name).logit(everything)})], ignore_index=True)
+        looks = [measure(s, {k: t.loc[t["part"] == k, f"step_{s}"].to_numpy() for k in parts}, parts) for s in (0, STEPS)]
+        t.round(4).to_csv(FOLDER / f"{f.stem}.csv", index=False)
+        r.update(looks=looks, push_after_the_last_step=save_push(n, seed, name))
+        (FOLDER / f.name).write_text(json.dumps(r, indent=1), encoding="utf-8")
+        print(n, seed, looks[-1], f"{time.time() - start:.0f}s", flush=True)
 
 
 def drawn_again(n, draws=10000):
@@ -267,5 +310,7 @@ if __name__ == "__main__":
         report()
     elif sys.argv[1] == "check":
         print("\n".join(problems(pairs())) or f"no problems in {pairs()['group'].nunique()} pairs")
+    elif sys.argv[1] == "score":
+        score()
     else:
         train(int(sys.argv[1]), int(sys.argv[2]))

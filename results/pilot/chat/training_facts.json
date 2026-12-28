@@ -1,0 +1,128 @@
+{
+ "wikipedia_training_comments": {
+  "comments": 159571,
+  "toxic": 15294,
+  "insult": 7877,
+  "threat": 478,
+  "threat_and_toxic": 449
+ },
+ "league": {
+  "training": {
+   "matches": 71,
+   "messages": 7981,
+   "toxic": 864
+  },
+  "validation": {
+   "matches": 15,
+   "messages": 1699,
+   "toxic": 192
+  },
+  "test": {
+   "matches": 16,
+   "messages": 2057,
+   "toxic": 225
+  }
+ },
+ "words_in_a_training_message": {
+  "median": 3.0,
+  "at_most_5": 0.832
+ },
+ "in_the_training_messages": {
+  "kill": {
+   "messages": 112,
+   "toxic": 7
+  },
+  "feed": {
+   "messages": 156,
+   "toxic": 69
+  },
+  "irl or real life": {
+   "messages": 1,
+   "toxic": 1
+  },
+  "fuck": {
+   "messages": 104,
+   "toxic": 70
+  },
+  "rape": {
+   "messages": 3,
+   "toxic": 2
+  }
+ },
+ "settings": {
+  "steps": 128,
+  "warm_up_steps": 13,
+  "batch": 64,
+  "learning_rate": 2e-05,
+  "weight_harmless": 1.15,
+  "weight_toxic": 1.0
+ },
+ "sizes": {
+  "125": {
+   "toxic": 14,
+   "times_each_message_is_used": 65.5,
+   "messages_with_kill_in_5_draws": [
+    2,
+    1,
+    2,
+    2,
+    3
+   ]
+  },
+  "250": {
+   "toxic": 27,
+   "times_each_message_is_used": 32.8,
+   "messages_with_kill_in_5_draws": [
+    9,
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  "500": {
+   "toxic": 54,
+   "times_each_message_is_used": 16.4,
+   "messages_with_kill_in_5_draws": [
+    16,
+    3,
+    5,
+    9,
+    14
+   ]
+  },
+  "1000": {
+   "toxic": 108,
+   "times_each_message_is_used": 8.2,
+   "messages_with_kill_in_5_draws": [
+    24,
+    14,
+    14,
+    15,
+    28
+   ]
+  },
+  "2000": {
+   "toxic": 217,
+   "times_each_message_is_used": 4.1,
+   "messages_with_kill_in_5_draws": [
+    40,
+    21,
+    31,
+    31,
+    37
+   ]
+  },
+  "7981": {
+   "toxic": 864,
+   "times_each_message_is_used": 1.0,
+   "messages_with_kill_in_5_draws": [
+    112,
+    112,
+    112,
+    112,
+    112
+   ]
+  }
+ }
+}

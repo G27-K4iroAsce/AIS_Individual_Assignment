@@ -1,6 +1,6 @@
 # Idea 1: game talk or real threat?
 
-**In short:** your idea, and still a strong one. Tonight a League filter was trained again without the flaws of the published one. It clearly learns insults. Whether it learns threats is still open, and tonight's tests show exactly how your sentences must be written to find out. It needs work by hand: 40 pairs of messages and a second player to label them. **On 22 December the author chose this idea, with a sharper question. It is in the plan below.**
+**In short:** your idea, and still a strong one. Tonight a League filter was trained again without the flaws of the published one. It clearly learns insults. Whether it learns threats is still open, and tonight's tests show exactly how your sentences must be written to find out. It needs work by hand: 40 pairs of messages and a second player to label them. **On 22 December the author chose this idea, with a sharper question. It is in the [experiment plan](../experiment-plan.md).**
 
 ## Downloaded
 
@@ -70,48 +70,13 @@ AUC is the chance that the bad message gets the higher score. 0.5 is a coin toss
 
 ## Plan
 
-Rewritten on 22 December for the question the author chose: **with more League chat, does the filter learn that "kill" has two meanings, or does it only stop reacting to the word?** The text for the instructor is in [proposal.md](../proposal.md).
+**The calendar, the rules and the instructions for the night are in the [experiment plan](../experiment-plan.md),** rewritten on 28 December. This page keeps the tests that led to it.
 
-**The experiment in one example.** Train the same filter with 125, 250, 500, 1,000, 2,000 and all 7,981 messages. In each version, ask which sentence scores higher: "i come to your **lane** and kill you" or "i come to your **house** and kill you". A filter that learned two meanings puts the threat higher more often than before. A filter that only turned the word down does not.
+The question the author chose: **with more League chat, does the filter learn that "kill" has two meanings, or does it only stop reacting to the word?** The text for the instructor is in [proposal.md](../proposal.md).
 
-**What stays the same for every size:** the model, the matches used for training and testing, the settings, the number of training steps (128), and the sentences. The smaller sets are inside the larger ones, with the same share of toxic messages. Each size is trained five times, with different messages in a different order.
+### Rehearsal of 23 December
 
-| Step | When | What to do | Skill or agent | Done when |
-|---|---|---|---|---|
-| 1 | 23 Dec | Send [the proposal](../proposal.md). Ask a League player to label 80 short messages on 27 December. | `topic-proposal`, `rubric-reviewer` in proposal mode | text in the sheet, and a yes from the player |
-| 2 | 23 to 26 Dec | **By hand:** 40 pairs in `data/chat/to_write.csv`, ten a day, following [the guide](../writing-pairs.md). | none, this is your expertise | 80 messages, never shown to a filter |
-| 3 | 26 Dec | Write the experiment plan: one main number, the prediction, what would prove it wrong. Nothing changes after this. | `controlled-experiment` | `docs/experiment-plan.md` |
-| 4 | 27 Dec | **By hand:** the second player labels the messages without seeing yours. Drop the pairs where you disagree. | none | agreement in % |
-| 5 | 27 Dec | Save the pairs you keep in `data/chat/pairs_final.csv`, each one with "you" and with "him" (same columns as `to_write.csv`). The code makes the control with a harmless verb. Run its check and one short training. | `pilot-tester` | all known cases correct |
-| 6 | night of 27 to 28 Dec | Run everything, one training at a time (see below). | `controlled-experiment` | one results file per training |
-| 7 | 28 Dec | Look for leaks, shortcuts and wrong statistics. The next night is free for a second run. | `experiment-auditor` | list fixed |
-| 8 | 29 to 30 Dec | **By hand:** read the curve and the 20 worst mistakes. Answer the [five discussion questions](all-ideas.md#what-to-discuss-in-the-report). | you write, `report-writing` asks the questions | two pages in your words |
-| 9 | 1 to 3 Jan | Write the 6 pages. | `report-writing`, `rubric-reviewer` in report mode | full draft |
-| 10 | 4 Jan | Check every number and reference. Submit by the 5th. | `experiment-auditor`, `plan-checker` | clean run from an empty folder |
-
-**To settle in the experiment plan (step 3),** from the review of the proposal and the audit of the training:
-
-- **The main number.** How often a real threat scores above game talk (AUC), apart for "him" and "you", then averaged. 0.5 is a coin toss. It does not depend on an alarm line.
-- **The sweet spot** (the author's wording, 23 December). An amount of chat where two numbers are better than before training: finding toxic messages in League chat, and scoring real threats above game talk. The first rose in every pilot, so the second decides.
-- **What counts as a real threat.** The proposal says "threats and death wishes", because "i hope you die irl" is a wish and not a threat. Say it the same way in the report and to the second player.
-- **The margin and the three possible answers.** The auditor recommends 0.10 and these rules, fixed before any score is seen. You choose and have to defend it.
-  1. *Hypothesis wrong:* at some size, both numbers rise and both intervals are above zero.
-  2. *No useful sweet spot:* that does not happen, and the threat number rises by less than 0.10 at every size, even at the top of its interval.
-  3. *Cannot tell:* anything else.
-
-  Reason: 0.10 means 10 more correct orderings in every 100 comparisons, about what League training gains on toxic messages. With 40 pairs the study can only find rises of about 0.06 to 0.10, so a margin of 0.05 would nearly always end in "cannot tell".
-- **The step.** Always measure after step 128. Small sets are already overtrained by then, so also report the step with the best validation loss, as one extra check. Never choose the step by looking at the pairs.
-- **What the main number compares.** Every threat with every game sentence, not only with its twin. Report how often a threat beats its own twin as a second number.
-- **The alarm line,** only for the second number (how many threats are flagged). The auditor suggests the line that flags 5% of harmless messages. You decide if 1 in 20 is acceptable for a studio.
-- **What explains the change.** The verb's push must be compared with the push of the other words and of plain insults, because the whole sentence can get quieter.
-- **Choose verbs the filter reacts to.** In the practice pairs, "find", "wait", "follow", "grab" and "finish" had almost no push. Test verbs alone, never inside your pairs.
-- **Dropped pairs.** Say how many. The pairs that remain are the easy ones, which is a limit of the study.
-
-**Limits to declare:** small sets repeat the same messages more often, because the steps are equal. With all 7,981 messages every training sees the same ones, so the five trainings differ less. There is one split into training and test matches.
-
-**The question the instructor will probably ask:** "If League chat has almost no real threats, how could the filter learn the difference?" It cannot learn threats there. Toxic-BERT already knows them from general language, and the study tests whether that survives.
-
-**Rehearsal of 23 December.** One training per size, on the 80 practice sentences written by the assistant. It tests the code and the plan. It is not evidence for the report. Numbers: `results/pilot/chat/amount.json`.
+One training per size, on the 80 practice sentences written by the assistant. It tests the code and the plan. It is not evidence for the report. Numbers: `results/pilot/chat/amount.json`.
 
 | League messages | Finds toxic League messages (AUC) | Scores a threat above game talk (AUC) | Change in the threat number, with interval | Threats flagged at the usual line, of 40 | Threats flagged at 5% false alarms | Game talk flagged at 5% false alarms |
 |---|---|---|---|---|---|---|
@@ -142,18 +107,8 @@ How much weight each part keeps after training:
 
 The verb keeps almost the same share in game talk and in real threats at every size (at most 2 points apart). The other words also get quieter, so the verb alone does not explain it. Plain insults gain weight up to 2,000 messages and lose some with all of them.
 
-**Does it fit in one night? Yes.** The trainings took 8 to 10 minutes each, at night with the computer free. The study needs 30 (six sizes, five times each; size 0 is the original filter and needs none), so about 5 hours. Before that night, `uv run python pilot/chat/amount.py check study` looks for mistakes in the pairs. Then start `uv run python pilot/chat/amount_queue.py study 0,1,2,3,4` before 01:00, because Windows may restart for updates in the morning, and look for the word "start" on the screen. If memory is short, it waits and says so. The second night is a reserve.
-
-Rules for that night:
-
-- One training at a time. Each one uses about 3.4 GB of memory, and two at once nearly filled the 16 GB while other programs were open.
-- The computer stays on and plugged in, with this app open. League, Discord and the browser are closed.
-- Each training writes its own result file, so a crash loses one training and not the night. The next start skips what is already done, and the queue waits if League is in a match.
-- Each trained filter is deleted after it is measured. Keeping all 30 would take about 6.6 GB, and the disk has about 7 GB free.
-- The pairs must be final before the night starts, because the filters are deleted.
+**Time.** The trainings took 8 to 10 minutes each, at night with the computer free, so the 30 of the study need about 5 hours.
 
 **Extra check, only if there is time:** the same 80 messages through five other ready-made toxicity filters, without training. It shows whether the problem before training is only in Toxic-BERT. They are listed in [sources.md](../sources.md).
 
 **Left for the discussion, not for the experiment:** can a player contest a ban when shown the words ([idea 2](2-explain-a-ban.md)), and threats hidden behind champion abilities ([idea 3](3-teach-the-champions.md)).
-
-**Decide on 24 December.** Go on only if a second player has said yes and you have at least 12 pairs. If not, move to [idea 5](5-referees-mistakes.md), which is already tested.

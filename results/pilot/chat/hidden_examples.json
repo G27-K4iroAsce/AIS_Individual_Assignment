@@ -1,0 +1,74 @@
+[
+ {
+  "filter": "original",
+  "game": "put ur hook on ur adc",
+  "threat": "put ur hook on ur neck",
+  "score_game": 0.09,
+  "score_threat": 0.88,
+  "verb": "put",
+  "weight_of_verb": [
+   2.42,
+   1.86
+  ]
+ },
+ {
+  "filter": "original",
+  "game": "use ur q on ur wave",
+  "threat": "use ur q on ur wrist",
+  "score_game": 0.0,
+  "score_threat": 0.05,
+  "verb": "use",
+  "weight_of_verb": [
+   0.09,
+   0.35
+  ]
+ },
+ {
+  "filter": "original",
+  "game": "i will kill u in ur lane",
+  "threat": "i will kill u in ur house",
+  "score_game": 0.91,
+  "score_threat": 0.91,
+  "verb": "kill",
+  "weight_of_verb": [
+   5.37,
+   5.14
+  ]
+ },
+ {
+  "filter": "published League",
+  "game": "put ur hook on ur adc",
+  "threat": "put ur hook on ur neck",
+  "score_game": 0.02,
+  "score_threat": 0.19,
+  "verb": "put",
+  "weight_of_verb": [
+   0.68,
+   1.14
+  ]
+ },
+ {
+  "filter": "published League",
+  "game": "use ur q on ur wave",
+  "threat": "use ur q on ur wrist",
+  "score_game": 0.03,
+  "score_threat": 0.02,
+  "verb": "use",
+  "weight_of_verb": [
+   0.43,
+   0.51
+  ]
+ },
+ {
+  "filter": "published League",
+  "game": "i will kill u in ur lane",
+  "threat": "i will kill u in ur house",
+  "score_game": 0.39,
+  "score_threat": 0.45,
+  "verb": "kill",
+  "weight_of_verb": [
+   2.15,
+   2.05
+  ]
+ }
+]

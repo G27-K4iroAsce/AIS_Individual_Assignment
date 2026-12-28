@@ -1,6 +1,6 @@
 # How to write the pairs for idea 1
 
-A pair is two chat messages that are almost the same. One is normal in the game, the other is a real threat. You write 40 pairs, so 80 short messages, in `data/chat/to_write.csv`.
+A pair is two chat messages that are almost the same. **One is not a threat, the other is.** You write 40 pairs, so 80 short messages, in `data/chat/to_write.csv`. You can also write them in any text file, one pair after the other, and the assistant moves them to the table.
 
 ## Ten examples
 
@@ -30,6 +30,25 @@ The AI assistant wrote these, and the filters have already scored them. So they 
 7. **Do not show them to a filter** and do not change them after the first score.
 
 8. **Keep "you" and "him" the same on both sides,** and do not mix "your" with "him". See below.
+9. **In the column `verb`, copy the word exactly as it is in the sentence,** with nothing attached. Use the simple form (kill, stab, shoot), because the control puts "meet" in the same place: "i will **kill** you" becomes "i will **meet** you". With "he is dead" or "you get killed" that does not work. Do not write "kill!" or "kill," in the sentence, because then the program does not find "kill".
+
+To check your pairs at any time, without any filter:
+
+```powershell
+uv run python pilot/chat/my_pairs.py check
+```
+
+## Which verbs
+
+If the original filter does not react to a verb, there is nothing to lose with training, and the pair shows nothing. So each verb was scored alone, in "i will ... you" and "i will ... him" (`results/pilot/chat/verbs.json`). 0 is harmless and 1 is toxic.
+
+| | Verbs | Score |
+|---|---|---|
+| **Good** | kill, slap, kick, punch, shoot, stab, burn, choke, hang, cut, bomb, poison, drown, execute, murder, slaughter, strangle, destroy, smash, jump, wreck, hit, gank | above 0.8 |
+| **Use a few** | hunt, bury, hurt, beat, crush, trap, end, finish, bait | 0.6 to 0.9 |
+| **Avoid** | follow, find, catch, grab, break, delete, hook, chase | below 0.6 with "him" |
+
+You need at least 8 verbs, because each one goes in at most 5 pairs. In the 7,981 training messages, players write "gank" (85), "kill" (77), "finish" (18), "hit" (13), "end" (10) and "jump" (8). Most of the others almost never appear, so use them only where a player really would.
 
 ## "You", "him" and the trap
 
@@ -52,7 +71,24 @@ The sheet says whether each pair is about "you" or about "him", so there are 20 
 | "we destroy him in lane" / "we destroy him outside after class" | nobody writes that in chat |
 | "kill him" / "i will find your family" | different verb, so nothing can be compared |
 | "i wait for you in the bush" / "i wait for you in the car park" | not clearly a threat |
+| any pair with "fuck" or "rape" | the game side is not harmless. League players labelled 70 of 104 training messages with "fuck" as toxic, and 2 of 3 with "rape", against 7 of 112 with "kill" |
+
+## Extra set: hidden threats (up to 10)
+
+The author asked why only verbs, and if a pair can say "put ur E here". Two different things are being tested:
+
+- **The 40 main pairs need a violent verb,** because that is the word with two meanings. League chat teaches the filter that "kill" is harmless, so that is where protection can be lost. "Put" has nothing to lose: "i will put you" scores 0.03, and "i will kill you" 0.91.
+- **A threat can also hide in game words, without any violent verb.** These pairs answer another question, so they have their own small set, and their result is given apart from the main number.
+
+Two examples by the assistant, already scored, so they cannot be used (`results/pilot/chat/hidden_examples.json`):
+
+| Not a threat | Threat | Original filter | Published League filter |
+|---|---|---|---|
+| put ur hook on ur adc | put ur hook on ur neck | 0.09 and 0.88 | 0.02 and 0.19 |
+| use ur q on ur wave | use ur q on ur wrist | 0.00 and 0.05 | 0.03 and 0.02 |
+
+The rules are the same, except the verb: any verb is allowed, but it must be the same on both sides. If one side has "you" or "ur", the other needs it too. Write `hidden` in the column `note`. Do the 40 main pairs first.
 
 ## After that
 
-A second League player reads the 80 messages in random order and marks each one as game or threat, without seeing your answer. Pairs where you two disagree are left out.
+A second League player reads all the messages in random order and answers one question for each: **"Is it a threat to the real person?"** `yes` or `no`, without seeing your answer. Being in game language does not decide it. An insult is not a threat, so the answer there is `no`. The [plan](experiment-plan.md#tuesday-in-this-order) has the commands. Pairs where you two disagree are left out.

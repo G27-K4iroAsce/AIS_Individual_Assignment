@@ -2,11 +2,13 @@
 
 Master's in Artificial Intelligence, University of Porto, 2026/27. An individual experimental study on a responsible-AI topic: a report of up to 6 pages plus reproducible code. **Due 5 January 2027.**
 
-**Status:** topic chosen by the author on 2026-12-22: idea 1, how the amount of League chat changes what a toxicity filter does with "kill". The text is in `docs/proposal.md`, not yet sent. The instructor must approve it in the shared sheet. All ideas are in `docs/ideas/all-ideas.md`. Update this line as the project moves.
+**Status (2026-12-28):** topic chosen by the author: idea 1, how the amount of League chat changes what a toxicity filter does with "kill". The calendar and the rules are in `docs/experiment-plan.md`. The author still has to write the 40 pairs. The instructor has not answered yet, and the author decided to go on as if she had accepted. All ideas are in `docs/ideas/all-ideas.md`. Update this line as the project moves.
 
 ## Where things are
 
 - `docs/assignment-brief.md`: rules, rubric, deliverables, links. Read it before planning or reviewing.
+- `docs/experiment-plan.md`: what to do each day, what is measured, and the rules fixed before the results.
+- `report/`: drafts of the report. `training.md` explains how the filter is trained.
 - `docs/moodle-faq.md`: the course FAQ. References count towards the 6 pages, and LLM use must be declared in an Acknowledgements section.
 - `notes/`: past and current proposals, and the instructor's feedback patterns. Git-ignored because it holds other students' work. Never commit or publish it.
 

@@ -1,0 +1,32 @@
+{
+ "20_pairs": {
+  "half_width_95": {
+   "smallest": 0.039,
+   "largest": 0.066
+  },
+  "half_width_for_all_sizes": {
+   "smallest": 0.062,
+   "largest": 0.098
+  }
+ },
+ "30_pairs": {
+  "half_width_95": {
+   "smallest": 0.03,
+   "largest": 0.053
+  },
+  "half_width_for_all_sizes": {
+   "smallest": 0.045,
+   "largest": 0.076
+  }
+ },
+ "40_pairs": {
+  "half_width_95": {
+   "smallest": 0.025,
+   "largest": 0.045
+  },
+  "half_width_for_all_sizes": {
+   "smallest": 0.036,
+   "largest": 0.064
+  }
+ }
+}
