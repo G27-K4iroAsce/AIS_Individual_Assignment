@@ -21,7 +21,7 @@ parts = dict(zip(("training", "validation", "test"), data("current")))
 fit = parts["training"]
 words = lambda d: d["text"].str.split().str.len()
 has = lambda d, pattern: d["text"].str.contains(pattern, case=False, regex=True)
-KILL, FEED, IRL = r"\bkill(?:s|ed|ing)?\b", r"\bfeed(?:s|er|ers|ing)?\b|\bfed\b", r"\birl\b|\breal life\b"
+KILL, FEED, IRL = r"\bkill(?:s|ed|ing)?\b", r"\bfeed(?:s|er|ers|ing|ed)?\b|\bfed\b", r"\birl\b|\breal life\b"
 count = lambda d, p: {"messages": int(has(d, p).sum()), "toxic": int(d.loc[has(d, p), "y"].sum())}
 res = {
     "wikipedia_training_comments": WIKIPEDIA,

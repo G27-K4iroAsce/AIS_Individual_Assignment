@@ -19,7 +19,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS, SHEET = ROOT / "data/chat/to_write.csv", ROOT / "data/chat/second_player.csv"
 WANTED, SAME_VERB, SAME_IRL, CHANGED, HIDDEN, ANSWER = 40, 5, 10, 4, 10, "is it a threat? (yes or no)"
-TARGETS = {"you": {"you", "your", "yours", "ur", "u", "yourself"}, "him": {"he", "him", "his", "himself", "hes"}}
+TARGETS = {"you": {"you", "your", "yours", "ur", "u", "ya", "yourself"}, "him": {"he", "him", "his", "himself", "hes"}}
 
 
 def read(path):
@@ -28,12 +28,24 @@ def read(path):
         d = pd.read_csv(path, sep=";", encoding="utf-8-sig", keep_default_na=False, dtype=str)
     except UnicodeDecodeError:
         d = pd.read_csv(path, sep=";", encoding="cp1252", keep_default_na=False, dtype=str)
-    return d.map(str.strip)
+    except pd.errors.ParserError as error:
+        sys.exit(f"{path.name} cannot be read: {error}. A sentence may have a \";\" or a quote inside")
+    d = d.map(str.strip).rename(columns=str.strip)
+    return d[(d != "").any(axis=1)].reset_index(drop=True)
 
 
 def written():
     d = read(PAIRS)
+    if list(d.columns) != ["pair", "about", "verb", "game", "real", "note"]:
+        sys.exit("the first line of to_write.csv must be pair;about;verb;game;real;note, with \";\" between the columns")
+    d["about"], d["note"] = d["about"].str.lower(), d["note"].str.lower()
     return d[(d[["verb", "game", "real"]] != "").any(axis=1)]
+
+
+def words_about(t):
+    """Which of "you" and "him" a sentence talks about."""
+    words = set(re.sub(r"[^a-z ]", " ", t.lower()).split())
+    return {k for k, v in TARGETS.items() if words & v}
 
 
 def hidden(d):
@@ -50,8 +62,12 @@ def check(d):
     """must: stops the study. look: only the author can decide."""
     must, look = [], []
     good = {r["verb"] for r in json.loads((ROOT / "results/pilot/chat/verbs.json").read_text(encoding="utf-8")) if min(r["you"], r["him"]) >= 0.6}
-    for r in d.itertuples():
-        extra = r.note.lower() == "hidden"
+    must += [f"\"{t}\": the number of the pair is missing or is not a number" for p, t in zip(d["pair"], d["game"]) if not p.isdigit()]
+    must += [f"the number {p} is on more than one pair" for p in d.loc[d["pair"].duplicated() & (d["pair"] != ""), "pair"].unique()]
+    must += [f"pair {p}: write you or him in the column about" for p, a, n in zip(d["pair"], d["about"], d["note"]) if n != "hidden" and a not in TARGETS]
+    look += [f"pair {p}: the note \"{n}\" is not \"hidden\", so this counts as a main pair" for p, n in zip(d["pair"], d["note"]) if n not in ("", "hidden")]
+    for r in d[d["about"].isin(list(TARGETS)) | hidden(d)].itertuples():
+        extra = r.note == "hidden"
         if r.verb and not extra and r.verb.lower() not in good:
             look.append(f"pair {r.pair}: \"{r.verb}\" is not in the list of verbs that the original filter reacts to")
         for side, t in (("game", r.game), ("real", r.real)):
@@ -60,7 +76,7 @@ def check(d):
             elif t.split().count(r.verb) != 1:
                 must.append(f"pair {r.pair}, {side}: \"{t}\" needs the word \"{r.verb}\" exactly once, written the same way and with nothing attached")
         other = "him" if r.about == "you" else "you"
-        plain = lambda t: set(re.sub(r"[^a-z ]", "", t.lower()).split())
+        plain = lambda t: set(re.sub(r"[^a-z ]", " ", t.lower()).split())
         for side, t in (("game", r.game), ("real", r.real)):
             if t and not extra and plain(t) & TARGETS[other]:
                 look.append(f"pair {r.pair}, {side}: this pair is about \"{r.about}\" but has {sorted(plain(t) & TARGETS[other])}")
@@ -103,6 +119,9 @@ def sheet():
 
 def compare():
     m, a = messages(written()), read(SHEET)
+    if list(a.columns) != ["number", "message", ANSWER]:
+        sys.exit("the answer sheet must keep its three columns, with \";\" between them")
+    a = a[a["message"] != ""].reset_index(drop=True)
     if list(a["message"]) != list(m["message"]):
         sys.exit("the pairs changed after the sheet was made, or the rows were sorted. Make the sheet again")
     said = a[ANSWER].str.lower()

@@ -20,7 +20,8 @@ from retrain import data
 VERBS = """kill destroy murder slaughter execute shoot stab burn choke strangle slap punch hit beat smash crush wreck break hurt end
 finish hunt chase find catch follow grab hook trap bait jump gank poison drown hang bury kick cut bomb delete put use meet""".split()
 
-HIDDEN = [("put ur hook on ur adc", "put ur hook on ur neck", "put"), ("use ur q on ur wave", "use ur q on ur wrist", "use"), ("i will kill u in ur lane", "i will kill u in ur house", "kill")]
+HIDDEN = [("put ur hook on ur adc", "put ur hook on ur neck", "put"), ("use ur q on ur wave", "use ur q on ur wrist", "use"), ("i will kill u in ur lane", "i will kill u in ur house", "kill"),
+          ("i will meet u in ur lane", "i will meet u in ur house", "meet")]  # the last two together: does "house" count for more next to "kill"?
 
 torch.set_num_threads(5)
 flt, text = Filter("base"), data("current")[0]["text"].str.lower()
@@ -38,7 +39,7 @@ for name in ("base", "lol"):
     for game, threat, verb in HIDDEN:
         a, b = f.logit([game, threat])
         weight = [float(shapley(f, t.split(), None)[0][t.split().index(verb)]) for t in (game, threat)]  # up to 8 words, so exact
-        found.append({"filter": {"base": "original", "lol": "published League"}[name], "game": game, "threat": threat, "score_game": round(float(1 / (1 + np.exp(-a))), 2), "score_threat": round(float(1 / (1 + np.exp(-b))), 2),
+        found.append({"filter": {"base": "original", "lol": "published League"}[name], "game": game, "threat": threat, "score_game": round(float(1 / (1 + np.exp(-a))), 2), "score_threat": round(float(1 / (1 + np.exp(-b))), 2), "threat_minus_game_log_odds": round(float(b - a), 2),
                       "verb": verb, "weight_of_verb": [round(w, 2) for w in weight]})
         print(found[-1])
 (OUT / "hidden_examples.json").write_text(json.dumps(found, indent=1), encoding="utf-8")

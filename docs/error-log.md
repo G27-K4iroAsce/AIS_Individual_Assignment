@@ -91,3 +91,17 @@ Two agents checked `pilot/chat/amount.py` before it was run again: `experiment-a
 | One 95% interval per size does not cover a claim about "some size". | A wider interval, for six chances. |
 | The fall in flagged threats at the usual line was not mentioned. | Added. |
 | Two queues at the same time would have used the same folder. | Only one can run. |
+
+## Fifth round: training before the sentences exist (28 December)
+
+`pilot-tester` ran the new code twice and `plan-checker` read the plan. The new way of training gives the same filters as the old one, byte for byte in a short run. These things were wrong:
+
+| What was wrong | What was done |
+|---|---|
+| "With 40 pairs the study can only find rises of 0.06 to 0.10." That was the uncertainty of 20 groups. | With 40 pairs it is about 0.04 to 0.06 (`pilot/chat/how_sure.py`). |
+| The rules for the three answers did not say which interval to use, and it changed the answer. | The wide one for "at some size", the usual 95% for "at every size". |
+| If a sentence changed after the scoring, the report mixed new sentences with old scores, without an error. | The program stops. |
+| A hidden threat in the final table would have entered the main number. | It is measured apart. |
+| Repeated pairs, equal sides or missing numbers in the final table were accepted. | Checked before the scoring. |
+| One damaged filter stopped the scoring of all the others. | It is named, and the others go on. |
+| The second player was asked "game or threat?", but a threat can be in game language (found by the author). | The question is now "is it a threat to the real person?". |

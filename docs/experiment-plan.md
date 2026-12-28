@@ -11,7 +11,7 @@
 | Day | You | The assistant |
 |---|---|---|
 | **Mon 28 Dec** | Write as many of the 40 pairs as you can ([rules and examples](writing-pairs.md)). Ask a League player for half an hour tomorrow. Say what the professor answered. | Code to keep the filters, this plan, [the section on the training](../report/training.md). **At night: 30 trainings, about 5 hours.** |
-| **Tue 29 Dec** | Finish the pairs, and the hidden threats if there is time. Choose the margin (below) before any score is seen. The second player says which messages are threats. Read the "you" and "him" versions. | Compare tonight's first six trainings with the rehearsal: they must be equal. Score your sentences, and have the results checked. Add intervals to the flagged threats and to the weight of the verb. |
+| **Tue 29 Dec** | Finish the pairs, and the hidden threats if there is time. Choose the margin (below) before any score is seen. The second player says which messages are threats. Read the "you" and "him" versions. | Compare tonight's first six trainings with the rehearsal (`amount.py repeat`): they must be equal, up to rounding. Score your sentences, and have the results checked. Add intervals to the flagged threats and to the weight of the verb. |
 | **Wed 30 Dec** | Read the curve and the 20 worst mistakes. Answer the [discussion questions](ideas/all-ideas.md#what-to-discuss-in-the-report) in your own words. | Figures, and open the page of every reference. The night is free for a second run. |
 | **Thu 31 Dec** | Finish your discussion notes. Put [the section on the training](../report/training.md) in your own words. | Draft of the method and related work, in the course template. |
 | **Fri 1 Jan** | Free day, or the reserve if something is late. | |
@@ -41,6 +41,7 @@
 | **League number** | how well it finds the toxic messages of 16 matches it never saw (AUC) |
 | **Starting point** | 0 messages, the original filter |
 | **Controls** | the same sentences with "meet" in place of the verb, and only the words that differ. If the score moves there too, the filter reacts to "house" and not to the threat |
+| **Does it read the whole sentence?** | "house" instead of "lane" raises the score. If the filter only adds words up, it rises the same with "kill" and with "meet". If it reads them together, it rises more with "kill". The report gives this difference before and after training |
 | **Explanation** | Shapley values: the share of the push that the verb, the other words and plain insults keep |
 
 ## Three possible answers, fixed before any score is seen
@@ -94,17 +95,19 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 1. `uv run python pilot/chat/my_pairs.py check` reads your pairs and says what to fix. No filter is used.
 2. `uv run python pilot/chat/my_pairs.py sheet` writes `data/chat/second_player.csv`, all messages in random order. For each one the player answers `yes` or `no` to "is it a threat to the real person?". Game language does not decide it, because a threat can be written in game language.
 3. `uv run python pilot/chat/my_pairs.py compare` gives the agreement and the pairs to leave out.
-4. The assistant writes the second version of each pair ("you" becomes "him", or the reverse). You read them. They are saved in `data/chat/pairs_final.csv`.
+4. The assistant writes the second version of each pair ("you" becomes "him", or the reverse). You read them. They are saved in `data/chat/pairs_final.csv`, and `uv run python pilot/chat/amount.py check study` looks for mistakes. The hidden threats go in the same file, once each, with `hidden` in the column `note`.
 5. You choose the margin, and it is written here.
-6. `uv run python pilot/chat/amount.py score study`, then `uv run python pilot/chat/amount.py report study kept`.
+6. `uv run python pilot/chat/amount.py score study`, then `uv run python pilot/chat/amount.py report study kept`. The scores take a few minutes. The weights of the words come after and take almost two hours. After this the sentences cannot change, and the program stops if they do.
 7. The `experiment-auditor` agent recalculates the numbers.
 
 ## Limits to declare
 
 - Small sets repeat the same messages more often, because the steps are equal.
 - With all 7,981 messages every training sees the same ones, so those five differ less.
+- With few pairs the intervals are a little too narrow. In a test with 9 invented pairs, the 95% interval had the right value in 89.5% of 200 cases.
 - There is one division into training and test matches, and only 16 test matches.
 - The author wrote the sentences. They are not real threats taken from chat.
+- The filter reads one message at a time. It never sees the messages before it, in training or in the test.
 - The second player sees 80 of the 160 sentences. The other 80 change only "you" and "him", and only the author reads them.
 - The margin and the rules for the three answers were fixed after the rehearsal, but before any of the author's sentences was scored.
 

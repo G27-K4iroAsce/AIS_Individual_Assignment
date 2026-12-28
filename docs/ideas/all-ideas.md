@@ -39,6 +39,17 @@ Saved from our conversation. The answers must be the author's.
 4. If the studio showed the words that caused a ban, could the player contest it? (question 9)
 5. What would the filter need to understand threats made with champion abilities? (question 10)
 
+### Examples saved for the report
+
+Saved at the author's request on 28 December. Written by the assistant, scored with the original filter and with the League filter published by the authors of the data (`results/pilot/chat/hidden_examples.json`). 0 is harmless and 1 is toxic.
+
+| Not a threat | Threat | Original filter | League filter |
+|---|---|---|---|
+| put ur hook on ur adc | put ur hook on ur neck | 0.09 and **0.88** | 0.02 and **0.19** |
+| use ur q on ur wave | use ur q on ur wrist | 0.00 and 0.05 | 0.03 and 0.02 |
+
+What they can show: a threat written in game words, without any violent verb. The original filter sees the first one, and League training mostly loses it. The second one was never seen. They are examples for the discussion (question 5 above), not proof, and they cannot be used in the test, because they were already scored.
+
 ## Part 2: the other topics
 
 | Topic | From | State |

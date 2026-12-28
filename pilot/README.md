@@ -29,7 +29,8 @@ uv run python pilot/chat/amount.py 500 0       # rehearsal of the chosen questio
 uv run python pilot/chat/amount_queue.py practice 0   # the same for all six sizes, one at a time; waits for memory and for the end of a match
 uv run python pilot/chat/amount.py report
 uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4   # the 30 trainings of the study, before the sentences exist. Keeps the filters (6.5 GB)
-uv run python pilot/chat/amount.py score study        # measures the author's sentences with the kept filters, in minutes
+uv run python pilot/chat/amount.py repeat             # are the first six trainings the same as in the rehearsal?
+uv run python pilot/chat/amount.py score study        # measures the author's sentences with the kept filters. Scores in minutes, weights of the words in almost two hours
 uv run python pilot/chat/amount.py report study kept
 uv run python pilot/chat/my_pairs.py check     # the author's pairs: check, then "sheet" for the second player, then "compare"
 uv run python pilot/chat/verbs.py              # which verbs the original filter reacts to

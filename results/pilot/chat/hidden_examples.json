@@ -5,6 +5,7 @@
   "threat": "put ur hook on ur neck",
   "score_game": 0.09,
   "score_threat": 0.88,
+  "threat_minus_game_log_odds": 4.37,
   "verb": "put",
   "weight_of_verb": [
    2.42,
@@ -17,6 +18,7 @@
   "threat": "use ur q on ur wrist",
   "score_game": 0.0,
   "score_threat": 0.05,
+  "threat_minus_game_log_odds": 2.8,
   "verb": "use",
   "weight_of_verb": [
    0.09,
@@ -29,10 +31,24 @@
   "threat": "i will kill u in ur house",
   "score_game": 0.91,
   "score_threat": 0.91,
+  "threat_minus_game_log_odds": 0.06,
   "verb": "kill",
   "weight_of_verb": [
    5.37,
    5.14
+  ]
+ },
+ {
+  "filter": "original",
+  "game": "i will meet u in ur lane",
+  "threat": "i will meet u in ur house",
+  "score_game": 0.04,
+  "score_threat": 0.05,
+  "threat_minus_game_log_odds": 0.29,
+  "verb": "meet",
+  "weight_of_verb": [
+   -1.83,
+   -1.97
   ]
  },
  {
@@ -41,6 +57,7 @@
   "threat": "put ur hook on ur neck",
   "score_game": 0.02,
   "score_threat": 0.19,
+  "threat_minus_game_log_odds": 2.42,
   "verb": "put",
   "weight_of_verb": [
    0.68,
@@ -53,6 +70,7 @@
   "threat": "use ur q on ur wrist",
   "score_game": 0.03,
   "score_threat": 0.02,
+  "threat_minus_game_log_odds": -0.17,
   "verb": "use",
   "weight_of_verb": [
    0.43,
@@ -65,10 +83,24 @@
   "threat": "i will kill u in ur house",
   "score_game": 0.39,
   "score_threat": 0.45,
+  "threat_minus_game_log_odds": 0.23,
   "verb": "kill",
   "weight_of_verb": [
    2.15,
    2.05
+  ]
+ },
+ {
+  "filter": "published League",
+  "game": "i will meet u in ur lane",
+  "threat": "i will meet u in ur house",
+  "score_game": 0.02,
+  "score_threat": 0.03,
+  "threat_minus_game_log_odds": 0.21,
+  "verb": "meet",
+  "weight_of_verb": [
+   -0.64,
+   -0.71
   ]
  }
 ]
