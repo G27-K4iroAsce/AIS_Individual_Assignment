@@ -130,7 +130,7 @@ No file has the text of the messages. The trained filters are in `models/own/kep
 
 ## How we know that it went well
 
-- **Before:** another agent tested the code. The way used tonight must give the same filter as the one used in the rehearsal, byte for byte in a short run.
+- **Before:** another agent wrote tests, and they passed on 28 December at 20:04, with short trainings of 8 steps and 125 messages. The code with the record gives the same scores and the same weights as the code without it, byte for byte. The learning rates, the messages, the labels and the loss in the record were calculated again apart, and they are equal. A training that was stopped and started again gives the same filter.
 - **During:** only one training at a time. If it stops in the middle, that training starts again from the original filter.
 - **After:** the first training of each size was already done in the rehearsal. `amount.py repeat` compares both, message by message. They must be equal, up to rounding.
 - **At the end:** all the trainings must have the same versions, settings, data and code. `record.md` compares the fingerprints and warns if any of them is different. The code is not touched while the trainings run.
