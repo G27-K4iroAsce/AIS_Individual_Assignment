@@ -16,6 +16,39 @@
 
 "0 messages" is the original filter, so it needs no training. The five copies of each size use another order and, except for the largest size, another choice of messages. This shows how much of the result is luck. **Your pairs are never used in the training.**
 
+## Scientific names
+
+Use these names in the report. The simple words are only for explaining.
+
+| Simple words | Scientific name |
+|---|---|
+| the filter | toxicity classifier (binary text classification) |
+| continue the training of a model that already exists | fine-tuning, a form of transfer learning |
+| score from 0 to 1 | predicted probability. Before the last function (sigmoid) it is the logit, or log-odds |
+| error | loss. Ours is the class-weighted binary cross-entropy |
+| 64 messages in each step | mini-batch, with a batch size of 64 |
+| one step | training step: one update of the weights |
+| one full reading of the messages | epoch |
+| how much the weights change, rising and then falling | learning rate, with linear warm-up and linear decay |
+| 10% of the connections switched off | dropout |
+| the filter memorises the messages | overfitting |
+| whole matches kept apart | group-wise split into training, validation and test sets |
+| seeing the exam before | data leakage |
+| choosing the best version on the test | model selection on the test set, which gives an optimistic result |
+| more and more messages, small sets inside larger ones | learning curve, with nested stratified subsets |
+| five trainings of each size | five runs with different random seeds |
+| how often a threat scores above game talk | ROC AUC |
+| alarm line | decision threshold. The 5% line is the threshold with a false positive rate of 5% on the validation set |
+| pairs that differ in a word or a few words | minimal pairs |
+| the same sentences with "meet" | negative control |
+| only the words that differ | partial-input baseline |
+| drawing whole pairs or matches again | cluster bootstrap |
+| the usual and the wide interval | 95% confidence interval, and the same with a Bonferroni correction for six sizes |
+| the margin | smallest effect size of interest |
+| agreement with the second player | inter-annotator agreement, measured with Cohen's kappa |
+| weight of a word | Shapley value |
+| train on four parts of the pairs, test on the fifth | grouped 5-fold cross-validation |
+
 ## The model
 
 | | |

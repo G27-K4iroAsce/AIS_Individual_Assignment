@@ -111,30 +111,32 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 
 **Why it is worth doing.** The main study shows if there is a problem. This one tests a solution that a studio could use: write a few dozen examples and add them to the training. Without it, "add real threats" is only our opinion.
 
-**The rule that makes it valid:** a filter is never tested on a pair that it learned.
+**Method: grouped 5-fold cross-validation.** The pairs are divided into five folds. The filter is fine-tuned with four and tested on the fifth, five times, so every pair is tested once and never by a filter that learned it. "Grouped" means that all the pairs with the same verb are in the same fold.
 
-1. **Divide the pairs into five parts** of about the same size. Pairs with the same verb stay together, so the exam always has verbs that were not in the lesson. This needs the rule of at most 5 pairs per verb.
-2. **Start from the five filters trained with all the League chat.** Train them 32 steps more, with the same settings: the learning rate rises for 3 steps to 0.00002 and falls to almost zero.
-3. **In each step, 48 messages are normal League chat and 16 are special.** The League messages come only from the 71 training matches.
+**Why 5 folds and not 10?** With 40 pairs, 10 folds would have only 4 pairs each. The groups are also a limit: the plan asks for at least 8 verbs, and 10 folds need at least 10. It would also need twice as many trainings.
 
-| | The 16 special messages |
+1. **Divide the pairs into five folds** of about the same size, grouped by verb. The test fold always has verbs that were not in the training folds. This needs the rule of at most 5 pairs per verb.
+2. **Start from the five filters trained with all the League chat.** Fine-tune them for 32 more steps, with the same settings: a linear warm-up of 3 steps to a learning rate of 0.00002, then a linear decay.
+3. **In each mini-batch of 64, 48 messages are normal League chat and 16 are special.** The League messages come only from the 71 training matches.
+
+| Condition | The 16 special messages |
 |---|---|
-| **With pairs** | 8 threats (labelled toxic) and 8 game sentences (labelled harmless), from four of the parts |
-| **Without pairs** | 8 toxic and 8 harmless League messages |
+| **With pairs** (treatment) | 8 threats (labelled toxic) and 8 game sentences (labelled harmless), from the four training folds |
+| **Without pairs** (control) | 8 toxic and 8 harmless League messages |
 
-4. **Test on the part that was left out,** and repeat until every part was left out once. The difference between "with" and "without" is the effect of the pairs. It is not the effect of more training or of more toxic messages, because both have the same.
+4. **Test on the held-out fold,** and repeat until every fold was held out once. The difference between "with" and "without" is the effect of the pairs. It is not the effect of more training or of more toxic messages, because both have the same.
 
 | Result | What it would mean |
 |---|---|
-| The main number rises on pairs that it never saw, and more than with "meet" (interval of the difference above zero) | a few dozen examples help, at least with sentences like these |
+| The main number rises on the held-out pairs, and more than with "meet" (interval of the difference above zero) | a few dozen examples help, at least with sentences like these |
 | It rises, but we cannot show that it rises more than with "meet" | it may have learned only that "house" and "irl" are bad words |
 | It does not rise | the examples are too few, or this filter cannot learn it this way |
 | The League number falls | the solution has a cost, and the report says how much |
 
 - **The second row is the most likely.** In a rough simulation by the checking agent, the difference to "meet" is uncertain by about 0.09 with 40 pairs, so only a large effect can be shown.
-- **Places repeat.** "house" can be in the lesson and in the exam, in different pairs. So a good result is about new verbs, not new places. The report says how many pairs of the exam have a place that was not in the lesson.
-- **Each part has its own filters,** so a threat is compared only with the game sentences of its own part. Every pair counts the same in the average. These numbers cannot be put next to the main number, because the comparison is smaller.
-- **Hidden threats** are never in the lesson.
+- **Places repeat, which is a small data leakage.** "house" can be in the training folds and in the test fold, in different pairs. So a good result is about new verbs, not new places. The report says how many held-out pairs have a place that was not in the training folds.
+- **Each fold has its own filters,** so the AUC is calculated inside each fold: a threat is compared only with the game sentences of its own fold. Every pair counts the same in the average. These numbers cannot be put next to the main number, because the comparison is smaller.
+- **Hidden threats** are never in the training folds.
 - **An extra, not the main result.** The pairs have one author and one style. A good result here does not prove that it works in real chat.
 - **Write your prediction here before it runs.**
 - It is the first thing to leave out if we are late.
