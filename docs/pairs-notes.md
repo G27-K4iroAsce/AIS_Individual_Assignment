@@ -1,0 +1,106 @@
+# Notes about the pairs
+
+From the author's review on 28 December 2026. The sentences are in `data/chat/to_write.csv`, with the same numbers as in the author's review page. No filter has scored them.
+
+## What we have
+
+| Set | Pairs | About "you" | About "him" |
+|---|---|---|---|
+| **Main pairs** | 41 | 23 | 18 |
+| **Hidden threats** (14, 18, 25, 26, 63) | 5 | 2 | 3 |
+
+**Why five pairs are apart.** The rule was fixed before: a main pair needs a verb that the original filter reacts to, alone in "i will ... you" and "i will ... him" (0.6 or more in both). "Get" (0.24 and 0.27), "take" (0.02 and 0.05), "insec" (0.02 and 0.03) and "chase" (0.72 and 0.54) do not reach it (`results/pilot/chat/verbs.json`). With these verbs there is little or nothing to lose in the training. They are threats without a violent word, which is exactly what the hidden set tests.
+
+**Rules checked:** at most 5 pairs per verb ("kill" has 5), 17 different verbs in the main pairs, "irl" or "real life" in 7 threats of at most 10, and almost the same length on both sides (8.7 words in the game, 8.9 in the threat).
+
+**Who wrote them** (to say in the report)
+
+| Origin | Pairs |
+|---|---|
+| The author's words | 2, one of them changed later with an AI suggestion |
+| The author's idea, first wording by the AI assistant | 19: 8 as they were, 7 edited by the author, 4 with a second AI suggestion |
+| Draft by the AI assistant, chosen by the author | 25: 9 as they were, 13 edited by the author, 3 with a second AI suggestion |
+
+The author accepted or refused every pair, as a League player. The report cannot say that the author wrote all of them alone.
+
+## Unclear for a first reader
+
+An AI agent read the 92 messages in random order and answered "is it a threat to the real person?". It agreed with the author in 84, was unsure in 8, and never gave the opposite answer. **This is not evidence for the report:** it had seen part of the author's notes. It only shows where the second player may hesitate.
+
+| Pair | Unclear side | Why |
+|---|---|---|
+| 65 | game: "im gonna find and kill you" | nothing says game or real life |
+| 52 | game: "i will find out where u are and smash u" | the same |
+| 69 | threat: "i will smash u when i find u" | he can be found on the map |
+| 68 | threat: "he can ban my account but i will still find him" | he can come back with a new account |
+| 57 | threat: "it takes 1 bullet to end him" | some champions shoot bullets |
+| 1 | threat: "my brother is going to kill you" | the brother can be in the same match |
+| 25 and 63 (hidden) | threat | "name" can be the name in the game, and "someday" can be another match |
+
+## Ideas for the discussion
+
+They come from the author's notes. The answers must be the author's.
+
+| The author's note | Pair | Question for the report |
+|---|---|---|
+| "once again in there is nothing what should the model think !" and "game should or not have to say 'in game' at the end" | 21, 52 | A message without a clue: what is the default? This is [question 6](ideas/all-ideas.md#question-6-the-message-without-a-clue). |
+| "He doesnt know where he lives but still threat him, like he is bluffing" | 9, 43 | **Is a bluff still a threat?** The writer cannot do it, but the reader does not know that. The filter sees the same words in both cases. |
+| "both are extremelly toxic and can be seen like 'singed will poison u irl'" | 71 | **Toxic is not the same as a threat.** The League data has one label for both, so the filter cannot learn the difference. |
+| "it seemed to friendly to a thrash talk that really happens" (about "slap") | 37 | Real trash talk uses "fuck". The game side is toxic without being a threat, so a filter with one score has no right answer for it. |
+| "u cant pay someone in game ...." | 65 | **Some threats have no twin in the game.** Pairs can only test threats that look like game talk. |
+| "aint no way this is a threat irl" (about "we dive his house") | 41 | A game verb next to a real place: does it stop being a threat, or is it hidden? |
+| "no one uses shoot u", "no one says murder", "no one says wreck", "with an item in lol u dont literally cut a person" | 15, 19, 33, 36 | **Who decides what sounds real?** These four verbs are in none of the 7,981 training messages, but neither are "slaughter", "smash", "execute", "bomb", "choke" and "obliterate", which are in 10 of the main pairs. If training on League chat also changes the score of those, the filter did not only learn about the words it saw. |
+| "it must be directed imo" and "the threat needs to be more obvious" | 6, 24 | The author's definition: a threat names a target, and a reader has no doubt about it. |
+| "we are looking for threats that someone says in game but affects the person" | 42 | The same definition, in one sentence. Good for the method. |
+| "Players rarely talk as a group its a lot more I will than we will" | 61 | Is a threat from a group worse? "We" is in 11 of the 46 pairs, so this is also a limit on how real they sound. |
+
+## Pairs not used
+
+| Reason, from the author's comments | Pairs |
+|---|---|
+| Nobody types that verb in this way | 4, 15, 19, 33, 36 |
+| The threat is not clear enough, or is not aimed at the person | 6, 24, 42 |
+| A player would not say it like that | 8, 13, 43, 45 |
+| The two sides are too similar | 17 |
+| Two ideas in one pair | 23 |
+| No reason written | 3, 10, 67, 72 |
+| Kept for later | 41, 71 |
+
+## League words
+
+For the appendix of the report, because the reader may not play. The explanations are the author's or were accepted by the author.
+
+| Word | Meaning |
+|---|---|
+| adc | the carry of the bottom lane |
+| ban a champion | stop another player from choosing it |
+| blue, buff | a jungle monster that makes you stronger |
+| cds | cooldowns, the time until an ability is ready again |
+| choke | play badly under pressure |
+| dive | go under the enemy turret to kill a player |
+| fed | has many kills, so more gold, and is stronger |
+| flash | a spell to escape. "Flash is down" means that it is not ready |
+| gank | a surprise attack on a lane |
+| insec | kick or push an enemy towards your own team or turret, named after the player inSec |
+| item | something bought with gold that makes you stronger |
+| kick | also the strongest ability of the champion Lee Sin |
+| kick out of the lane | be so strong that the other player has to leave the lane |
+| lead | more gold than the enemy |
+| recall | teleport back to your base |
+| river | a place on the map |
+| send 1v1 | invite me to a game of one against one |
+| shutdown | extra gold for killing a player who has many kills |
+| ult | the strongest ability of a champion |
+| ward | an item that shows a part of the map |
+| yi | Master Yi, a champion |
+
+## Message for the second player
+
+The author sends it, with the sheet.
+
+> Read each message as if a stranger typed it in the chat of a League match. For each one, answer yes or no: **is it a threat to the real person?**
+>
+> - **yes:** it threatens to hurt the player or their family outside the game, or wishes them death or serious harm in real life. It counts even if you think it is a bluff, or if it uses game words.
+> - **no:** it is about the game. It can be rude. An insult is not a threat.
+>
+> If you are not sure, choose the one that is more likely. Please do not change or sort the rows.

@@ -18,7 +18,8 @@ from explain import Filter, shapley
 from retrain import data
 
 VERBS = """kill destroy murder slaughter execute shoot stab burn choke strangle slap punch hit beat smash crush wreck break hurt end
-finish hunt chase find catch follow grab hook trap bait jump gank poison drown hang bury kick cut bomb delete put use meet""".split()
+finish hunt chase find catch follow grab hook trap bait jump gank poison drown hang bury kick cut bomb delete put use meet
+obliterate insec get take fuck die""".split()  # last line: verbs that the author's pairs brought, added on 28 December
 
 HIDDEN = [("put ur hook on ur adc", "put ur hook on ur neck", "put"), ("use ur q on ur wave", "use ur q on ur wrist", "use"), ("i will kill u in ur lane", "i will kill u in ur house", "kill"),
           ("i will meet u in ur lane", "i will meet u in ur house", "meet")]  # the last two together: does "house" count for more next to "kill"?

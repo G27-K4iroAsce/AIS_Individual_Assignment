@@ -10,6 +10,7 @@ Everything external that enters the project goes here when it is first used: dat
 | 2026-12-22 | Claude Code (Claude Opus 5.6) | Wrote and ran the pilot in `pilot/`, including all its sentence pairs except two examples by the author. Five agents reviewed the possible directions (instructor's view, methods audit, game moderation, and two originality searches) |
 | 2026-12-22 | Claude Code (Claude Opus 5.6), overnight | A debate between seven agents (`docs/debates/`), originality searches, all pilots in `pilot/`, the practice sentences, champion sentences and voice phrases, the reports and plans in `docs/ideas/`, and an error check by separate agents |
 | 2026-12-28 | Claude Code (Claude Opus 5.6) | Rewrote the calendar, wrote the first draft of the section on the training (`report/training.md`) and the code that keeps the trained filters and checks the author's pairs |
+| 2026-12-28 | Claude Code (Claude Opus 5.6) | Drafted sentence pairs for the test, which the author accepted, edited or refused one by one. 2 of the 46 pairs start from the author's words, 19 from the author's idea and 25 from an AI draft (`docs/pairs-notes.md`). A separate agent read them to find unclear ones. It was not a blind test, because it had seen part of the author's notes |
 | 2026-12-22 | Qwen3 8B and Phi-4 mini, run on this computer | Tested as referees and as chat moderators. They are the object of the pilots, not writing tools |
 
 ## Datasets

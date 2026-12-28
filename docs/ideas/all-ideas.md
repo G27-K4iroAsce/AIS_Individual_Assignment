@@ -40,6 +40,8 @@ Saved from our conversation. The answers must be the author's.
 5. What would the filter need to understand threats made with champion abilities? (question 10)
 6. If a message does not say whether it is about the game or real life, should it count as a threat? (asked by the author on 28 December, see below)
 
+More questions, from the author's notes on each pair, are in [the notes about the pairs](../pairs-notes.md#ideas-for-the-discussion): is a bluff still a threat, toxic against threat, threats without a twin in the game, and who decides what sounds real.
+
 ### Question 6: the message without a clue
 
 | Message | What it says about the place | How to read it |

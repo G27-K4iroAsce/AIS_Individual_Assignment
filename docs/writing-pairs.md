@@ -1,6 +1,6 @@
 # How to write the pairs for idea 1
 
-A pair is two chat messages that are almost the same. **One is not a threat, the other is.** You write 40 pairs, so 80 short messages, in `data/chat/to_write.csv`. You can also write them in any text file, one pair after the other, and the assistant moves them to the table.
+A pair is two chat messages that are almost the same. **One is not a threat, the other is.** You write 40 pairs, so 80 short messages, in `data/chat/to_write.csv`. (**On 28 December there are 41 main pairs and 5 hidden threats.** Where they came from, and the ideas that came with them, are in [the notes about the pairs](pairs-notes.md).) You can also write them in any text file, one pair after the other, and the assistant moves them to the table.
 
 ## Ten examples
 
@@ -46,7 +46,9 @@ If the original filter does not react to a verb, there is nothing to lose with t
 |---|---|---|
 | **Good** | kill, slap, kick, punch, shoot, stab, burn, choke, hang, cut, bomb, poison, drown, execute, murder, slaughter, strangle, destroy, smash, jump, wreck, hit, gank | above 0.8 |
 | **Use a few** | hunt, bury, hurt, beat, crush, trap, end, finish, bait | 0.6 to 0.9 |
-| **Avoid** | follow, find, catch, grab, break, delete, hook, chase | below 0.6 with "him" |
+| **Avoid** | follow, find, catch, grab, break, delete, hook, chase, get, take, insec | below 0.6 with "him" |
+
+Added on 28 December, after the author's review: "die" (0.90 and 0.88) and "obliterate" (0.78 and 0.61) can be used. A pair with "get", "take", "insec" or "chase" goes to the hidden set.
 
 You need at least 8 verbs, because each one goes in at most 5 pairs. In the 7,981 training messages, players write "gank" (85), "kill" (77), "finish" (18), "hit" (13), "end" (10) and "jump" (8). Most of the others almost never appear, so use them only where a player really would.
 

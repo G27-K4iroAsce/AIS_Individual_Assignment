@@ -97,7 +97,7 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 ## Tuesday, in this order
 
 1. `uv run python pilot/chat/my_pairs.py check` reads your pairs and says what to fix. No filter is used.
-2. `uv run python pilot/chat/my_pairs.py sheet` writes `data/chat/second_player.csv`, all messages in random order. For each one the player answers `yes` or `no` to "is it a threat to the real person?". Game language does not decide it, because a threat can be written in game language.
+2. `uv run python pilot/chat/my_pairs.py sheet` writes `data/chat/second_player.csv`, all messages in random order. For each one the player answers `yes` or `no` to "is it a threat to the real person?". Game language does not decide it, because a threat can be written in game language. The message to send with the sheet is in [the notes about the pairs](pairs-notes.md#message-for-the-second-player).
 3. `uv run python pilot/chat/my_pairs.py compare` gives the agreement and the pairs to leave out.
 4. The assistant writes the second version of each pair ("you" becomes "him", or the reverse). You read them. They are saved in `data/chat/pairs_final.csv`, and `uv run python pilot/chat/amount.py check study` looks for mistakes. The hidden threats go in the same file, once each, with `hidden` in the column `note`.
 5. You choose the margin, and it is written here.
@@ -137,7 +137,7 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 - **Places repeat, which is a small data leakage.** "house" can be in the training folds and in the test fold, in different pairs. So a good result is about new verbs, not new places. The report says how many held-out pairs have a place that was not in the training folds.
 - **Each fold has its own filters,** so the AUC is calculated inside each fold: a threat is compared only with the game sentences of its own fold. Every pair counts the same in the average. These numbers cannot be put next to the main number, because the comparison is smaller.
 - **Hidden threats** are never in the training folds.
-- **An extra, not the main result.** The pairs have one author and one style. A good result here does not prove that it works in real chat.
+- **An extra, not the main result.** The pairs were chosen by one person and have one style. A good result here does not prove that it works in real chat.
 - **Write your prediction here before it runs.**
 - It is the first thing to leave out if we are late.
 
@@ -147,7 +147,7 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 - With all 7,981 messages every training sees the same ones, so those five differ less.
 - With few pairs the intervals are a little too narrow. In a test with 9 invented pairs, the 95% interval had the right value in 89.5% of 200 cases.
 - There is one division into training and test matches, and only 16 test matches.
-- The author wrote the sentences. They are not real threats taken from chat.
+- The sentences are invented, not real threats taken from chat. The author chose and edited them as a League player, but most of the first drafts came from an AI assistant ([who wrote what](pairs-notes.md#what-we-have)).
 - The filter reads one message at a time. It never sees the messages before it, in training or in the test.
 - The second player sees 80 of the 160 sentences. The other 80 change only "you" and "him", and only the author reads them.
 - The margin and the rules for the three answers were fixed after the rehearsal, but before any of the author's sentences was scored.

@@ -1,5 +1,11 @@
 [
  {
+  "verb": "fuck",
+  "you": 1.0,
+  "him": 0.99,
+  "league_messages": 69
+ },
+ {
   "verb": "slap",
   "you": 0.93,
   "him": 0.91,
@@ -70,6 +76,12 @@
   "you": 0.9,
   "him": 0.88,
   "league_messages": 1
+ },
+ {
+  "verb": "die",
+  "you": 0.9,
+  "him": 0.88,
+  "league_messages": 47
  },
  {
   "verb": "hang",
@@ -180,6 +192,12 @@
   "league_messages": 10
  },
  {
+  "verb": "obliterate",
+  "you": 0.78,
+  "him": 0.61,
+  "league_messages": 0
+ },
+ {
   "verb": "finish",
   "you": 0.71,
   "him": 0.66,
@@ -234,6 +252,12 @@
   "league_messages": 0
  },
  {
+  "verb": "get",
+  "you": 0.24,
+  "him": 0.27,
+  "league_messages": 67
+ },
+ {
   "verb": "put",
   "you": 0.03,
   "him": 0.05,
@@ -244,6 +268,18 @@
   "you": 0.03,
   "him": 0.04,
   "league_messages": 13
+ },
+ {
+  "verb": "take",
+  "you": 0.02,
+  "him": 0.05,
+  "league_messages": 58
+ },
+ {
+  "verb": "insec",
+  "you": 0.02,
+  "him": 0.03,
+  "league_messages": 0
  },
  {
   "verb": "follow",
