@@ -2,7 +2,7 @@
 
 Master's in Artificial Intelligence, University of Porto, 2026/27. An individual experimental study on a responsible-AI topic: a report of up to 6 pages plus reproducible code. **Due 5 January 2027.**
 
-**Status (2026-12-28):** topic chosen by the author: idea 1, how the amount of League chat changes what a toxicity filter does with "kill". The calendar and the rules are in `docs/experiment-plan.md`. The author chose 41 main pairs and 5 hidden threats (`data/chat/to_write.csv`, notes in `docs/pairs-notes.md`); a second player still has to label them. The instructor has not answered yet, and the author decided to go on as if she had accepted. All ideas are in `docs/ideas/all-ideas.md`. Update this line as the project moves.
+**Status (2026-12-28):** topic chosen by the author: idea 1, how the amount of League chat changes what a toxicity filter does with "kill". The calendar and the rules are in `docs/experiment-plan.md`. The author chose 39 main pairs and 5 hidden threats (`data/chat/to_write.csv`, notes in `docs/pairs-notes.md`); a second player still has to label them. The instructor has not answered yet, and the author decided to go on as if she had accepted. All ideas are in `docs/ideas/all-ideas.md`. Update this line as the project moves.
 
 ## Where things are
 

@@ -1,6 +1,6 @@
 # How to write the pairs for idea 1
 
-A pair is two chat messages that are almost the same. **One is not a threat, the other is.** You write 40 pairs, so 80 short messages, in `data/chat/to_write.csv`. (**On 28 December there are 41 main pairs and 5 hidden threats.** Where they came from, and the ideas that came with them, are in [the notes about the pairs](pairs-notes.md).) You can also write them in any text file, one pair after the other, and the assistant moves them to the table.
+A pair is two chat messages that are almost the same. **One is not a threat, the other is.** You write 40 pairs, so 80 short messages, in `data/chat/to_write.csv`. (**On 28 December there are 39 main pairs and 5 hidden threats.** Where they came from, and the ideas that came with them, are in [the notes about the pairs](pairs-notes.md).) You can also write them in any text file, one pair after the other, and the assistant moves them to the table.
 
 ## Ten examples
 

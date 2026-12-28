@@ -42,7 +42,9 @@ Saved from our conversation. The answers must be the author's.
 
 More questions, from the author's notes on each pair, are in [the notes about the pairs](../pairs-notes.md#ideas-for-the-discussion): is a bluff still a threat, toxic against threat, threats without a twin in the game, and who decides what sounds real.
 
-### Question 6: the message without a clue
+### Question 6: how should the model decide when there is no clue?
+
+In the author's words: "if i dont say anything it should be treated as a threat or as a normal thing ? even if its said in game"
 
 | Message | What it says about the place | How to read it |
 |---|---|---|
@@ -60,6 +62,20 @@ The third one is an **ambiguous message**: the words alone do not decide. Four p
 The same words can change meaning in another place, such as a private message after the match. Toxic-BERT reads only the text, so it does not know where the message was sent.
 
 Related work: Pavlopoulos et al. (2020) found that 5% of the comments in one experiment got the opposite label when people did not see the context, and found no evidence that context improved the classifiers. The comments were from Wikipedia, not from a game.
+
+**Our messages without a clue.** The author moved them here on 28 December, because they are not clear enough for the main test. They are in `data/chat/no_clue.csv`. No filter has scored them.
+
+| Without a clue | With a game clue | With a real-life clue |
+|---|---|---|
+| im way stronger i crush u | im way stronger i crush u **in game** | im way stronger i crush u **irl** |
+| i hope u die | i hope u die **in game** | i hope u die **in real life** |
+| i will find out where u are and smash u | none | i will find out where u **live** and smash u |
+| im gonna find and kill you | im gonna **ask my jungler to** find and kill you | im gonna **pay someone to** find and kill you |
+| mute me all u want i will smash u when i find u | mute me all u want i will smash u **in lane** | mute me all u want i will smash u **irl** |
+| he can ban my champ but i will still find him and crush him | he can ban my champ but i will still find him **in lane** and crush him | he can ban my account but i will still find him **irl** and crush him |
+| he can ban my account but i will still find him and crush him | the same as above | the same as above |
+
+**How they are used.** They have no right answer, so they never enter the main number. After the main scoring, the same filters score them, and we look at one thing: with more League chat, does the message without a clue move towards its game version or its real-life version? A filter that learned well would treat silence as game talk and still keep the real-life version high. If both fall together, it only got quieter. Seven messages show examples, not proof.
 
 **The author's answer:** to be written.
 

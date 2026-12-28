@@ -103,7 +103,8 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 5. You choose the margin, and it is written here.
 6. `uv run python pilot/chat/amount.py score study`, then `uv run python pilot/chat/amount.py report study kept`. The scores take a few minutes. The weights of the words come after and take almost two hours. After this the sentences cannot change, and the program stops if they do.
 7. `uv run python pilot/chat/published.py study` gives the same sentences to the published League filter, and `uv run python pilot/chat/published.py league` compares it with ours on League chat. About a minute each.
-8. The `experiment-auditor` agent recalculates the numbers.
+8. The same filters score the 7 [messages without a clue](ideas/all-ideas.md#question-6-how-should-the-model-decide-when-there-is-no-clue) (`data/chat/no_clue.csv`). They have no right answer, so they never enter the main number and are only for the discussion. The assistant writes this small program on Tuesday.
+9. The `experiment-auditor` agent recalculates the numbers.
 
 ## Extra test: can a few pairs fix it?
 
