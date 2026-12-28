@@ -38,6 +38,28 @@ Saved from our conversation. The answers must be the author's.
 3. Can a filter learn what it has never seen? "irl" is in 1 of 11,737 messages.
 4. If the studio showed the words that caused a ban, could the player contest it? (question 9)
 5. What would the filter need to understand threats made with champion abilities? (question 10)
+6. If a message does not say whether it is about the game or real life, should it count as a threat? (asked by the author on 28 December, see below)
+
+### Question 6: the message without a clue
+
+| Message | What it says about the place | How to read it |
+|---|---|---|
+| im way stronger i crush u **in game** | the game | not a threat |
+| im way stronger i crush u **irl** | real life | threat |
+| im way stronger i crush u | nothing | ? |
+
+The third one is an **ambiguous message**: the words alone do not decide. Four points that can help the answer:
+
+1. **Base rate** (how common each meaning is). In the League data, 8 of 15,171 messages say "kill you" or "kill u", none of them says "in game" or "irl", and the players labelled 7 as not toxic (`results/pilot/chat/no_clue.json`). Two examples are "Im here to kill you" and "ok i come kill you". So for these players, in a match, silence means the game. Eight messages are few.
+2. **It depends on the phrase, not only on the place.** "Go die" appears in 3 messages, also without a clue, and all 3 are labelled toxic. Killing you is something a player does in the game. Telling you to die is not. Toxic is not the same as threat, because the data has no label for threats.
+3. **The labellers had a rule for doubt.** Ambiguous messages were toxic only if a player would reasonably find them offensive in a competitive match (Ave et al., 2026, section 3.2). So the filter does not discover that silence means the game: the labels teach it. The paper does not say clearly whether the labellers saw the messages around each one.
+4. **Asymmetric costs** (the two mistakes are not equally bad). Calling it a threat can punish a normal player. Calling it normal can miss a real threat. A filter can also use a **reject option**: say "not sure" and send the message to a person, with the conversation around it.
+
+The same words can change meaning in another place, such as a private message after the match. Toxic-BERT reads only the text, so it does not know where the message was sent.
+
+Related work: Pavlopoulos et al. (2020) found that 5% of the comments in one experiment got the opposite label when people did not see the context, and found no evidence that context improved the classifiers. The comments were from Wikipedia, not from a game.
+
+**The author's answer:** to be written.
 
 ### Examples saved for the report
 

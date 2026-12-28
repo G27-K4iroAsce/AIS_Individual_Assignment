@@ -1,0 +1,33 @@
+{
+  "messages": 15171,
+  "kill_you": {
+    "pattern": "\\bkill\\w*\\s+(?:u|you)\\b",
+    "messages": 8,
+    "toxic": 1,
+    "with_a_clue": 0,
+    "ids_harmless": [
+      "3857",
+      "8573",
+      "3193",
+      "861",
+      "12684",
+      "801",
+      "4063"
+    ],
+    "ids_toxic": [
+      "8615"
+    ]
+  },
+  "go_die": {
+    "pattern": "\\bgo die\\b",
+    "messages": 3,
+    "toxic": 3,
+    "with_a_clue": 0,
+    "ids_harmless": [],
+    "ids_toxic": [
+      "4379",
+      "4479",
+      "4453"
+    ]
+  }
+}

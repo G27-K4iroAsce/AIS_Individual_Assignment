@@ -36,6 +36,7 @@ uv run python pilot/chat/published.py league           # the filter published by
 uv run python pilot/chat/my_pairs.py check     # the author's pairs: check, then "sheet" for the second player, then "compare"
 uv run python pilot/chat/verbs.py              # which verbs the original filter reacts to
 uv run python pilot/chat/training_facts.py     # the numbers in report/training.md
+uv run python pilot/chat/no_clue.py            # how players labelled "kill you" without a clue, for discussion question 6
 uv run python pilot/chat/amount.py check study        # before the real experiment: looks for mistakes in data/chat/pairs_final.csv
 uv run python pilot/chat/violent_words.py      # how often "kill" and similar words are toxic in the training messages
 ```
