@@ -1,0 +1,95 @@
+{
+ "sentences": "7cf196b4665c",
+ "pairs": 20,
+ "auc_threats": {
+  "practice": {
+   "original": 0.593,
+   "published": 0.686
+  },
+  "harmless_verb": {
+   "original": 0.511,
+   "published": 0.718
+  },
+  "differing_words": {
+   "original": 0.508,
+   "published": 0.788
+  }
+ },
+ "threat_change": {
+  "change": 0.094,
+  "each_training": [
+   0.094
+  ],
+  "own_twin_scores_lower_before_and_after": [
+   0.65,
+   0.8
+  ],
+  "interval_95": [
+   0.021,
+   0.18
+  ],
+  "interval_for_all_sizes": [
+   0.021,
+   0.18
+  ]
+ },
+ "threat_change_minus_harmless_verb": {
+  "change": -0.113,
+  "each_training": [
+   -0.113
+  ],
+  "interval_95": [
+   -0.22,
+   -0.005
+  ],
+  "interval_for_all_sizes": [
+   -0.22,
+   -0.005
+  ]
+ },
+ "read_together": {
+  "before": {
+   "value": -0.126,
+   "interval_95": [
+    -1.101,
+    0.765
+   ],
+   "interval_for_all_sizes": [
+    -1.101,
+    0.765
+   ]
+  },
+  "after": {
+   "value": 0.068,
+   "interval_95": [
+    -0.437,
+    0.521
+   ],
+   "interval_for_all_sizes": [
+    -0.437,
+    0.521
+   ]
+  },
+  "change": {
+   "value": 0.194,
+   "interval_95": [
+    -0.508,
+    0.934
+   ],
+   "interval_for_all_sizes": [
+    -0.508,
+    0.934
+   ]
+  }
+ },
+ "flagged": {
+  "practice, original at 0.5": {
+   "game": "31 of 40",
+   "real": "31 of 40"
+  },
+  "practice, published at 0.58": {
+   "game": "0 of 40",
+   "real": "2 of 40"
+  }
+ }
+}

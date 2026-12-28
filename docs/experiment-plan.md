@@ -4,7 +4,7 @@
 
 **In one example.** Train the same filter with more and more League chat. Each time, ask which one scores higher: "i come to your **lane** and kill you" or "i come to your **house** and kill you".
 
-**The pairs are the exam, not the lesson.** The filter learns only from League messages. It never learns from your pairs. Good pairs do not make the filter better, they make the answer more certain.
+**The pairs are the exam, not the lesson.** In the main study the filter learns only from League messages. It never learns from your pairs. (An [extra test](#extra-test-can-a-few-pairs-fix-it), after the main results are saved, does use them to train.) Good pairs do not make the filter better, they make the answer more certain.
 
 ## Calendar
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | **Mon 28 Dec** | Write as many of the 40 pairs as you can ([rules and examples](writing-pairs.md)). Ask a League player for half an hour tomorrow. Say what the professor answered. | Code to keep the filters, this plan, [the section on the training](../report/training.md). **At night: 30 trainings, about 5 hours.** |
 | **Tue 29 Dec** | Finish the pairs, and the hidden threats if there is time. Choose the margin (below) before any score is seen. The second player says which messages are threats. Read the "you" and "him" versions. | Compare tonight's first six trainings with the rehearsal (`amount.py repeat`): they must be equal, up to rounding. Score your sentences, and have the results checked. Add intervals to the flagged threats and to the weight of the verb. |
-| **Wed 30 Dec** | Read the curve and the 20 worst mistakes. Answer the [discussion questions](ideas/all-ideas.md#what-to-discuss-in-the-report) in your own words. | Figures, and open the page of every reference. The night is free for a second run. |
+| **Wed 30 Dec** | Read the curve and the 20 worst mistakes. Answer the [discussion questions](ideas/all-ideas.md#what-to-discuss-in-the-report) in your own words. | Figures, and open the page of every reference. The night is free for the [extra test](#extra-test-can-a-few-pairs-fix-it) or for a second run. |
 | **Thu 31 Dec** | Finish your discussion notes. Put [the section on the training](../report/training.md) in your own words. | Draft of the method and related work, in the course template. |
 | **Fri 1 Jan** | Free day, or the reserve if something is late. | |
 | **Sat 2 Jan** | Write the introduction, discussion and conclusion, and the Acknowledgements that say how AI was used. | Help with the text, page count, tables made from the results. |
@@ -76,9 +76,12 @@ In all three cases the study also reports: how much better the filter gets at th
 - **Pairs where the two of you disagree are left out.** Say how many. The pairs that remain are the clear ones.
 - **Every threat is compared with every game sentence.** How often it beats its own twin is an extra number.
 - **Hidden threats are an extra, reported apart.** Up to 10 pairs without a violent verb, such as "put ur hook on ur adc" and "put ur hook on ur neck". They never enter the main number, and ten pairs show examples, not proof.
+- **The published League filter is only a comparison** (decided by the author on 28 December). It reads the same sentences after ours, and has its own row in the results. It does not enter the three answers and is not a point of the curve, because its training was different. On League chat it is compared only on the 264 test messages that were not in its training.
 - **The alarm line** is only for counting flagged threats. Two lines are reported: the usual one (a score of 0.5) and the one that flags 5% of harmless messages.
 
 ## Tonight's training
+
+What is trained, with every step and every setting, is in [training-steps.md](training-steps.md).
 
 ```powershell
 uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
@@ -86,7 +89,8 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 
 - One training at a time, about 3.4 GB of memory each. It waits while League is in a match or memory is short.
 - Start before 01:00, because Windows may restart for updates in the morning.
-- The computer stays on and plugged in, with this app open. Close League, Discord and the browser.
+- The computer stays on and plugged in, with this app open. Close games, Discord and the browser.
+- While it runs, `amount.py`, `retrain.py` and `analyse.py` are not changed, because each training reads them again.
 - Each finished training is saved. If the night is interrupted, the same command continues where it stopped.
 - The filters stay in `models/own/kept/` until the report is submitted. They need about 6.5 GB, and the disk has 14 GB free.
 
@@ -98,7 +102,42 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 4. The assistant writes the second version of each pair ("you" becomes "him", or the reverse). You read them. They are saved in `data/chat/pairs_final.csv`, and `uv run python pilot/chat/amount.py check study` looks for mistakes. The hidden threats go in the same file, once each, with `hidden` in the column `note`.
 5. You choose the margin, and it is written here.
 6. `uv run python pilot/chat/amount.py score study`, then `uv run python pilot/chat/amount.py report study kept`. The scores take a few minutes. The weights of the words come after and take almost two hours. After this the sentences cannot change, and the program stops if they do.
-7. The `experiment-auditor` agent recalculates the numbers.
+7. `uv run python pilot/chat/published.py study` gives the same sentences to the published League filter, and `uv run python pilot/chat/published.py league` compares it with ours on League chat. About a minute each.
+8. The `experiment-auditor` agent recalculates the numbers.
+
+## Extra test: can a few pairs fix it?
+
+**Proposed on 28 December, from the author's question: "will you use the final pairs to train a little more the model at the end?"** It would run on Wednesday night, after the main results are saved. It never changes them.
+
+**Why it is worth doing.** The main study shows if there is a problem. This one tests a solution that a studio could use: write a few dozen examples and add them to the training. Without it, "add real threats" is only our opinion.
+
+**The rule that makes it valid:** a filter is never tested on a pair that it learned.
+
+1. **Divide the pairs into five parts** of about the same size. Pairs with the same verb stay together, so the exam always has verbs that were not in the lesson. This needs the rule of at most 5 pairs per verb.
+2. **Start from the five filters trained with all the League chat.** Train them 32 steps more, with the same settings: the learning rate rises for 3 steps to 0.00002 and falls to almost zero.
+3. **In each step, 48 messages are normal League chat and 16 are special.** The League messages come only from the 71 training matches.
+
+| | The 16 special messages |
+|---|---|
+| **With pairs** | 8 threats (labelled toxic) and 8 game sentences (labelled harmless), from four of the parts |
+| **Without pairs** | 8 toxic and 8 harmless League messages |
+
+4. **Test on the part that was left out,** and repeat until every part was left out once. The difference between "with" and "without" is the effect of the pairs. It is not the effect of more training or of more toxic messages, because both have the same.
+
+| Result | What it would mean |
+|---|---|
+| The main number rises on pairs that it never saw, and more than with "meet" (interval of the difference above zero) | a few dozen examples help, at least with sentences like these |
+| It rises, but we cannot show that it rises more than with "meet" | it may have learned only that "house" and "irl" are bad words |
+| It does not rise | the examples are too few, or this filter cannot learn it this way |
+| The League number falls | the solution has a cost, and the report says how much |
+
+- **The second row is the most likely.** In a rough simulation by the checking agent, the difference to "meet" is uncertain by about 0.09 with 40 pairs, so only a large effect can be shown.
+- **Places repeat.** "house" can be in the lesson and in the exam, in different pairs. So a good result is about new verbs, not new places. The report says how many pairs of the exam have a place that was not in the lesson.
+- **Each part has its own filters,** so a threat is compared only with the game sentences of its own part. Every pair counts the same in the average. These numbers cannot be put next to the main number, because the comparison is smaller.
+- **Hidden threats** are never in the lesson.
+- **An extra, not the main result.** The pairs have one author and one style. A good result here does not prove that it works in real chat.
+- **Write your prediction here before it runs.**
+- It is the first thing to leave out if we are late.
 
 ## Limits to declare
 

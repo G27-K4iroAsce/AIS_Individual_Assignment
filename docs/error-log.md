@@ -105,3 +105,17 @@ Two agents checked `pilot/chat/amount.py` before it was run again: `experiment-a
 | Repeated pairs, equal sides or missing numbers in the final table were accepted. | Checked before the scoring. |
 | One damaged filter stopped the scoring of all the others. | It is named, and the others go on. |
 | The second player was asked "game or threat?", but a threat can be in game language (found by the author). | The question is now "is it a threat to the real person?". |
+
+## Sixth round: the record of the training and the published filter (28 December)
+
+`pilot-tester` checked the new record of each training, the comparison with the published League filter and the new texts. It found no wrong result. These things were wrong:
+
+| What was wrong | What was done |
+|---|---|
+| The warning "not all trainings have the same code" missed a real change and appeared for changes that do not matter. | It compares the fingerprints of the three files that train. |
+| A problem in the table of trainings would have made a good training look failed. | The training is saved first, and the table cannot stop it. |
+| "109,487,366 weights" counted 512 position numbers that are not trained. | 109,486,854. |
+| "The authors' goal was to find toxic players." Their goal is to detect toxic messages during a match. | Corrected. |
+| The text did not say that the authors report small differences between their two versions. | It says so, and that the tables show the same numbers. |
+| "The comparison on the 264 new messages is fair." The published filter still has two small advantages there. | They are named. |
+| The extra test compared filters that had seen different shares of toxic messages. | Both groups get the same share. |

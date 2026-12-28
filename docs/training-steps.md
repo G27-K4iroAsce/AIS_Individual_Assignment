@@ -1,0 +1,121 @@
+# How each filter is trained, step by step
+
+**Written on 28 December 2026, before the trainings started.** This is the complete version. The short text for the report is in [report/training.md](../report/training.md). The results of each training are written by the program in `results/study/training/record.md`. The code is `pilot/chat/amount.py`, and the names in `this style` are functions in it.
+
+## In short
+
+**The model is Toxic-BERT,** an open filter that reads a text and says how toxic it is, from 0 to 1. We do not build a model from zero. We take this filter, which learned from Wikipedia comments, and continue its training with League of Legends chat.
+
+**We train 30 copies of it.** Every copy starts from the same original filter. Only one thing changes on purpose: how many League messages it learns from.
+
+| League messages | 125 | 250 | 500 | 1,000 | 2,000 | 7,981 |
+|---|---|---|---|---|---|---|
+| Copies | 5 | 5 | 5 | 5 | 5 | 5 |
+| Toxic messages among them | 14 | 27 | 54 | 108 | 217 | 864 |
+| Times each message is read | 65.5 | 32.8 | 16.4 | 8.2 | 4.1 | about 1 |
+
+"0 messages" is the original filter, so it needs no training. The five copies of each size use another order and, except for the largest size, another choice of messages. This shows how much of the result is luck. **Your pairs are never used in the training.**
+
+## The model
+
+| | |
+|---|---|
+| Name | [unitary/toxic-bert](https://huggingface.co/unitary/toxic-bert), by the company Unitary (Apache 2.0) |
+| Built on | BERT base, without capital letters ("KILL" and "kill" are the same) |
+| Size | 12 layers, 109,486,854 weights (the numbers that the training can change) |
+| First training | 159,571 Wikipedia comments, by Unitary |
+| Answers | six scores: toxic, severe toxic, obscene, threat, insult, identity hate |
+| What we train | **only the answer "toxic".** The error is measured on that score alone, and all the layers of the filter can change |
+| Exact file | `models/toxic-bert/model.safetensors`, its SHA-256 starts with `2c272885d24138df` |
+
+**Why this model?** It is the one that the authors of the League data also trained, it is open, and it is small enough for this computer. **Why the score "toxic" and not "threat"?** The League messages have only one label, toxic or not. On the practice sentences, the "threat" score of the original filter was no better at telling the two meanings apart (AUC 0.58).
+
+## The data, before the training
+
+Function `data` in `pilot/chat/retrain.py`. It gives the same result every time.
+
+1. **Read the League messages.** 15,171 messages in English, from 102 matches of the public set L2DTnH. We use the labels that its authors corrected (column `label`).
+2. **Divide whole matches, at random and only once:** 71 matches for training, 15 for validation, 16 for the test. A match is never in two parts, because players repeat words and jokes in the same match.
+3. **Remove repeated messages between the parts.** Short messages like "gg" are written in many matches. If one is in the test, it leaves the other two parts, so the filter is never tested on a message it learned.
+
+| Part | Used for | Matches | Messages before | Messages after | Toxic |
+|---|---|---|---|---|---|
+| Training | learning | 71 | 10,793 | 7,981 | 864 |
+| Validation | checking the error and choosing the 5% alarm line | 15 | 2,321 | 1,699 | 192 |
+| Test | the final number on League chat | 16 | 2,057 | 2,057 | 225 |
+
+Two details of the training part: 487 messages repeat another one inside it, as in real chat, and 5 are empty.
+
+4. **Choose the messages of each copy** (`subset`). The training messages are shuffled, and the first ones are taken, always with about 11% of toxic ones. The 125 are inside the 250, the 250 inside the 500, and so on.
+
+## One training, step by step
+
+Function `train`.
+
+1. **Load the original Toxic-BERT.** Always the same file.
+2. **Measure it before any training** (step 0): the validation and test messages and 12 plain insults.
+3. **Repeat 128 times:**
+   1. Take 64 messages. Every message is used once before any is used again (`batches`).
+   2. Cut each message into pieces that BERT knows. The limit is 192 pieces, and the longest message has 49 (46 in the training part).
+   3. The filter gives each message a score. While it learns, 10% of its connections are switched off at random (dropout), so that it does not depend on a few of them.
+   4. **Compare the scores with the labels** (`loss_of`). The error is large when the filter is sure and wrong. A harmless message counts 1.15 and a toxic one 1.
+   5. **Change all the weights a little,** in the direction that makes this error smaller. How much is the learning rate.
+4. **Measure again** after steps 4, 8, 16, 32, 64 and 128, in the same way as in point 2. These measures only look. They never change the training.
+5. **Keep the filter as it is after step 128.** We never go back to a better step, because that would be a choice made after seeing results.
+6. **Save the filter and the record.** The weights are saved with half the precision, to save disk. In a short test this moved the scores by about 0.003 at most, when the training itself moved them by 0.5 on average.
+
+**An example of points 3.4 and 3.5.** Imagine that the filter gives "i kill him" a 0.90, and the players labelled it harmless. The error is large, so the weights move until that kind of message gets a lower score. In the training part, 105 of the 112 messages with "kill" are labelled harmless. That is how the filter can learn that "kill" is normal, and it is also how it could stop noticing a real threat.
+
+## The settings, and why
+
+| Setting | Value | Why |
+|---|---|---|
+| Steps | 128, for every size | with 7,981 messages this is about one full reading. If larger sets had more steps, two things would change at once |
+| Messages in each step | 64 | the authors' script |
+| Highest learning rate | 0.00002 | the authors' script. It is small, so that the filter does not lose what it already knows too fast |
+| Learning rate during the training | rises from 0.0000015 at step 1 to 0.00002 at step 13, then falls to 0.0000002 at step 128 | our choice, a common practice: a soft start avoids large jumps, and a soft end leaves the filter stable |
+| Weight of each class | 1.15 harmless, 1 toxic | the authors' script. It makes the filter slightly more careful before it accuses |
+| Method that changes the weights | AdamW, weight decay 0.01 | the authors' script uses AdamW too, with the normal values of the library |
+| Dropout | 10% | comes with Toxic-BERT |
+| Seeds | 0, 1, 2, 3, 4 | they fix the choice of messages, the order and the dropout, so any training can be repeated |
+| Computer | processor only (Intel i7-10700K, 5 threads) | the installed library has no graphics card support. The rehearsal used the same, so both can be compared |
+
+**What is different from the authors' training.** They stop at the best pass and choose the alarm line on the test messages, and we never use the test for a choice. Their matches appear in both training and test, and ours do not. They replace the answers of Toxic-BERT with new ones, and we keep the original. They count passes over the data, and we count steps. Our slow start is also new. Why we did not simply use their filter, and how we compare it with ours, is in [report/training.md](../report/training.md).
+
+## What is saved
+
+In `results/study/training/`, for each training (`<messages>_<seed>`):
+
+| File | What it has |
+|---|---|
+| `125_0_steps.csv` | one row for each of the 128 steps: learning rate, error, how many of the 64 were toxic, and the number of each message in the dataset |
+| `125_0.csv` | the score of every validation message, test message and plain insult, at steps 0, 4, 8, 16, 32, 64 and 128 |
+| `125_0.json` | the summary, the time, the versions of Python and the libraries, and the fingerprints (SHA-256) of the three code files that train, the starting filter, the data and the trained filter |
+| `record.md` | one table with all the trainings, written again after each one |
+
+No file has the text of the messages. The trained filters are in `models/own/kept/`, outside git, because they need about 6.5 GB.
+
+## How we know that it went well
+
+- **Before:** another agent tested the code. The way used tonight must give the same filter as the one used in the rehearsal, byte for byte in a short run.
+- **During:** only one training at a time. If it stops in the middle, that training starts again from the original filter.
+- **After:** the first training of each size was already done in the rehearsal. `amount.py repeat` compares both, message by message. They must be equal, up to rounding.
+- **At the end:** all the trainings must have the same versions, settings, data and code. `record.md` compares the fingerprints and warns if any of them is different. The code is not touched while the trainings run.
+
+## How to repeat it
+
+```powershell
+uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
+```
+
+This runs the 30 trainings, one at a time, and skips the finished ones. For only one, with 125 messages and seed 0:
+
+```powershell
+uv run python pilot/chat/amount.py 125 0 keep
+```
+
+The rehearsal took 8 to 10 minutes for each, so 30 need about 5 hours.
+
+## What comes after the training
+
+The trained filters read your pairs, and they do not learn from them. That part is in the [experiment plan](experiment-plan.md#tuesday-in-this-order).

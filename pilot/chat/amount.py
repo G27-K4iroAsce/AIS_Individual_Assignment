@@ -28,32 +28,38 @@ Usage: uv run python pilot/chat/amount.py N SEED [practice|study|keep]     (skip
        uv run python pilot/chat/amount.py check [practice|study]      (looks for problems in the sentences)
        uv run python pilot/chat/amount.py report [practice|study] [kept]     (kept: the results of "score")
        uv run python pilot/chat/amount.py repeat      (are the kept trainings the same as in the rehearsal?)
+       uv run python pilot/chat/amount.py record      (writes results/study/training/record.md, one row per training)
 Writes to results/pilot/chat/amount/ or results/study/amount/: <N>_<SEED>.csv has the score of every message
 and sentence at every step, <N>_<SEED>_push.csv the weight of the marked word in every sentence, and
-<N>_<SEED>.json the summary. The trained filter is deleted. "keep" writes the same, without sentences, to
+<N>_<SEED>.json the summary, <N>_<SEED>_steps.csv every training step: learning rate, error and the messages used
+(their number in the dataset, never the text). The trained filter is deleted. "keep" writes the same, without sentences, to
 results/study/training/, and "score" writes to the folder kept/ instead of amount/. "report" writes a .json next to the folder.
 """
 import difflib
 import hashlib
 import json
+import platform
 import shutil
+import subprocess
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn.functional as F
+import transformers
 from sklearn.metrics import roc_auc_score
 from transformers import AutoModelForSequenceClassification, BertTokenizerFast, get_scheduler
 
 import word_change as wc
-from analyse import OUT, ROOT, read
+from analyse import OUT, RAW, ROOT, read
 from explain import Filter
 from my_pairs import read as read_table, words_about
 from retrain import BASE, BATCH, data
 
-STEPS, WARM_UP = 128, 13
+STEPS, WARM_UP, RATE = 128, 13, 2e-5
 LOOK = (0, 4, 8, 16, 32, 64, 128)
 FALSE_ALARMS = 0.05  # share of harmless validation messages above the alarm line
 SET = next((a for a in sys.argv[1:] if a in ("practice", "study", "keep")), "practice")
@@ -208,12 +214,27 @@ def measure(step, z, parts):
     return r
 
 
+sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def made_with():
+    """Everything needed to repeat a training: versions, files, code and settings. Only what can change a training is here,
+    so that two different recipes always mean something. The code is compared without the line endings, which git may change."""
+    code = lambda name: hashlib.sha256((Path(__file__).parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return {"python": platform.python_version(), **{m.__name__: m.__version__ for m in (torch, transformers, np, pd)}, "processor_threads": torch.get_num_threads(),
+            "code_sha256": {name: code(name) for name in ("amount.py", "retrain.py", "analyse.py")},
+            "sha256": {p.name: sha(p) for p in (BASE / "model.safetensors", *sorted(RAW.glob("2_16000_*.csv")))},
+            "settings": {"steps": STEPS, "warm_up_steps": WARM_UP, "highest_learning_rate": RATE, "batch": BATCH, "weight_harmless": 1.15, "weight_toxic": 1.0, "optimiser": "AdamW, weight decay 0.01", "longest_message_in_tokens": 192}}
+
+
 def train(n, seed):
     out, keep = FOLDER / f"{n}_{seed}.json", SET == "keep"
     if out.exists():
         return print(out.name, "is already done")
     if not keep and all_problems():
         raise SystemExit("\n".join(all_problems()))
+    began, recipe, steps = time.strftime("%Y-%m-%d %H:%M"), made_with(), []
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     start, FOLDER_MODEL = time.time(), KEPT / f"{n}_{seed}" if keep else ROOT / f"models/own/amount_{n}_{seed}"
     # Separate random numbers for the messages, the batches and the dropout, so that one does not move the others.
     pick, order = np.random.default_rng([seed, 0]), np.random.default_rng([seed, 1])
@@ -222,7 +243,7 @@ def train(n, seed):
     if not 0 < n <= len(fit):
         raise SystemExit(f"choose between 1 and {len(fit)} messages. The answer for 0 is step 0 of any run")
     fit = subset(fit, n, pick)
-    texts, y = fit["text"].tolist(), torch.tensor(fit["y"].to_numpy())
+    texts, y, ids = fit["text"].tolist(), torch.tensor(fit["y"].to_numpy()), fit["id"].astype(str).to_numpy()
     encode = lambda t: tok(list(t), padding=True, truncation=True, max_length=192, return_tensors="pt")
     parts = {"validation": val, "test": test, **({"insults": read(ROOT / "pilot/chat/insults_control.csv")} if keep else sentences())}
     table = pd.concat([pd.DataFrame({"part": k, "row": range(len(d))}) for k, d in parts.items()], ignore_index=True)
@@ -246,30 +267,60 @@ def train(n, seed):
         looks.append(r)
         print(n, seed, r, f"{time.time() - start:.0f}s", flush=True)
 
-    opt = torch.optim.AdamW(model.parameters(), lr=2e-5)
+    opt = torch.optim.AdamW(model.parameters(), lr=RATE)
     sched = get_scheduler("linear", optimizer=opt, num_warmup_steps=WARM_UP, num_training_steps=STEPS + 1)
     opt.step(), sched.step()  # the schedule starts at zero, so this skips a first step that would change nothing
     look(0)
     torch.manual_seed(seed)
     for step, j in zip(range(1, STEPS + 1), batches(len(texts), order)):
         model.train()
-        loss_of(model(**encode([texts[k] for k in j])).logits[:, 0], y[torch.tensor(j)]).backward()
+        loss = loss_of(model(**encode([texts[k] for k in j])).logits[:, 0], y[torch.tensor(j)])
+        loss.backward()
+        steps.append({"step": step, "learning_rate": opt.param_groups[0]["lr"], "error": round(loss.item(), 5), "toxic_in_batch": int(y[torch.tensor(j)].sum()), "message_ids": " ".join(ids[j])})
         opt.step(), sched.step(), opt.zero_grad()
         if step in LOOK:
             look(step)
     FOLDER.mkdir(parents=True, exist_ok=True)
     table.round(4).to_csv(out.with_suffix(".csv"), index=False)  # saved first, so a later error cannot lose the training
+    pd.DataFrame(steps).to_csv(FOLDER / f"{n}_{seed}_steps.csv", index=False)
     model.half().save_pretrained(FOLDER_MODEL)
     tok.save_pretrained(FOLDER_MODEL)
     del model, opt
     res = {"messages": n, "seed": seed, "toxic": int(y.sum()), "messages_with_kill": int(fit["text"].str.contains(r"\bkill", case=False).sum()), "times_each_message_is_used": round(STEPS * BATCH / n, 1),
-           "minutes": round((time.time() - start) / 60, 1), "looks": looks}
+           "began": began, "last_commit": commit, "minutes": round((time.time() - start) / 60, 1), "made_with": recipe, "trained_filter_sha256": sha(FOLDER_MODEL / "model.safetensors"), "looks": looks}
     if not keep:
         res["sentences"] = fingerprint()
         res["push_after_the_last_step"] = save_push(n, seed, f"own/{FOLDER_MODEL.name}")
         shutil.rmtree(FOLDER_MODEL)  # made above, and too large to keep one per run
         res["minutes"] = round((time.time() - start) / 60, 1)
-    out.write_text(json.dumps(res, indent=1), encoding="utf-8")  # last, because this file says that the run is done
+    save(out.stem, res)  # last, because this file says that the run is done
+    if keep:
+        try:
+            record()
+        except Exception as error:  # the training is saved. A problem in the table must not make it look failed
+            print("the training is saved, but record.md was not written:", repr(error)[:200], flush=True)
+
+
+def record():
+    """The record of the trainings, written again after each one, so that nobody has to copy numbers by hand."""
+    runs = sorted((json.loads(f.read_text(encoding="utf-8")) for f in TRAINED.glob("*_*.json")), key=lambda r: (r["messages"], r["seed"]))
+    if not runs:
+        raise SystemExit("no training is finished yet")
+    rows, recipes = [], {json.dumps(r["made_with"]): r["made_with"] for r in runs}
+    for r in runs:
+        error, val = pd.read_csv(TRAINED / f"{r['messages']}_{r['seed']}_steps.csv")["error"], {x["step"]: x["validation_loss"] for x in r["looks"]}
+        low = min(val, key=val.get)
+        rows.append([f"{r['messages']:,}", r["seed"], r["toxic"], r["times_each_message_is_used"], r["began"], r["minutes"], f"{error.head(8).mean():.3f}", f"{error.tail(8).mean():.3f}",
+                     f"{val[0]:.3f}", f"{val[low]:.3f} (step {low})", f"{val[max(val)]:.3f}", f"{r['looks'][0]['auc_toxic_test_messages']:.3f}", f"{r['looks'][-1]['auc_toxic_test_messages']:.3f}", f"`{r['trained_filter_sha256'][:12]}`"])
+    names = ["Messages", "Seed", "Toxic", "Times each is read", "Began", "Minutes", "Error, first 8 steps", "Error, last 8 steps", "Validation error before", "Lowest", "After step 128", "Toxic League messages before (AUC)", "After", "Fingerprint of the filter"]
+    line = lambda cells: "| " + " | ".join(map(str, cells)) + " |"
+    text = ["# Record of the trainings", "", f"Written by `amount.py record`. {len(runs)} of 30 trainings finished. What each step does is in [training-steps.md](../../../docs/training-steps.md).", "", line(names), line(["---"] * len(names)), *map(line, rows), "",
+            "Every step of each training, with the learning rate, the error and the numbers of the messages used, is in `<messages>_<seed>_steps.csv`, in this folder.", "", "## Made with", ""]
+    if len(recipes) > 1:
+        text += [f"**Careful: the trainings were not all made with the same versions or code ({len(recipes)} recipes).**", ""]
+    for x in recipes.values():
+        text += ["```json", json.dumps(x, indent=1), "```", ""]
+    (TRAINED / "record.md").write_text("\n".join(text), encoding="utf-8")
 
 
 def save_push(n, seed, name):
@@ -473,7 +524,7 @@ if __name__ == "__main__":
         print("\n".join(["to look at:"] + doubts()) if doubts() else "nothing to look at")
     elif sys.argv[1] == "score":
         score()
-    elif sys.argv[1] == "repeat":
-        repeat()
+    elif sys.argv[1] in ("repeat", "record"):
+        {"repeat": repeat, "record": record}[sys.argv[1]]()
     else:
         train(int(sys.argv[1]), int(sys.argv[2]))

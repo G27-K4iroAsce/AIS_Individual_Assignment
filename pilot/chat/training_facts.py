@@ -9,15 +9,17 @@ Usage: uv run python pilot/chat/training_facts.py, writes results/pilot/chat/tra
 import json
 
 import numpy as np
+import pandas as pd
 
 from amount import STEPS, WARM_UP, subset
-from analyse import OUT
+from analyse import OUT, RAW, read
 from retrain import BATCH, data
 
 SIZES = (125, 250, 500, 1000, 2000, 7981)
 WIKIPEDIA = {"comments": 159571, "toxic": 15294, "insult": 7877, "threat": 478, "threat_and_toxic": 449}
 
 parts = dict(zip(("training", "validation", "test"), data("current")))
+raw = pd.concat([read(RAW / f"2_16000_chatlogs_english_only_{s}_split.csv", sep=None, engine="python", encoding="utf-8-sig") for s in ("train", "test")], ignore_index=True)
 fit = parts["training"]
 words = lambda d: d["text"].str.split().str.len()
 has = lambda d, pattern: d["text"].str.contains(pattern, case=False, regex=True)
@@ -26,6 +28,8 @@ count = lambda d, p: {"messages": int(has(d, p).sum()), "toxic": int(d.loc[has(d
 res = {
     "wikipedia_training_comments": WIKIPEDIA,
     "league": {k: {"matches": int(d["chatlog_id"].nunique()), "messages": len(d), "toxic": int(d["y"].sum())} for k, d in parts.items()},
+    "messages_before_repeats_were_removed": {"all": len(raw), **{k: int(raw["chatlog_id"].isin(d["chatlog_id"]).sum()) for k, d in parts.items()}},
+    "empty_training_messages": int((fit["text"].str.strip() == "").sum()), "repeated_inside_training": int(fit["key"].duplicated().sum()),
     "words_in_a_training_message": {"median": float(words(fit).median()), "at_most_5": round(float((words(fit) <= 5).mean()), 3)},
     "in_the_training_messages": {"kill": count(fit, KILL), "feed": count(fit, FEED), "irl or real life": count(fit, IRL),
                                  "fuck": count(fit, r"\bfuck(?:s|ed|ing|er|ers)?\b"), "rape": count(fit, r"\brap(?:e|es|ed|ing)\b")},

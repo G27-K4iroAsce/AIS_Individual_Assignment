@@ -23,6 +23,14 @@
    "toxic": 225
   }
  },
+ "messages_before_repeats_were_removed": {
+  "all": 15171,
+  "training": 10793,
+  "validation": 2321,
+  "test": 2057
+ },
+ "empty_training_messages": 5,
+ "repeated_inside_training": 487,
  "words_in_a_training_message": {
   "median": 3.0,
   "at_most_5": 0.832

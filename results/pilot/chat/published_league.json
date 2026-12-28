@@ -1,0 +1,49 @@
+{
+ "test_messages": 2057,
+ "same_message_in_their_training": 1670,
+ "only_the_same_text": 123,
+ "our_filters": [
+  "results/pilot/chat/amount/7981_0.csv"
+ ],
+ "auc": {
+  "all": {
+   "messages": 2057,
+   "toxic": 225,
+   "original": 0.864,
+   "published": 0.986,
+   "ours": 0.938,
+   "published_minus_ours_95": [
+    0.028,
+    0.062
+   ]
+  },
+  "seen by theirs": {
+   "messages": 1793,
+   "toxic": 188,
+   "original": 0.86,
+   "published": 0.989,
+   "ours": 0.937,
+   "published_minus_ours_95": [
+    0.029,
+    0.068
+   ]
+  },
+  "new for both": {
+   "messages": 264,
+   "toxic": 37,
+   "original": 0.878,
+   "published": 0.97,
+   "ours": 0.947,
+   "published_minus_ours_95": [
+    0.004,
+    0.055
+   ]
+  }
+ },
+ "on_their_own_test": {
+  "accuracy": 0.9605,
+  "precision": 0.8571,
+  "recall": 0.6857,
+  "f1": 0.7619
+ }
+}
