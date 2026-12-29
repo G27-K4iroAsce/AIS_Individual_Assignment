@@ -279,6 +279,18 @@ def compare():
         print("NOT FINAL: missing the answers of", "the friends" if res["author_answered"] else "the author")
 
 
+def table():
+    """Every answer in one table (data/chat/answers_table.csv), to read in a spreadsheet. "expected" is why the pair was written."""
+    m, extra = messages(written()), list(read(NO_CLUE)["message"])
+    files = [*ANSWERS.glob("author.*"), *sorted(ANSWERS.glob("friend_*"))]
+    said = {p.stem: answers_of(p, m, extra) for p in files}
+    main = pd.DataFrame({"pair": m["pair"], "hidden": np.where(hidden(m), "hidden", ""), "message": m["message"], "expected": m["meaning"], **{who: a for who, (a, _) in said.items()}})
+    main = main.iloc[np.lexsort((main["expected"], main["pair"].astype(int), main["hidden"]))]
+    last = pd.DataFrame({"pair": "", "hidden": "no clue", "message": extra, "expected": "", **{who: (list(e) if e is not None else "") for who, (_, e) in said.items()}})
+    pd.concat([main, last]).to_csv(FINAL.parent / "answers_table.csv", sep=";", index=False, encoding="utf-8-sig")
+    print(f"{len(main)} messages and {len(last)} without a clue in data/chat/answers_table.csv")
+
+
 def fingerprints():
     """One code per file of messages. It changes if the text changes, not if the same text is saved again."""
     return {n: hashlib.sha256((FINAL.parent / n).read_text(encoding="utf-8-sig").encode()).hexdigest()[:16] for n in FIXED}
@@ -316,4 +328,4 @@ if __name__ == "__main__":
         print("\n".join(["TO FIX"] + must) if must else "nothing to fix")
         print("\n".join(["TO LOOK AT"] + look) if look else "nothing to look at")
     else:
-        {"page": page, "sheet": sheet, "compare": compare, "final": final}[sys.argv[1]]()
+        {"page": page, "sheet": sheet, "compare": compare, "table": table, "final": final}[sys.argv[1]]()

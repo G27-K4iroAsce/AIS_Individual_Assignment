@@ -1,7 +1,8 @@
 """The answer, the tables and the figures of the study. Everything comes from the results files, nothing is copied by hand.
 
 Reads results/study/kept.json (from "amount.py report study kept"), and if they exist published.json, published_league.json,
-friends.json and extra_messages.json in the same folder. Also the margin that the author chose, in data/chat/margin.txt (one number, written before the scoring).
+friends.json and extra_messages.json in the same folder. Also the margin that the author chose, in data/chat/margin.txt, written before the scoring:
+the first line decides the answer, and the other lines are a sensitivity analysis (what the answer would be with that margin).
 Writes results/study/answer.json, results/study/tables.md and report/figures/ (.pdf for the report, .png to look at).
 
 Usage: uv run python pilot/chat/study_output.py
@@ -166,7 +167,7 @@ def figures(res, margin, folder):
 if __name__ == "__main__":
     test = len(sys.argv) > 1
     if test:
-        source, margin, folder = Path(sys.argv[1]), float(sys.argv[2]), Path(sys.argv[3])
+        source, margin, others, folder = Path(sys.argv[1]), float(sys.argv[2]), [], Path(sys.argv[3])
         more, pictures = {}, folder
         folder.mkdir(parents=True, exist_ok=True)
     else:
@@ -174,12 +175,13 @@ if __name__ == "__main__":
         margin_file = ROOT / "data/chat/margin.txt"
         if not margin_file.exists():
             sys.exit("the author has to choose the margin first (data/chat/margin.txt)")
-        margin = float(margin_file.read_text(encoding="utf-8-sig").strip().replace(",", "."))
+        margin, *others = [float(x.replace(",", ".")) for x in margin_file.read_text(encoding="utf-8-sig").split()]
         more = {k: json.loads((folder / f"{k}.json").read_text(encoding="utf-8")) for k in ("published", "published_league", "friends", "extra_messages") if (folder / f"{k}.json").exists()}
     res = json.loads(source.read_text(encoding="utf-8"))
     if not 0 < margin < 0.5:
         sys.exit(f"the margin is {margin}, and it must be a change in AUC between 0 and 0.5")
     said = answer(res["sizes"], margin)
+    said["with_another_margin"] = {f"{x:g}": {k: answer(res["sizes"], x)[k] for k in ("answer", "in_words")} for x in others}
     head = f"# Tables{' (TEST with the rehearsal, not evidence)' if test else ''}\n\nWritten by `pilot/chat/study_output.py`. Answer {said['answer']}: {said['in_words']} (margin {margin:.2f}). The control: {said['with_meet']}." + (" Every rise is below the margin." if certain_but_small(said) else "") + (f"\n\n**{said['warning']}**" if "warning" in said else "")
     (folder / "answer.json").write_text(json.dumps(said, indent=1), encoding="utf-8")
     (folder / "tables.md").write_text(markdown(tables(res, more), head), encoding="utf-8")

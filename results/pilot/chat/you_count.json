@@ -1,0 +1,40 @@
+{
+ "messages": 15171,
+ "toxic_messages": 1398,
+ "verbs": [
+  "beat",
+  "bomb",
+  "burn",
+  "chase",
+  "choke",
+  "crush",
+  "destroy",
+  "die",
+  "execute",
+  "finish",
+  "insec",
+  "jump",
+  "kick",
+  "kill",
+  "obliterate",
+  "slaughter",
+  "smash"
+ ],
+ "any_message": {
+  "you": 1583,
+  "him": 372
+ },
+ "toxic": {
+  "you": 390,
+  "him": 48
+ },
+ "verb_then_the_person": {
+  "you": 7,
+  "him": 15
+ },
+ "verb_then_the_person_and_toxic": {
+  "you": 0,
+  "him": 0
+ },
+ "note": "\"him\" also counts he, his, she and her. A message can count in both"
+}

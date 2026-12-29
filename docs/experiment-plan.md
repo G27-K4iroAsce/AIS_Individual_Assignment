@@ -56,6 +56,10 @@
 
 **The margin is your decision, on Tuesday, before the sentences are scored.** The auditor recommends 0.10, which means 10 more correct orderings in every 100. That is a little more than League training gained on toxic messages in the rehearsal (0.075). With 40 pairs the study can find rises from about 0.04 to 0.06, and with 30 pairs from about 0.05 to 0.08 (`results/pilot/chat/how_sure.json`, made from the rehearsal). A margin of 0.05 would need a change very close to zero to give a clear answer.
 
+**Decided on 29 December, 04:30, before any score.** The author chose **0.10**. It decides the answer. A second margin, **0.05**, is a **sensitivity analysis**: the report also says what the answer would be with it. Both are in `data/chat/margin.txt`, and the second one never replaces the first.
+
+**"You" alone** (decided at the same time). The author says that real threats are usually said to the person, with "you". The League messages agree: 1,583 say "you" and 372 say "him", and among the toxic ones 390 and 48 (`results/pilot/chat/you_count.json`). But "kill him" and similar are more common than "kill you" (15 and 7), so "you" is itself a clue. The main number does not change: the average of the two, each measured apart, so that the filter cannot win only by noticing "you". The same number for "you" alone, with its interval, is reported next to it as a secondary result, and it does not decide the answer.
+
 **What the rehearsal would have said.** Answer 2 with a margin of 0.10: the highest top of the 95% intervals was 0.091. That is close to the margin, from one training per size and 20 groups of sentences written by the assistant. The study has twice as many groups and five trainings, so it should be more certain. "We cannot tell" is still possible.
 
 ### What we can conclude in each case

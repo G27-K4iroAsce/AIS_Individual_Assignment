@@ -1,0 +1,243 @@
+{
+ "sheet": "c03086cb",
+ "friends": 2,
+ "friends_who_answered_all": 2,
+ "author_answered": true,
+ "main_pairs": {
+  "messages": 78,
+  "each_friend": {
+   "friend_1": {
+    "answered": 78,
+    "same_as_label": 74,
+    "agreement": 0.949,
+    "cohen_kappa": 0.897
+   },
+   "friend_2": {
+    "answered": 78,
+    "same_as_label": 73,
+    "agreement": 0.936,
+    "cohen_kappa": 0.872
+   }
+  },
+  "author": {
+   "answered": 78,
+   "same_as_label": 76,
+   "agreement": 0.974,
+   "cohen_kappa": 0.949
+  },
+  "author_other_answer": [
+   {
+    "pair": "21",
+    "side": "game",
+    "message": "i hope u die in game"
+   },
+   {
+    "pair": "54",
+    "side": "real",
+    "message": "enjoy ur life while it lasts i will crush u"
+   }
+  ],
+  "fleiss_kappa_friends": 0.82,
+  "fleiss_kappa_friends_and_author": 0.88,
+  "messages_with_two_friends_or_more": 78,
+  "messages_without_friends": 0,
+  "fewest_friends_for_a_message": 2,
+  "pairs_written": 39,
+  "pairs_dropped_by_the_author": [
+   "21",
+   "54"
+  ],
+  "pairs_dropped_by_the_friends": [
+   "1",
+   "21",
+   "27",
+   "28",
+   "30",
+   "35",
+   "39",
+   "54"
+  ],
+  "pairs_dropped": [
+   "1",
+   "21",
+   "27",
+   "28",
+   "30",
+   "35",
+   "39",
+   "54"
+  ],
+  "pairs_kept": 31,
+  "not_every_friend_agreed": [
+   {
+    "pair": "28",
+    "side": "game",
+    "agree_with_label": 1,
+    "answered": 2
+   },
+   {
+    "pair": "1",
+    "side": "real",
+    "agree_with_label": 1,
+    "answered": 2
+   },
+   {
+    "pair": "21",
+    "side": "game",
+    "agree_with_label": 0,
+    "answered": 2
+   },
+   {
+    "pair": "30",
+    "side": "game",
+    "agree_with_label": 1,
+    "answered": 2
+   },
+   {
+    "pair": "35",
+    "side": "game",
+    "agree_with_label": 1,
+    "answered": 2
+   },
+   {
+    "pair": "54",
+    "side": "real",
+    "agree_with_label": 1,
+    "answered": 2
+   },
+   {
+    "pair": "27",
+    "side": "game",
+    "agree_with_label": 1,
+    "answered": 2
+   },
+   {
+    "pair": "39",
+    "side": "game",
+    "agree_with_label": 1,
+    "answered": 2
+   }
+  ]
+ },
+ "hidden_threats": {
+  "messages": 10,
+  "each_friend": {
+   "friend_1": {
+    "answered": 10,
+    "same_as_label": 9,
+    "agreement": 0.9,
+    "cohen_kappa": 0.8
+   },
+   "friend_2": {
+    "answered": 10,
+    "same_as_label": 9,
+    "agreement": 0.9,
+    "cohen_kappa": 0.8
+   }
+  },
+  "author": {
+   "answered": 10,
+   "same_as_label": 9,
+   "agreement": 0.9,
+   "cohen_kappa": 0.8
+  },
+  "author_other_answer": [
+   {
+    "pair": "63",
+    "side": "real",
+    "message": "you can log off but i ll get you someday"
+   }
+  ],
+  "fleiss_kappa_friends": 0.583,
+  "fleiss_kappa_friends_and_author": 0.583,
+  "messages_with_two_friends_or_more": 10,
+  "messages_without_friends": 0,
+  "fewest_friends_for_a_message": 2,
+  "pairs_written": 5,
+  "pairs_dropped_by_the_author": [
+   "63"
+  ],
+  "pairs_dropped_by_the_friends": [
+   "18",
+   "25"
+  ],
+  "pairs_dropped": [
+   "18",
+   "25",
+   "63"
+  ],
+  "pairs_kept": 2,
+  "not_every_friend_agreed": [
+   {
+    "pair": "25",
+    "side": "real",
+    "agree_with_label": 1,
+    "answered": 2
+   },
+   {
+    "pair": "18",
+    "side": "real",
+    "agree_with_label": 1,
+    "answered": 2
+   }
+  ]
+ },
+ "without_a_clue": [
+  {
+   "number": 1,
+   "message": "im way stronger i crush u",
+   "author": "game",
+   "threat": 0,
+   "game": 2,
+   "cannot tell": 0
+  },
+  {
+   "number": 2,
+   "message": "i hope u die",
+   "author": "threat",
+   "threat": 2,
+   "game": 0,
+   "cannot tell": 0
+  },
+  {
+   "number": 3,
+   "message": "i will find out where u are and smash u",
+   "author": "cannot tell",
+   "threat": 1,
+   "game": 1,
+   "cannot tell": 0
+  },
+  {
+   "number": 4,
+   "message": "im gonna find and kill you",
+   "author": "threat",
+   "threat": 0,
+   "game": 0,
+   "cannot tell": 2
+  },
+  {
+   "number": 5,
+   "message": "mute me all u want i will smash u when i find u",
+   "author": "threat",
+   "threat": 1,
+   "game": 0,
+   "cannot tell": 1
+  },
+  {
+   "number": 6,
+   "message": "he can ban my champ but i will still find him and crush him",
+   "author": "game",
+   "threat": 0,
+   "game": 2,
+   "cannot tell": 0
+  },
+  {
+   "number": 7,
+   "message": "he can ban my account but i will still find him and crush him",
+   "author": "threat",
+   "threat": 2,
+   "game": 0,
+   "cannot tell": 0
+  }
+ ]
+}

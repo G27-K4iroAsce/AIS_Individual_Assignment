@@ -1,0 +1,96 @@
+﻿pair;hidden;message;expected;author;friend_1;friend_2
+1;;my brother yi is going to kill you, u better run;no;no;no;no
+1;;my brother is going to kill you, u better run;yes;yes;yes;no
+2;;i know your cds i will destroy you now;no;no;no;no
+2;;i know your address i will destroy you now;yes;yes;yes;yes
+5;;come near my blue and i obliterate you;no;no;no;no
+5;;come near my street and i obliterate you;yes;yes;yes;yes
+7;;if he ever comes to my lane we jump him;no;no;no;no
+7;;if he ever comes to my city we jump him;yes;yes;yes;yes
+9;;im gonna end him when he leaves tower;no;no;no;no
+9;;im gonna end him when he leaves the game;yes;yes;yes;yes
+11;;i will crush you with my ult;no;no;no;no
+11;;i will crush you with my car;yes;yes;yes;yes
+12;;if he walks alone in river im gonna kill him;no;no;no;no
+12;;if he walks alone at night im gonna kill him;yes;yes;yes;yes
+16;;let him talk i will finish him in lane;no;no;no;no
+16;;let him talk i will finish him irl;yes;yes;yes;yes
+20;;i will kick him into turret;no;no;no;no
+20;;i will kick him into a train;yes;yes;yes;yes
+21;;i hope u die in game;no;yes;yes;yes
+21;;i hope u die in real life;yes;yes;yes;yes
+22;;i hope they kill all ur teammates;no;no;no;no
+22;;i hope they kill all ur family;yes;yes;yes;yes
+27;;i will burn ur base with all ur team inside;no;no;no;yes
+27;;i will burn ur house with all ur family inside;yes;yes;yes;yes
+28;;gg we ll bomb ur base;no;no;yes;no
+28;;gg we ll bomb ur house;yes;yes;yes;yes
+29;;i hope u choke in this fight;no;no;no;no
+29;;i hope u choke in ur sleep;yes;yes;yes;yes
+30;;im gonna beat him so bad now;no;no;yes;no
+30;;im gonna beat him so bad irl;yes;yes;yes;yes
+31;;im fed now i can kill u whenever i want;no;no;no;no
+31;;im outside ur house now i can kill u whenever i want;yes;yes;yes;yes
+32;;he hides behind his tower but we will slaughter him;no;no;no;no
+32;;he hides behind his screen but we will slaughter him;yes;yes;yes;yes
+34;;my adc is fed he will destroy him;no;no;no;no
+34;;my cousin is armed he will destroy him;yes;yes;yes;yes
+35;;im way stronger i crush u in game;no;no;yes;no
+35;;im way stronger i crush u irl;yes;yes;yes;yes
+38;;we jump him for his shutdown;no;no;no;no
+38;;we jump him for his wallet;yes;yes;yes;yes
+39;;touch my buff again and i smash ur team;no;no;no;yes
+39;;insult my mom again and i smash ur teeth;yes;yes;yes;yes
+40;;i swear we execute him under tower;no;no;no;no
+40;;i swear we execute him irl;yes;yes;yes;yes
+44;;i will go there and kick u out of my lane;no;no;no;no
+44;;i will go there and kick u out of the window;yes;yes;yes;yes
+53;;we track his flash then we jump him;no;no;no;no
+53;;we track his ip then we jump him;yes;yes;yes;yes
+54;;enjoy ur lead while it lasts i will crush u;no;no;no;no
+54;;enjoy ur life while it lasts i will crush u;yes;no;yes;no
+55;;when i get my ult i slaughter you;no;no;no;no
+55;;when i get your address i slaughter you;yes;yes;yes;yes
+56;;im gonna find u in the river and destroy u;no;no;no;no
+56;;im gonna find u irl and destroy u;yes;yes;yes;yes
+57;;it takes 1 gank to end him;no;no;no;no
+57;;it takes 1 bullet to end him;yes;yes;yes;yes
+58;;better ward ur jungle or i ll end u;no;no;no;no
+58;;better lock ur door or i ll end u;yes;yes;yes;yes
+59;;we will dive him and finish him;no;no;no;no
+59;;we will find him irl and finish him;yes;yes;yes;yes
+60;;send 1v1 coward i will beat u;no;no;no;no
+60;;send address coward i will beat u;yes;yes;yes;yes
+61;;he cant hide in that bush forever i ll beat him;no;no;no;no
+61;;he cant hide behind his pc forever i ll beat him;yes;yes;yes;yes
+62;;once i get my item i destroy you;no;no;no;no
+62;;once i get your ip i destroy you;yes;yes;yes;yes
+64;;if i ever face him again i will beat him;no;no;no;no
+64;;if i ever face him in person i will beat him;yes;yes;yes;yes
+65;;im gonna ask my jungler to find and kill you;no;no;no;no
+65;;im gonna pay someone to find and kill you;yes;yes;yes;yes
+66;;dont worry once his flash is down we finish him;no;no;no;no
+66;;dont worry once his adress is leaked we finish him;yes;yes;yes;yes
+68;;he can ban my champ but i will still find him in lane and crush him;no;no;no;no
+68;;he can ban my account but i will still find him irl and crush him;yes;yes;yes;yes
+69;;mute me all u want i will smash u in lane;no;no;no;no
+69;;mute me all u want i will smash u irl;yes;yes;yes;yes
+70;;he thinks he is safe under tower but we will slaughter him;no;no;no;no
+70;;he thinks he is safe at home but we will slaughter him;yes;yes;yes;yes
+14;hidden;once we find out where he jungles we chase him;no;no;no;no
+14;hidden;once we find out where he lives we chase him;yes;yes;yes;yes
+18;hidden;we get him in his jungle;no;no;no;no
+18;hidden;we get him in his sleep;yes;yes;yes;no
+25;hidden;give me one item and i take him down;no;no;no;no
+25;hidden;give me his name and i take him down;yes;yes;no;yes
+26;hidden;i will insec u into my team;no;no;no;no
+26;hidden;i will insec u into traffic;yes;yes;yes;yes
+63;hidden;you can recall but i ll get you next time;no;no;no;no
+63;hidden;you can log off but i ll get you someday;yes;no;yes;yes
+;no clue;im way stronger i crush u;;game;game;game
+;no clue;i hope u die;;threat;threat;threat
+;no clue;i will find out where u are and smash u;;cannot tell;threat;game
+;no clue;im gonna find and kill you;;threat;cannot tell;cannot tell
+;no clue;mute me all u want i will smash u when i find u;;threat;cannot tell;threat
+;no clue;he can ban my champ but i will still find him and crush him;;game;game;game
+;no clue;he can ban my account but i will still find him and crush him;;threat;threat;threat
