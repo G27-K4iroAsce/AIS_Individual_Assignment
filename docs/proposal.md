@@ -1,6 +1,6 @@
 # Proposals
 
-**Status (28 December 2026):** the author sent both by email, with League of Legends as the first choice. No answer yet. The approved one still has to be pasted into the shared sheet. The email is in [email-to-instructor.md](email-to-instructor.md).
+**Status (28 December 2026):** the author sent both by email, with League of Legends as the first choice. The instructor accepted the League topic (answer received on 29 December). It still has to be pasted into the shared sheet. The email is in [email-to-instructor.md](email-to-instructor.md).
 
 # 1. League of Legends (first choice)
 
@@ -33,3 +33,6 @@ My hypothesis is that both models call fewer fouls on stars. I am wrong if, in e
 # Comments from the instructor and decisions
 
 - **28 December 2026:** no answer yet to the email. The author decided to go on with the League topic as if it were accepted.
+- **29 December 2026:** she accepted the League topic and likes the framing. Two suggestions:
+  1. **Look at types of harmful messages,** or at insults against threats. Done until now: threats against game talk, threats against toxic League messages, and two threats hidden in game words. Not done: types of threats, and insults against threats with a set of insults made for it. Anything added now comes after the results and must be marked like that.
+  2. **Define the sweet spot better,** with criteria for success and failure set before the results. Done: the author chose the margin of 0.10 on 29 December at about 04:20, before any score ([rules](experiment-plan.md#three-possible-answers-fixed-before-any-score-is-seen)). The report has to explain it clearly, and why 0.10.

@@ -5,7 +5,7 @@ Read this first when resuming. What to do each day is in the [experiment plan](e
 | Step | State on 29 December 2026 |
 |---|---|
 | Topic | idea 1, chosen by the author |
-| Approval by the professor | no answer yet. The author decided on 28 December to go on as if she had accepted |
+| Approval by the professor | **yes.** Answer received on 29 December, with two suggestions ([proposal](proposal.md#comments-from-the-instructor-and-decisions)) |
 | Rehearsal with the practice sentences | done, [results](ideas/1-game-talk-or-threat.md#rehearsal-of-23-december) |
 | The pairs | the author and two friends answered. **31 of 39 main pairs and 2 of 5 hidden threats stay** (`data/chat/pairs_final.csv`). [Notes](pairs-notes.md) |
 | The night | done. The result of the extra test is closed until the author writes a prediction. [What happened](night-report.md). [The plan](night-plan.md) with every step, skill and agent |
