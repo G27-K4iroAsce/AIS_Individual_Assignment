@@ -87,7 +87,7 @@ Pairs without a violent verb were kept apart as hidden threats. Two of five stay
 
 \textbf{League number.} The ROC AUC for toxic messages in the 16 matches of the test set.
 
-\textbf{Negative control.} The same sentences with ``meet'' in place of the verb. If the number rises as much with ``meet'', the filter learned words like ``address'' and not the threat.
+\textbf{Negative control.} The same sentences with ``meet'' in place of the verb. If the number rises as much with ``meet'', the rise does not depend on the violent verb, and there is no evidence that the filter reads the verb and the place together.
 
 \textbf{Weights of the words.} Shapley values~\cite{lundberg2017} divide the score of a sentence among its words. We compare the weight of the verb before and after the training, in game talk and in real threats.
 

@@ -74,7 +74,7 @@ In all three cases the study also reports: how much better the filter gets at th
 
 ## Secondary analyses, written before any score
 
-**Written on 29 December, about 04:40, with 0 of 30 trainings finished and no sentence of the author scored.** Three agents (statistics, professor's view, critic of the methods) were asked what is missing. These analyses never change which of the three answers it is. They have 95% intervals without a correction for how many they are, so each one is a description and not a proof.
+**Written on 29 December, about 04:30, with 0 of 30 trainings finished and no sentence of the author scored.** Three agents (statistics, professor's view, critic of the methods) were asked what is missing. These analyses never change which of the three answers it is. They have 95% intervals without a correction for how many they are, so each one is a description and not a proof.
 
 | | Question | Measure | Why |
 |---|---|---|---|

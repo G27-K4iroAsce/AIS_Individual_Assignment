@@ -29,7 +29,7 @@ def answer(sizes, margin):
     1 uses the wide interval, because "at some size" has several chances. 2 uses the usual 95% interval.
 
     Two things come with the answer and never change it. "with_meet": the control says if a rise is about the threat or only
-    about words like "house". "every_rise_is_below_the_margin": a rise can be certain and still too small to matter."""
+    about the words around the verb. "every_rise_is_below_the_margin": a rise can be certain and still too small to matter."""
     above = lambda x, k: x[k]["interval_for_all_sizes"][0] > 0
     both = [x["messages"] for x in sizes if above(x, "threat_change") and above(x, "league_change")]
     small = all(x["threat_change"]["interval_95"][1] < margin for x in sizes)

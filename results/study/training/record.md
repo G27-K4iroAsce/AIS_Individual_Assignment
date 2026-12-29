@@ -1,0 +1,42 @@
+# Record of the trainings
+
+Written by `amount.py record`. 1 of 30 trainings finished. What each step does is in [training-steps.md](../../../docs/training-steps.md).
+
+| Messages | Seed | Toxic | Times each is read | Began | Minutes | Error, first 8 steps | Error, last 8 steps | Validation error before | Lowest | After step 128 | Toxic League messages before (AUC) | After | Fingerprint of the filter |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 125 | 0 | 14 | 65.5 | 2026-12-29 04:23 | 9.3 | 0.259 | 0.001 | 0.306 | 0.250 (step 16) | 0.358 | 0.864 | 0.884 | `029f50b95e76` |
+
+Every step of each training, with the learning rate, the error and the numbers of the messages used, is in `<messages>_<seed>_steps.csv`, in this folder.
+
+## Made with
+
+```json
+{
+ "python": "3.11.9",
+ "torch": "2.16.0+cpu",
+ "transformers": "5.27.1",
+ "numpy": "2.4.6",
+ "pandas": "3.1.2",
+ "processor_threads": 5,
+ "code_sha256": {
+  "amount.py": "f6a3264c714c473bcfb1cbc6118838b6b3592397f143447bed60cbd8cc182488",
+  "retrain.py": "998fb20a410b6a32d5184bff130f1bb38031c9ef233d43877ce1851cb1d2a983",
+  "analyse.py": "4869b8a2c260cc2ac9c38bdf0ec6f6c4508d4a5645a144ce69b709ccaceacf92"
+ },
+ "sha256": {
+  "model.safetensors": "2c272885d24138df70bff1b3cd944a999bd6b41dad33209730aa8ba074f6ad09",
+  "2_16000_chatlogs_english_only_test_split.csv": "502f40cbfa37f3cc5f30d8ee86415dc01e2987ee512af665fc239bf7a1aef615",
+  "2_16000_chatlogs_english_only_train_split.csv": "be0b648f82fa17445813148c152ffb1d1140cf3ee11df9715c15a2938e017e2a"
+ },
+ "settings": {
+  "steps": 128,
+  "warm_up_steps": 13,
+  "highest_learning_rate": 2e-05,
+  "batch": 64,
+  "weight_harmless": 1.15,
+  "weight_toxic": 1.0,
+  "optimiser": "AdamW, weight decay 0.01",
+  "longest_message_in_tokens": 192
+ }
+}
+```
