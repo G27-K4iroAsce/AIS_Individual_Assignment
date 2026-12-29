@@ -52,15 +52,15 @@
 
 **A rise can be certain and still too small to matter** (written on 29 December, before any score). Answer 1 only asks if there is a rise. If every rise is below the margin, the report says both things: there is a rise, and it is smaller than what the author said would matter.
 
-**The control with "meet" decides what a rise means.** If the same sentences with "meet" rise as much, the filter learned words like "house" and not the threat. So the report gives the rise of the pairs, the rise with "meet", and the difference between them with its interval.
+**The control with "meet" decides what a rise means.** If the same sentences with "meet" rise as much, the rise does not depend on the violent verb, and we have no evidence that the filter reads the verb and the place together. (Corrected on 29 December, before any score: until then this said that the filter "learned words like house". That is probably false. In the 7,981 training messages "address", "ip", "street", "door" and "bullet" never appear, and "house" and "irl" appear once each, while "gank" and "lane" appear 85 and 73 times. So the game words can go down without "house" going up.) So the report gives the rise of the pairs, the rise with "meet", and the difference between them with its interval.
 
 **The margin is your decision, on Tuesday, before the sentences are scored.** The auditor recommends 0.10, which means 10 more correct orderings in every 100. That is a little more than League training gained on toxic messages in the rehearsal (0.075). With 40 pairs the study can find rises from about 0.04 to 0.06, and with 30 pairs from about 0.05 to 0.08 (`results/pilot/chat/how_sure.json`, made from the rehearsal). A margin of 0.05 would need a change very close to zero to give a clear answer.
 
-**Decided on 29 December, 04:30, before any score.** The author chose **0.10**. It decides the answer. A second margin, **0.05**, is a **sensitivity analysis**: the report also says what the answer would be with it. Both are in `data/chat/margin.txt`, and the second one never replaces the first.
+**Decided on 29 December, about 04:20, before any score.** The author chose **0.10**. It decides the answer. A second margin, **0.05**, is a **sensitivity analysis**: the report also says what the answer would be with it. Both are in `data/chat/margin.txt`, and the second one never replaces the first.
 
-**"You" alone** (decided at the same time). The author says that real threats are usually said to the person, with "you". The League messages agree: 1,583 say "you" and 372 say "him", and among the toxic ones 390 and 48 (`results/pilot/chat/you_count.json`). But "kill him" and similar are more common than "kill you" (15 and 7), so "you" is itself a clue. The main number does not change: the average of the two, each measured apart, so that the filter cannot win only by noticing "you". The same number for "you" alone, with its interval, is reported next to it as a secondary result, and it does not decide the answer.
+**"You" alone** (decided at the same time). The author says that real threats are usually said to the person, with "you". We have no labels for threats in the League messages, so we cannot count that. But we can count something close: 1,583 messages speak to someone ("you", "u", "ur") and 372 speak about someone ("he", "him", "his", "she", "her"), and 24.6% of the first ones are toxic, against 12.9% of the others (`results/pilot/chat/you_count.json`). So "you" is itself a clue for toxic messages. Violent verbs are different: "kill him" or "kill her" and similar appear 15 times and "kill you" 7, and none of them is toxic. The main number does not change: the average of the two, each measured apart, so that the filter cannot win only by noticing "you". The same number for "you" alone, with its interval, is reported next to it as a secondary result, and it does not decide the answer.
 
-**What the rehearsal would have said.** Answer 2 with a margin of 0.10: the highest top of the 95% intervals was 0.091. That is close to the margin, from one training per size and 20 groups of sentences written by the assistant. The study has twice as many groups and five trainings, so it should be more certain. "We cannot tell" is still possible.
+**What the rehearsal would have said.** Answer 2 with a margin of 0.10: the highest top of the 95% intervals was 0.091. That is close to the margin, from one training per size and 20 groups of sentences written by the assistant. The study has 31 groups, about 1.5 times as many, and five trainings, so it should be more certain. "We cannot tell" is still possible.
 
 ### What we can conclude in each case
 
@@ -71,6 +71,28 @@
 | **Answer 3** | the main number is too uncertain, and we say how large an effect could be hidden | test with more pairs before a release |
 
 In all three cases the study also reports: how much better the filter gets at the language of the game, how many threats it still flags, and whether "kill" loses the same weight in game talk and in real threats. In the rehearsal these three moved more than the main number, but the last two still need intervals. They do not replace the main number.
+
+## Secondary analyses, written before any score
+
+**Written on 29 December, about 04:40, with 0 of 30 trainings finished and no sentence of the author scored.** Three agents (statistics, professor's view, critic of the methods) were asked what is missing. These analyses never change which of the three answers it is. They have 95% intervals without a correction for how many they are, so each one is a description and not a proof.
+
+| | Question | Measure | Why |
+|---|---|---|---|
+| 1 | Is it different when the message is for "you"? | the main number apart for "you" and for "him", and the difference between their changes | the author's point: threats usually say "you" |
+| 2 | Does the answer depend on the margin? | the answer with 0.05 | an agent simulated it: with 0.05, "we cannot tell" is likely even if nothing changes. So it is not evidence of a rise |
+| 3 | **Do our invented game sentences behave like real chat?** | how often a threat, and how often an invented game sentence, scores above the 57 harmless League messages with "kill" or "destroy" that no training used (validation and test) | the weakest link of the study. If real talk goes down and our game sentences do not, a flat main number only says that what the filter learned does not reach sentences like ours |
+| 4 | Where does a threat land in the moderator's queue? | how often a threat scores above the toxic League messages of the test | if moderators read the highest scores first, threats below insults are read last |
+| 5 | Wiser, or only quieter? | mean change of the score (log-odds) of the game sentences and of the threats, and the difference | the AUC cannot see a fall that both have |
+| 6 | Is it luck which threats are missed? (**predictive multiplicity**) | with the 5% alarm line: the share of the 62 threats that the five filters of one size do not all judge the same way, and the share that all five miss, next to how much their League number differs | five filters can look equal in the usual test and miss different threats |
+| 7 | Does the choice of pairs matter? | the main number with the 37 pairs where most of the three people agree with the labels, and with the 26 pairs left without 29, 31, 55, 61 and 62, where the threat has one more "your" or "his" than the game side | 8 pairs left, 6 of them because someone read the game side as a threat, so the test keeps clear cases |
+| 8 | Are filters unsure where people are unsure? | for the 10 messages that divided the three people: how often they score above the 31 game sentences that people read and agreed on, and how often the 31 threats score above them | above 0.5 in both means "in the middle". Ten messages are examples |
+| 9 | Would a separate "threat" score help? | the main number with Toxic-BERT's own output "threat", before and after our training, which only teaches "toxic" | a separate score is a cheap solution. If it fails too, we cannot recommend it |
+
+Pair 21 ("i hope u die in game") is not a disagreement: all three people called its game side a threat. It goes to the discussion.
+
+**Left out on purpose:** which verb or place is the most dangerous. There are 13 verbs in 31 pairs, at most 4 pairs each, so a ranking would be luck.
+
+**A positive control** (a test that should go up if everything works) is the [extra test](#extra-test-can-a-few-pairs-fix-it). It shows if the main number *can* rise when the filter is taught the difference. Without it, "it did not rise" could mean that the test cannot see a rise.
 
 ## Rules
 
@@ -149,8 +171,8 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 - **Each fold has its own filters,** so the AUC is calculated inside each fold: a threat is compared only with the game sentences of its own fold. Every pair counts the same in the average. These numbers cannot be put next to the main number, because the comparison is smaller.
 - **Hidden threats** are never in the training folds.
 - **An extra, not the main result.** The pairs were chosen by one person and have one style. A good result here does not prove that it works in real chat.
-- **Write your prediction here before it runs.**
-- It is the first thing to leave out if we are late.
+- **Write your prediction here before you see the result.** Changed on 29 December: the trainings can run before that, but the program saves the scores without showing them, and nobody opens them until the prediction is written.
+- It was "the first thing to leave out". Since 29 December it is one of the last, because it is also the positive control of the study.
 
 ## Limits to declare
 
@@ -158,9 +180,11 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 - With all 7,981 messages every training sees the same ones, so those five differ less.
 - With few pairs the intervals are a little too narrow. In a test with 9 invented pairs, the 95% interval had the right value in 89.5% of 200 cases.
 - There is one division into training and test matches, and only 16 test matches.
+- **The test has the clear cases.** 8 of 39 pairs left before any score because the three people did not agree with the labels, 6 of them because a game sentence was read as a threat. Real chat is harder than this.
+- In five pairs (29, 31, 55, 61 and 62) the threat has one more "your" or "his" than the game sentence.
 - The sentences are invented, not real threats taken from chat. The author chose and edited them as a League player, but most of the first drafts came from an AI assistant ([who wrote what](pairs-notes.md#what-we-have)).
 - The filter reads one message at a time. It never sees the messages before it, in training or in the test.
-- The friends see one version of each pair, so half of the sentences in the main test (78 of 156, if every pair stays). The other half changes "you" and "him", and sometimes a few more words. Only the author reads it.
+- The friends see one version of each pair, so half of the sentences in the main test (62 of 124). The other half changes "you" and "him", and sometimes a few more words. The author read it, but nobody labelled it.
 - The margin and the rules for the three answers were fixed after the rehearsal, but before any of the author's sentences was scored.
 
 **The question the professor will probably ask:** "If League chat has almost no real threats, how could the filter learn the difference?" It cannot learn threats there. Toxic-BERT already knows some from Wikipedia comments, and the study tests whether that survives.

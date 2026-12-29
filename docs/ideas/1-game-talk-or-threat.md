@@ -61,7 +61,7 @@ AUC is the chance that the bad message gets the higher score. 0.5 is a coin toss
 
 - The public project above already writes that Toxic-BERT "forgot" the case where "kill" is a threat. That is one sentence ("kill yourself", 0.05), in one of its four trained models. So it is a lead and not a proven result.
 - [ToxBuster (2023)](https://arxiv.org/abs/2310.18330) shows a curve of game toxicity by number of training messages. Only overall scores, nothing on threats or on words.
-- [Chen et al. (2022)](https://arxiv.org/abs/2204.08039) follow Shapley values as the training data grows, in other tasks. The closest method, to be cited.
+- [Chen et al. (2022)](https://arxiv.org/abs/2204.08039) explain a language model with sampling Shapley and compare the explanations as the training data grows (from 0 to 1% of the data), in other tasks. The closest method, to be cited.
 - [Checking HateCheck (2022)](https://arxiv.org/abs/2204.04042) shows that extra training can make a hate-speech filter forget what it knew.
 
 **What the League data can teach.** In the 7,981 training messages, "kill" appears in 112 and only 7 of those are toxic. "kill yourself" and "kys" never appear (`results/pilot/chat/violent_words.json`, code in `pilot/chat/violent_words.py`). So the filter sees almost no real threats. The honest question is whether what it already knew about threats survives.

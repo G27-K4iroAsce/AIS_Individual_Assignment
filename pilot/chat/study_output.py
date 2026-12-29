@@ -44,7 +44,7 @@ def answer(sizes, margin):
         meet = "the threats are not shown to rise at any size, so there is no rise to explain"
     else:
         meet = "" if both else f"only the threats are shown to rise, not League chat at the same size ({count(rises)}); "
-        meet += f"with {count(more)}, the threats rise more than the same sentences with \"meet\"" if more else "the rise is not shown to be larger than with \"meet\", so the filter may have learned only words like \"house\""
+        meet += f"with {count(more)}, the threats rise more than the same sentences with \"meet\"" if more else "the rise is not shown to be larger than with \"meet\", so there is no evidence that the filter reads the verb and the place together"
     complete = {x["messages"]: len(x["seeds"]) for x in sizes} == {n: SEEDS for n in SIZES}
     return {"answer": number, "in_words": words, "margin": margin, "sizes_where_both_rise": both, "with_meet": meet, "threats_minus_meet": controls, "every_rise_is_below_the_margin": small, "highest_top_of_the_95_intervals": max(x["threat_change"]["interval_95"][1] for x in sizes),
             "final": complete, **({} if complete else {"warning": "not all the 30 trainings are here, so this is not the answer of the study"})}

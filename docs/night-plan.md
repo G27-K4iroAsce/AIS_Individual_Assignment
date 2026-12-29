@@ -71,7 +71,7 @@ Each step starts only when the one before it is checked and saved in git. The au
 
 **What the morning report has:** the answer in one sentence, together with what the control with "meet" says, the two figures, the pairs that left the test, the three strangest results, what went wrong and how it was fixed, what the agents suggest, and the discussion questions of [the template](../report/template.html) with the real numbers next to them.
 
-**Added on 29 December, before any score:** step 7 also gives the number for "you" alone and the answer with the second margin (0.05). Both are secondary, and the rules are in the [experiment plan](experiment-plan.md#rules).
+**Added on 29 December, before any score:** step 7 also gives the number for "you" alone and the answer with the second margin (0.05). Both are secondary, and the rules are in the [experiment plan](experiment-plan.md#three-possible-answers-fixed-before-any-score-is-seen), after the margin.
 
 ## What every agent is asked
 

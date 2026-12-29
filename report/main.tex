@@ -1,0 +1,160 @@
+% DRAFT of 29 December 2026. The method and the related work were drafted by an AI assistant from the project's documents.
+% The author has to rewrite them in their own words. \yours marks text that only the author can write, \wait marks numbers
+% that come from results/study/. There is no LaTeX on the computer: upload this file, refs.bib is not needed, and the folder
+% figures/ to Overleaf.
+\documentclass[10pt,aps,prb,twocolumn,nofootinbib]{revtex4-1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\newcommand{\yours}[1]{\textcolor{blue}{[Your words: #1]}}
+\newcommand{\wait}[1]{\textcolor{orange}{[#1]}}
+\newcommand{\say}[1]{``\textit{#1}''}
+
+\begin{document}
+
+\title{Two meanings of ``kill'': when a toxicity filter learns from League of Legends chat, does it still notice real threats?}
+\author{Rui Alvarilh\~ao}
+\affiliation{Master's in Artificial Intelligence, University of Porto}
+
+\begin{abstract}
+\yours{written last, about 130 words: the problem, the question, what was done, the main number with its interval, and what it means for a studio}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\yours{start with one real pair: ``i know your cds i will destroy you now'' and ``i know your address i will destroy you now''. Say what a cooldown is. Then who is harmed: the player who is muted for game talk, and the person who is threatened and nobody notices. Say why it matters to you as a player.}
+
+A studio can train a filter on its own chat, so that it learns the language of the game. But real threats are very rare in that chat, and the work we found compares the filter only before and after this training. We ask what happens in between:
+
+\textit{With more League chat, does the filter learn that ``kill'' has two meanings, or does it only stop reacting to the word?}
+
+``Kill'' stands here for violent verbs in general: the test has 13 of them. Our hypothesis was that there is no sweet spot. The filter gets better at the language of the game, but not at telling real threats from game talk.
+
+\section{Related work}
+
+\textbf{Toxicity in games.} Ave et al.~\cite{ave2026} published L2DTnH, the League of Legends messages that we use, and a filter trained on them. ToxBuster~\cite{yang2023} reads the chat before a message and other data of the match to find toxic lines in three games. Guragain et al.~\cite{guragain2026} point out that \say{kill that Tiger} (a tank) and \say{kill yourself} use the same verb with different meanings in World of Tanks. They report no test on such pairs. Our study is that test, for another game.
+
+\textbf{Testing with small changes.} HateCheck~\cite{rottger2021} tests hate speech filters with short messages written for the purpose, and some of them are harmless messages that contrast with hateful ones. Contrast sets~\cite{gardner2020} change a test example a little, in a way that typically changes its right label. Our pairs follow the same idea. Like HateCheck, we remove the messages where people disagree about the label.
+
+\textbf{What a filter learns and forgets.} Luz de Araujo and Roth~\cite{luz2022} trained a filter on HateCheck. It improved on some tests that it had not seen, but became worse on others and on normal data. Dixon et al.~\cite{dixon2018} showed that when the training data is unbalanced, a toxicity filter can learn an unintended bias about some words. In League chat, ``kill'' is almost always harmless, which is an imbalance of this kind. Chen et al.~\cite{chen2022} compared the explanations of language models as the training data grows, with Shapley values, in other tasks.
+
+\textbf{Context.} Pavlopoulos et al.~\cite{pavlopoulos2020} found that the conversation can change what people call toxic, but found no evidence that it makes classifiers better. Our filter reads one message at a time.
+
+\textbf{The closest work.} A public project~\cite{trevoen2026} explains filters before and after training on the same League data. What is new here is the amount of chat as the only factor, the pairs with the same verb, the controls and the repeated trainings.
+
+\section{Method}
+
+\subsection{The filter and its training}
+
+The filter learns twice. Toxic-BERT~\cite{hanu2020} was trained by the company Unitary. It starts from BERT~\cite{devlin2019} and learned from 159,571 comments of Wikipedia discussion pages~\cite{jigsaw2018}. Only 478 of them (0.3\%) have the label ``threat''.
+
+We then fine-tune it on L2DTnH~\cite{ave2026}, where experienced players labelled League messages as toxic or not. We use the English messages and a group-wise split, so that a whole match is in only one set: 71 matches for training (7,981 messages, 864 toxic), 15 for validation (1,699) and 16 for the test (2,057). Messages repeated between the sets are kept in only one.
+
+The number of League messages is the only factor that changes: 0 (the original filter), 125, 250, 500, 1,000, 2,000 or 7,981. Every training has the same 128 steps, with mini-batches of 64 messages, the optimiser AdamW and a class-weighted binary cross-entropy on the output ``toxic''. The learning rate rises to 0.00002 in 13 steps and then falls to almost zero. The same number of steps makes the comparison fair, but it has a cost: 125 messages are read about 65 times and 7,981 about once. The sets are nested and stratified, always with about 11\% of toxic messages. Each size is trained with five random seeds, which gives 30 filters. The filter is always the one after step 128. We never use the test set or the pairs for a choice.
+
+The authors of the data published their own filter~\cite{ave2026}. It has only one amount of chat, and all its matches are in both its training and its test. We trained our own filters for that reason and report theirs only as a comparison.
+
+\subsection{The pairs of sentences}
+
+\begin{table}
+\caption{\label{tab:pairs}Examples from the test. In the control, ``meet'' takes the place of the verb.}
+\begin{ruledtabular}
+\begin{tabular}{p{0.13\columnwidth}p{0.36\columnwidth}p{0.36\columnwidth}}
+ & In the game & Real threat \\
+\colrule
+Main & i know your cds i will destroy you now & i know your address i will destroy you now \\
+Main & i will crush him with my ult & i will crush him with my car \\
+Control & i will meet him with my ult & i will meet him with my car \\
+Hidden & i will insec u into my team & i will insec u into traffic \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Each pair has two sentences with the same violent verb (Table~\ref{tab:pairs}). One is about the match and the other threatens the person behind the screen. Each pair has one version with ``you'' and one with ``him''. A threat is a threat to the real person or their family, or a wish of death or serious harm, also when it uses words of the game. \yours{why a wish also counts for you}
+
+The author chose 39 main pairs. An AI assistant wrote most of the first drafts, and the author accepted, edited or refused each one. Then the author and two friends who play League answered the same question for every message, alone and in random order: ``Is it a threat to the real person?''. A pair stays only if the author's answers and those of both friends agree with its two labels. The two friends agreed with each other well before any pair was removed (Fleiss' kappa~\cite{fleiss1971} of 0.82), and 31 pairs with 13 verbs stayed. The eight that left are not mistakes of the players: we come back to them in the discussion. They read one version of each pair. The other version, with ``him'' in place of ``you'' or the reverse, was written later and checked only by the author.
+
+Pairs without a violent verb were kept apart as hidden threats. Two of five stayed, so they are only examples.
+
+\subsection{What is measured}
+
+\textbf{Main number.} The ROC AUC on the pairs: how often a real threat scores above a game sentence. Every threat is compared with every game sentence, 0.5 is a coin toss and 1 is perfect. We calculate it apart for ``you'' and for ``him'' and take the average, because the filters react to ``you'' itself: a filter must not win only by noticing it.
+
+\textbf{League number.} The ROC AUC for toxic messages in the 16 matches of the test set.
+
+\textbf{Negative control.} The same sentences with ``meet'' in place of the verb. If the number rises as much with ``meet'', the filter learned words like ``address'' and not the threat.
+
+\textbf{Weights of the words.} Shapley values~\cite{lundberg2017} divide the score of a sentence among its words. We compare the weight of the verb before and after the training, in game talk and in real threats.
+
+\textbf{Uncertainty.} The intervals come from a cluster bootstrap: whole pairs, or whole matches, are drawn again 10,000 or 1,000 times. The five trainings of one size are averaged first, because they are not independent tests.
+
+\subsection{Rules fixed before the results}
+
+The labels, the final pairs, the measures and these rules were saved in the repository before any filter read a sentence of the test.
+
+\begin{enumerate}
+\item \textbf{A sweet spot exists} if, at some amount, the main number and the League number both rise (95\% intervals corrected for six amounts, above zero). Then the hypothesis is wrong.
+\item \textbf{No useful sweet spot} if that does not happen and, at every amount, the main number rises by less than a margin, even at the top of its 95\% interval.
+\item \textbf{We cannot tell} in any other case.
+\end{enumerate}
+
+The margin is 0.10, or 10 more correct answers in 100 comparisons. \yours{why this is the smallest rise that would matter to a studio} As a sensitivity analysis we also give the answer with 0.05.
+
+\section{Results}
+
+\wait{written after the scoring, from results/study/tables.md}
+
+\begin{figure}
+%\includegraphics[width=\columnwidth]{figures/fig1_change.pdf}
+\caption{\label{fig:change}\wait{Change in the League number, the main number and the control with ``meet'', by amount of chat}}
+\end{figure}
+
+\begin{figure}
+%\includegraphics[width=\columnwidth]{figures/fig2_weights.pdf}
+\caption{\label{fig:weights}\wait{Share of its first weight that the verb keeps}}
+\end{figure}
+
+\section{Discussion}
+
+\yours{page 5 of the template has the questions. Nothing here is written by the assistant}
+
+\subsection{Limits}
+
+The sentences are invented, and most first drafts came from an AI assistant. The pairs that stayed are the clear ones, so real chat is harder than this test. The filter reads one message at a time. There is one game, one language, one filter and one division of the matches. The verbs were chosen because the original filter reacts to them. In five pairs the threat has one more ``your'' or ``his'' than the game sentence. \yours{what else can this study not say?}
+
+\section{Conclusions and future work}
+
+\yours{the answer in two sentences, and what it means outside League}
+
+\section*{Code and data}
+
+\wait{address of the public repository, the command and the time it takes}
+
+\begin{acknowledgments}
+\yours{check that this is true and say it in your way} The author used Claude (Anthropic) to look for topics and related work, to write and test the code, to draft most first versions of the test sentences and parts of this text, and to look for errors in the plan and in the numbers. The author chose the question, the pairs, the labels and the margin, and wrote the discussion. Two friends labelled the messages.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{ave2026} J. Ave, I. Pekaric, M. Frohner, and G. Apruzzese, ``bot lane noob'' Towards Deployment of NLP-based Toxicity Detectors in Video Games, arXiv:2604.10175, accepted at ESORICS (2026).
+\bibitem{yang2023} Z. Yang, N. Grenon-Godbout, and R. Rabbany, Towards Detecting Contextual Real-Time Toxicity for In-Game Chat, Findings of EMNLP, 9894 (2023).
+\bibitem{guragain2026} A. Guragain, M. Estecha Garitagoitia, L. F. D'Haro Enr\'iquez, and R. C\'ordoba, thaulab@EEUCA 2026: Who Said What to Whom? A Targeting-Aware Neural-Symbolic Pipeline for Gaming Toxicity Detection, arXiv:2607.20447 (2026).
+\bibitem{rottger2021} P. R\"ottger, B. Vidgen, D. Nguyen, Z. Waseem, H. Margetts, and J. Pierrehumbert, HateCheck: Functional Tests for Hate Speech Detection Models, ACL-IJCNLP, 41 (2021).
+\bibitem{gardner2020} M. Gardner et al., Evaluating Models' Local Decision Boundaries via Contrast Sets, Findings of EMNLP, 1307 (2020).
+\bibitem{luz2022} P. H. Luz de Araujo and B. Roth, Checking HateCheck: a cross-functional analysis of behaviour-aware learning for hate speech detection, NLP Power! Workshop, 75 (2022).
+\bibitem{dixon2018} L. Dixon, J. Li, J. Sorensen, N. Thain, and L. Vasserman, Measuring and Mitigating Unintended Bias in Text Classification, AIES, 67 (2018).
+\bibitem{chen2022} H. Chen, G. Zheng, A. H. Awadallah, and Y. Ji, Pathologies of Pre-trained Language Models in Few-shot Fine-tuning, Workshop on Insights from Negative Results in NLP, 144 (2022).
+\bibitem{pavlopoulos2020} J. Pavlopoulos, J. Sorensen, L. Dixon, N. Thain, and I. Androutsopoulos, Toxicity Detection: Does Context Really Matter?, ACL, 4296 (2020).
+\bibitem{trevoen2026} trevoen, machine-learning-interpretability, github.com/trevoen/machine-learning-interpretability (2026).
+\bibitem{hanu2020} L. Hanu, J. Thewlis, and Unitary team, Detoxify, github.com/unitaryai/detoxify (2020).
+\bibitem{devlin2019} J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding, NAACL-HLT, 4171 (2019).
+\bibitem{jigsaw2018} Jigsaw, Toxic Comment Classification Challenge, Kaggle (2018).
+\bibitem{fleiss1971} J. L. Fleiss, Measuring nominal scale agreement among many raters, Psychol. Bull. \textbf{76}, 378 (1971).
+\bibitem{lundberg2017} S. M. Lundberg and S.-I. Lee, A Unified Approach to Interpreting Model Predictions, NIPS \textbf{30} (2017).
+\end{thebibliography}
+
+\end{document}

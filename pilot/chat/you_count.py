@@ -26,7 +26,7 @@ def main():
     res = {"messages": len(d), "toxic_messages": int(toxic.sum()), "verbs": sorted(verbs),
            "any_message": {who: int(x.sum()) for who, x in says.items()}, "toxic": {who: int((x & toxic).sum()) for who, x in says.items()},
            "verb_then_the_person": {who: int(x.sum()) for who, x in aimed.items()}, "verb_then_the_person_and_toxic": {who: int((x & toxic).sum()) for who, x in aimed.items()},
-           "note": "\"him\" also counts he, his, she and her. A message can count in both"}
+           "note": "\"him\" counts he, him, his, she and her. A message can count in both"}
     (ROOT / "results/pilot/chat/you_count.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
 
