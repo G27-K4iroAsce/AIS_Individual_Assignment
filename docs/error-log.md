@@ -170,10 +170,11 @@ No mistake changed the answer. Three agents calculated the scores, the AUCs, the
 |---|---|---|
 | The tables showed only the usual intervals, and four of six suggest that the threats fall. With the correction for six amounts none does. | `experiment-auditor` | The tables have both intervals, and the text says "suggested, not proven". |
 | 53 of 62 threats was written as 86%. It is 85%. The program rounded a rounded number. | `plan-checker` | The percentages come from the counts. Also 55% and not 56%, at the 5% line. |
-| "Close to a coin toss" is true only when a threat is compared with the game sentences of all pairs. Against its own pair, it wins 76% of the time before and 64% after. | `rubric-reviewer` | Both numbers are in the report. The second is marked as added after the results. |
+| "Close to a coin toss" is true only when a threat is compared with the game sentences of all pairs. Against its own pair, it wins 76% of the time before and 64% after. | `rubric-reviewer` | Both numbers are in the report. The second is marked as added after the results. At first the text gave it only for 7,981 messages, the one size where the fall is not clear. `plan-checker` found it, and the text now says what happens at the six sizes. |
 | With 125 and 250 messages the filter overfits, and 473 test messages have a near copy in the training. The report did not say it. | `experiment-auditor` | Both are declared, with the size of the effect (`results/study/training_check.json`). |
 | The caption of Figure 2 said that the scores get closer together with more messages. With 125 to 500 they spread more. | `rubric-reviewer` | Corrected. |
 | "Luck matters with little chat" was not supported: the five trainings with 7,981 messages read the same messages, so they agree more by design. | both | The numbers are in the appendix, with that reason. |
-| Some analyses of the plan had no result in the report. | `plan-checker` | All are in the appendix. |
+| Some analyses of the plan had no result in the report. | `plan-checker` | They are in the results or in the appendix. |
 | The weights of the original filter were not saved for each sentence. | `experiment-auditor` | `results/study/kept/base_push.csv`. The values are the same. |
+| The README could not be followed in a new copy of the repository: finished trainings and scores are in git, so some steps stopped or were skipped. | `plan-checker` | It says which folder to move first, and what works without the filters. |
 | 52 of the 124 sentences have more than 9 words, so their Shapley values are approximate. The report did not say it. | `pilot-tester` | It says so. |

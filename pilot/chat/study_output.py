@@ -123,13 +123,14 @@ def frame(ax, label):
 
 
 def line(ax, points, color, marker, name, shift=0.0, intervals=None):
-    """Points at the size's place on the axis. A white ring keeps each marker readable where lines cross."""
+    """Points at the size's place on the axis. A white ring keeps each marker readable where lines cross.
+    Triangles have a dashed line, so that they are also different in black and white."""
     at = [0 if n == 0 else SIZES.index(n) + 1 for n, _ in points]
     xs, ys = [a + shift * (a > 0) for a in at], [y for _, y in points]
     if intervals:
         for x, (low, high) in zip(xs[1:], intervals):
-            ax.plot([x, x], [low, high], color=color, linewidth=1, solid_capstyle="round", zorder=2)
-    ax.plot(xs, ys, color=color, linewidth=1.5, marker=marker, markersize=5.5, markeredgecolor="white", markeredgewidth=0.8, label=name, zorder=3)
+            ax.plot([x, x], [low, high], color=color, linewidth=1, linestyle=(0, (3, 1.5)) if marker == "^" else "-", solid_capstyle="round", zorder=2)
+    ax.plot(xs, ys, color=color, linewidth=1.5, linestyle=(0, (3, 1.5)) if marker == "^" else "-", marker=marker, markersize=5.5, markeredgecolor="white", markeredgewidth=0.8, label=name, zorder=3)
 
 
 def reference(ax, y, name):
@@ -160,7 +161,7 @@ def figures(res, margin, folder):
     kept = [x for x in sizes if "push_kept" in x]
     if kept:
         fig, ax = plt.subplots(figsize=(3.4, 2.4))
-        frame(ax, "Weight that is kept (%)")
+        frame(ax, "Weight, original filter = 100")
         line(ax, [(0, 100.0)] + [(x["messages"], 50 * (x["push_kept"]["rest_game"] + x["push_kept"]["rest_real"])) for x in kept], SOFT, "D", "The other words of the sentence", 0.0)
         for name, k, color, marker, shift in (("Violent verb, game talk", "verb_game", BLUE, "o", -0.06), ("Violent verb, real threat", "verb_real", ORANGE, "s", 0.06), ("Plain insult", "insult", AQUA, "^", 0.0)):
             line(ax, [(0, 100.0)] + [(x["messages"], 100 * x["push_kept"][k]) for x in kept], color, marker, name, shift)

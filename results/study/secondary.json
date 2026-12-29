@@ -299,7 +299,11 @@
         -0.2,
         -0.0323
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.2258,
+       0.0
+      ]
      },
      "meet": {
       "before": {
@@ -322,7 +326,11 @@
         -0.1162,
         0.0839
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.1462,
+       0.1226
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -652,7 +660,11 @@
         -0.1871,
         -0.0194
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.2194,
+       0.0129
+      ]
      },
      "meet": {
       "before": {
@@ -675,7 +687,11 @@
         -0.1355,
         0.0614
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.1645,
+       0.1
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -1005,7 +1021,11 @@
         -0.229,
         -0.0355
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.2645,
+       -0.0021
+      ]
      },
      "meet": {
       "before": {
@@ -1028,7 +1048,11 @@
         -0.1323,
         0.0903
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.1645,
+       0.129
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -1358,7 +1382,11 @@
         -0.2613,
         -0.0516
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.3011,
+       -0.0129
+      ]
      },
      "meet": {
       "before": {
@@ -1381,7 +1409,11 @@
         -0.1484,
         0.0968
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.1839,
+       0.1419
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -1711,7 +1743,11 @@
         -0.2774,
         -0.0226
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.3323,
+       0.0194
+      ]
      },
      "meet": {
       "before": {
@@ -1734,7 +1770,11 @@
         -0.1935,
         0.0548
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.2419,
+       0.1032
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -2064,7 +2104,11 @@
         -0.2548,
         0.0097
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.3129,
+       0.0516
+      ]
      },
      "meet": {
       "before": {
@@ -2087,7 +2131,11 @@
         -0.271,
         0.0258
        ]
-      }
+      },
+      "change_interval_for_all_sizes": [
+       -0.3301,
+       0.0774
+      ]
      }
     },
     "luck_at_the_5_percent_line": {

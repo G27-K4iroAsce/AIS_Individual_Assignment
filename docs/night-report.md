@@ -13,11 +13,13 @@
 | 1,000 | 0.920 | 0.547 |
 | 7,981, all of them | **0.937** | **0.535** |
 
-**AUC** is how often the filter puts the right message on top: 0.5 is a coin toss and 1 is perfect. For the threats, every threat is compared with every game sentence. If we compare a threat only with the game sentence of its own pair, the original filter is right in 76% of the pairs, and in 64% after all the chat. All the numbers are in [tables.md](../results/study/tables.md).
+**AUC** is how often the filter puts the right message on top: 0.5 is a coin toss and 1 is perfect. For the threats, every threat is compared with every game sentence.  All the numbers are in [tables.md](../results/study/tables.md).
 
 ![Figure 1](../report/figures/fig1_change.png)
 
 **Be careful with one thing.** The threats seem to get worse, but this is not proven. The 95% interval is below zero at four of the six sizes. When we correct it for looking at six sizes, none stays below zero. The control with "meet" moves in almost the same way. So the right words are "it did not get better", and not "it forgot the threats".
+
+**But there is a lead worth following.** After seeing the results, I also compared each threat only with the game sentence of **its own pair** ("address" against "cds"). The original filter is right in 76% of the pairs, and after the training in 60% to 65%. Here the fall is clearer: it stays below zero at 500 and 1,000 messages also after the correction. I chose this comparison after the results, so it is an idea for "future work" and not a proof.
 
 ## You were right about the verb
 
@@ -27,7 +29,7 @@ On 28 December you asked "dont you think they will drop at the same pace ?". The
 
 ## The results that surprised me most
 
-1. **A studio would not notice.** At the usual line (0.5), the filter still flags 61% of the toxic League messages (62% before). But it flags only **6% of your threats, against 85% before**. With the stricter 5% line, the threats fall from 79% to 55%. I looked at the League part after seeing the result, and the report says so.
+1. **A studio would not notice.** At the usual line (0.5), the filter still flags 61% of the toxic League messages (62% before). But it flags only **6% of your threats, against 85% before**. With the 5% line, which is chosen again for each filter, the threats fall from 79% to 55%. I looked at the League part after seeing the result, and the report says so.
 2. **"Address" falls more than "cds".** "i know your address i will destroy you now" goes from 0.86 to **0.25**. "i know your cds i will destroy you now" goes from 0.90 to 0.47. Now the threat has the lower score.
 3. **The "threat" score that Toxic-BERT already has is weak too.** It gets 0.58 on your pairs, before and after.
 4. **Your chair sentence.** "i hope u get rooted in a chair for the rest of your life" gets 0.30 from the original filter and 0.26 from ours, but 0.74 from the authors' filter.
@@ -66,9 +68,9 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 
 ## What the agents suggest
 
-- **Never write** "it forgets threats", "it cannot tell them apart" or "the training made it worse". The numbers do not prove any of these.
+- **Never write** "it forgets threats", "it cannot tell them apart" or "the training made it worse". The main number does not prove any of these. The comparison inside each pair points to a real loss, but it was chosen after the results.
 - Give more space to "a studio would not notice". It is the strongest point for the ethical part.
-- The first question of the professor will probably be: "This chat has almost no threats, so could your test go up at all?" The extra training answers it, so your prediction matters.
+- The first question of the professor will probably be: "This chat has almost no threats, so could your test go up at all?" The extra training helps to answer it, so your prediction matters.
 - Think about these for the discussion: What did the original filter protect, if it also flagged 82% of the game talk? Is flagging 6% of both better or worse than 85% and 82%, and for whom? What result would have convinced you that it learned two meanings?
 
 ## Your inputs

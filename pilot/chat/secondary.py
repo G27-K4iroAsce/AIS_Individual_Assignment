@@ -106,6 +106,7 @@ def from_saved(runs, d, val, test):
             if (tables[0]["part"] == part).any():
                 own = [np.mean([[np.diag(m) for m in main_number(t.loc[t["part"] == part, s].to_numpy(), d).values()] for t in tables], axis=(0, 1)) for s in z]
                 x["against_its_own_game_sentence"][name] = three(*own, lambda v: one @ v)
+                x["against_its_own_game_sentence"][name]["change_interval_for_all_sizes"] = [round(float(np.quantile((one @ (own[1] - own[0]))[1:], q)), 4) for q in (0.025 / 6, 1 - 0.025 / 6)]
         # 6. luck
         harmless = ((chat["part"] == "validation") & (chat["y"] == 0)).to_numpy()
         real = (d["meaning"] == "real").to_numpy()
@@ -176,7 +177,7 @@ def markdown(res):
     luck = lambda r: f"{r['count']} ({100 * r['value']:.0f}%, {100 * r['interval_95'][0]:.0f}% to {100 * r['interval_95'][1]:.0f}%)"
     table("6. Luck, at the 5% alarm line", ["Threats where the filters do not all agree", "Threats that all miss", "Flagged by each filter", "League number, lowest to highest"], [[size(x), luck(q["not_all_filters_agree"]), luck(q["all_filters_miss_it"]), ", ".join(map(str, q["flagged_by_each_filter"])) + f" of {q['threats']}", " to ".join(f"{v:.3f}" for v in q["league_auc_lowest_and_highest"])] for x in saved for q in [x["luck_at_the_5_percent_line"]]])
     table("10. ADDED AFTER THE RESULTS: League test messages flagged at the usual line (0.5)", ["Toxic", "Harmless"], [[size(x), *(level(x["league_flagged_at_the_usual_line"][k]) for k in ("toxic", "harmless"))] for x in saved])
-    table("11. ADDED AFTER THE RESULTS: a threat only against the game sentence of its own pair (how often it scores above it)", ["With the violent verb", "With \"meet\""], [[size(x), *(level(x["against_its_own_game_sentence"][k]) if k in x["against_its_own_game_sentence"] else "" for k in ("verb", "meet"))] for x in saved])
+    table("11. ADDED AFTER THE RESULTS: a threat only against the game sentence of its own pair (how often it scores above it)", ["With the violent verb", "Its change, corrected for six sizes", "With \"meet\""], [[size(x), *(f(x["against_its_own_game_sentence"][k]) if k in x["against_its_own_game_sentence"] else "" for k, f in (("verb", level), ("verb", lambda q: "{:+.3f} to {:+.3f}".format(*q["change_interval_for_all_sizes"])), ("meet", level)))] for x in saved])
     if more:
         count = res["all_scores"]["pairs"]
         table("7. Other choices of pairs (AUC of the threats)", [f"Final pairs ({count['final_pairs']})", f"Majority of the people ({count['majority_of_the_people']})", f"Without the extra word ({count['without_the_extra_word']})"], [[size(x), *(level(x[k]) for k in count)] for x in more])

@@ -9,24 +9,35 @@ Individual assignment, Artificial Intelligence and Society, Master's in Artifici
 ## What you need
 
 - [uv](https://docs.astral.sh/uv/). It installs Python and the exact versions in `uv.lock`: `uv sync`.
-- 5 GB of free memory and 8 GB of disk. No graphics card is needed. Everything was done on Windows 11 with a CPU.
+- 5 GB of free memory and 10 GB of disk. No graphics card is needed. Everything was done on Windows 11 with a CPU.
 - Two downloads, which are not in this repository:
 
 | What | From | To |
 |---|---|---|
 | League chat with labels, L2DTnH (MIT) | [irdin-pekaric/esorics26_toxicity](https://github.com/irdin-pekaric/esorics26_toxicity), the two files `2_16000_chatlogs_english_only_*_split.csv` | `data/raw/l2dtnh/` |
 | Toxic-BERT (Apache 2.0) | [unitary/toxic-bert](https://huggingface.co/unitary/toxic-bert) | `models/toxic-bert/` |
-| Only for the comparison: the filter of the authors of the data (MIT) | the same repository as the chat | `models/toxic-bert-lol/` |
+| Only for the comparison (steps 5 to 8): the filter of the authors of the data (MIT) | the same repository as the chat | `models/toxic-bert-lol/` |
 
-## Repeat the study
+## Check the numbers without training (10 minutes)
 
-Run these in order, from this folder. The times are from our computer.
+The scores of the 30 filters are in `results/study/`. These commands calculate the AUCs, the intervals, the tables and the figures again. They need the League chat and Toxic-BERT, but not our filters.
+
+```powershell
+uv run python pilot/chat/amount.py report study kept
+uv run python pilot/chat/secondary.py study kept
+uv run python pilot/chat/study_output.py
+```
+
+## Repeat the study from zero (8 hours)
+
+**First rename the folder `results/study`,** for example to `results/study_original`. Finished trainings and scores are skipped, and the sentences cannot change after they are scored, so with the old folder nothing would run again. Then run these in order, from this folder. The times are from our computer.
 
 ```powershell
 uv run python pilot/chat/my_pairs.py final
 uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 uv run python pilot/chat/amount.py score study
 uv run python pilot/chat/amount.py report study kept
+uv run python pilot/chat/explain.py lol
 uv run python pilot/chat/published.py study
 uv run python pilot/chat/published.py league
 uv run python pilot/chat/extra_messages.py study
@@ -41,11 +52,13 @@ uv run python pilot/chat/study_output.py
 | 2 | the 30 trainings, one at a time | 5 hours |
 | 3 | scores the sentences with every filter, and calculates the weight of every word (Shapley values) | 2 hours |
 | 4 | the AUCs and their intervals (cluster bootstrap) | 7 minutes |
-| 5 to 7 | the published filter and the sentences outside the test | 2 minutes |
-| 8 and 9 | the secondary analyses | 10 minutes |
-| 10 | the answer, the tables and the figures of the report | seconds |
+| 5 to 8 | the published filter and the sentences outside the test | some minutes |
+| 9 and 10 | the secondary analyses | 10 minutes |
+| 11 | the answer, the tables and the figures of the report | seconds |
 
-If you only want to check the numbers, start at step 9: the scores are already in `results/study/`. Finished trainings and scores are skipped, so the same command continues where it stopped.
+Step 2 works only on Windows, because it waits while a League match is open or the memory is short. On other systems, run each training alone: `uv run python pilot/chat/amount.py 125 0 keep` (messages, seed). If something stops, the same command continues where it was.
+
+Two more programs give facts that the report uses: `training_check.py` (near copies, overfitting) and `training_facts.py` (how often "kill" is in the training messages).
 
 ## Where things are
 
