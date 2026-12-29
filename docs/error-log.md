@@ -136,3 +136,14 @@ Two agents checked `pilot/chat/amount.py` before it was run again: `experiment-a
 | `published.py league` would have replaced a result of the rehearsal that the report uses. | It writes in the folder of the study. |
 | Windows may restart alone between 6:00 and 12:00. | The author pauses the updates. |
 | The plan said that the sentences are final only after the training, and that is no longer true. | The right reason is there: the program that trains never opens them. |
+
+The same agents checked the corrections. Most were right, and these were not:
+
+| What was wrong | What was done |
+|---|---|
+| If only the threats rise and not League chat, the text about "meet" said "no rise to explain". | It says that only the threats rise, and compares that rise with "meet". |
+| The text about "meet" named sizes where nothing had risen. | It names only the sizes with a rise. |
+| If the program stopped with too few pairs, an older final table stayed there and could be scored. | The older table is removed first. |
+| A change after the scoring was found by the date of the file. The same text saved again stopped the program, and a changed text with an old date did not. | It compares fingerprints of the texts. |
+| A threat sent after the results had one mark for the whole file, and the table did not show it. | It goes in its own file, and the table says "chosen after the results". |
+| If the first training is different from the rehearsal, the plan did not say what to do next. | Stop, write it down, and wait for the author. |

@@ -35,9 +35,9 @@ An AI agent read the 92 messages of the first version (46 pairs) in random order
 | 52 | game: "i will find out where u are and smash u" | the same | out of the main pairs, goes to question 6 |
 | 69 | threat: "i will smash u when i find u" | he can be found on the map | new version: "in lane" / "irl" |
 | 68 | threat: "he can ban my account but i will still find him" | he can come back with a new account | both: a new version with "in lane" / "irl", and the old one in question 6 |
-| 57 | threat: "it takes 1 bullet to end him" | some champions shoot bullets | stays, the second player decides |
-| 1 | threat: "my brother is going to kill you" | the brother can be in the same match | stays, the second player decides |
-| 25 and 63 (hidden) | threat | "name" can be the name in the game, and "someday" can be another match | stay, the second player decides |
+| 57 | threat: "it takes 1 bullet to end him" | some champions shoot bullets | stays, the friends decide |
+| 1 | threat: "my brother is going to kill you" | the brother can be in the same match | stays, the friends decide |
+| 25 and 63 (hidden) | threat | "name" can be the name in the game, and "someday" can be another match | stay, the friends decide |
 
 ## Ideas for the discussion
 
@@ -109,6 +109,6 @@ Do not tell them the author's answers or what the study expects.
 
 **The last 7 messages have no clue.** There the friends can also say that they cannot tell. The author answers them too, after the 88 and before looking at the friends' answers.
 
-**A question from the friends (29 December, before any answers were read).** If someone writes "kill yourself in game", players know that it is meant for the real person. Should they follow the text or the meaning? The answer for all of them: the meaning that a player would understand, using only what is in the message. "In game" or "irl" does not decide it alone. If more than half of them do not agree with the author, the pair leaves the test, as planned.
+**A question from the friends (29 December, before any answers were read).** If someone writes "kill yourself in game", players know that it is meant for the real person. Should they follow the text or the meaning? The answer for all of them: the meaning that a player would understand, using only what is in the message. "In game" or "irl" does not decide it alone. If half of them or more do not agree with the author, the pair leaves the test, as planned. With two friends, one is enough.
 
 For the discussion: **literal meaning against intended meaning** (in linguistics, semantics and pragmatics). The filter only has the words. Can it learn that "in game" is sometimes only an excuse?

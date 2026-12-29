@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PAIRS, SHEET = ROOT / "data/chat/to_write.csv", ROOT / "data/chat/second_player.csv"
 NO_CLUE, PAGE, ANSWERS = ROOT / "data/chat/no_clue.csv", ROOT / "data/chat/league_messages.html", ROOT / "data/chat/answers"
 OTHER, FINAL = ROOT / "data/chat/other_versions.csv", ROOT / "data/chat/pairs_final.csv"
+FIXED = ["to_write.csv", "other_versions.csv", "no_clue.csv", "later_threats.csv"]  # they do not change after the scoring
 WANTED, LEAST, SAME_VERB, SAME_IRL, CHANGED, HIDDEN, ANSWER = 40, 20, 5, 10, 4, 10, "is it a threat? (yes or no)"
 TARGETS = {"you": {"you", "your", "yours", "ur", "u", "ya", "yourself"}, "him": {"he", "him", "his", "himself", "hes"}}
 
@@ -278,10 +279,17 @@ def compare():
         print("NOT FINAL: missing the answers of", "the friends" if res["author_answered"] else "the author")
 
 
+def fingerprints():
+    """One code per file of messages. It changes if the text changes, not if the same text is saved again."""
+    return {n: hashlib.sha256((FINAL.parent / n).read_text(encoding="utf-8-sig").encode()).hexdigest()[:16] for n in FIXED}
+
+
 def final():
-    """The table that the filters read. Every main pair that stays has two rows, one with "you" and one with "him"."""
+    """The table that the filters read. Every main pair that stays has two rows, one with "you" and one with "him".
+    fixed_files.json keeps the fingerprints of the other files of messages, so that a change after the scoring is noticed."""
     if list((ROOT / "results/study/kept").glob("*.json")):
         sys.exit("the sentences were already scored, so they cannot change")
+    FINAL.unlink(missing_ok=True)  # if this stops below, no old table is left for the filters to read
     res, d, other = compared(), written(), read(OTHER)
     if not (res["friends"] and res["author_answered"]):
         sys.exit("the answers of the author and of at least one friend are needed first")
@@ -296,6 +304,7 @@ def final():
     out = pd.concat([both, d[hidden(d)]])
     out = out[~out["pair"].isin(dropped)]
     out.to_csv(FINAL, sep=";", index=False, encoding="utf-8-sig")
+    (FINAL.parent / "fixed_files.json").write_text(json.dumps(fingerprints(), indent=1), encoding="utf-8")
     print(f"{res['main_pairs']['pairs_kept']} main pairs and {int(hidden(out).sum())} hidden threats in data/chat/{FINAL.name}. Left out: {sorted(dropped, key=int)}")
 
 

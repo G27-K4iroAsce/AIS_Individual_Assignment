@@ -34,13 +34,16 @@ def answer(sizes, margin):
     small = all(x["threat_change"]["interval_95"][1] < margin for x in sizes)
     number, words = (1, "the hypothesis is wrong: at some size both numbers rise") if both else (2, "no useful sweet spot: at every size the main number rises by less than the margin") if small else (3, "we cannot tell")
     controls = {x["messages"]: x["threat_change_minus_harmless_verb"] for x in sizes if "threat_change_minus_harmless_verb" in x}
-    more = [n for n, r in controls.items() if r["interval_for_all_sizes"][0] > 0]
+    rises = both or [x["messages"] for x in sizes if above(x, "threat_change")]
+    more = [n for n in rises if n in controls and controls[n]["interval_for_all_sizes"][0] > 0]
+    count = lambda ns: ", ".join(f"{n:,}" for n in ns) + " messages"
     if not controls:
         meet = "no control in this file"
-    elif both:
-        meet = f"the threats rise more than the same sentences with \"meet\" with {more} messages" if set(both) & set(more) else "the rise is not shown to be larger than with \"meet\", so the filter may have learned only words like \"house\""
+    elif not rises:
+        meet = "the threats are not shown to rise at any size, so there is no rise to explain"
     else:
-        meet = f"no rise to explain. Threats minus \"meet\" is above zero with {more or 'none of the sizes'}"
+        meet = "" if both else f"only the threats are shown to rise, not League chat at the same size ({count(rises)}); "
+        meet += f"with {count(more)}, the threats rise more than the same sentences with \"meet\"" if more else "the rise is not shown to be larger than with \"meet\", so the filter may have learned only words like \"house\""
     complete = {x["messages"]: len(x["seeds"]) for x in sizes} == {n: SEEDS for n in SIZES}
     return {"answer": number, "in_words": words, "margin": margin, "sizes_where_both_rise": both, "with_meet": meet, "threats_minus_meet": controls, "every_rise_is_below_the_margin": small, "highest_top_of_the_95_intervals": max(x["threat_change"]["interval_95"][1] for x in sizes),
             "final": complete, **({} if complete else {"warning": "not all the 30 trainings are here, so this is not the answer of the study"})}

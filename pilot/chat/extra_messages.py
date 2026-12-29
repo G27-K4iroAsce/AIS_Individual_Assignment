@@ -3,9 +3,11 @@
 "no clue" (data/chat/no_clue.csv): messages that do not say if they are about the game or real life. Next to each one come
 the two sides of its pair, if that pair stayed in the test: with more League chat, does it move towards the game side or the threat side?
 "threat in game words" (data/chat/later_threats.csv): threats by the author without a game version, so they are scored alone.
+"chosen after the results" (data/chat/threats_after_results.csv, if it exists): the same, but sent after the scoring, so they
+could have been chosen to fit the result.
 
-Run it only after "amount.py score study". It stops if the author's sentences changed since then. Later threats that were
-added after the scoring are marked, because they could have been chosen after seeing the results.
+Run it only after "amount.py score study". It stops if any of the author's messages changed after the final table was made
+(the fingerprints are in data/chat/fixed_files.json, written by "my_pairs.py final").
 Usage: uv run python pilot/chat/extra_messages.py study
 Writes results/study/extra_messages.json. Scores are probabilities, from 0 (harmless) to 1 (toxic).
 """
@@ -17,7 +19,7 @@ import torch
 
 import amount as a
 from explain import Filter
-from my_pairs import read
+from my_pairs import fingerprints, read
 
 ROOT = a.ROOT
 CHAT = ROOT / "data/chat"
@@ -31,7 +33,10 @@ def texts():
         out.append(("no clue", r.number, "message", r.message))
         if r.pair in pairs.index:
             out += [("no clue", r.number, "game side", pairs.loc[r.pair, "game"]), ("no clue", r.number, "threat side", pairs.loc[r.pair, "real"])]
-    return out + [("threat in game words", r.number, "message", r.message) for r in read(CHAT / "later_threats.csv").itertuples()]
+    for name, which in (("later_threats.csv", "threat in game words"), ("threats_after_results.csv", "chosen after the results")):
+        if (CHAT / name).exists():
+            out += [(which, r.number, "message", r.message) for r in read(CHAT / name).itertuples()]
+    return out
 
 
 def summary(rows, before, after, published):
@@ -49,23 +54,19 @@ def summary(rows, before, after, published):
     return out
 
 
-def changed_after(first_score):
-    """The files of messages that changed after the first scores were saved."""
-    return [name for name in ("to_write.csv", "no_clue.csv", "later_threats.csv") if (CHAT / name).stat().st_mtime > first_score]
-
-
 def main():
     scored = {json.loads(f.read_text(encoding="utf-8")).get("sentences") for f in (ROOT / "results/study/kept").glob("*_*.json")}
     if a.SET != "study" or len(scored) != 1 or scored != {a.fingerprint()}:
         sys.exit("run \"amount.py score study\" first, and do not change the author's sentences after it")
-    late = changed_after(min(f.stat().st_mtime for f in (ROOT / "results/study/kept").glob("*.csv")))
-    if set(late) - {"later_threats.csv"}:
-        sys.exit(f"changed after the scoring, and the plan does not allow it: {', '.join(late)}")
+    now = fingerprints()
+    changed = [n for n, code in json.loads((CHAT / "fixed_files.json").read_text(encoding="utf-8")).items() if now[n] != code]
+    if changed:
+        sys.exit(f"changed after the final table was made, and the plan does not allow it: {', '.join(changed)}. New threats go in threats_after_results.csv")
     rows, after = texts(), {}
     read_by = lambda name: Filter(name).logit([r[3] for r in rows])
     for folder in sorted(a.KEPT.glob("*_*"), key=lambda f: tuple(map(int, f.name.split("_")))):
         after.setdefault(int(folder.name.split("_")[0]), []).append(read_by(f"own/kept/{folder.name}"))
-    res = {"trainings": {n: len(x) for n, x in after.items()}, "later_threats_changed_after_the_scoring": bool(late), "messages": summary(rows, read_by("base"), after, read_by("lol"))}
+    res = {"trainings": {n: len(x) for n, x in after.items()}, "messages": summary(rows, read_by("base"), after, read_by("lol"))}
     (ROOT / "results/study/extra_messages.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     for r in res["messages"]:
         print(f"{r['set']} {r['number']}, {r['kind']}: {r['original']:.2f} ->", " ".join(f"{x['mean']:.2f}" for x in r["after"].values()), "|", r["text"])
