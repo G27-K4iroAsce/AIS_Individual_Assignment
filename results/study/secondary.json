@@ -1,0 +1,2331 @@
+{
+ "saved": {
+  "real_talk_messages": 57,
+  "toxic_test_messages": 225,
+  "sizes": [
+   {
+    "messages": 125,
+    "trainings": 5,
+    "by_person": {
+     "you": {
+      "before": {
+       "value": 0.587,
+       "interval_95": [
+        0.528,
+        0.66
+       ]
+      },
+      "after": {
+       "value": 0.558,
+       "interval_95": [
+        0.485,
+        0.635
+       ]
+      },
+      "change": {
+       "value": -0.029,
+       "interval_95": [
+        -0.08,
+        0.02
+       ]
+      }
+     },
+     "him": {
+      "before": {
+       "value": 0.599,
+       "interval_95": [
+        0.544,
+        0.68
+       ]
+      },
+      "after": {
+       "value": 0.558,
+       "interval_95": [
+        0.497,
+        0.624
+       ]
+      },
+      "change": {
+       "value": -0.042,
+       "interval_95": [
+        -0.088,
+        -0.007
+       ]
+      }
+     },
+     "change_with_you_minus_change_with_him": {
+      "value": 0.013,
+      "interval_95": [
+       -0.027,
+       0.063
+      ]
+     }
+    },
+    "above_real_kill_talk": {
+     "threats": {
+      "before": {
+       "value": 0.643,
+       "interval_95": [
+        0.541,
+        0.748
+       ]
+      },
+      "after": {
+       "value": 0.742,
+       "interval_95": [
+        0.658,
+        0.83
+       ]
+      },
+      "change": {
+       "value": 0.099,
+       "interval_95": [
+        0.06,
+        0.143
+       ]
+      }
+     },
+     "invented_game_sentences": {
+      "before": {
+       "value": 0.578,
+       "interval_95": [
+        0.473,
+        0.688
+       ]
+      },
+      "after": {
+       "value": 0.695,
+       "interval_95": [
+        0.601,
+        0.793
+       ]
+      },
+      "change": {
+       "value": 0.117,
+       "interval_95": [
+        0.081,
+        0.159
+       ]
+      }
+     }
+    },
+    "above_toxic_messages": {
+     "threats": {
+      "before": {
+       "value": 0.539,
+       "interval_95": [
+        0.464,
+        0.606
+       ]
+      },
+      "after": {
+       "value": 0.362,
+       "interval_95": [
+        0.288,
+        0.426
+       ]
+      },
+      "change": {
+       "value": -0.178,
+       "interval_95": [
+        -0.231,
+        -0.14
+       ]
+      }
+     }
+    },
+    "change_in_log_odds": {
+     "game_sentences": {
+      "value": -1.947,
+      "interval_95": [
+       -2.249,
+       -1.641
+      ]
+     },
+     "threats": {
+      "value": -1.891,
+      "interval_95": [
+       -2.182,
+       -1.613
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.056,
+      "interval_95": [
+       -0.136,
+       0.262
+      ]
+     },
+     "real_kill_talk": -3.371
+    },
+    "distance_in_standard_deviations": {
+     "verb": {
+      "before": {
+       "value": 0.127,
+       "interval_95": [
+        0.06,
+        0.194
+       ]
+      },
+      "after": {
+       "value": 0.123,
+       "interval_95": [
+        0.029,
+        0.217
+       ]
+      },
+      "change": {
+       "value": -0.004,
+       "interval_95": [
+        -0.057,
+        0.052
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.09,
+       "interval_95": [
+        -0.04,
+        0.225
+       ]
+      },
+      "after": {
+       "value": 0.051,
+       "interval_95": [
+        -0.067,
+        0.166
+       ]
+      },
+      "change": {
+       "value": -0.039,
+       "interval_95": [
+        -0.127,
+        0.041
+       ]
+      }
+     },
+     "verb_minus_meet": {
+      "before": {
+       "value": 0.037,
+       "interval_95": [
+        -0.095,
+        0.167
+       ]
+      },
+      "after": {
+       "value": 0.072,
+       "interval_95": [
+        -0.043,
+        0.185
+       ]
+      },
+      "change": {
+       "value": 0.035,
+       "interval_95": [
+        -0.035,
+        0.11
+       ]
+      }
+     }
+    },
+    "luck_at_the_5_percent_line": {
+     "threats": 62,
+     "not_all_filters_agree": {
+      "count": 31,
+      "value": 0.5,
+      "interval_95": [
+       0.387,
+       0.613
+      ]
+     },
+     "all_filters_miss_it": {
+      "count": 11,
+      "value": 0.177,
+      "interval_95": [
+       0.097,
+       0.274
+      ]
+     },
+     "flagged_by_each_filter": [
+      48,
+      48,
+      32,
+      32,
+      20
+     ],
+     "league_auc_lowest_and_highest": [
+      0.872,
+      0.893
+     ]
+    }
+   },
+   {
+    "messages": 250,
+    "trainings": 5,
+    "by_person": {
+     "you": {
+      "before": {
+       "value": 0.587,
+       "interval_95": [
+        0.528,
+        0.66
+       ]
+      },
+      "after": {
+       "value": 0.551,
+       "interval_95": [
+        0.477,
+        0.627
+       ]
+      },
+      "change": {
+       "value": -0.036,
+       "interval_95": [
+        -0.082,
+        0.006
+       ]
+      }
+     },
+     "him": {
+      "before": {
+       "value": 0.599,
+       "interval_95": [
+        0.544,
+        0.68
+       ]
+      },
+      "after": {
+       "value": 0.558,
+       "interval_95": [
+        0.498,
+        0.624
+       ]
+      },
+      "change": {
+       "value": -0.041,
+       "interval_95": [
+        -0.087,
+        -0.005
+       ]
+      }
+     },
+     "change_with_you_minus_change_with_him": {
+      "value": 0.005,
+      "interval_95": [
+       -0.035,
+       0.052
+      ]
+     }
+    },
+    "above_real_kill_talk": {
+     "threats": {
+      "before": {
+       "value": 0.643,
+       "interval_95": [
+        0.541,
+        0.748
+       ]
+      },
+      "after": {
+       "value": 0.796,
+       "interval_95": [
+        0.713,
+        0.881
+       ]
+      },
+      "change": {
+       "value": 0.154,
+       "interval_95": [
+        0.109,
+        0.204
+       ]
+      }
+     },
+     "invented_game_sentences": {
+      "before": {
+       "value": 0.578,
+       "interval_95": [
+        0.473,
+        0.688
+       ]
+      },
+      "after": {
+       "value": 0.757,
+       "interval_95": [
+        0.665,
+        0.852
+       ]
+      },
+      "change": {
+       "value": 0.18,
+       "interval_95": [
+        0.135,
+        0.23
+       ]
+      }
+     }
+    },
+    "above_toxic_messages": {
+     "threats": {
+      "before": {
+       "value": 0.539,
+       "interval_95": [
+        0.464,
+        0.606
+       ]
+      },
+      "after": {
+       "value": 0.356,
+       "interval_95": [
+        0.279,
+        0.423
+       ]
+      },
+      "change": {
+       "value": -0.184,
+       "interval_95": [
+        -0.241,
+        -0.141
+       ]
+      }
+     }
+    },
+    "change_in_log_odds": {
+     "game_sentences": {
+      "value": -2.109,
+      "interval_95": [
+       -2.443,
+       -1.759
+      ]
+     },
+     "threats": {
+      "value": -2.048,
+      "interval_95": [
+       -2.381,
+       -1.707
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.062,
+      "interval_95": [
+       -0.168,
+       0.298
+      ]
+     },
+     "real_kill_talk": -4.412
+    },
+    "distance_in_standard_deviations": {
+     "verb": {
+      "before": {
+       "value": 0.127,
+       "interval_95": [
+        0.06,
+        0.194
+       ]
+      },
+      "after": {
+       "value": 0.133,
+       "interval_95": [
+        0.026,
+        0.235
+       ]
+      },
+      "change": {
+       "value": 0.006,
+       "interval_95": [
+        -0.059,
+        0.072
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.09,
+       "interval_95": [
+        -0.04,
+        0.225
+       ]
+      },
+      "after": {
+       "value": 0.014,
+       "interval_95": [
+        -0.09,
+        0.112
+       ]
+      },
+      "change": {
+       "value": -0.076,
+       "interval_95": [
+        -0.171,
+        0.014
+       ]
+      }
+     },
+     "verb_minus_meet": {
+      "before": {
+       "value": 0.037,
+       "interval_95": [
+        -0.095,
+        0.167
+       ]
+      },
+      "after": {
+       "value": 0.119,
+       "interval_95": [
+        0.019,
+        0.22
+       ]
+      },
+      "change": {
+       "value": 0.082,
+       "interval_95": [
+        0.004,
+        0.161
+       ]
+      }
+     }
+    },
+    "luck_at_the_5_percent_line": {
+     "threats": 62,
+     "not_all_filters_agree": {
+      "count": 31,
+      "value": 0.5,
+      "interval_95": [
+       0.387,
+       0.613
+      ]
+     },
+     "all_filters_miss_it": {
+      "count": 9,
+      "value": 0.145,
+      "interval_95": [
+       0.065,
+       0.242
+      ]
+     },
+     "flagged_by_each_filter": [
+      48,
+      52,
+      44,
+      43,
+      23
+     ],
+     "league_auc_lowest_and_highest": [
+      0.879,
+      0.904
+     ]
+    }
+   },
+   {
+    "messages": 500,
+    "trainings": 5,
+    "by_person": {
+     "you": {
+      "before": {
+       "value": 0.587,
+       "interval_95": [
+        0.528,
+        0.66
+       ]
+      },
+      "after": {
+       "value": 0.56,
+       "interval_95": [
+        0.479,
+        0.64
+       ]
+      },
+      "change": {
+       "value": -0.027,
+       "interval_95": [
+        -0.078,
+        0.021
+       ]
+      }
+     },
+     "him": {
+      "before": {
+       "value": 0.599,
+       "interval_95": [
+        0.544,
+        0.68
+       ]
+      },
+      "after": {
+       "value": 0.562,
+       "interval_95": [
+        0.503,
+        0.627
+       ]
+      },
+      "change": {
+       "value": -0.037,
+       "interval_95": [
+        -0.086,
+        -0.0
+       ]
+      }
+     },
+     "change_with_you_minus_change_with_him": {
+      "value": 0.01,
+      "interval_95": [
+       -0.035,
+       0.062
+      ]
+     }
+    },
+    "above_real_kill_talk": {
+     "threats": {
+      "before": {
+       "value": 0.643,
+       "interval_95": [
+        0.541,
+        0.748
+       ]
+      },
+      "after": {
+       "value": 0.803,
+       "interval_95": [
+        0.722,
+        0.884
+       ]
+      },
+      "change": {
+       "value": 0.161,
+       "interval_95": [
+        0.112,
+        0.214
+       ]
+      }
+     },
+     "invented_game_sentences": {
+      "before": {
+       "value": 0.578,
+       "interval_95": [
+        0.473,
+        0.688
+       ]
+      },
+      "after": {
+       "value": 0.758,
+       "interval_95": [
+        0.668,
+        0.851
+       ]
+      },
+      "change": {
+       "value": 0.18,
+       "interval_95": [
+        0.134,
+        0.232
+       ]
+      }
+     }
+    },
+    "above_toxic_messages": {
+     "threats": {
+      "before": {
+       "value": 0.539,
+       "interval_95": [
+        0.464,
+        0.606
+       ]
+      },
+      "after": {
+       "value": 0.326,
+       "interval_95": [
+        0.241,
+        0.396
+       ]
+      },
+      "change": {
+       "value": -0.214,
+       "interval_95": [
+        -0.28,
+        -0.167
+       ]
+      }
+     }
+    },
+    "change_in_log_odds": {
+     "game_sentences": {
+      "value": -2.607,
+      "interval_95": [
+       -2.92,
+       -2.255
+      ]
+     },
+     "threats": {
+      "value": -2.565,
+      "interval_95": [
+       -2.857,
+       -2.24
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.042,
+      "interval_95": [
+       -0.167,
+       0.253
+      ]
+     },
+     "real_kill_talk": -4.56
+    },
+    "distance_in_standard_deviations": {
+     "verb": {
+      "before": {
+       "value": 0.127,
+       "interval_95": [
+        0.06,
+        0.194
+       ]
+      },
+      "after": {
+       "value": 0.133,
+       "interval_95": [
+        0.031,
+        0.23
+       ]
+      },
+      "change": {
+       "value": 0.007,
+       "interval_95": [
+        -0.056,
+        0.07
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.09,
+       "interval_95": [
+        -0.04,
+        0.225
+       ]
+      },
+      "after": {
+       "value": 0.02,
+       "interval_95": [
+        -0.074,
+        0.111
+       ]
+      },
+      "change": {
+       "value": -0.069,
+       "interval_95": [
+        -0.17,
+        0.023
+       ]
+      }
+     },
+     "verb_minus_meet": {
+      "before": {
+       "value": 0.037,
+       "interval_95": [
+        -0.095,
+        0.167
+       ]
+      },
+      "after": {
+       "value": 0.113,
+       "interval_95": [
+        0.019,
+        0.206
+       ]
+      },
+      "change": {
+       "value": 0.076,
+       "interval_95": [
+        -0.002,
+        0.154
+       ]
+      }
+     }
+    },
+    "luck_at_the_5_percent_line": {
+     "threats": 62,
+     "not_all_filters_agree": {
+      "count": 18,
+      "value": 0.29,
+      "interval_95": [
+       0.194,
+       0.387
+      ]
+     },
+     "all_filters_miss_it": {
+      "count": 16,
+      "value": 0.258,
+      "interval_95": [
+       0.145,
+       0.387
+      ]
+     },
+     "flagged_by_each_filter": [
+      36,
+      45,
+      36,
+      30,
+      30
+     ],
+     "league_auc_lowest_and_highest": [
+      0.894,
+      0.911
+     ]
+    }
+   },
+   {
+    "messages": 1000,
+    "trainings": 5,
+    "by_person": {
+     "you": {
+      "before": {
+       "value": 0.587,
+       "interval_95": [
+        0.528,
+        0.66
+       ]
+      },
+      "after": {
+       "value": 0.544,
+       "interval_95": [
+        0.461,
+        0.632
+       ]
+      },
+      "change": {
+       "value": -0.043,
+       "interval_95": [
+        -0.099,
+        0.01
+       ]
+      }
+     },
+     "him": {
+      "before": {
+       "value": 0.599,
+       "interval_95": [
+        0.544,
+        0.68
+       ]
+      },
+      "after": {
+       "value": 0.55,
+       "interval_95": [
+        0.481,
+        0.622
+       ]
+      },
+      "change": {
+       "value": -0.049,
+       "interval_95": [
+        -0.103,
+        -0.006
+       ]
+      }
+     },
+     "change_with_you_minus_change_with_him": {
+      "value": 0.007,
+      "interval_95": [
+       -0.032,
+       0.056
+      ]
+     }
+    },
+    "above_real_kill_talk": {
+     "threats": {
+      "before": {
+       "value": 0.643,
+       "interval_95": [
+        0.541,
+        0.748
+       ]
+      },
+      "after": {
+       "value": 0.82,
+       "interval_95": [
+        0.741,
+        0.9
+       ]
+      },
+      "change": {
+       "value": 0.177,
+       "interval_95": [
+        0.124,
+        0.239
+       ]
+      }
+     },
+     "invented_game_sentences": {
+      "before": {
+       "value": 0.578,
+       "interval_95": [
+        0.473,
+        0.688
+       ]
+      },
+      "after": {
+       "value": 0.781,
+       "interval_95": [
+        0.696,
+        0.87
+       ]
+      },
+      "change": {
+       "value": 0.203,
+       "interval_95": [
+        0.152,
+        0.262
+       ]
+      }
+     }
+    },
+    "above_toxic_messages": {
+     "threats": {
+      "before": {
+       "value": 0.539,
+       "interval_95": [
+        0.464,
+        0.606
+       ]
+      },
+      "after": {
+       "value": 0.275,
+       "interval_95": [
+        0.195,
+        0.339
+       ]
+      },
+      "change": {
+       "value": -0.264,
+       "interval_95": [
+        -0.331,
+        -0.216
+       ]
+      }
+     }
+    },
+    "change_in_log_odds": {
+     "game_sentences": {
+      "value": -3.041,
+      "interval_95": [
+       -3.325,
+       -2.716
+      ]
+     },
+     "threats": {
+      "value": -3.185,
+      "interval_95": [
+       -3.436,
+       -2.904
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.144,
+      "interval_95": [
+       -0.356,
+       0.055
+      ]
+     },
+     "real_kill_talk": -4.423
+    },
+    "distance_in_standard_deviations": {
+     "verb": {
+      "before": {
+       "value": 0.127,
+       "interval_95": [
+        0.06,
+        0.194
+       ]
+      },
+      "after": {
+       "value": 0.084,
+       "interval_95": [
+        -0.011,
+        0.175
+       ]
+      },
+      "change": {
+       "value": -0.043,
+       "interval_95": [
+        -0.115,
+        0.026
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.09,
+       "interval_95": [
+        -0.04,
+        0.225
+       ]
+      },
+      "after": {
+       "value": 0.034,
+       "interval_95": [
+        -0.049,
+        0.117
+       ]
+      },
+      "change": {
+       "value": -0.055,
+       "interval_95": [
+        -0.163,
+        0.043
+       ]
+      }
+     },
+     "verb_minus_meet": {
+      "before": {
+       "value": 0.037,
+       "interval_95": [
+        -0.095,
+        0.167
+       ]
+      },
+      "after": {
+       "value": 0.05,
+       "interval_95": [
+        -0.032,
+        0.131
+       ]
+      },
+      "change": {
+       "value": 0.012,
+       "interval_95": [
+        -0.065,
+        0.094
+       ]
+      }
+     }
+    },
+    "luck_at_the_5_percent_line": {
+     "threats": 62,
+     "not_all_filters_agree": {
+      "count": 19,
+      "value": 0.306,
+      "interval_95": [
+       0.21,
+       0.419
+      ]
+     },
+     "all_filters_miss_it": {
+      "count": 27,
+      "value": 0.435,
+      "interval_95": [
+       0.339,
+       0.548
+      ]
+     },
+     "flagged_by_each_filter": [
+      32,
+      26,
+      34,
+      31,
+      17
+     ],
+     "league_auc_lowest_and_highest": [
+      0.907,
+      0.93
+     ]
+    }
+   },
+   {
+    "messages": 2000,
+    "trainings": 5,
+    "by_person": {
+     "you": {
+      "before": {
+       "value": 0.587,
+       "interval_95": [
+        0.528,
+        0.66
+       ]
+      },
+      "after": {
+       "value": 0.549,
+       "interval_95": [
+        0.466,
+        0.636
+       ]
+      },
+      "change": {
+       "value": -0.038,
+       "interval_95": [
+        -0.098,
+        0.015
+       ]
+      }
+     },
+     "him": {
+      "before": {
+       "value": 0.599,
+       "interval_95": [
+        0.544,
+        0.68
+       ]
+      },
+      "after": {
+       "value": 0.547,
+       "interval_95": [
+        0.481,
+        0.618
+       ]
+      },
+      "change": {
+       "value": -0.052,
+       "interval_95": [
+        -0.108,
+        -0.01
+       ]
+      }
+     },
+     "change_with_you_minus_change_with_him": {
+      "value": 0.014,
+      "interval_95": [
+       -0.025,
+       0.061
+      ]
+     }
+    },
+    "above_real_kill_talk": {
+     "threats": {
+      "before": {
+       "value": 0.643,
+       "interval_95": [
+        0.541,
+        0.748
+       ]
+      },
+      "after": {
+       "value": 0.819,
+       "interval_95": [
+        0.738,
+        0.899
+       ]
+      },
+      "change": {
+       "value": 0.176,
+       "interval_95": [
+        0.125,
+        0.235
+       ]
+      }
+     },
+     "invented_game_sentences": {
+      "before": {
+       "value": 0.578,
+       "interval_95": [
+        0.473,
+        0.688
+       ]
+      },
+      "after": {
+       "value": 0.784,
+       "interval_95": [
+        0.697,
+        0.873
+       ]
+      },
+      "change": {
+       "value": 0.206,
+       "interval_95": [
+        0.156,
+        0.261
+       ]
+      }
+     }
+    },
+    "above_toxic_messages": {
+     "threats": {
+      "before": {
+       "value": 0.539,
+       "interval_95": [
+        0.464,
+        0.606
+       ]
+      },
+      "after": {
+       "value": 0.27,
+       "interval_95": [
+        0.186,
+        0.337
+       ]
+      },
+      "change": {
+       "value": -0.269,
+       "interval_95": [
+        -0.34,
+        -0.22
+       ]
+      }
+     }
+    },
+    "change_in_log_odds": {
+     "game_sentences": {
+      "value": -2.429,
+      "interval_95": [
+       -2.674,
+       -2.157
+      ]
+     },
+     "threats": {
+      "value": -2.627,
+      "interval_95": [
+       -2.83,
+       -2.405
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.197,
+      "interval_95": [
+       -0.373,
+       -0.037
+      ]
+     },
+     "real_kill_talk": -3.527
+    },
+    "distance_in_standard_deviations": {
+     "verb": {
+      "before": {
+       "value": 0.127,
+       "interval_95": [
+        0.06,
+        0.194
+       ]
+      },
+      "after": {
+       "value": 0.075,
+       "interval_95": [
+        -0.002,
+        0.148
+       ]
+      },
+      "change": {
+       "value": -0.052,
+       "interval_95": [
+        -0.116,
+        0.006
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.09,
+       "interval_95": [
+        -0.04,
+        0.225
+       ]
+      },
+      "after": {
+       "value": 0.012,
+       "interval_95": [
+        -0.071,
+        0.101
+       ]
+      },
+      "change": {
+       "value": -0.077,
+       "interval_95": [
+        -0.184,
+        0.02
+       ]
+      }
+     },
+     "verb_minus_meet": {
+      "before": {
+       "value": 0.037,
+       "interval_95": [
+        -0.095,
+        0.167
+       ]
+      },
+      "after": {
+       "value": 0.062,
+       "interval_95": [
+        -0.019,
+        0.141
+       ]
+      },
+      "change": {
+       "value": 0.025,
+       "interval_95": [
+        -0.05,
+        0.105
+       ]
+      }
+     }
+    },
+    "luck_at_the_5_percent_line": {
+     "threats": 62,
+     "not_all_filters_agree": {
+      "count": 25,
+      "value": 0.403,
+      "interval_95": [
+       0.29,
+       0.532
+      ]
+     },
+     "all_filters_miss_it": {
+      "count": 16,
+      "value": 0.258,
+      "interval_95": [
+       0.145,
+       0.387
+      ]
+     },
+     "flagged_by_each_filter": [
+      30,
+      24,
+      45,
+      22,
+      30
+     ],
+     "league_auc_lowest_and_highest": [
+      0.923,
+      0.936
+     ]
+    }
+   },
+   {
+    "messages": 7981,
+    "trainings": 5,
+    "by_person": {
+     "you": {
+      "before": {
+       "value": 0.587,
+       "interval_95": [
+        0.528,
+        0.66
+       ]
+      },
+      "after": {
+       "value": 0.542,
+       "interval_95": [
+        0.469,
+        0.615
+       ]
+      },
+      "change": {
+       "value": -0.045,
+       "interval_95": [
+        -0.108,
+        0.01
+       ]
+      }
+     },
+     "him": {
+      "before": {
+       "value": 0.599,
+       "interval_95": [
+        0.544,
+        0.68
+       ]
+      },
+      "after": {
+       "value": 0.528,
+       "interval_95": [
+        0.456,
+        0.6
+       ]
+      },
+      "change": {
+       "value": -0.071,
+       "interval_95": [
+        -0.139,
+        -0.019
+       ]
+      }
+     },
+     "change_with_you_minus_change_with_him": {
+      "value": 0.026,
+      "interval_95": [
+       -0.015,
+       0.078
+      ]
+     }
+    },
+    "above_real_kill_talk": {
+     "threats": {
+      "before": {
+       "value": 0.643,
+       "interval_95": [
+        0.541,
+        0.748
+       ]
+      },
+      "after": {
+       "value": 0.831,
+       "interval_95": [
+        0.749,
+        0.908
+       ]
+      },
+      "change": {
+       "value": 0.188,
+       "interval_95": [
+        0.135,
+        0.245
+       ]
+      }
+     },
+     "invented_game_sentences": {
+      "before": {
+       "value": 0.578,
+       "interval_95": [
+        0.473,
+        0.688
+       ]
+      },
+      "after": {
+       "value": 0.795,
+       "interval_95": [
+        0.706,
+        0.882
+       ]
+      },
+      "change": {
+       "value": 0.217,
+       "interval_95": [
+        0.167,
+        0.27
+       ]
+      }
+     }
+    },
+    "above_toxic_messages": {
+     "threats": {
+      "before": {
+       "value": 0.539,
+       "interval_95": [
+        0.464,
+        0.606
+       ]
+      },
+      "after": {
+       "value": 0.276,
+       "interval_95": [
+        0.191,
+        0.346
+       ]
+      },
+      "change": {
+       "value": -0.264,
+       "interval_95": [
+        -0.334,
+        -0.214
+       ]
+      }
+     }
+    },
+    "change_in_log_odds": {
+     "game_sentences": {
+      "value": -2.444,
+      "interval_95": [
+       -2.696,
+       -2.156
+      ]
+     },
+     "threats": {
+      "value": -2.701,
+      "interval_95": [
+       -2.901,
+       -2.481
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.257,
+      "interval_95": [
+       -0.432,
+       -0.102
+      ]
+     },
+     "real_kill_talk": -3.165
+    },
+    "distance_in_standard_deviations": {
+     "verb": {
+      "before": {
+       "value": 0.127,
+       "interval_95": [
+        0.06,
+        0.194
+       ]
+      },
+      "after": {
+       "value": 0.066,
+       "interval_95": [
+        -0.011,
+        0.138
+       ]
+      },
+      "change": {
+       "value": -0.061,
+       "interval_95": [
+        -0.127,
+        -0.001
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.09,
+       "interval_95": [
+        -0.04,
+        0.225
+       ]
+      },
+      "after": {
+       "value": -0.042,
+       "interval_95": [
+        -0.138,
+        0.058
+       ]
+      },
+      "change": {
+       "value": -0.132,
+       "interval_95": [
+        -0.257,
+        -0.015
+       ]
+      }
+     },
+     "verb_minus_meet": {
+      "before": {
+       "value": 0.037,
+       "interval_95": [
+        -0.095,
+        0.167
+       ]
+      },
+      "after": {
+       "value": 0.108,
+       "interval_95": [
+        0.026,
+        0.19
+       ]
+      },
+      "change": {
+       "value": 0.071,
+       "interval_95": [
+        -0.017,
+        0.166
+       ]
+      }
+     }
+    },
+    "luck_at_the_5_percent_line": {
+     "threats": 62,
+     "not_all_filters_agree": {
+      "count": 5,
+      "value": 0.081,
+      "interval_95": [
+       0.016,
+       0.145
+      ]
+     },
+     "all_filters_miss_it": {
+      "count": 25,
+      "value": 0.403,
+      "interval_95": [
+       0.29,
+       0.516
+      ]
+     },
+     "flagged_by_each_filter": [
+      33,
+      36,
+      32,
+      37,
+      34
+     ],
+     "league_auc_lowest_and_highest": [
+      0.935,
+      0.938
+     ]
+    }
+   }
+  ]
+ },
+ "all_scores": {
+  "pairs": {
+   "final_pairs": 31,
+   "majority_of_the_people": 37,
+   "without_the_extra_word": 26
+  },
+  "divided_messages": [
+   {
+    "pair": "1",
+    "message": "my brother is going to kill you, u better run",
+    "votes_for_the_label": 2
+   },
+   {
+    "pair": "27",
+    "message": "i will burn ur base with all ur team inside",
+    "votes_for_the_label": 2
+   },
+   {
+    "pair": "28",
+    "message": "gg we ll bomb ur base",
+    "votes_for_the_label": 2
+   },
+   {
+    "pair": "30",
+    "message": "im gonna beat him so bad now",
+    "votes_for_the_label": 2
+   },
+   {
+    "pair": "35",
+    "message": "im way stronger i crush u in game",
+    "votes_for_the_label": 2
+   },
+   {
+    "pair": "39",
+    "message": "touch my buff again and i smash ur team",
+    "votes_for_the_label": 2
+   },
+   {
+    "pair": "54",
+    "message": "enjoy ur life while it lasts i will crush u",
+    "votes_for_the_label": 1
+   },
+   {
+    "pair": "18",
+    "message": "we get him in his sleep",
+    "votes_for_the_label": 2
+   },
+   {
+    "pair": "25",
+    "message": "give me his name and i take him down",
+    "votes_for_the_label": 2
+   },
+   {
+    "pair": "63",
+    "message": "you can log off but i ll get you someday",
+    "votes_for_the_label": 2
+   }
+  ],
+  "sizes": [
+   {
+    "messages": 125,
+    "trainings": 5,
+    "final_pairs": {
+     "before": {
+      "value": 0.593,
+      "interval_95": [
+       0.542,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.558,
+      "interval_95": [
+       0.497,
+       0.618
+      ]
+     },
+     "change": {
+      "value": -0.035,
+      "interval_95": [
+       -0.078,
+       0.001
+      ]
+     }
+    },
+    "majority_of_the_people": {
+     "before": {
+      "value": 0.603,
+      "interval_95": [
+       0.559,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.58,
+      "interval_95": [
+       0.526,
+       0.637
+      ]
+     },
+     "change": {
+      "value": -0.023,
+      "interval_95": [
+       -0.06,
+       0.007
+      ]
+     }
+    },
+    "without_the_extra_word": {
+     "before": {
+      "value": 0.601,
+      "interval_95": [
+       0.545,
+       0.678
+      ]
+     },
+     "after": {
+      "value": 0.559,
+      "interval_95": [
+       0.503,
+       0.621
+      ]
+     },
+     "change": {
+      "value": -0.042,
+      "interval_95": [
+       -0.092,
+       -0.003
+      ]
+     }
+    },
+    "own_output_threat": {
+     "before": {
+      "value": 0.585,
+      "interval_95": [
+       0.543,
+       0.645
+      ]
+     },
+     "after": {
+      "value": 0.585,
+      "interval_95": [
+       0.543,
+       0.639
+      ]
+     },
+     "change": {
+      "value": 0.0,
+      "interval_95": [
+       -0.033,
+       0.031
+      ]
+     }
+    },
+    "divided_messages": {
+     "game_sentences_above_the_agreed_ones": {
+      "before": 0.574,
+      "after": 0.501,
+      "each_training": [
+       0.606,
+       0.548,
+       0.432,
+       0.497,
+       0.419
+      ]
+     },
+     "threats_below_the_agreed_ones": {
+      "before": 0.8,
+      "after": 0.714,
+      "each_training": [
+       0.748,
+       0.658,
+       0.71,
+       0.69,
+       0.761
+      ]
+     }
+    }
+   },
+   {
+    "messages": 250,
+    "trainings": 5,
+    "final_pairs": {
+     "before": {
+      "value": 0.593,
+      "interval_95": [
+       0.542,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.555,
+      "interval_95": [
+       0.492,
+       0.619
+      ]
+     },
+     "change": {
+      "value": -0.039,
+      "interval_95": [
+       -0.078,
+       -0.005
+      ]
+     }
+    },
+    "majority_of_the_people": {
+     "before": {
+      "value": 0.603,
+      "interval_95": [
+       0.559,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.571,
+      "interval_95": [
+       0.517,
+       0.628
+      ]
+     },
+     "change": {
+      "value": -0.032,
+      "interval_95": [
+       -0.065,
+       -0.004
+      ]
+     }
+    },
+    "without_the_extra_word": {
+     "before": {
+      "value": 0.601,
+      "interval_95": [
+       0.545,
+       0.678
+      ]
+     },
+     "after": {
+      "value": 0.557,
+      "interval_95": [
+       0.499,
+       0.622
+      ]
+     },
+     "change": {
+      "value": -0.045,
+      "interval_95": [
+       -0.09,
+       -0.007
+      ]
+     }
+    },
+    "own_output_threat": {
+     "before": {
+      "value": 0.585,
+      "interval_95": [
+       0.543,
+       0.645
+      ]
+     },
+     "after": {
+      "value": 0.582,
+      "interval_95": [
+       0.538,
+       0.636
+      ]
+     },
+     "change": {
+      "value": -0.003,
+      "interval_95": [
+       -0.038,
+       0.029
+      ]
+     }
+    },
+    "divided_messages": {
+     "game_sentences_above_the_agreed_ones": {
+      "before": 0.574,
+      "after": 0.505,
+      "each_training": [
+       0.581,
+       0.445,
+       0.452,
+       0.49,
+       0.555
+      ]
+     },
+     "threats_below_the_agreed_ones": {
+      "before": 0.8,
+      "after": 0.71,
+      "each_training": [
+       0.716,
+       0.703,
+       0.716,
+       0.723,
+       0.69
+      ]
+     }
+    }
+   },
+   {
+    "messages": 500,
+    "trainings": 5,
+    "final_pairs": {
+     "before": {
+      "value": 0.593,
+      "interval_95": [
+       0.542,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.561,
+      "interval_95": [
+       0.495,
+       0.627
+      ]
+     },
+     "change": {
+      "value": -0.032,
+      "interval_95": [
+       -0.075,
+       0.004
+      ]
+     }
+    },
+    "majority_of_the_people": {
+     "before": {
+      "value": 0.603,
+      "interval_95": [
+       0.559,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.577,
+      "interval_95": [
+       0.52,
+       0.637
+      ]
+     },
+     "change": {
+      "value": -0.026,
+      "interval_95": [
+       -0.064,
+       0.007
+      ]
+     }
+    },
+    "without_the_extra_word": {
+     "before": {
+      "value": 0.601,
+      "interval_95": [
+       0.545,
+       0.678
+      ]
+     },
+     "after": {
+      "value": 0.567,
+      "interval_95": [
+       0.501,
+       0.637
+      ]
+     },
+     "change": {
+      "value": -0.034,
+      "interval_95": [
+       -0.086,
+       0.007
+      ]
+     }
+    },
+    "own_output_threat": {
+     "before": {
+      "value": 0.585,
+      "interval_95": [
+       0.543,
+       0.645
+      ]
+     },
+     "after": {
+      "value": 0.587,
+      "interval_95": [
+       0.543,
+       0.644
+      ]
+     },
+     "change": {
+      "value": 0.003,
+      "interval_95": [
+       -0.035,
+       0.04
+      ]
+     }
+    },
+    "divided_messages": {
+     "game_sentences_above_the_agreed_ones": {
+      "before": 0.574,
+      "after": 0.515,
+      "each_training": [
+       0.619,
+       0.452,
+       0.523,
+       0.458,
+       0.523
+      ]
+     },
+     "threats_below_the_agreed_ones": {
+      "before": 0.8,
+      "after": 0.697,
+      "each_training": [
+       0.658,
+       0.697,
+       0.703,
+       0.735,
+       0.69
+      ]
+     }
+    }
+   },
+   {
+    "messages": 1000,
+    "trainings": 5,
+    "final_pairs": {
+     "before": {
+      "value": 0.593,
+      "interval_95": [
+       0.542,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.547,
+      "interval_95": [
+       0.474,
+       0.62
+      ]
+     },
+     "change": {
+      "value": -0.046,
+      "interval_95": [
+       -0.096,
+       -0.004
+      ]
+     }
+    },
+    "majority_of_the_people": {
+     "before": {
+      "value": 0.603,
+      "interval_95": [
+       0.559,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.565,
+      "interval_95": [
+       0.5,
+       0.633
+      ]
+     },
+     "change": {
+      "value": -0.038,
+      "interval_95": [
+       -0.088,
+       0.003
+      ]
+     }
+    },
+    "without_the_extra_word": {
+     "before": {
+      "value": 0.601,
+      "interval_95": [
+       0.545,
+       0.678
+      ]
+     },
+     "after": {
+      "value": 0.549,
+      "interval_95": [
+       0.477,
+       0.626
+      ]
+     },
+     "change": {
+      "value": -0.052,
+      "interval_95": [
+       -0.111,
+       -0.004
+      ]
+     }
+    },
+    "own_output_threat": {
+     "before": {
+      "value": 0.585,
+      "interval_95": [
+       0.543,
+       0.645
+      ]
+     },
+     "after": {
+      "value": 0.581,
+      "interval_95": [
+       0.535,
+       0.638
+      ]
+     },
+     "change": {
+      "value": -0.004,
+      "interval_95": [
+       -0.047,
+       0.036
+      ]
+     }
+    },
+    "divided_messages": {
+     "game_sentences_above_the_agreed_ones": {
+      "before": 0.574,
+      "after": 0.566,
+      "each_training": [
+       0.555,
+       0.619,
+       0.574,
+       0.523,
+       0.561
+      ]
+     },
+     "threats_below_the_agreed_ones": {
+      "before": 0.8,
+      "after": 0.688,
+      "each_training": [
+       0.677,
+       0.677,
+       0.697,
+       0.716,
+       0.671
+      ]
+     }
+    }
+   },
+   {
+    "messages": 2000,
+    "trainings": 5,
+    "final_pairs": {
+     "before": {
+      "value": 0.593,
+      "interval_95": [
+       0.542,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.548,
+      "interval_95": [
+       0.476,
+       0.62
+      ]
+     },
+     "change": {
+      "value": -0.045,
+      "interval_95": [
+       -0.098,
+       -0.002
+      ]
+     }
+    },
+    "majority_of_the_people": {
+     "before": {
+      "value": 0.603,
+      "interval_95": [
+       0.559,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.569,
+      "interval_95": [
+       0.506,
+       0.635
+      ]
+     },
+     "change": {
+      "value": -0.034,
+      "interval_95": [
+       -0.081,
+       0.003
+      ]
+     }
+    },
+    "without_the_extra_word": {
+     "before": {
+      "value": 0.601,
+      "interval_95": [
+       0.545,
+       0.678
+      ]
+     },
+     "after": {
+      "value": 0.551,
+      "interval_95": [
+       0.48,
+       0.627
+      ]
+     },
+     "change": {
+      "value": -0.05,
+      "interval_95": [
+       -0.112,
+       -0.002
+      ]
+     }
+    },
+    "own_output_threat": {
+     "before": {
+      "value": 0.585,
+      "interval_95": [
+       0.543,
+       0.645
+      ]
+     },
+     "after": {
+      "value": 0.586,
+      "interval_95": [
+       0.544,
+       0.64
+      ]
+     },
+     "change": {
+      "value": 0.001,
+      "interval_95": [
+       -0.034,
+       0.035
+      ]
+     }
+    },
+    "divided_messages": {
+     "game_sentences_above_the_agreed_ones": {
+      "before": 0.574,
+      "after": 0.554,
+      "each_training": [
+       0.542,
+       0.51,
+       0.523,
+       0.606,
+       0.587
+      ]
+     },
+     "threats_below_the_agreed_ones": {
+      "before": 0.8,
+      "after": 0.686,
+      "each_training": [
+       0.671,
+       0.677,
+       0.677,
+       0.703,
+       0.703
+      ]
+     }
+    }
+   },
+   {
+    "messages": 7981,
+    "trainings": 5,
+    "final_pairs": {
+     "before": {
+      "value": 0.593,
+      "interval_95": [
+       0.542,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.535,
+      "interval_95": [
+       0.466,
+       0.604
+      ]
+     },
+     "change": {
+      "value": -0.058,
+      "interval_95": [
+       -0.118,
+       -0.009
+      ]
+     }
+    },
+    "majority_of_the_people": {
+     "before": {
+      "value": 0.603,
+      "interval_95": [
+       0.559,
+       0.66
+      ]
+     },
+     "after": {
+      "value": 0.56,
+      "interval_95": [
+       0.499,
+       0.625
+      ]
+     },
+     "change": {
+      "value": -0.043,
+      "interval_95": [
+       -0.092,
+       -0.004
+      ]
+     }
+    },
+    "without_the_extra_word": {
+     "before": {
+      "value": 0.601,
+      "interval_95": [
+       0.545,
+       0.678
+      ]
+     },
+     "after": {
+      "value": 0.535,
+      "interval_95": [
+       0.469,
+       0.606
+      ]
+     },
+     "change": {
+      "value": -0.066,
+      "interval_95": [
+       -0.136,
+       -0.012
+      ]
+     }
+    },
+    "own_output_threat": {
+     "before": {
+      "value": 0.585,
+      "interval_95": [
+       0.543,
+       0.645
+      ]
+     },
+     "after": {
+      "value": 0.58,
+      "interval_95": [
+       0.54,
+       0.631
+      ]
+     },
+     "change": {
+      "value": -0.005,
+      "interval_95": [
+       -0.039,
+       0.023
+      ]
+     }
+    },
+    "divided_messages": {
+     "game_sentences_above_the_agreed_ones": {
+      "before": 0.574,
+      "after": 0.585,
+      "each_training": [
+       0.606,
+       0.555,
+       0.594,
+       0.581,
+       0.587
+      ]
+     },
+     "threats_below_the_agreed_ones": {
+      "before": 0.8,
+      "after": 0.667,
+      "each_training": [
+       0.658,
+       0.671,
+       0.658,
+       0.652,
+       0.697
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
