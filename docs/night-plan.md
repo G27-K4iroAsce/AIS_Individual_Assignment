@@ -116,5 +116,5 @@ So the machine needs about 7 hours. The checks and texts come on top, and depend
 
 - choose the margin, or change a sentence after the scoring;
 - write the discussion or say why the result happened;
-- run the [extra test](experiment-plan.md#extra-test-can-a-few-pairs-fix-it) (grouped 5-fold cross-validation). It is planned for Wednesday night, after the author writes a prediction;
+- open the result of the [extra test](experiment-plan.md#extra-test-can-a-few-pairs-fix-it) (grouped 5-fold cross-validation). The trainings can run after step 9, because the author wrote on 29 December "if you see something worth exploring go for it". The program saves the scores without showing them, and stops until the prediction is in `data/chat/prediction.txt`;
 - push, publish or send anything.

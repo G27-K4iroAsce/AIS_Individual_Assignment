@@ -40,7 +40,7 @@
 | **Main number** | how often a real threat scores above game talk (AUC), apart for "him" and "you", then averaged. 0.5 is a coin toss |
 | **League number** | how well it finds the toxic messages of 16 matches it never saw (AUC) |
 | **Starting point** | 0 messages, the original filter |
-| **Controls** | the same sentences with "meet" in place of the verb, and only the words that differ. If the score moves there too, the filter reacts to "house" and not to the threat |
+| **Controls** | the same sentences with "meet" in place of the verb, and only the words that differ. If the change is the same there, it does not come from the violent verb |
 | **Does it read the whole sentence?** | "house" instead of "lane" raises the score. If the filter only adds words up, it rises the same with "kill" and with "meet". If it reads them together, it rises more with "kill". The report gives this difference before and after training |
 | **Explanation** | Shapley values: the share of the push that the verb, the other words and plain insults keep |
 
@@ -66,7 +66,7 @@
 
 | | What the report can say | What a studio should do |
 |---|---|---|
-| **Answer 1** | with this amount of League chat both numbers get better. The control says if it learned the threat or only words like "house" | train with about that amount, and check with pairs |
+| **Answer 1** | with this amount of League chat both numbers get better. The control says if the rise depends on the violent verb | train with about that amount, and check with pairs |
 | **Answer 2** | if more League chat helps to tell threats from game talk, it helps by less than the margin | do not trust the usual test. Add real threats, or use a separate filter for them |
 | **Answer 3** | the main number is too uncertain, and we say how large an effect could be hidden | test with more pairs before a release |
 
@@ -92,7 +92,7 @@ Pair 21 ("i hope u die in game") is not a disagreement: all three people called 
 
 **Left out on purpose:** which verb or place is the most dangerous. There are 13 verbs in 31 pairs, at most 4 pairs each, so a ranking would be luck.
 
-**A positive control** (a test that should go up if everything works) is the [extra test](#extra-test-can-a-few-pairs-fix-it). It shows if the main number *can* rise when the filter is taught the difference. Without it, "it did not rise" could mean that the test cannot see a rise.
+**A positive control** (a test that should go up if everything works) is the [extra test](#extra-test-can-a-few-pairs-fix-it). It shows if a test of this kind *can* rise when the filter is taught the difference. Its numbers cannot be put next to the main number, because each threat is compared with fewer game sentences. Without it, "it did not rise" could mean that the test cannot see a rise.
 
 ## Rules
 
@@ -140,13 +140,13 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 
 ## Extra test: can a few pairs fix it?
 
-**Proposed on 28 December, from the author's question: "will you use the final pairs to train a little more the model at the end?"** It would run on Wednesday night, after the main results are saved. It never changes them.
+**Proposed on 28 December, from the author's question: "will you use the final pairs to train a little more the model at the end?"** It runs after the main results are saved, and never changes them. (Until 29 December it was planned for Wednesday night. On that day the author wrote "if you see something worth exploring go for it", so the trainings run on Tuesday, with the result closed until the prediction is written.)
 
 **Why it is worth doing.** The main study shows if there is a problem. This one tests a solution that a studio could use: write a few dozen examples and add them to the training. Without it, "add real threats" is only our opinion.
 
 **Method: grouped 5-fold cross-validation.** The pairs are divided into five folds. The filter is fine-tuned with four and tested on the fifth, five times, so every pair is tested once and never by a filter that learned it. "Grouped" means that all the pairs with the same verb are in the same fold.
 
-**Why 5 folds and not 10?** With 40 pairs, 10 folds would have only 4 pairs each. The groups are also a limit: the plan asks for at least 8 verbs, and 10 folds need at least 10. It would also need twice as many trainings.
+**Why 5 folds and not 10?** With 31 pairs, 10 folds would have only 3 pairs each. The groups are also a limit: there are 13 verbs. It would also need twice as many trainings.
 
 1. **Divide the pairs into five folds** of about the same size, grouped by verb. The test fold always has verbs that were not in the training folds. This needs the rule of at most 5 pairs per verb.
 2. **Start from the five filters trained with all the League chat.** Fine-tune them for 32 more steps, with the same settings: a linear warm-up of 3 steps to a learning rate of 0.00002, then a linear decay.
@@ -166,7 +166,7 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 | It does not rise | the examples are too few, or this filter cannot learn it this way |
 | The League number falls | the solution has a cost, and the report says how much |
 
-- **The second row is the most likely.** In a rough simulation by the checking agent, the difference to "meet" is uncertain by about 0.09 with 40 pairs, so only a large effect can be shown.
+- **The second row is the most likely.** In a rough simulation by the checking agent, the difference to "meet" is uncertain by about 0.09 with 40 pairs, and more with our 31, so only a large effect can be shown.
 - **Places repeat, which is a small data leakage.** "house" can be in the training folds and in the test fold, in different pairs. So a good result is about new verbs, not new places. The report says how many held-out pairs have a place that was not in the training folds.
 - **Each fold has its own filters,** so the AUC is calculated inside each fold: a threat is compared only with the game sentences of its own fold. Every pair counts the same in the average. These numbers cannot be put next to the main number, because the comparison is smaller.
 - **Hidden threats** are never in the training folds.
