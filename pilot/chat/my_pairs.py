@@ -141,6 +141,16 @@ def far_apart(m, rng, least=10):
             return order
 
 
+def four_parts(m, rng):
+    """Four parts of the same size, for friends who share the work. The two sides of a pair are in different parts, and
+    each part has as many game sides as threats."""
+    sides = [sorted(g, key=lambda i: m["meaning"][i]) for g in m.groupby("pair").groups.values()]  # game side first
+    parts = [[] for _ in range(4)]
+    for n, k in enumerate(rng.permutation(len(sides))):
+        parts[n % 4].append(int(sides[k][0])), parts[(n + 1 + n // 4 % 3) % 4].append(int(sides[k][1]))
+    return [sorted(p) for p in parts]
+
+
 def page():
     d = written()
     must, _ = check(d)
@@ -149,7 +159,8 @@ def page():
     m, extra, rng = messages(d), list(read(NO_CLUE)["message"]), np.random.default_rng(2026)
     # no label and no pair number in the page, so its source does not give the answers away
     data = {"sheet": sheet_code(m, extra), "messages": list(m["message"]), "extra": extra,
-            "orders": [far_apart(m, rng) for _ in range(8)], "extra_orders": [rng.permutation(len(extra)).tolist() for _ in range(8)]}
+            "orders": [far_apart(m, rng) for _ in range(8)], "extra_orders": [rng.permutation(len(extra)).tolist() for _ in range(8)],
+            "parts": four_parts(m, np.random.default_rng(4))}
     html = (Path(__file__).parent / "label_page.html").read_text(encoding="utf-8")
     PAGE.write_text(html.replace("/*DATA*/null", json.dumps(data).replace("<", "\\u003c")), encoding="utf-8", newline="\n")
     print(f"{len(m)} messages and {len(extra)} without a clue in {PAGE.relative_to(ROOT)}, sheet {data['sheet']}")
@@ -188,9 +199,13 @@ def answers_of(path, m, extra):
 
 
 def fleiss(table):
-    """Fleiss' kappa. One row per message, one column per answer, each cell counts the people who chose it."""
+    """Fleiss' kappa. One row per message, one column per answer, each cell counts the people who chose it. The number of
+    people can change between messages (the same formula, with the number of each message). It needs two answers or more."""
     table = np.asarray(table, float)
-    people = table[0].sum()
+    table = table[table.sum(1) > 1]
+    if not len(table):
+        return None
+    people = table.sum(1)
     same = ((table ** 2).sum(1) - people) / (people * (people - 1))
     luck = ((table.sum(0) / table.sum()) ** 2).sum()
     return None if luck == 1 else round(float((same.mean() - luck) / (1 - luck)), 3)
@@ -223,13 +238,12 @@ def compare():
         count = lambda table: np.column_stack([(table == k).sum(axis=1) for k in ("yes", "no")])
         dropped = sorted(t.loc[~clear[rows], "pair"].unique(), key=int)
         return {"messages": len(t), "each_friend": own,
-                "fleiss_kappa_friends": fleiss(count(said.loc[rows, full])) if len(full) > 1 else None,
-                "fleiss_kappa_friends_and_author": fleiss(count(said.loc[rows, full].assign(author=t["meaning"]))) if full else None,
-                "messages_without_answers": int((answered[rows] == 0).sum()), "fewest_answers_for_a_message": int(answered[rows].min()),
+                "fleiss_kappa_friends": fleiss(count(said.loc[rows])),
+                "fleiss_kappa_friends_and_author": fleiss(count(said.loc[rows].assign(author=t["meaning"]))),
+                "messages_with_two_answers_or_more": int((answered[rows] > 1).sum()), "messages_without_answers": int((answered[rows] == 0).sum()), "fewest_answers_for_a_message": int(answered[rows].min()),
                 "pairs_written": int(t["pair"].nunique()), "pairs_dropped": dropped, "pairs_kept": int(t["pair"].nunique()) - len(dropped),
                 "not_everyone_agreed": [{"pair": p, "side": "game" if k == "no" else "real", "agree_with_author": int(v), "answered": int(n)} for p, k, v, n in zip(t["pair"], t["meaning"], votes[rows], answered[rows]) if v < n]}
 
-    # Fleiss' kappa needs the same number of answers for every message, so it uses only the friends who answered all
     res = {"friends": len(files), "friends_who_answered_all": len(full), **{name: group(rows) for name, rows in (("main_pairs", ~hidden(m)), ("hidden_threats", hidden(m))) if rows.any()}}
     third = [e for _, e in both if e is not None]
     res["without_a_clue"] = [{"number": i + 1, **{k: sum(e[i] == k for e in third) for k in ("threat", "game", "cannot tell")}} for i in range(len(extra))] if third else []

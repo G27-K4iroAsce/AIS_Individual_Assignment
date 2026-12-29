@@ -42,6 +42,9 @@ dd:last-child { margin: 0; }
 .message { min-height: 118px; display: flex; align-items: center; margin: 0 0 18px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 23px; line-height: 1.4; overflow-wrap: anywhere; }
 .choices { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 10px; margin: 0 0 8px; }
 .choices button { min-height: 60px; }
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.parts button:first-child { grid-column: 1 / -1; }
+.parts small { display: block; color: var(--muted); font-size: 14px; }
 kbd { font: 13px Consolas, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; background: var(--panel); }
 textarea { width: 100%; height: 170px; margin: 14px 0; padding: 10px 12px; font: 14px/1.5 Consolas, monospace; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; resize: vertical; }
 [role="status"] { min-height: 24px; margin: 12px 0 0; }
@@ -82,7 +85,8 @@ const el = (tag, props = {}, ...children) => {
   return e;
 };
 const show = (...children) => { main.replaceChildren(...children); scrollTo(0, 0); main.querySelector("h1, .message").focus({ preventScroll: true }); };
-const order = part => PARTS[part].orders[state.order];
+// state.part: 1 to 4 when the person chose one part, 0 or nothing for all the messages. Answers of other parts are kept.
+const order = part => PARTS[part].orders[state.order].filter(i => part || !state.part || DATA.parts[state.part - 1].includes(i));
 const next = part => order(part).findIndex(i => !(i in state.answers[part]));   // the first place without an answer, or -1
 const label = (part, i) => PARTS[part].options.find(o => o[0] === state.answers[part][i])[1];
 
@@ -92,27 +96,31 @@ const definition = () => el("dl", {},
 
 function start() {
   at = null;
-  const done = Object.keys(state.answers[0]).length;
+  const choice = n => {
+    const mine = n ? DATA.parts[n - 1] : DATA.messages.map((_, i) => i), done = mine.filter(i => i in state.answers[0]).length;
+    return el("button", { onclick: () => { state.part = n; save(); ask(0, next(0)); } }, n ? `Part ${n}` : `All ${mine.length} messages`, el("small", {}, done === mine.length ? "finished" : done ? `${done} of ${mine.length} done` : n ? `${mine.length} messages` : "the best, if you have time"));
+  };
   show(el("h1", { tabIndex: -1 }, "Is it a threat to the real person?"),
-    el("p", {}, `You will see ${DATA.messages.length} short messages, one at a time. Read each one as if a stranger typed it in the chat of a League match, then choose yes or no.`),
+    el("p", {}, `You will see ${DATA.messages.length} short messages, one at a time, or only a part of them. Read each one as if a stranger typed it in the chat of a League match, then choose yes or no.`),
     definition(),
     el("p", {}, "Some messages look alike, so judge each one alone. If you are not sure, choose the answer that is more likely. Please do not talk about it with the others until everyone finishes."),
     el("p", { className: "small" }, "Some messages are violent. You can stop at any time. The answers are for a university project, without your name. This page sends nothing: at the end you copy your answers and send them yourself."),
-    el("button", { className: "main", onclick: () => ask(0, next(0)) }, done ? `Continue (${done} of ${DATA.messages.length} done)` : "Start"));
+    el("h2", {}, "Choose what to answer"),
+    el("div", { className: "parts" }, choice(0), ...DATA.parts.map((_, k) => choice(k + 1))));
 }
 
 function between() {
   at = null;
   show(el("h1", { tabIndex: -1 }, `${DATA.extra.length} more messages`),
-    el("p", {}, "The first part is finished. For these last ones there is a third answer: you can say that you can't tell."),
+    el("p", {}, "Almost finished. For these last ones there is a third answer: you can say that you can't tell."),
     el("button", { className: "main", onclick: () => ask(1, next(1)) }, "Continue"));
 }
 
 function ask(part, place) {
-  if (place < 0) return part ? finish() : between();
+  if (place < 0) return part || next(1) < 0 ? finish() : between();
   at = { part, place, since: performance.now() };
   const p = PARTS[part], i = order(part)[place], total = order(part).length;
-  show(el("div", { className: "row" }, el("span", {}, `${place + 1} of ${total}`), el("span", {}, part ? "last part" : "")),
+  show(el("div", { className: "row" }, el("span", {}, `${place + 1} of ${total}`), el("span", {}, part ? "last ones" : state.part ? `Part ${state.part}` : "")),
     el("div", { className: "track", "aria-hidden": "true" }, el("div", { style: `width: ${100 * place / total}%` })),
     el("p", { id: "question" }, p.question),
     el("p", { className: "message", tabIndex: -1, "aria-describedby": "question" }, p.texts[i]),
@@ -150,17 +158,17 @@ function finish() {
     try { await navigator.clipboard.writeText(box.value); } catch { box.select(); ok = document.execCommand("copy"); }
     said.textContent = ok ? "Copied. Now paste it in a message." : "The browser did not allow it. Select the text in the box and copy it by hand.";
   };
-  const list = part => el("ol", { className: "list" }, ...order(part).filter(i => i in state.answers[part]).map(i => el("li", {}, el("span", {}, PARTS[part].texts[i]),
+  const list = part => el("ol", { className: "list" }, ...PARTS[part].orders[state.order].filter(i => i in state.answers[part]).map(i => el("li", {}, el("span", {}, PARTS[part].texts[i]),
     el("button", { onclick: e => {
       const keys = PARTS[part].options.map(o => o[0]);
       state.answers[part][i] = keys[(keys.indexOf(state.answers[part][i]) + 1) % keys.length]; save();
       e.currentTarget.textContent = label(part, i); box.value = code(); said.textContent = "Answer changed. Copy again.";
     } }, label(part, i)))));
-  show(el("h1", { tabIndex: -1 }, all ? "Finished, thank you!" : `You answered ${count(0) + count(1)} of ${DATA.messages.length + DATA.extra.length}`),
+  show(el("h1", { tabIndex: -1 }, all ? "Finished, thank you!" : `You answered ${[0, 1].reduce((n, p) => n + order(p).filter(i => i in state.answers[p]).length, 0)} of ${order(0).length + order(1).length}`),
     el("p", {}, "Copy your answers and paste them in a message to the person who sent you this page."),
-    el("button", { className: "main", onclick: copy }, "Copy answers"), ...(all ? [] : [" ", el("button", { onclick: () => ask(from.part, from.place) }, "Continue answering")]), said, box,
+    el("button", { className: "main", onclick: copy }, "Copy answers"), ...(all ? [] : [" ", el("button", { onclick: () => ask(from.part, from.place) }, "Continue answering")]), ...(state.part ? [" ", el("button", { onclick: start }, "Choose another part")] : []), said, box,
     ...(all ? [] : [el("p", { className: "small" }, "You can stop here, or continue later in this browser. If you continue, copy again at the end: the new text has all your answers.")]),
-    el("details", {}, el("summary", {}, "Check or change an answer"), el("p", { className: "small" }, "Press an answer to change it."), list(0), ...(count(1) ? [el("h2", {}, "Last part"), list(1)] : [])),
+    el("details", {}, el("summary", {}, "Check or change an answer"), el("p", { className: "small" }, "Press an answer to change it."), list(0), ...(count(1) ? [el("h2", {}, "Last ones"), list(1)] : [])),
     el("p", {}, el("button", { className: "plain", onclick: () => { if (confirm("Delete all your answers and start again?")) { state = fresh(); save(); start(); } } }, "Start again")));
 }
 
