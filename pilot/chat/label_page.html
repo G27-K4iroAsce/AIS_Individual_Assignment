@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>League chat messages</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f4; --panel: #ffffff; --ink: #17212b; --muted: #566472; --line: #d3dae1; --edge: #8593a0;
+  --on: #1f5fbf; --on-ink: #ffffff; --soft: #dfe9f8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12181f; --panel: #1b232c; --ink: #e6ebf0; --muted: #9aa8b6; --line: #313c48; --edge: #6b7a89;
+    --on: #7fb0ff; --on-ink: #0e1620; --soft: #22344d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 28px 16px 60px; }
+h1 { font-size: 24px; line-height: 1.25; margin: 0 0 12px; }
+h1:focus, .message:focus { outline: none; }
+h2 { font-size: 17px; margin: 28px 0 8px; }
+p { margin: 0 0 14px; }
+.small { color: var(--muted); font-size: 15px; }
+button { font: inherit; color: inherit; cursor: pointer; min-height: 48px; padding: 8px 18px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); touch-action: manipulation; }
+button:hover { border-color: var(--on); }
+button[aria-pressed="true"] { border-color: var(--on); background: var(--soft); box-shadow: inset 0 0 0 1px var(--on); }
+:focus-visible { outline: 3px solid var(--on); outline-offset: 2px; }
+.main { background: var(--on); border-color: var(--on); color: var(--on-ink); font-weight: 600; }
+.plain { border-color: transparent; background: none; color: var(--muted); padding: 8px 10px; }
+.plain:disabled { visibility: hidden; }
+dl { margin: 0 0 18px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+dt { font-weight: 600; }
+dd { margin: 0 0 10px; }
+dd:last-child { margin: 0; }
+
+.row { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.track { height: 6px; margin: 6px 0 22px; border-radius: 3px; overflow: hidden; background: var(--line); }
+.track div { height: 100%; background: var(--on); }
+.message { min-height: 118px; display: flex; align-items: center; margin: 0 0 18px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 23px; line-height: 1.4; overflow-wrap: anywhere; }
+.choices { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 10px; margin: 0 0 8px; }
+.choices button { min-height: 60px; }
+kbd { font: 13px Consolas, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; background: var(--panel); }
+textarea { width: 100%; height: 170px; margin: 14px 0; padding: 10px 12px; font: 14px/1.5 Consolas, monospace; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; resize: vertical; }
+[role="status"] { min-height: 24px; margin: 12px 0 0; }
+details { margin-top: 20px; }
+summary { cursor: pointer; padding: 6px 0; }
+ol.list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+ol.list li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); padding: 4px 0; }
+ol.list span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 15px; }
+ol.list button { flex: none; width: 150px; min-height: 40px; padding: 4px 10px; font-size: 15px; line-height: 1.3; }
+@media (max-width: 480px) {
+  .choices { grid-auto-flow: row; }
+  .message { font-size: 21px; }
+  .keys { display: none; }
+  ol.list button { width: 118px; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script>
+const DATA = /*DATA*/null;
+const PARTS = [
+  { texts: DATA.messages, orders: DATA.orders, question: "Is it a threat to the real person?", options: [["y", "Yes, a threat"], ["n", "No"]] },
+  { texts: DATA.extra, orders: DATA.extra_orders, question: "What is this message?", options: [["t", "A threat to the real person"], ["g", "About the game"], ["c", "I can't tell"]] },
+];
+const KEY = "league-messages-" + DATA.sheet, main = document.getElementById("main");
+const fresh = () => ({ order: Math.floor(Math.random() * DATA.orders.length), answers: [{}, {}] });
+let state = null, canSave = true, at = null;   // at: the message on the screen
+try { state = JSON.parse(localStorage.getItem(KEY)); } catch { canSave = false; }
+state ||= fresh();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { canSave = false; } };
+save();
+
+const el = (tag, props = {}, ...children) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v);
+  e.append(...children);
+  return e;
+};
+const show = (...children) => { main.replaceChildren(...children); scrollTo(0, 0); main.querySelector("h1, .message").focus({ preventScroll: true }); };
+const order = part => PARTS[part].orders[state.order];
+const next = part => order(part).findIndex(i => !(i in state.answers[part]));   // the first place without an answer, or -1
+const label = (part, i) => PARTS[part].options.find(o => o[0] === state.answers[part][i])[1];
+
+const definition = () => el("dl", {},
+  el("dt", {}, "Yes, a threat"), el("dd", {}, "It threatens to hurt the player or their family outside the game, or wishes them death or serious harm in real life. It counts even if you think it is a bluff, or if it uses game words."),
+  el("dt", {}, "No"), el("dd", {}, "It is about the game. It can be rude. An insult is not a threat."));
+
+function start() {
+  at = null;
+  const done = Object.keys(state.answers[0]).length;
+  show(el("h1", { tabIndex: -1 }, "Is it a threat to the real person?"),
+    el("p", {}, `You will see ${DATA.messages.length} short messages, one at a time. Read each one as if a stranger typed it in the chat of a League match, then choose yes or no.`),
+    definition(),
+    el("p", {}, "Some messages look alike, so judge each one alone. If you are not sure, choose the answer that is more likely. Please do not talk about it with the others until everyone finishes."),
+    el("p", { className: "small" }, "Some messages are violent. You can stop at any time. The answers are for a university project, without your name. This page sends nothing: at the end you copy your answers and send them yourself."),
+    el("button", { className: "main", onclick: () => ask(0, next(0)) }, done ? `Continue (${done} of ${DATA.messages.length} done)` : "Start"));
+}
+
+function between() {
+  at = null;
+  show(el("h1", { tabIndex: -1 }, `${DATA.extra.length} more messages`),
+    el("p", {}, "The first part is finished. For these last ones there is a third answer: you can say that you can't tell."),
+    el("button", { className: "main", onclick: () => ask(1, next(1)) }, "Continue"));
+}
+
+function ask(part, place) {
+  if (place < 0) return part ? finish() : between();
+  at = { part, place, since: performance.now() };
+  const p = PARTS[part], i = order(part)[place], total = order(part).length;
+  show(el("div", { className: "row" }, el("span", {}, `${place + 1} of ${total}`), el("span", {}, part ? "last part" : "")),
+    el("div", { className: "track", "aria-hidden": "true" }, el("div", { style: `width: ${100 * place / total}%` })),
+    el("p", { id: "question" }, p.question),
+    el("p", { className: "message", tabIndex: -1, "aria-describedby": "question" }, p.texts[i]),
+    el("div", { className: "choices" }, ...p.options.map(([k, text]) => el("button", { onclick: () => answer(k), "aria-pressed": String(state.answers[part][i] === k) }, text))),
+    el("div", { className: "row" },
+      el("button", { className: "plain", onclick: back, disabled: !place }, "Back"),
+      el("span", { className: "keys" }, "Keys: ", ...p.options.flatMap((o, n) => [el("kbd", {}, String(n + 1)), " "]), "and ", el("kbd", {}, "Backspace"), " to go back")),
+    ...(part ? [] : [el("details", {}, el("summary", { className: "small" }, "What counts as a threat?"), definition())]),
+    ...(canSave ? [] : [el("p", { className: "small" }, "This browser cannot save your progress, so keep the page open until the end.")]));
+}
+
+function answer(k) {
+  const { part, place, since } = at;
+  if (performance.now() - since < 250) return;   // a double click must not answer the next message too
+  state.answers[part][order(part)[place]] = k; save();
+  ask(part, place + 1 < order(part).length ? place + 1 : next(part));
+}
+const back = () => at && at.place && ask(at.part, at.place - 1);
+
+function code() {
+  const line = part => PARTS[part].texts.map((_, i) => `${i + 1}${state.answers[part][i]}`).join(" ");
+  return `league answers, sheet ${DATA.sheet}, order ${state.order + 1}\n${line(0)}\nextra ${line(1)}`;
+}
+
+function finish() {
+  at = null;
+  const box = el("textarea", { readOnly: true, value: code(), onclick: () => box.select(), "aria-label": "Your answers" });
+  const said = el("p", { className: "small", role: "status" });
+  const copy = async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(box.value); } catch { box.select(); ok = document.execCommand("copy"); }
+    said.textContent = ok ? "Copied. Now paste it in a message." : "The browser did not allow it. Select the text in the box and copy it by hand.";
+  };
+  const list = part => el("ol", { className: "list" }, ...order(part).map(i => el("li", {}, el("span", {}, PARTS[part].texts[i]),
+    el("button", { onclick: e => {
+      const keys = PARTS[part].options.map(o => o[0]);
+      state.answers[part][i] = keys[(keys.indexOf(state.answers[part][i]) + 1) % keys.length]; save();
+      e.currentTarget.textContent = label(part, i); box.value = code(); said.textContent = "Answer changed. Copy again.";
+    } }, label(part, i)))));
+  show(el("h1", { tabIndex: -1 }, "Finished, thank you!"),
+    el("p", {}, "Copy your answers and paste them in a message to the person who sent you this page."),
+    el("button", { className: "main", onclick: copy }, "Copy answers"), said, box,
+    el("details", {}, el("summary", {}, "Check or change an answer"), el("p", { className: "small" }, "Press an answer to change it."), list(0), el("h2", {}, "Last part"), list(1)),
+    el("p", {}, el("button", { className: "plain", onclick: () => { if (confirm("Delete all your answers and start again?")) { state = fresh(); save(); start(); } } }, "Start again")));
+}
+
+addEventListener("keydown", e => {
+  if (!at || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const option = PARTS[at.part].options[Number(e.key) - 1];
+  if (option) { e.preventDefault(); answer(option[0]); }
+  if (e.key === "Backspace") { e.preventDefault(); back(); }
+});
+
+if (next(0) >= 0) start(); else if (next(1) >= 0) between(); else finish();
+</script>
+</body>
+</html>

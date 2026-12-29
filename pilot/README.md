@@ -33,7 +33,7 @@ uv run python pilot/chat/amount.py repeat             # are the first six traini
 uv run python pilot/chat/amount.py score study        # measures the author's sentences with the kept filters. Scores in minutes, weights of the words in almost two hours
 uv run python pilot/chat/amount.py report study kept
 uv run python pilot/chat/published.py league           # the filter published by the authors of the data, only as a comparison. Then with "study", after the scoring
-uv run python pilot/chat/my_pairs.py check     # the author's pairs: check, then "sheet" for the second player, then "compare"
+uv run python pilot/chat/my_pairs.py check     # the author's pairs: check, then "page" for the friends who label them, then "compare"
 uv run python pilot/chat/verbs.py              # which verbs the original filter reacts to
 uv run python pilot/chat/training_facts.py     # the numbers in report/training.md
 uv run python pilot/chat/no_clue.py            # how players labelled "kill you" without a clue, for discussion question 6

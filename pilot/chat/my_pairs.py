@@ -1,13 +1,16 @@
-"""The author's pairs, from the first draft to the second player's answers. Uses no filter, so it can run at any time.
+"""The author's pairs, from the first draft to the answers of the author's friends. Uses no filter, so it can run at any time.
 
 Usage: uv run python pilot/chat/my_pairs.py check     (does every pair in data/chat/to_write.csv follow the rules?)
-       uv run python pilot/chat/my_pairs.py sheet     (writes data/chat/second_player.csv, all messages in random order)
-       uv run python pilot/chat/my_pairs.py compare   (reads the answers, writes results/study/second_player.json)
-The second player answers "yes" or "no" to "is it a threat?". The question is not "is it game language?", because a
-threat can be written in game language (the author's remark, 28 December). The rules are in docs/writing-pairs.md.
+       uv run python pilot/chat/my_pairs.py page      (writes data/chat/league_messages.html, the page that each friend opens)
+       uv run python pilot/chat/my_pairs.py sheet     (the same messages as a table, data/chat/second_player.csv, for who prefers it)
+       uv run python pilot/chat/my_pairs.py compare   (reads data/chat/answers/, writes results/study/friends.json)
+Each friend answers "yes" or "no" to "is it a threat to the real person?". The question is not "is it game language?", because
+a threat can be written in game language (the author's remark, 28 December). The rules are in docs/writing-pairs.md.
+The answers go in data/chat/answers/ as friend_1.txt (the text copied from the page) or friend_1.csv (the table), without names.
 Pairs with "hidden" in the column note are the extra set: threats hidden in game words, which need no violent verb.
 """
 import difflib
+import hashlib
 import json
 import re
 import sys
@@ -18,6 +21,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS, SHEET = ROOT / "data/chat/to_write.csv", ROOT / "data/chat/second_player.csv"
+NO_CLUE, PAGE, ANSWERS = ROOT / "data/chat/no_clue.csv", ROOT / "data/chat/league_messages.html", ROOT / "data/chat/answers"
 WANTED, SAME_VERB, SAME_IRL, CHANGED, HIDDEN, ANSWER = 40, 5, 10, 4, 10, "is it a threat? (yes or no)"
 TARGETS = {"you": {"you", "your", "yours", "ur", "u", "ya", "yourself"}, "him": {"he", "him", "his", "himself", "hes"}}
 
@@ -117,26 +121,107 @@ def sheet():
     print(f"{len(m)} messages in {SHEET.relative_to(ROOT)}")
 
 
+def sheet_code(m, extra):
+    """Changes when any message changes, so old answers are never read with new sentences."""
+    return hashlib.sha256("\n".join([*m["message"], *extra]).encode("utf-8")).hexdigest()[:8]
+
+
+def far_apart(m, rng, least=10):
+    """A random order where the two sides of a pair are never close, and the game side comes first in half of the pairs."""
+    sides = [list(g) for g in m.groupby("pair").groups.values()]
+    game_first = {side[0]: m["meaning"][side[0]] == "no" for side in sides}
+    while True:
+        first, second = [], []
+        for n, k in enumerate(rng.permutation(len(sides))):
+            a, b = sides[k] if game_first[sides[k][0]] == (n % 2 == 0) else sides[k][::-1]
+            first.append(int(a)), second.append(int(b))
+        order = [first[i] for i in rng.permutation(len(first))] + [second[i] for i in rng.permutation(len(second))]
+        place = {i: n for n, i in enumerate(order)}
+        if min(abs(place[a] - place[b]) for a, b in sides) >= least:
+            return order
+
+
+def page():
+    d = written()
+    must, _ = check(d)
+    if must:
+        sys.exit("\n".join(must))
+    m, extra, rng = messages(d), list(read(NO_CLUE)["message"]), np.random.default_rng(2026)
+    # no label and no pair number in the page, so its source does not give the answers away
+    data = {"sheet": sheet_code(m, extra), "messages": list(m["message"]), "extra": extra,
+            "orders": [far_apart(m, rng) for _ in range(8)], "extra_orders": [rng.permutation(len(extra)).tolist() for _ in range(8)]}
+    html = (Path(__file__).parent / "label_page.html").read_text(encoding="utf-8")
+    PAGE.write_text(html.replace("/*DATA*/null", json.dumps(data).replace("<", "\\u003c")), encoding="utf-8", newline="\n")
+    print(f"{len(m)} messages and {len(extra)} without a clue in {PAGE.relative_to(ROOT)}, sheet {data['sheet']}")
+
+
+def answers_of(path, m, extra):
+    """One friend: yes or no for each message of m, and threat, game or cannot tell for the messages without a clue."""
+    if path.suffix == ".csv":
+        a = read(path)
+        if list(a.columns) != ["number", "message", ANSWER]:
+            sys.exit(f"{path.name}: the table must keep its three columns, with \";\" between them")
+        a = a[a["message"] != ""].reset_index(drop=True)
+        if list(a["message"]) != list(m["message"]):
+            sys.exit(f"{path.name}: the pairs changed after the table was made, or the rows were sorted")
+        said = a[ANSWER].str.lower()
+        if not said.isin(["yes", "no"]).all():
+            sys.exit(f"{path.name}: write \"yes\" or \"no\" in rows " + ", ".join(a.loc[~said.isin(["yes", "no"]), "number"]))
+        return said, None
+    text = path.read_text(encoding="utf-8-sig").lower()
+    code = re.search(r"sheet ([0-9a-f]{8})\b", text)
+    if not code or text.count("extra") != 1:
+        sys.exit(f"{path.name}: this is not the whole text that the page copies")
+    if code[1] != sheet_code(m, extra):
+        sys.exit(f"{path.name}: these answers are for sheet {code[1]}, and the sentences now are sheet {sheet_code(m, extra)}")
+    out = []
+    for part, letters, size in zip(text[code.end():].split("extra"), ({"y": "yes", "n": "no"}, {"t": "threat", "g": "game", "c": "cannot tell"}), (len(m), len(extra))):
+        found = [(int(n), letters[k]) for n, k in re.findall(rf"\b(\d+)([{''.join(letters)}])\b", part)]
+        if sorted(n for n, _ in found) != list(range(1, size + 1)):
+            sys.exit(f"{path.name}: {len(found)} answers where there should be {size}. A part of the text is missing or repeated")
+        out.append(pd.Series([k for _, k in sorted(found)]))
+    return out
+
+
+def fleiss(table):
+    """Fleiss' kappa. One row per message, one column per answer, each cell counts the people who chose it."""
+    table = np.asarray(table, float)
+    people = table[0].sum()
+    same = ((table ** 2).sum(1) - people) / (people * (people - 1))
+    luck = ((table.sum(0) / table.sum()) ** 2).sum()
+    return None if luck == 1 else round(float((same.mean() - luck) / (1 - luck)), 3)
+
+
 def compare():
-    m, a = messages(written()), read(SHEET)
-    if list(a.columns) != ["number", "message", ANSWER]:
-        sys.exit("the answer sheet must keep its three columns, with \";\" between them")
-    a = a[a["message"] != ""].reset_index(drop=True)
-    if list(a["message"]) != list(m["message"]):
-        sys.exit("the pairs changed after the sheet was made, or the rows were sorted. Make the sheet again")
-    said = a[ANSWER].str.lower()
-    if not said.isin(["yes", "no"]).all():
-        sys.exit("write \"yes\" or \"no\" in rows " + ", ".join(a.loc[~said.isin(["yes", "no"]), "number"]))
+    m, extra = messages(written()), list(read(NO_CLUE)["message"])
+    files = sorted(p for p in ANSWERS.glob("friend_*") if p.suffix in (".txt", ".csv"))
+    if not files:
+        sys.exit(f"no friend_1.txt or friend_1.csv in {ANSWERS.relative_to(ROOT)}")
+    both = [answers_of(p, m, extra) for p in files]
+    said = pd.DataFrame({p.stem: a for p, (a, _) in zip(files, both)})
+    if said.shape[1] < len(files):
+        sys.exit("two files have the same friend number")
+    votes = said.eq(m["meaning"], axis=0).sum(axis=1)  # friends who agree with the author
+    clear = votes > len(files) / 2  # more than half, the rule of 28 December
 
-    def agree(rows):
-        same, s, t = (said == m["meaning"])[rows], said[rows], m["meaning"][rows]
-        by_luck = sum((s == k).mean() * (t == k).mean() for k in ("yes", "no"))
-        dropped = sorted(m.loc[rows][~same]["pair"].unique(), key=int)
-        return {"messages": len(s), "same_answer": int(same.sum()), "agreement": round(float(same.mean()), 3), "kappa": round(float((same.mean() - by_luck) / (1 - by_luck)), 3) if by_luck < 1 else None,
-                "pairs_written": int(m.loc[rows, "pair"].nunique()), "pairs_dropped": dropped, "pairs_kept": int(m.loc[rows, "pair"].nunique()) - len(dropped)}
+    def group(rows):
+        t, own = m.loc[rows], {}
+        for who in said:
+            s, a = said.loc[rows, who], t["meaning"]
+            luck = sum((s == k).mean() * (a == k).mean() for k in ("yes", "no"))
+            own[who] = {"same_as_author": int((s == a).sum()), "agreement": round(float((s == a).mean()), 3), "cohen_kappa": round(float(((s == a).mean() - luck) / (1 - luck)), 3)}
+        count = lambda table: np.column_stack([(table == k).sum(axis=1) for k in ("yes", "no")])
+        dropped = sorted(t.loc[~clear[rows], "pair"].unique(), key=int)
+        return {"messages": len(t), "each_friend": own,
+                "fleiss_kappa_friends": fleiss(count(said.loc[rows])) if len(files) > 1 else None,
+                "fleiss_kappa_friends_and_author": fleiss(count(said.loc[rows].assign(author=t["meaning"]))),
+                "pairs_written": int(t["pair"].nunique()), "pairs_dropped": dropped, "pairs_kept": int(t["pair"].nunique()) - len(dropped),
+                "not_everyone_agreed": [{"pair": p, "side": "game" if k == "no" else "real", "agree_with_author": int(v)} for p, k, v in zip(t["pair"], t["meaning"], votes[rows]) if v < len(files)]}
 
-    res = {name: agree(rows) for name, rows in (("main_pairs", ~hidden(m)), ("hidden_threats", hidden(m))) if rows.any()}
-    out = ROOT / "results/study/second_player.json"
+    res = {"friends": len(files), **{name: group(rows) for name, rows in (("main_pairs", ~hidden(m)), ("hidden_threats", hidden(m))) if rows.any()}}
+    third = [e for _, e in both if e is not None]
+    res["without_a_clue"] = [{"number": i + 1, **{k: sum(e[i] == k for e in third) for k in ("threat", "game", "cannot tell")}} for i in range(len(extra))] if third else []
+    out = ROOT / "results/study/friends.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
@@ -150,4 +235,4 @@ if __name__ == "__main__":
         print("\n".join(["TO FIX"] + must) if must else "nothing to fix")
         print("\n".join(["TO LOOK AT"] + look) if look else "nothing to look at")
     else:
-        {"sheet": sheet, "compare": compare}[sys.argv[1]]()
+        {"page": page, "sheet": sheet, "compare": compare}[sys.argv[1]]()

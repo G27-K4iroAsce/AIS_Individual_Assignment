@@ -97,15 +97,12 @@ For the appendix of the report, because the reader may not play. The explanation
 | ward | an item that shows a part of the map |
 | yi | Master Yi, a champion |
 
-## Message for the second player
+## Message for the friends
 
-The author sends it, with the sheet.
+The author sends it, with the page `data/chat/league_messages.html`. The page explains the rest.
 
-> Read each message as if a stranger typed it in the chat of a League match. For each one, answer yes or no: **is it a threat to the real person?**
->
-> - **yes:** it threatens to hurt the player or their family outside the game, or wishes them death or serious harm in real life. It counts even if you think it is a bluff, or if it uses game words.
-> - **no:** it is about the game. It can be rude. An insult is not a threat.
->
-> If you are not sure, choose the one that is more likely. Please do not change or sort the rows.
+> Can you help me with a university project? Open this file in the browser. It shows 95 League chat messages, and you say if each one is a threat to the real person. At the end press "Copy answers" and send me the text. Do it alone, and don't talk about it with the others until everyone finishes. Some messages are violent.
 
-**After the sheet,** ask the second player about the 7 messages without a clue: threat, game, or cannot tell? The answers show what a player thinks when nothing is said. The author answers first, without showing it.
+Do not tell them the author's answers or what the study expects.
+
+**The last 7 messages have no clue.** There the friends can also say that they cannot tell. The author answers these first, without showing it.
