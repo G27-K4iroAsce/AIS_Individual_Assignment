@@ -1,6 +1,6 @@
 # What happened on 29 December
 
-**Last update: 13:40.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
+**Last update: 13:50.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
 
 ## The answer
 
@@ -53,7 +53,7 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 | Question | Numbers that help |
 |---|---|
 | Did it learn, or only get quieter? | flagged at the usual line: threats 85% to 6%, game talk 82% to 6% |
-| Why did it happen? | "kill" is in 112 training messages and 105 are labelled harmless. Real life is in 1 of 7,981 |
+| Why did it happen? | "kill" (also "kills", "killed", "killing") is in 112 training messages and 105 are labelled harmless. Real life is in 1 of 7,981 |
 | Should a filter follow the words or the meaning? | all three of you called "i hope u die in game" a threat. It goes from 0.86 to 0.33 |
 | What if there is no clue? | "im gonna find and kill you" goes from 0.89 to 0.26. You said threat, and both friends said "cannot tell" |
 | Who pays for the mistakes? | harmless League messages flagged by mistake: 5.6% to 0.9% (looked at after the results). Threats flagged: 85% to 6% |
@@ -107,6 +107,8 @@ You, your friends and the labels agreed very well. **Fleiss' kappa** (agreement 
 In 6 of the 8 main pairs, someone read the **game** side as a threat. That is a result by itself, and it goes to the discussion.
 
 ## Where everything is
+
+I followed the short part of the [README](../README.md) in a new copy of the repository ("Check the numbers without training", 8 minutes). All the numbers, tables and figures came out identical. The full repetition, with the 30 trainings, was not tested in a new copy.
 
 | What | Where |
 |---|---|
