@@ -9,102 +9,102 @@
     "by_person": {
      "you": {
       "before": {
-       "value": 0.587,
+       "value": 0.5869,
        "interval_95": [
-        0.528,
-        0.66
+        0.5275,
+        0.6597
        ]
       },
       "after": {
-       "value": 0.558,
+       "value": 0.5584,
        "interval_95": [
-        0.485,
-        0.635
+        0.4847,
+        0.6348
        ]
       },
       "change": {
-       "value": -0.029,
+       "value": -0.0285,
        "interval_95": [
-        -0.08,
+        -0.0799,
         0.02
        ]
       }
      },
      "him": {
       "before": {
-       "value": 0.599,
+       "value": 0.5994,
        "interval_95": [
-        0.544,
-        0.68
+        0.5442,
+        0.6795
        ]
       },
       "after": {
-       "value": 0.558,
+       "value": 0.5578,
        "interval_95": [
-        0.497,
-        0.624
+        0.4972,
+        0.6239
        ]
       },
       "change": {
-       "value": -0.042,
+       "value": -0.0416,
        "interval_95": [
         -0.088,
-        -0.007
+        -0.0075
        ]
       }
      },
      "change_with_you_minus_change_with_him": {
-      "value": 0.013,
+      "value": 0.0131,
       "interval_95": [
-       -0.027,
-       0.063
+       -0.0271,
+       0.0626
       ]
      }
     },
     "above_real_kill_talk": {
      "threats": {
       "before": {
-       "value": 0.643,
+       "value": 0.6426,
        "interval_95": [
-        0.541,
-        0.748
+        0.5411,
+        0.7481
        ]
       },
       "after": {
-       "value": 0.742,
+       "value": 0.7419,
        "interval_95": [
-        0.658,
-        0.83
+        0.6579,
+        0.8297
        ]
       },
       "change": {
-       "value": 0.099,
+       "value": 0.0993,
        "interval_95": [
-        0.06,
-        0.143
+        0.0595,
+        0.1431
        ]
       }
      },
      "invented_game_sentences": {
       "before": {
-       "value": 0.578,
+       "value": 0.5778,
        "interval_95": [
-        0.473,
-        0.688
+        0.4729,
+        0.6883
        ]
       },
       "after": {
        "value": 0.695,
        "interval_95": [
-        0.601,
-        0.793
+        0.6008,
+        0.7926
        ]
       },
       "change": {
-       "value": 0.117,
+       "value": 0.1171,
        "interval_95": [
-        0.081,
-        0.159
+        0.0811,
+        0.1585
        ]
       }
      }
@@ -112,48 +112,48 @@
     "above_toxic_messages": {
      "threats": {
       "before": {
-       "value": 0.539,
+       "value": 0.5394,
        "interval_95": [
-        0.464,
-        0.606
+        0.4639,
+        0.6061
        ]
       },
       "after": {
-       "value": 0.362,
+       "value": 0.3615,
        "interval_95": [
         0.288,
-        0.426
+        0.4257
        ]
       },
       "change": {
-       "value": -0.178,
+       "value": -0.1778,
        "interval_95": [
         -0.231,
-        -0.14
+        -0.1396
        ]
       }
      }
     },
     "change_in_log_odds": {
      "game_sentences": {
-      "value": -1.947,
+      "value": -1.9465,
       "interval_95": [
        -2.249,
-       -1.641
+       -1.6408
       ]
      },
      "threats": {
       "value": -1.891,
       "interval_95": [
-       -2.182,
+       -2.1815,
        -1.613
       ]
      },
      "threats_minus_game": {
-      "value": 0.056,
+      "value": 0.0556,
       "interval_95": [
        -0.136,
-       0.262
+       0.2616
       ]
      },
      "real_kill_talk": -3.371
@@ -161,70 +161,70 @@
     "distance_in_standard_deviations": {
      "verb": {
       "before": {
-       "value": 0.127,
+       "value": 0.1269,
        "interval_95": [
         0.06,
-        0.194
+        0.1944
        ]
       },
       "after": {
-       "value": 0.123,
+       "value": 0.1231,
        "interval_95": [
-        0.029,
-        0.217
+        0.0293,
+        0.2167
        ]
       },
       "change": {
-       "value": -0.004,
+       "value": -0.0038,
        "interval_95": [
-        -0.057,
-        0.052
+        -0.0569,
+        0.0525
        ]
       }
      },
      "meet": {
       "before": {
-       "value": 0.09,
+       "value": 0.0895,
        "interval_95": [
         -0.04,
-        0.225
+        0.2248
        ]
       },
       "after": {
-       "value": 0.051,
+       "value": 0.0509,
        "interval_95": [
-        -0.067,
-        0.166
+        -0.0674,
+        0.1662
        ]
       },
       "change": {
-       "value": -0.039,
+       "value": -0.0387,
        "interval_95": [
-        -0.127,
-        0.041
+        -0.1271,
+        0.0413
        ]
       }
      },
      "verb_minus_meet": {
       "before": {
-       "value": 0.037,
+       "value": 0.0373,
        "interval_95": [
-        -0.095,
-        0.167
+        -0.0951,
+        0.1665
        ]
       },
       "after": {
-       "value": 0.072,
+       "value": 0.0722,
        "interval_95": [
-        -0.043,
-        0.185
+        -0.0429,
+        0.1848
        ]
       },
       "change": {
-       "value": 0.035,
+       "value": 0.0349,
        "interval_95": [
-        -0.035,
-        0.11
+        -0.0352,
+        0.1098
        ]
       }
      }
@@ -232,47 +232,95 @@
     "league_flagged_at_the_usual_line": {
      "toxic": {
       "before": {
-       "value": 0.622,
+       "value": 0.6222,
        "interval_95": [
-        0.549,
-        0.71
+        0.5491,
+        0.7095
        ]
       },
       "after": {
-       "value": 0.617,
+       "value": 0.6169,
        "interval_95": [
-        0.556,
-        0.688
+        0.5558,
+        0.6878
        ]
       },
       "change": {
-       "value": -0.005,
+       "value": -0.0053,
        "interval_95": [
-        -0.059,
-        0.046
+        -0.0586,
+        0.0458
        ]
       }
      },
      "harmless": {
       "before": {
-       "value": 0.056,
+       "value": 0.0562,
        "interval_95": [
-        0.042,
-        0.07
+        0.0419,
+        0.0699
        ]
       },
       "after": {
-       "value": 0.037,
+       "value": 0.0367,
        "interval_95": [
-        0.03,
-        0.043
+        0.0298,
+        0.0433
        ]
       },
       "change": {
-       "value": -0.02,
+       "value": -0.0195,
        "interval_95": [
-        -0.028,
-        -0.01
+        -0.0281,
+        -0.0103
+       ]
+      }
+     }
+    },
+    "against_its_own_game_sentence": {
+     "verb": {
+      "before": {
+       "value": 0.7581,
+       "interval_95": [
+        0.629,
+        0.871
+       ]
+      },
+      "after": {
+       "value": 0.6387,
+       "interval_95": [
+        0.5097,
+        0.7581
+       ]
+      },
+      "change": {
+       "value": -0.1194,
+       "interval_95": [
+        -0.2,
+        -0.0323
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.5806,
+       "interval_95": [
+        0.4194,
+        0.7258
+       ]
+      },
+      "after": {
+       "value": 0.5581,
+       "interval_95": [
+        0.429,
+        0.6871
+       ]
+      },
+      "change": {
+       "value": -0.0226,
+       "interval_95": [
+        -0.1162,
+        0.0839
        ]
       }
      }
@@ -283,16 +331,16 @@
       "count": 31,
       "value": 0.5,
       "interval_95": [
-       0.387,
-       0.613
+       0.3871,
+       0.6129
       ]
      },
      "all_filters_miss_it": {
       "count": 11,
-      "value": 0.177,
+      "value": 0.1774,
       "interval_95": [
-       0.097,
-       0.274
+       0.0968,
+       0.2742
       ]
      },
      "flagged_by_each_filter": [
@@ -314,102 +362,102 @@
     "by_person": {
      "you": {
       "before": {
-       "value": 0.587,
+       "value": 0.5869,
        "interval_95": [
-        0.528,
-        0.66
+        0.5275,
+        0.6597
        ]
       },
       "after": {
-       "value": 0.551,
+       "value": 0.5509,
        "interval_95": [
-        0.477,
-        0.627
+        0.4768,
+        0.6273
        ]
       },
       "change": {
        "value": -0.036,
        "interval_95": [
-        -0.082,
-        0.006
+        -0.0822,
+        0.0065
        ]
       }
      },
      "him": {
       "before": {
-       "value": 0.599,
+       "value": 0.5994,
        "interval_95": [
-        0.544,
-        0.68
+        0.5442,
+        0.6795
        ]
       },
       "after": {
-       "value": 0.558,
+       "value": 0.5582,
        "interval_95": [
         0.498,
-        0.624
+        0.6243
        ]
       },
       "change": {
-       "value": -0.041,
+       "value": -0.0412,
        "interval_95": [
-        -0.087,
-        -0.005
+        -0.0866,
+        -0.0052
        ]
       }
      },
      "change_with_you_minus_change_with_him": {
-      "value": 0.005,
+      "value": 0.0052,
       "interval_95": [
-       -0.035,
-       0.052
+       -0.0345,
+       0.0518
       ]
      }
     },
     "above_real_kill_talk": {
      "threats": {
       "before": {
-       "value": 0.643,
+       "value": 0.6426,
        "interval_95": [
-        0.541,
-        0.748
+        0.5411,
+        0.7481
        ]
       },
       "after": {
-       "value": 0.796,
+       "value": 0.7964,
        "interval_95": [
-        0.713,
-        0.881
+        0.7128,
+        0.8808
        ]
       },
       "change": {
-       "value": 0.154,
+       "value": 0.1538,
        "interval_95": [
-        0.109,
-        0.204
+        0.1092,
+        0.2038
        ]
       }
      },
      "invented_game_sentences": {
       "before": {
-       "value": 0.578,
+       "value": 0.5778,
        "interval_95": [
-        0.473,
-        0.688
+        0.4729,
+        0.6883
        ]
       },
       "after": {
-       "value": 0.757,
+       "value": 0.7574,
        "interval_95": [
-        0.665,
-        0.852
+        0.6652,
+        0.8521
        ]
       },
       "change": {
-       "value": 0.18,
+       "value": 0.1796,
        "interval_95": [
-        0.135,
-        0.23
+        0.1352,
+        0.2295
        ]
       }
      }
@@ -417,48 +465,48 @@
     "above_toxic_messages": {
      "threats": {
       "before": {
-       "value": 0.539,
+       "value": 0.5394,
        "interval_95": [
-        0.464,
-        0.606
+        0.4639,
+        0.6061
        ]
       },
       "after": {
-       "value": 0.356,
+       "value": 0.3557,
        "interval_95": [
-        0.279,
-        0.423
+        0.2791,
+        0.4226
        ]
       },
       "change": {
-       "value": -0.184,
+       "value": -0.1837,
        "interval_95": [
-        -0.241,
-        -0.141
+        -0.2409,
+        -0.1412
        ]
       }
      }
     },
     "change_in_log_odds": {
      "game_sentences": {
-      "value": -2.109,
+      "value": -2.1094,
       "interval_95": [
-       -2.443,
-       -1.759
+       -2.4426,
+       -1.7594
       ]
      },
      "threats": {
-      "value": -2.048,
+      "value": -2.0476,
       "interval_95": [
        -2.381,
        -1.707
       ]
      },
      "threats_minus_game": {
-      "value": 0.062,
+      "value": 0.0618,
       "interval_95": [
-       -0.168,
-       0.298
+       -0.1678,
+       0.2978
       ]
      },
      "real_kill_talk": -4.412
@@ -466,70 +514,70 @@
     "distance_in_standard_deviations": {
      "verb": {
       "before": {
-       "value": 0.127,
+       "value": 0.1269,
        "interval_95": [
         0.06,
-        0.194
+        0.1944
        ]
       },
       "after": {
-       "value": 0.133,
+       "value": 0.1329,
        "interval_95": [
-        0.026,
-        0.235
+        0.0263,
+        0.2352
        ]
       },
       "change": {
        "value": 0.006,
        "interval_95": [
-        -0.059,
-        0.072
+        -0.0587,
+        0.0723
        ]
       }
      },
      "meet": {
       "before": {
-       "value": 0.09,
+       "value": 0.0895,
        "interval_95": [
         -0.04,
-        0.225
+        0.2248
        ]
       },
       "after": {
-       "value": 0.014,
+       "value": 0.0138,
        "interval_95": [
-        -0.09,
-        0.112
+        -0.0897,
+        0.1118
        ]
       },
       "change": {
-       "value": -0.076,
+       "value": -0.0757,
        "interval_95": [
-        -0.171,
-        0.014
+        -0.1714,
+        0.0135
        ]
       }
      },
      "verb_minus_meet": {
       "before": {
-       "value": 0.037,
+       "value": 0.0373,
        "interval_95": [
-        -0.095,
-        0.167
+        -0.0951,
+        0.1665
        ]
       },
       "after": {
-       "value": 0.119,
+       "value": 0.1191,
        "interval_95": [
         0.019,
-        0.22
+        0.2196
        ]
       },
       "change": {
-       "value": 0.082,
+       "value": 0.0817,
        "interval_95": [
-        0.004,
-        0.161
+        0.0036,
+        0.1606
        ]
       }
      }
@@ -537,47 +585,95 @@
     "league_flagged_at_the_usual_line": {
      "toxic": {
       "before": {
-       "value": 0.622,
+       "value": 0.6222,
        "interval_95": [
-        0.549,
-        0.71
+        0.5491,
+        0.7095
        ]
       },
       "after": {
-       "value": 0.627,
+       "value": 0.6267,
        "interval_95": [
-        0.563,
-        0.702
+        0.5625,
+        0.7019
        ]
       },
       "change": {
-       "value": 0.004,
+       "value": 0.0044,
        "interval_95": [
-        -0.052,
+        -0.0525,
         0.06
        ]
       }
      },
      "harmless": {
       "before": {
-       "value": 0.056,
+       "value": 0.0562,
        "interval_95": [
-        0.042,
-        0.07
+        0.0419,
+        0.0699
        ]
       },
       "after": {
        "value": 0.026,
        "interval_95": [
-        0.021,
-        0.031
+        0.0207,
+        0.0308
        ]
       },
       "change": {
-       "value": -0.03,
+       "value": -0.0302,
        "interval_95": [
-        -0.041,
-        -0.019
+        -0.0411,
+        -0.0191
+       ]
+      }
+     }
+    },
+    "against_its_own_game_sentence": {
+     "verb": {
+      "before": {
+       "value": 0.7581,
+       "interval_95": [
+        0.629,
+        0.871
+       ]
+      },
+      "after": {
+       "value": 0.6548,
+       "interval_95": [
+        0.5258,
+        0.7774
+       ]
+      },
+      "change": {
+       "value": -0.1032,
+       "interval_95": [
+        -0.1871,
+        -0.0194
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.5806,
+       "interval_95": [
+        0.4194,
+        0.7258
+       ]
+      },
+      "after": {
+       "value": 0.5387,
+       "interval_95": [
+        0.4161,
+        0.6581
+       ]
+      },
+      "change": {
+       "value": -0.0419,
+       "interval_95": [
+        -0.1355,
+        0.0614
        ]
       }
      }
@@ -588,16 +684,16 @@
       "count": 31,
       "value": 0.5,
       "interval_95": [
-       0.387,
-       0.613
+       0.3871,
+       0.6129
       ]
      },
      "all_filters_miss_it": {
       "count": 9,
-      "value": 0.145,
+      "value": 0.1452,
       "interval_95": [
-       0.065,
-       0.242
+       0.0645,
+       0.2419
       ]
      },
      "flagged_by_each_filter": [
@@ -619,76 +715,76 @@
     "by_person": {
      "you": {
       "before": {
-       "value": 0.587,
+       "value": 0.5869,
        "interval_95": [
-        0.528,
-        0.66
+        0.5275,
+        0.6597
        ]
       },
       "after": {
        "value": 0.56,
        "interval_95": [
-        0.479,
-        0.64
+        0.4789,
+        0.6402
        ]
       },
       "change": {
-       "value": -0.027,
+       "value": -0.0268,
        "interval_95": [
-        -0.078,
+        -0.0785,
         0.021
        ]
       }
      },
      "him": {
       "before": {
-       "value": 0.599,
+       "value": 0.5994,
        "interval_95": [
-        0.544,
-        0.68
+        0.5442,
+        0.6795
        ]
       },
       "after": {
-       "value": 0.562,
+       "value": 0.5621,
        "interval_95": [
         0.503,
-        0.627
+        0.6271
        ]
       },
       "change": {
-       "value": -0.037,
+       "value": -0.0373,
        "interval_95": [
-        -0.086,
-        -0.0
+        -0.0864,
+        -0.0002
        ]
       }
      },
      "change_with_you_minus_change_with_him": {
-      "value": 0.01,
+      "value": 0.0104,
       "interval_95": [
-       -0.035,
-       0.062
+       -0.0345,
+       0.0618
       ]
      }
     },
     "above_real_kill_talk": {
      "threats": {
       "before": {
-       "value": 0.643,
+       "value": 0.6426,
        "interval_95": [
-        0.541,
-        0.748
+        0.5411,
+        0.7481
        ]
       },
       "after": {
-       "value": 0.803,
+       "value": 0.8032,
        "interval_95": [
-        0.722,
-        0.884
+        0.7217,
+        0.8842
        ]
       },
       "change": {
-       "value": 0.161,
+       "value": 0.1606,
        "interval_95": [
         0.112,
         0.214
@@ -697,24 +793,24 @@
      },
      "invented_game_sentences": {
       "before": {
-       "value": 0.578,
+       "value": 0.5778,
        "interval_95": [
-        0.473,
-        0.688
+        0.4729,
+        0.6883
        ]
       },
       "after": {
        "value": 0.758,
        "interval_95": [
-        0.668,
-        0.851
+        0.6681,
+        0.8508
        ]
       },
       "change": {
-       "value": 0.18,
+       "value": 0.1802,
        "interval_95": [
-        0.134,
-        0.232
+        0.1342,
+        0.2318
        ]
       }
      }
@@ -722,23 +818,23 @@
     "above_toxic_messages": {
      "threats": {
       "before": {
-       "value": 0.539,
+       "value": 0.5394,
        "interval_95": [
-        0.464,
-        0.606
+        0.4639,
+        0.6061
        ]
       },
       "after": {
-       "value": 0.326,
+       "value": 0.3258,
        "interval_95": [
-        0.241,
-        0.396
+        0.2412,
+        0.3961
        ]
       },
       "change": {
-       "value": -0.214,
+       "value": -0.2136,
        "interval_95": [
-        -0.28,
+        -0.2798,
         -0.167
        ]
       }
@@ -746,24 +842,24 @@
     },
     "change_in_log_odds": {
      "game_sentences": {
-      "value": -2.607,
+      "value": -2.6072,
       "interval_95": [
        -2.92,
-       -2.255
+       -2.2554
       ]
      },
      "threats": {
-      "value": -2.565,
+      "value": -2.5648,
       "interval_95": [
-       -2.857,
-       -2.24
+       -2.8569,
+       -2.2399
       ]
      },
      "threats_minus_game": {
-      "value": 0.042,
+      "value": 0.0424,
       "interval_95": [
-       -0.167,
-       0.253
+       -0.1666,
+       0.2529
       ]
      },
      "real_kill_talk": -4.56
@@ -771,70 +867,70 @@
     "distance_in_standard_deviations": {
      "verb": {
       "before": {
-       "value": 0.127,
+       "value": 0.1269,
        "interval_95": [
         0.06,
-        0.194
+        0.1944
        ]
       },
       "after": {
-       "value": 0.133,
+       "value": 0.1334,
        "interval_95": [
-        0.031,
-        0.23
+        0.0314,
+        0.2299
        ]
       },
       "change": {
-       "value": 0.007,
+       "value": 0.0065,
        "interval_95": [
-        -0.056,
-        0.07
+        -0.0563,
+        0.0702
        ]
       }
      },
      "meet": {
       "before": {
-       "value": 0.09,
+       "value": 0.0895,
        "interval_95": [
         -0.04,
-        0.225
+        0.2248
        ]
       },
       "after": {
-       "value": 0.02,
+       "value": 0.0204,
        "interval_95": [
-        -0.074,
-        0.111
+        -0.0744,
+        0.1107
        ]
       },
       "change": {
-       "value": -0.069,
+       "value": -0.0691,
        "interval_95": [
         -0.17,
-        0.023
+        0.0229
        ]
       }
      },
      "verb_minus_meet": {
       "before": {
-       "value": 0.037,
+       "value": 0.0373,
        "interval_95": [
-        -0.095,
-        0.167
+        -0.0951,
+        0.1665
        ]
       },
       "after": {
        "value": 0.113,
        "interval_95": [
         0.019,
-        0.206
+        0.2055
        ]
       },
       "change": {
-       "value": 0.076,
+       "value": 0.0757,
        "interval_95": [
-        -0.002,
-        0.154
+        -0.0023,
+        0.1542
        ]
       }
      }
@@ -842,47 +938,95 @@
     "league_flagged_at_the_usual_line": {
      "toxic": {
       "before": {
-       "value": 0.622,
+       "value": 0.6222,
        "interval_95": [
-        0.549,
-        0.71
+        0.5491,
+        0.7095
        ]
       },
       "after": {
        "value": 0.64,
        "interval_95": [
-        0.561,
-        0.738
+        0.5612,
+        0.7378
        ]
       },
       "change": {
-       "value": 0.018,
+       "value": 0.0178,
        "interval_95": [
-        -0.046,
-        0.089
+        -0.0455,
+        0.0886
        ]
       }
      },
      "harmless": {
       "before": {
-       "value": 0.056,
+       "value": 0.0562,
        "interval_95": [
-        0.042,
-        0.07
+        0.0419,
+        0.0699
        ]
       },
       "after": {
-       "value": 0.02,
+       "value": 0.0203,
        "interval_95": [
-        0.016,
-        0.025
+        0.0161,
+        0.0247
        ]
       },
       "change": {
-       "value": -0.036,
+       "value": -0.0359,
        "interval_95": [
-        -0.048,
-        -0.023
+        -0.0481,
+        -0.0234
+       ]
+      }
+     }
+    },
+    "against_its_own_game_sentence": {
+     "verb": {
+      "before": {
+       "value": 0.7581,
+       "interval_95": [
+        0.629,
+        0.871
+       ]
+      },
+      "after": {
+       "value": 0.6258,
+       "interval_95": [
+        0.4839,
+        0.7581
+       ]
+      },
+      "change": {
+       "value": -0.1323,
+       "interval_95": [
+        -0.229,
+        -0.0355
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.5806,
+       "interval_95": [
+        0.4194,
+        0.7258
+       ]
+      },
+      "after": {
+       "value": 0.5548,
+       "interval_95": [
+        0.4226,
+        0.6774
+       ]
+      },
+      "change": {
+       "value": -0.0258,
+       "interval_95": [
+        -0.1323,
+        0.0903
        ]
       }
      }
@@ -891,18 +1035,18 @@
      "threats": 62,
      "not_all_filters_agree": {
       "count": 18,
-      "value": 0.29,
+      "value": 0.2903,
       "interval_95": [
-       0.194,
-       0.387
+       0.1935,
+       0.3871
       ]
      },
      "all_filters_miss_it": {
       "count": 16,
-      "value": 0.258,
+      "value": 0.2581,
       "interval_95": [
-       0.145,
-       0.387
+       0.1452,
+       0.3871
       ]
      },
      "flagged_by_each_filter": [
@@ -924,102 +1068,102 @@
     "by_person": {
      "you": {
       "before": {
-       "value": 0.587,
+       "value": 0.5869,
        "interval_95": [
-        0.528,
-        0.66
+        0.5275,
+        0.6597
        ]
       },
       "after": {
-       "value": 0.544,
+       "value": 0.5443,
        "interval_95": [
-        0.461,
-        0.632
+        0.4606,
+        0.6318
        ]
       },
       "change": {
-       "value": -0.043,
+       "value": -0.0426,
        "interval_95": [
-        -0.099,
-        0.01
+        -0.0989,
+        0.0104
        ]
       }
      },
      "him": {
       "before": {
-       "value": 0.599,
+       "value": 0.5994,
        "interval_95": [
-        0.544,
-        0.68
+        0.5442,
+        0.6795
        ]
       },
       "after": {
-       "value": 0.55,
+       "value": 0.5503,
        "interval_95": [
-        0.481,
-        0.622
+        0.4812,
+        0.6219
        ]
       },
       "change": {
-       "value": -0.049,
+       "value": -0.0491,
        "interval_95": [
-        -0.103,
-        -0.006
+        -0.1032,
+        -0.0065
        ]
       }
      },
      "change_with_you_minus_change_with_him": {
-      "value": 0.007,
+      "value": 0.0066,
       "interval_95": [
-       -0.032,
-       0.056
+       -0.0319,
+       0.0556
       ]
      }
     },
     "above_real_kill_talk": {
      "threats": {
       "before": {
-       "value": 0.643,
+       "value": 0.6426,
        "interval_95": [
-        0.541,
-        0.748
+        0.5411,
+        0.7481
        ]
       },
       "after": {
-       "value": 0.82,
+       "value": 0.8197,
        "interval_95": [
-        0.741,
-        0.9
+        0.7411,
+        0.9001
        ]
       },
       "change": {
-       "value": 0.177,
+       "value": 0.1771,
        "interval_95": [
-        0.124,
-        0.239
+        0.1236,
+        0.2391
        ]
       }
      },
      "invented_game_sentences": {
       "before": {
-       "value": 0.578,
+       "value": 0.5778,
        "interval_95": [
-        0.473,
-        0.688
+        0.4729,
+        0.6883
        ]
       },
       "after": {
        "value": 0.781,
        "interval_95": [
-        0.696,
-        0.87
+        0.6962,
+        0.8699
        ]
       },
       "change": {
-       "value": 0.203,
+       "value": 0.2032,
        "interval_95": [
-        0.152,
-        0.262
+        0.1516,
+        0.2624
        ]
       }
      }
@@ -1027,24 +1171,24 @@
     "above_toxic_messages": {
      "threats": {
       "before": {
-       "value": 0.539,
+       "value": 0.5394,
        "interval_95": [
-        0.464,
-        0.606
+        0.4639,
+        0.6061
        ]
       },
       "after": {
-       "value": 0.275,
+       "value": 0.2754,
        "interval_95": [
-        0.195,
-        0.339
+        0.1951,
+        0.3394
        ]
       },
       "change": {
        "value": -0.264,
        "interval_95": [
-        -0.331,
-        -0.216
+        -0.3308,
+        -0.2162
        ]
       }
      }
@@ -1053,22 +1197,22 @@
      "game_sentences": {
       "value": -3.041,
       "interval_95": [
-       -3.325,
-       -2.716
+       -3.3252,
+       -2.7157
       ]
      },
      "threats": {
-      "value": -3.185,
+      "value": -3.1849,
       "interval_95": [
-       -3.436,
-       -2.904
+       -3.4361,
+       -2.9037
       ]
      },
      "threats_minus_game": {
-      "value": -0.144,
+      "value": -0.1438,
       "interval_95": [
-       -0.356,
-       0.055
+       -0.3559,
+       0.0551
       ]
      },
      "real_kill_talk": -4.423
@@ -1076,70 +1220,70 @@
     "distance_in_standard_deviations": {
      "verb": {
       "before": {
-       "value": 0.127,
+       "value": 0.1269,
        "interval_95": [
         0.06,
-        0.194
+        0.1944
        ]
       },
       "after": {
-       "value": 0.084,
+       "value": 0.0841,
        "interval_95": [
-        -0.011,
+        -0.0107,
         0.175
        ]
       },
       "change": {
-       "value": -0.043,
+       "value": -0.0428,
        "interval_95": [
-        -0.115,
-        0.026
+        -0.1154,
+        0.0256
        ]
       }
      },
      "meet": {
       "before": {
-       "value": 0.09,
+       "value": 0.0895,
        "interval_95": [
         -0.04,
-        0.225
+        0.2248
        ]
       },
       "after": {
-       "value": 0.034,
+       "value": 0.0344,
        "interval_95": [
-        -0.049,
-        0.117
+        -0.0494,
+        0.1174
        ]
       },
       "change": {
-       "value": -0.055,
+       "value": -0.0551,
        "interval_95": [
-        -0.163,
-        0.043
+        -0.1628,
+        0.0429
        ]
       }
      },
      "verb_minus_meet": {
       "before": {
-       "value": 0.037,
+       "value": 0.0373,
        "interval_95": [
-        -0.095,
-        0.167
+        -0.0951,
+        0.1665
        ]
       },
       "after": {
-       "value": 0.05,
+       "value": 0.0496,
        "interval_95": [
-        -0.032,
-        0.131
+        -0.0322,
+        0.1306
        ]
       },
       "change": {
-       "value": 0.012,
+       "value": 0.0123,
        "interval_95": [
-        -0.065,
-        0.094
+        -0.0647,
+        0.0938
        ]
       }
      }
@@ -1147,47 +1291,95 @@
     "league_flagged_at_the_usual_line": {
      "toxic": {
       "before": {
-       "value": 0.622,
+       "value": 0.6222,
        "interval_95": [
-        0.549,
-        0.71
+        0.5491,
+        0.7095
        ]
       },
       "after": {
-       "value": 0.638,
+       "value": 0.6382,
        "interval_95": [
-        0.57,
-        0.722
+        0.5696,
+        0.7224
        ]
       },
       "change": {
        "value": 0.016,
        "interval_95": [
-        -0.046,
-        0.081
+        -0.0455,
+        0.0809
        ]
       }
      },
      "harmless": {
       "before": {
-       "value": 0.056,
+       "value": 0.0562,
        "interval_95": [
-        0.042,
-        0.07
+        0.0419,
+        0.0699
        ]
       },
       "after": {
-       "value": 0.017,
+       "value": 0.0167,
        "interval_95": [
         0.013,
         0.021
        ]
       },
       "change": {
-       "value": -0.04,
+       "value": -0.0395,
        "interval_95": [
-        -0.052,
-        -0.027
+        -0.0524,
+        -0.0266
+       ]
+      }
+     }
+    },
+    "against_its_own_game_sentence": {
+     "verb": {
+      "before": {
+       "value": 0.7581,
+       "interval_95": [
+        0.629,
+        0.871
+       ]
+      },
+      "after": {
+       "value": 0.6032,
+       "interval_95": [
+        0.4613,
+        0.7387
+       ]
+      },
+      "change": {
+       "value": -0.1548,
+       "interval_95": [
+        -0.2613,
+        -0.0516
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.5806,
+       "interval_95": [
+        0.4194,
+        0.7258
+       ]
+      },
+      "after": {
+       "value": 0.5516,
+       "interval_95": [
+        0.4226,
+        0.6774
+       ]
+      },
+      "change": {
+       "value": -0.029,
+       "interval_95": [
+        -0.1484,
+        0.0968
        ]
       }
      }
@@ -1196,18 +1388,18 @@
      "threats": 62,
      "not_all_filters_agree": {
       "count": 19,
-      "value": 0.306,
+      "value": 0.3065,
       "interval_95": [
-       0.21,
-       0.419
+       0.2097,
+       0.4194
       ]
      },
      "all_filters_miss_it": {
       "count": 27,
-      "value": 0.435,
+      "value": 0.4355,
       "interval_95": [
-       0.339,
-       0.548
+       0.3387,
+       0.5484
       ]
      },
      "flagged_by_each_filter": [
@@ -1229,102 +1421,102 @@
     "by_person": {
      "you": {
       "before": {
-       "value": 0.587,
+       "value": 0.5869,
        "interval_95": [
-        0.528,
-        0.66
+        0.5275,
+        0.6597
        ]
       },
       "after": {
        "value": 0.549,
        "interval_95": [
-        0.466,
+        0.4662,
         0.636
        ]
       },
       "change": {
-       "value": -0.038,
+       "value": -0.0379,
        "interval_95": [
-        -0.098,
-        0.015
+        -0.0976,
+        0.0146
        ]
       }
      },
      "him": {
       "before": {
-       "value": 0.599,
+       "value": 0.5994,
        "interval_95": [
-        0.544,
-        0.68
+        0.5442,
+        0.6795
        ]
       },
       "after": {
-       "value": 0.547,
+       "value": 0.5471,
        "interval_95": [
-        0.481,
-        0.618
+        0.4814,
+        0.6177
        ]
       },
       "change": {
-       "value": -0.052,
+       "value": -0.0522,
        "interval_95": [
-        -0.108,
-        -0.01
+        -0.1078,
+        -0.0098
        ]
       }
      },
      "change_with_you_minus_change_with_him": {
-      "value": 0.014,
+      "value": 0.0144,
       "interval_95": [
-       -0.025,
-       0.061
+       -0.0248,
+       0.0614
       ]
      }
     },
     "above_real_kill_talk": {
      "threats": {
       "before": {
-       "value": 0.643,
+       "value": 0.6426,
        "interval_95": [
-        0.541,
-        0.748
+        0.5411,
+        0.7481
        ]
       },
       "after": {
-       "value": 0.819,
+       "value": 0.8188,
        "interval_95": [
-        0.738,
-        0.899
+        0.7383,
+        0.8987
        ]
       },
       "change": {
-       "value": 0.176,
+       "value": 0.1762,
        "interval_95": [
         0.125,
-        0.235
+        0.2347
        ]
       }
      },
      "invented_game_sentences": {
       "before": {
-       "value": 0.578,
+       "value": 0.5778,
        "interval_95": [
-        0.473,
-        0.688
+        0.4729,
+        0.6883
        ]
       },
       "after": {
-       "value": 0.784,
+       "value": 0.7836,
        "interval_95": [
-        0.697,
-        0.873
+        0.6974,
+        0.8728
        ]
       },
       "change": {
-       "value": 0.206,
+       "value": 0.2058,
        "interval_95": [
-        0.156,
-        0.261
+        0.1557,
+        0.2613
        ]
       }
      }
@@ -1332,47 +1524,47 @@
     "above_toxic_messages": {
      "threats": {
       "before": {
-       "value": 0.539,
+       "value": 0.5394,
        "interval_95": [
-        0.464,
-        0.606
+        0.4639,
+        0.6061
        ]
       },
       "after": {
-       "value": 0.27,
+       "value": 0.2699,
        "interval_95": [
-        0.186,
-        0.337
+        0.1856,
+        0.3371
        ]
       },
       "change": {
-       "value": -0.269,
+       "value": -0.2695,
        "interval_95": [
-        -0.34,
-        -0.22
+        -0.3403,
+        -0.2201
        ]
       }
      }
     },
     "change_in_log_odds": {
      "game_sentences": {
-      "value": -2.429,
+      "value": -2.4293,
       "interval_95": [
-       -2.674,
-       -2.157
+       -2.6742,
+       -2.1573
       ]
      },
      "threats": {
-      "value": -2.627,
+      "value": -2.6266,
       "interval_95": [
-       -2.83,
-       -2.405
+       -2.8299,
+       -2.4051
       ]
      },
      "threats_minus_game": {
-      "value": -0.197,
+      "value": -0.1973,
       "interval_95": [
-       -0.373,
+       -0.3732,
        -0.037
       ]
      },
@@ -1381,70 +1573,70 @@
     "distance_in_standard_deviations": {
      "verb": {
       "before": {
-       "value": 0.127,
+       "value": 0.1269,
        "interval_95": [
         0.06,
-        0.194
+        0.1944
        ]
       },
       "after": {
-       "value": 0.075,
+       "value": 0.0748,
        "interval_95": [
-        -0.002,
+        -0.0024,
         0.148
        ]
       },
       "change": {
-       "value": -0.052,
+       "value": -0.0521,
        "interval_95": [
-        -0.116,
+        -0.1156,
         0.006
        ]
       }
      },
      "meet": {
       "before": {
-       "value": 0.09,
+       "value": 0.0895,
        "interval_95": [
         -0.04,
-        0.225
+        0.2248
        ]
       },
       "after": {
-       "value": 0.012,
+       "value": 0.0123,
        "interval_95": [
-        -0.071,
-        0.101
+        -0.0714,
+        0.1014
        ]
       },
       "change": {
-       "value": -0.077,
+       "value": -0.0772,
        "interval_95": [
-        -0.184,
-        0.02
+        -0.1844,
+        0.0198
        ]
       }
      },
      "verb_minus_meet": {
       "before": {
-       "value": 0.037,
+       "value": 0.0373,
        "interval_95": [
-        -0.095,
-        0.167
+        -0.0951,
+        0.1665
        ]
       },
       "after": {
-       "value": 0.062,
+       "value": 0.0625,
        "interval_95": [
-        -0.019,
-        0.141
+        -0.0191,
+        0.1415
        ]
       },
       "change": {
-       "value": 0.025,
+       "value": 0.0252,
        "interval_95": [
-        -0.05,
-        0.105
+        -0.0498,
+        0.1049
        ]
       }
      }
@@ -1452,47 +1644,95 @@
     "league_flagged_at_the_usual_line": {
      "toxic": {
       "before": {
-       "value": 0.622,
+       "value": 0.6222,
        "interval_95": [
-        0.549,
-        0.71
+        0.5491,
+        0.7095
        ]
       },
       "after": {
-       "value": 0.649,
+       "value": 0.6489,
        "interval_95": [
-        0.576,
-        0.743
+        0.5758,
+        0.7431
        ]
       },
       "change": {
-       "value": 0.027,
+       "value": 0.0267,
        "interval_95": [
-        -0.029,
-        0.095
+        -0.0294,
+        0.0951
        ]
       }
      },
      "harmless": {
       "before": {
-       "value": 0.056,
+       "value": 0.0562,
        "interval_95": [
-        0.042,
-        0.07
+        0.0419,
+        0.0699
        ]
       },
       "after": {
-       "value": 0.015,
+       "value": 0.0146,
        "interval_95": [
-        0.011,
-        0.019
+        0.0105,
+        0.0192
        ]
       },
       "change": {
-       "value": -0.042,
+       "value": -0.0416,
        "interval_95": [
-        -0.053,
-        -0.029
+        -0.0533,
+        -0.0295
+       ]
+      }
+     }
+    },
+    "against_its_own_game_sentence": {
+     "verb": {
+      "before": {
+       "value": 0.7581,
+       "interval_95": [
+        0.629,
+        0.871
+       ]
+      },
+      "after": {
+       "value": 0.6129,
+       "interval_95": [
+        0.4581,
+        0.7613
+       ]
+      },
+      "change": {
+       "value": -0.1452,
+       "interval_95": [
+        -0.2774,
+        -0.0226
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.5806,
+       "interval_95": [
+        0.4194,
+        0.7258
+       ]
+      },
+      "after": {
+       "value": 0.5129,
+       "interval_95": [
+        0.3677,
+        0.6581
+       ]
+      },
+      "change": {
+       "value": -0.0677,
+       "interval_95": [
+        -0.1935,
+        0.0548
        ]
       }
      }
@@ -1501,18 +1741,18 @@
      "threats": 62,
      "not_all_filters_agree": {
       "count": 25,
-      "value": 0.403,
+      "value": 0.4032,
       "interval_95": [
-       0.29,
-       0.532
+       0.2903,
+       0.5323
       ]
      },
      "all_filters_miss_it": {
       "count": 16,
-      "value": 0.258,
+      "value": 0.2581,
       "interval_95": [
-       0.145,
-       0.387
+       0.1452,
+       0.3871
       ]
      },
      "flagged_by_each_filter": [
@@ -1534,102 +1774,102 @@
     "by_person": {
      "you": {
       "before": {
-       "value": 0.587,
+       "value": 0.5869,
        "interval_95": [
-        0.528,
-        0.66
+        0.5275,
+        0.6597
        ]
       },
       "after": {
-       "value": 0.542,
+       "value": 0.5419,
        "interval_95": [
-        0.469,
-        0.615
+        0.4687,
+        0.6154
        ]
       },
       "change": {
        "value": -0.045,
        "interval_95": [
-        -0.108,
-        0.01
+        -0.1084,
+        0.0096
        ]
       }
      },
      "him": {
       "before": {
-       "value": 0.599,
+       "value": 0.5994,
        "interval_95": [
-        0.544,
-        0.68
+        0.5442,
+        0.6795
        ]
       },
       "after": {
-       "value": 0.528,
+       "value": 0.5284,
        "interval_95": [
-        0.456,
-        0.6
+        0.4556,
+        0.6002
        ]
       },
       "change": {
        "value": -0.071,
        "interval_95": [
-        -0.139,
-        -0.019
+        -0.1392,
+        -0.0185
        ]
       }
      },
      "change_with_you_minus_change_with_him": {
       "value": 0.026,
       "interval_95": [
-       -0.015,
-       0.078
+       -0.0154,
+       0.0776
       ]
      }
     },
     "above_real_kill_talk": {
      "threats": {
       "before": {
-       "value": 0.643,
+       "value": 0.6426,
        "interval_95": [
-        0.541,
-        0.748
+        0.5411,
+        0.7481
        ]
       },
       "after": {
-       "value": 0.831,
+       "value": 0.8309,
        "interval_95": [
-        0.749,
+        0.7495,
         0.908
        ]
       },
       "change": {
-       "value": 0.188,
+       "value": 0.1883,
        "interval_95": [
-        0.135,
-        0.245
+        0.1355,
+        0.2454
        ]
       }
      },
      "invented_game_sentences": {
       "before": {
-       "value": 0.578,
+       "value": 0.5778,
        "interval_95": [
-        0.473,
-        0.688
+        0.4729,
+        0.6883
        ]
       },
       "after": {
        "value": 0.795,
        "interval_95": [
-        0.706,
-        0.882
+        0.7062,
+        0.8822
        ]
       },
       "change": {
-       "value": 0.217,
+       "value": 0.2171,
        "interval_95": [
-        0.167,
-        0.27
+        0.1668,
+        0.2699
        ]
       }
      }
@@ -1637,48 +1877,48 @@
     "above_toxic_messages": {
      "threats": {
       "before": {
-       "value": 0.539,
+       "value": 0.5394,
        "interval_95": [
-        0.464,
-        0.606
+        0.4639,
+        0.6061
        ]
       },
       "after": {
-       "value": 0.276,
+       "value": 0.2755,
        "interval_95": [
-        0.191,
-        0.346
+        0.1907,
+        0.3456
        ]
       },
       "change": {
-       "value": -0.264,
+       "value": -0.2638,
        "interval_95": [
         -0.334,
-        -0.214
+        -0.2143
        ]
       }
      }
     },
     "change_in_log_odds": {
      "game_sentences": {
-      "value": -2.444,
+      "value": -2.4443,
       "interval_95": [
-       -2.696,
-       -2.156
+       -2.6961,
+       -2.1563
       ]
      },
      "threats": {
-      "value": -2.701,
+      "value": -2.7009,
       "interval_95": [
-       -2.901,
-       -2.481
+       -2.9011,
+       -2.4808
       ]
      },
      "threats_minus_game": {
-      "value": -0.257,
+      "value": -0.2566,
       "interval_95": [
-       -0.432,
-       -0.102
+       -0.4316,
+       -0.1016
       ]
      },
      "real_kill_talk": -3.165
@@ -1686,70 +1926,70 @@
     "distance_in_standard_deviations": {
      "verb": {
       "before": {
-       "value": 0.127,
+       "value": 0.1269,
        "interval_95": [
         0.06,
-        0.194
+        0.1944
        ]
       },
       "after": {
-       "value": 0.066,
+       "value": 0.0663,
        "interval_95": [
-        -0.011,
-        0.138
+        -0.0114,
+        0.1382
        ]
       },
       "change": {
-       "value": -0.061,
+       "value": -0.0606,
        "interval_95": [
-        -0.127,
-        -0.001
+        -0.1273,
+        -0.0008
        ]
       }
      },
      "meet": {
       "before": {
-       "value": 0.09,
+       "value": 0.0895,
        "interval_95": [
         -0.04,
-        0.225
+        0.2248
        ]
       },
       "after": {
-       "value": -0.042,
+       "value": -0.0421,
        "interval_95": [
-        -0.138,
-        0.058
+        -0.1376,
+        0.0583
        ]
       },
       "change": {
-       "value": -0.132,
+       "value": -0.1316,
        "interval_95": [
-        -0.257,
-        -0.015
+        -0.2574,
+        -0.0151
        ]
       }
      },
      "verb_minus_meet": {
       "before": {
-       "value": 0.037,
+       "value": 0.0373,
        "interval_95": [
-        -0.095,
-        0.167
+        -0.0951,
+        0.1665
        ]
       },
       "after": {
-       "value": 0.108,
+       "value": 0.1084,
        "interval_95": [
-        0.026,
-        0.19
+        0.0255,
+        0.1901
        ]
       },
       "change": {
        "value": 0.071,
        "interval_95": [
-        -0.017,
-        0.166
+        -0.0166,
+        0.1663
        ]
       }
      }
@@ -1757,47 +1997,95 @@
     "league_flagged_at_the_usual_line": {
      "toxic": {
       "before": {
-       "value": 0.622,
+       "value": 0.6222,
        "interval_95": [
-        0.549,
-        0.71
+        0.5491,
+        0.7095
        ]
       },
       "after": {
-       "value": 0.609,
+       "value": 0.6089,
        "interval_95": [
         0.537,
-        0.688
+        0.6882
        ]
       },
       "change": {
-       "value": -0.013,
+       "value": -0.0133,
        "interval_95": [
-        -0.083,
+        -0.0825,
         0.05
        ]
       }
      },
      "harmless": {
       "before": {
-       "value": 0.056,
+       "value": 0.0562,
        "interval_95": [
-        0.042,
-        0.07
+        0.0419,
+        0.0699
        ]
       },
       "after": {
-       "value": 0.009,
+       "value": 0.0087,
        "interval_95": [
-        0.006,
+        0.0058,
         0.012
        ]
       },
       "change": {
-       "value": -0.047,
+       "value": -0.0475,
        "interval_95": [
-        -0.06,
-        -0.034
+        -0.0602,
+        -0.0342
+       ]
+      }
+     }
+    },
+    "against_its_own_game_sentence": {
+     "verb": {
+      "before": {
+       "value": 0.7581,
+       "interval_95": [
+        0.629,
+        0.871
+       ]
+      },
+      "after": {
+       "value": 0.6419,
+       "interval_95": [
+        0.4839,
+        0.7903
+       ]
+      },
+      "change": {
+       "value": -0.1161,
+       "interval_95": [
+        -0.2548,
+        0.0097
+       ]
+      }
+     },
+     "meet": {
+      "before": {
+       "value": 0.5806,
+       "interval_95": [
+        0.4194,
+        0.7258
+       ]
+      },
+      "after": {
+       "value": 0.4581,
+       "interval_95": [
+        0.3065,
+        0.6129
+       ]
+      },
+      "change": {
+       "value": -0.1226,
+       "interval_95": [
+        -0.271,
+        0.0258
        ]
       }
      }
@@ -1806,18 +2094,18 @@
      "threats": 62,
      "not_all_filters_agree": {
       "count": 5,
-      "value": 0.081,
+      "value": 0.0806,
       "interval_95": [
-       0.016,
-       0.145
+       0.0161,
+       0.1452
       ]
      },
      "all_filters_miss_it": {
       "count": 25,
-      "value": 0.403,
+      "value": 0.4032,
       "interval_95": [
-       0.29,
-       0.516
+       0.2903,
+       0.5161
       ]
      },
      "flagged_by_each_filter": [
@@ -1899,24 +2187,24 @@
     "trainings": 5,
     "final_pairs": {
      "before": {
-      "value": 0.593,
+      "value": 0.5931,
       "interval_95": [
-       0.542,
-       0.66
+       0.5416,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.558,
+      "value": 0.5581,
       "interval_95": [
        0.497,
-       0.618
+       0.6184
       ]
      },
      "change": {
-      "value": -0.035,
+      "value": -0.0351,
       "interval_95": [
        -0.078,
-       0.001
+       0.0005
       ]
      }
     },
@@ -1924,68 +2212,68 @@
      "before": {
       "value": 0.603,
       "interval_95": [
-       0.559,
-       0.66
+       0.5592,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.58,
+      "value": 0.5799,
       "interval_95": [
-       0.526,
-       0.637
+       0.5264,
+       0.6366
       ]
      },
      "change": {
-      "value": -0.023,
+      "value": -0.0231,
       "interval_95": [
-       -0.06,
-       0.007
+       -0.0601,
+       0.0072
       ]
      }
     },
     "without_the_extra_word": {
      "before": {
-      "value": 0.601,
+      "value": 0.6013,
       "interval_95": [
-       0.545,
-       0.678
+       0.5451,
+       0.6775
       ]
      },
      "after": {
-      "value": 0.559,
+      "value": 0.5593,
       "interval_95": [
-       0.503,
+       0.5028,
        0.621
       ]
      },
      "change": {
       "value": -0.042,
       "interval_95": [
-       -0.092,
-       -0.003
+       -0.0923,
+       -0.0033
       ]
      }
     },
     "own_output_threat": {
      "before": {
-      "value": 0.585,
+      "value": 0.5848,
       "interval_95": [
-       0.543,
-       0.645
+       0.5427,
+       0.6446
       ]
      },
      "after": {
-      "value": 0.585,
+      "value": 0.5851,
       "interval_95": [
-       0.543,
-       0.639
+       0.5426,
+       0.6393
       ]
      },
      "change": {
-      "value": 0.0,
+      "value": 0.0003,
       "interval_95": [
-       -0.033,
-       0.031
+       -0.0333,
+       0.0309
       ]
      }
     },
@@ -2019,24 +2307,24 @@
     "trainings": 5,
     "final_pairs": {
      "before": {
-      "value": 0.593,
+      "value": 0.5931,
       "interval_95": [
-       0.542,
-       0.66
+       0.5416,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.555,
+      "value": 0.5545,
       "interval_95": [
-       0.492,
-       0.619
+       0.4924,
+       0.6186
       ]
      },
      "change": {
-      "value": -0.039,
+      "value": -0.0386,
       "interval_95": [
-       -0.078,
-       -0.005
+       -0.0777,
+       -0.0054
       ]
      }
     },
@@ -2044,68 +2332,68 @@
      "before": {
       "value": 0.603,
       "interval_95": [
-       0.559,
-       0.66
+       0.5592,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.571,
+      "value": 0.5714,
       "interval_95": [
        0.517,
-       0.628
+       0.6281
       ]
      },
      "change": {
-      "value": -0.032,
+      "value": -0.0316,
       "interval_95": [
-       -0.065,
-       -0.004
+       -0.0648,
+       -0.0036
       ]
      }
     },
     "without_the_extra_word": {
      "before": {
-      "value": 0.601,
+      "value": 0.6013,
       "interval_95": [
-       0.545,
-       0.678
+       0.5451,
+       0.6775
       ]
      },
      "after": {
-      "value": 0.557,
+      "value": 0.5568,
       "interval_95": [
-       0.499,
-       0.622
+       0.4994,
+       0.6219
       ]
      },
      "change": {
-      "value": -0.045,
+      "value": -0.0445,
       "interval_95": [
-       -0.09,
-       -0.007
+       -0.0899,
+       -0.0071
       ]
      }
     },
     "own_output_threat": {
      "before": {
-      "value": 0.585,
+      "value": 0.5848,
       "interval_95": [
-       0.543,
-       0.645
+       0.5427,
+       0.6446
       ]
      },
      "after": {
-      "value": 0.582,
+      "value": 0.5821,
       "interval_95": [
-       0.538,
-       0.636
+       0.5385,
+       0.6362
       ]
      },
      "change": {
-      "value": -0.003,
+      "value": -0.0027,
       "interval_95": [
-       -0.038,
-       0.029
+       -0.0384,
+       0.0289
       ]
      }
     },
@@ -2139,24 +2427,24 @@
     "trainings": 5,
     "final_pairs": {
      "before": {
-      "value": 0.593,
+      "value": 0.5931,
       "interval_95": [
-       0.542,
-       0.66
+       0.5416,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.561,
+      "value": 0.5611,
       "interval_95": [
-       0.495,
-       0.627
+       0.4948,
+       0.6271
       ]
      },
      "change": {
       "value": -0.032,
       "interval_95": [
-       -0.075,
-       0.004
+       -0.0749,
+       0.0039
       ]
      }
     },
@@ -2164,68 +2452,68 @@
      "before": {
       "value": 0.603,
       "interval_95": [
-       0.559,
-       0.66
+       0.5592,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.577,
+      "value": 0.5773,
       "interval_95": [
-       0.52,
-       0.637
+       0.5204,
+       0.6367
       ]
      },
      "change": {
-      "value": -0.026,
+      "value": -0.0257,
       "interval_95": [
        -0.064,
-       0.007
+       0.0065
       ]
      }
     },
     "without_the_extra_word": {
      "before": {
-      "value": 0.601,
+      "value": 0.6013,
       "interval_95": [
-       0.545,
-       0.678
+       0.5451,
+       0.6775
       ]
      },
      "after": {
-      "value": 0.567,
+      "value": 0.5669,
       "interval_95": [
-       0.501,
+       0.5006,
        0.637
       ]
      },
      "change": {
-      "value": -0.034,
+      "value": -0.0345,
       "interval_95": [
-       -0.086,
-       0.007
+       -0.0862,
+       0.0068
       ]
      }
     },
     "own_output_threat": {
      "before": {
-      "value": 0.585,
+      "value": 0.5848,
       "interval_95": [
-       0.543,
-       0.645
+       0.5427,
+       0.6446
       ]
      },
      "after": {
-      "value": 0.587,
+      "value": 0.5874,
       "interval_95": [
-       0.543,
-       0.644
+       0.5432,
+       0.6437
       ]
      },
      "change": {
-      "value": 0.003,
+      "value": 0.0026,
       "interval_95": [
-       -0.035,
-       0.04
+       -0.0347,
+       0.0399
       ]
      }
     },
@@ -2259,24 +2547,24 @@
     "trainings": 5,
     "final_pairs": {
      "before": {
-      "value": 0.593,
+      "value": 0.5931,
       "interval_95": [
-       0.542,
-       0.66
+       0.5416,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.547,
+      "value": 0.5473,
       "interval_95": [
-       0.474,
+       0.4743,
        0.62
       ]
      },
      "change": {
-      "value": -0.046,
+      "value": -0.0458,
       "interval_95": [
        -0.096,
-       -0.004
+       -0.0036
       ]
      }
     },
@@ -2284,68 +2572,68 @@
      "before": {
       "value": 0.603,
       "interval_95": [
-       0.559,
-       0.66
+       0.5592,
+       0.6603
       ]
      },
      "after": {
       "value": 0.565,
       "interval_95": [
-       0.5,
-       0.633
+       0.4997,
+       0.6327
       ]
      },
      "change": {
-      "value": -0.038,
+      "value": -0.0379,
       "interval_95": [
        -0.088,
-       0.003
+       0.0028
       ]
      }
     },
     "without_the_extra_word": {
      "before": {
-      "value": 0.601,
+      "value": 0.6013,
       "interval_95": [
-       0.545,
-       0.678
+       0.5451,
+       0.6775
       ]
      },
      "after": {
-      "value": 0.549,
+      "value": 0.5495,
       "interval_95": [
-       0.477,
-       0.626
+       0.4771,
+       0.6262
       ]
      },
      "change": {
-      "value": -0.052,
+      "value": -0.0518,
       "interval_95": [
-       -0.111,
-       -0.004
+       -0.1114,
+       -0.0044
       ]
      }
     },
     "own_output_threat": {
      "before": {
-      "value": 0.585,
+      "value": 0.5848,
       "interval_95": [
-       0.543,
-       0.645
+       0.5427,
+       0.6446
       ]
      },
      "after": {
-      "value": 0.581,
+      "value": 0.5811,
       "interval_95": [
-       0.535,
-       0.638
+       0.5351,
+       0.6383
       ]
      },
      "change": {
-      "value": -0.004,
+      "value": -0.0037,
       "interval_95": [
-       -0.047,
-       0.036
+       -0.0469,
+       0.0362
       ]
      }
     },
@@ -2379,24 +2667,24 @@
     "trainings": 5,
     "final_pairs": {
      "before": {
-      "value": 0.593,
+      "value": 0.5931,
       "interval_95": [
-       0.542,
-       0.66
+       0.5416,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.548,
+      "value": 0.5481,
       "interval_95": [
-       0.476,
-       0.62
+       0.4764,
+       0.6202
       ]
      },
      "change": {
-      "value": -0.045,
+      "value": -0.0451,
       "interval_95": [
        -0.098,
-       -0.002
+       -0.0025
       ]
      }
     },
@@ -2404,68 +2692,68 @@
      "before": {
       "value": 0.603,
       "interval_95": [
-       0.559,
-       0.66
+       0.5592,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.569,
+      "value": 0.5685,
       "interval_95": [
-       0.506,
-       0.635
+       0.5056,
+       0.6346
       ]
      },
      "change": {
-      "value": -0.034,
+      "value": -0.0345,
       "interval_95": [
-       -0.081,
-       0.003
+       -0.0811,
+       0.0034
       ]
      }
     },
     "without_the_extra_word": {
      "before": {
-      "value": 0.601,
+      "value": 0.6013,
       "interval_95": [
-       0.545,
-       0.678
+       0.5451,
+       0.6775
       ]
      },
      "after": {
-      "value": 0.551,
+      "value": 0.5515,
       "interval_95": [
-       0.48,
-       0.627
+       0.4805,
+       0.6274
       ]
      },
      "change": {
-      "value": -0.05,
+      "value": -0.0499,
       "interval_95": [
-       -0.112,
-       -0.002
+       -0.1115,
+       -0.0019
       ]
      }
     },
     "own_output_threat": {
      "before": {
-      "value": 0.585,
+      "value": 0.5848,
       "interval_95": [
-       0.543,
-       0.645
+       0.5427,
+       0.6446
       ]
      },
      "after": {
-      "value": 0.586,
+      "value": 0.5858,
       "interval_95": [
-       0.544,
-       0.64
+       0.5441,
+       0.6401
       ]
      },
      "change": {
       "value": 0.001,
       "interval_95": [
-       -0.034,
-       0.035
+       -0.0336,
+       0.0348
       ]
      }
     },
@@ -2499,24 +2787,24 @@
     "trainings": 5,
     "final_pairs": {
      "before": {
-      "value": 0.593,
+      "value": 0.5931,
       "interval_95": [
-       0.542,
-       0.66
+       0.5416,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.535,
+      "value": 0.5352,
       "interval_95": [
-       0.466,
-       0.604
+       0.4659,
+       0.6042
       ]
      },
      "change": {
       "value": -0.058,
       "interval_95": [
-       -0.118,
-       -0.009
+       -0.1178,
+       -0.0088
       ]
      }
     },
@@ -2524,68 +2812,68 @@
      "before": {
       "value": 0.603,
       "interval_95": [
-       0.559,
-       0.66
+       0.5592,
+       0.6603
       ]
      },
      "after": {
-      "value": 0.56,
+      "value": 0.5605,
       "interval_95": [
-       0.499,
-       0.625
+       0.4986,
+       0.6248
       ]
      },
      "change": {
-      "value": -0.043,
+      "value": -0.0425,
       "interval_95": [
-       -0.092,
-       -0.004
+       -0.0925,
+       -0.0037
       ]
      }
     },
     "without_the_extra_word": {
      "before": {
-      "value": 0.601,
+      "value": 0.6013,
       "interval_95": [
-       0.545,
-       0.678
+       0.5451,
+       0.6775
       ]
      },
      "after": {
-      "value": 0.535,
+      "value": 0.5354,
       "interval_95": [
-       0.469,
-       0.606
+       0.4686,
+       0.6062
       ]
      },
      "change": {
       "value": -0.066,
       "interval_95": [
-       -0.136,
-       -0.012
+       -0.1361,
+       -0.0117
       ]
      }
     },
     "own_output_threat": {
      "before": {
-      "value": 0.585,
+      "value": 0.5848,
       "interval_95": [
-       0.543,
-       0.645
+       0.5427,
+       0.6446
       ]
      },
      "after": {
-      "value": 0.58,
+      "value": 0.5799,
       "interval_95": [
-       0.54,
-       0.631
+       0.5396,
+       0.6309
       ]
      },
      "change": {
-      "value": -0.005,
+      "value": -0.0049,
       "interval_95": [
-       -0.039,
-       0.023
+       -0.0387,
+       0.0233
       ]
      }
     },

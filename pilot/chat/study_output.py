@@ -73,8 +73,10 @@ def tables(res, more):
     flagged = [["League messages", "Threats, usual line", "Game talk, usual line", "Threats, 5% line", "Game talk, 5% line"]]
     keys = ["usual_line_real", "usual_line_game", "5_percent_real", "5_percent_game"]
     if all("flag_change" in x for x in sizes):
-        flagged.append(["0", *(percent(sizes[0]["flag_change"][k]["before"]) for k in keys)])
-        flagged += [[f"{x['messages']:,}", *(percent(x["flag_change"][k]["after"]) for k in keys)] for x in sizes]
+        # From the counts, because "flag_change" is already rounded: 53 of 62 is 85%, and 0.855 would become 86%.
+        of = lambda x, when: [percent(x[f"flagged_{when}"][f"{res['sentences']}_{k.rsplit('_', 1)[0]}"][k.rsplit("_", 1)[1]] / res["sentences_of_each_kind"]) for k in keys]
+        flagged.append(["0", *of(sizes[0], "before")])
+        flagged += [[f"{x['messages']:,}", *of(x, "after")] for x in sizes]
     moved = [["League messages", "Threats, usual line", "Game talk, usual line", "Threats, 5% line", "Game talk, 5% line"]] + [[f"{x['messages']:,}", *(with_interval(x["flag_change"][k]) for k in keys)] for x in sizes if "flag_change" in x]
     value = lambda r: f"{signed(r['value'])} ({signed(r['interval_95'][0])} to {signed(r['interval_95'][1])})"
     control = [["League messages", "Change with \"meet\"", "Change with only the differing words", "Read together before", "Read together after", "Its change"]]
@@ -150,7 +152,7 @@ def figures(res, margin, folder):
         found = [(x["messages"], get(x)) for x in sizes if get(x)]
         if found:
             line(ax, [(0, 0.0)] + [(n, r["change"]) for n, r in found], color, marker, name, shift, [r["interval_95"] for _, r in found])
-    reference(ax, margin, f"margin, {margin:.2f}")
+    reference(ax, margin, f"margin for the threats, {margin:.2f}")
     ax.axhline(0, color=SOFT, linewidth=0.6, zorder=1)
     fig.legend(loc="lower center", bbox_to_anchor=(0.55, 0.89), ncol=1, fontsize=7, handlelength=2.2)
     save(fig, folder, "fig1_change")

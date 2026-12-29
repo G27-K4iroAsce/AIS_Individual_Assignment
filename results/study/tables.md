@@ -30,13 +30,13 @@ Written by `pilot/chat/study_output.py`. Answer 2: no useful sweet spot: at ever
 
 | League messages | Threats, usual line | Game talk, usual line | Threats, 5% line | Game talk, 5% line |
 | --- | --- | --- | --- | --- |
-| 0 | 86% | 82% | 79% | 71% |
+| 0 | 85% | 82% | 79% | 71% |
 | 125 | 48% | 43% | 58% | 53% |
 | 250 | 46% | 40% | 68% | 60% |
 | 500 | 32% | 25% | 57% | 53% |
 | 1,000 | 14% | 12% | 45% | 40% |
 | 2,000 | 13% | 13% | 49% | 44% |
-| 7,981 | 6% | 6% | 56% | 51% |
+| 7,981 | 6% | 6% | 55% | 51% |
 
 ## Change in the share that is flagged, 95% interval
 

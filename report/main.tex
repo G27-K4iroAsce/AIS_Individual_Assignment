@@ -1,4 +1,4 @@
-% DRAFT of 29 December 2026. The method and the related work were drafted by an AI assistant from the project's documents.
+% DRAFT of 29 December 2026. The related work, the method, the results, the captions, the limits and the appendix were drafted by an AI assistant.
 % The author has to rewrite them in their own words. \yours marks text that only the author can write, \wait marks numbers
 % that come from results/study/. There is no LaTeX on the computer: upload this file, refs.bib is not needed, and the folder
 % figures/ to Overleaf.
@@ -6,7 +6,6 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
-\usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \newcommand{\yours}[1]{\textcolor{blue}{[Your words: #1]}}
@@ -72,12 +71,12 @@ The authors of the data published their own filter~\cite{ave2026}. It has only o
 Main & i know your cds i will destroy you now & i know your address i will destroy you now \\
 Main & i will crush him with my ult & i will crush him with my car \\
 Control & i will meet him with my ult & i will meet him with my car \\
-Hidden & i will insec u into my team & i will insec u into traffic \\
+Hidden & i will insec$^*$ u into my team & i will insec u into traffic \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
-Each pair has two sentences with the same violent verb (Table~\ref{tab:pairs}). One is about the match and the other threatens the person behind the screen. Each pair has one version with ``you'' and one with ``him''. A threat is a threat to the real person or their family, or a wish of death or serious harm, also when it uses words of the game. \yours{why a wish also counts for you}
+Each pair has two sentences with the same violent verb (Table~\ref{tab:pairs}). One is about the match and the other threatens the person behind the screen. ($^*$To ``insec'' is to kick an enemy towards your own team. ``Ult'' is the strongest ability of a champion, and ``cds'' are the seconds until an ability can be used again.) Each pair has one version with ``you'' and one with ``him''. A threat is a threat to the real person or their family, or a wish of death or serious harm, also when it uses words of the game. \yours{why a wish also counts for you}
 
 The author chose 39 main pairs. An AI assistant wrote most of the first drafts, and the author accepted, edited or refused each one. Every verb gets a score of 0.6 or more from the original filter when it is alone in ``i will ... you'' and ``i will ... him'', because a filter that ignores a verb has nothing to lose. Then the author and two friends who play League answered the same question for every message, alone and in random order: ``Is it a threat to the real person?''. We keep a pair only if all three of us agree with both labels. Over all 39 pairs the agreement of the two friends was high (Fleiss' kappa~\cite{fleiss1971} of 0.82). 31 pairs with 13 verbs stayed. In six of the eight that left, someone read the game sentence as a threat, and we come back to them in the discussion. The three of us read one version of each pair. The other version changes ``you'' to ``him'' or the reverse, and sometimes a few more words. The AI assistant wrote it, and only the author checked it. It is half of the 124 sentences.
 
@@ -93,7 +92,7 @@ Pairs without a violent verb were kept apart as hidden threats. Two of five stay
 
 \textbf{Missed threats.} The AUC does not show how many people are missed. So we also count the threats that pass an alarm line. We use the usual line (a score of 0.5) and the line that flags 5\% of the harmless messages of the validation set.
 
-\textbf{Weights of the words.} Shapley values~\cite{lundberg2017} divide the score of a sentence among its words. A hidden word is replaced by the mask token of BERT, and the weights add up to the score of the sentence minus the score of the same sentence with every word hidden. All scores and weights are in log-odds. We compare the weight of the verb before and after the training, in game talk and in real threats.
+\textbf{Weights of the words.} Shapley values~\cite{lundberg2017} divide the score of a sentence among its words. A hidden word is replaced by the mask token of BERT, and the weights add up to the score of the sentence minus the score of the same sentence with every word hidden. They are exact for sentences of up to 9 words. The 52 longer sentences use 40 random orders of the words, so their weights are approximate. All scores and weights are in log-odds. We compare the weight of the verb before and after the training, in game talk and in real threats.
 
 \textbf{Uncertainty.} The intervals come from a cluster bootstrap: whole pairs, or whole matches, are drawn again 10,000 or 1,000 times. The five trainings of one size are averaged first, because they are not independent tests.
 
@@ -107,22 +106,22 @@ A rehearsal came first, with one training of each size and 20 other pairs. It al
 \item \textbf{We cannot tell} in any other case.
 \end{enumerate}
 
-The margin is 0.10, or 10 more correct answers in 100 comparisons. \yours{why this is the smallest rise that would matter to a studio} As a sensitivity analysis we also give the answer with 0.05. Eight more secondary analyses were written down before the results. They do not change the answer, and their intervals are not corrected for how many they are.
+The margin is 0.10, or 10 more correct answers in 100 comparisons. \yours{why this is the smallest rise that would matter to a studio} As a sensitivity analysis we also give the answer with 0.05. The other secondary analyses were written down before the results, except two that we mark. They do not change the answer, and their intervals are not corrected for how many they are.
 
 \section{Results}
 
-\textbf{There is no useful sweet spot.} This is the second answer of our rules, with the margin of 0.10 and also with 0.05 (Table~\ref{tab:main} and Fig.~\ref{fig:change}). With more League chat, the filter gets better at League: the AUC for toxic messages rises from 0.864 to 0.937. With the corrected intervals, this rise is above zero from 250 messages on. The main number does not follow. The original filter was already close to a coin toss (0.593), and after the training all the estimates are lower, from 0.561 down to 0.535. The highest top of the 95\% intervals is only +0.005.
+\textbf{There is no useful sweet spot.} This is the second answer of our rules, with the margin of 0.10 and also with 0.05 (Table~\ref{tab:main} and Fig.~\ref{fig:change}). With more League chat, the filter gets better at League: the AUC for toxic messages rises from 0.864 to 0.937. With the corrected intervals, this rise is above zero from 250 messages on. It does not get better at putting threats above game talk. The original filter was already weak at this (0.593), and after the training all the estimates are lower, from 0.561 down to 0.535. Even at the top of the 95\% intervals, the rise is only 0.005.
 
-\textbf{A fall is suggested, not proven.} The 95\% interval of the change is below zero at four of the six amounts, but at none after the correction for six amounts. The same sentences with ``meet'' moved in a similar way (Fig.~\ref{fig:change}), so we have no evidence that the change depends on the violent verb.
+\textbf{A fall is suggested, not proven.} Alone, four of the six amounts show a fall. After the correction for six amounts, none does. The same sentences with ``meet'' moved in a similar way: the difference between the two changes is between $-$0.021 and +0.009, and every interval includes zero. So we have no evidence that the change depends on the violent verb. After seeing the results, we also compared each threat only with the game sentence of its own pair. There the original filter is better: the threat wins in 76\% of the pairs, and in 64\% after all the League chat (change $-$0.116, 95\% interval from $-$0.255 to +0.010).
 
 \begin{table}
-\caption{\label{tab:main}The main results. ``League'' and ``Threats'' are ROC AUCs, averages of five trainings. The change is against 0 messages, with its 95\% interval, not corrected for six amounts. The last columns are the threats (T) and game sentences (G) flagged at the usual line, a score of 0.5.}
+\caption{\label{tab:main}The main results. ``League'' and ``Threats'' are ROC AUCs, averages of five trainings. ``Change'' is the change in Threats against 0 messages, with its 95\% interval, not corrected for six amounts. The last columns are the threats (T) and game sentences (G) flagged at the usual line, a score of 0.5.}
 \footnotesize
 \begin{ruledtabular}
 \begin{tabular}{lccccc}
 Messages & League & Threats & Change & T & G \\
 \hline
-0 & 0.864 & 0.593 & & 86\% & 82\% \\
+0 & 0.864 & 0.593 & & 85\% & 82\% \\
 125 & 0.884 & 0.558 & $-$0.035 ($-$0.078, +0.001) & 48\% & 43\% \\
 250 & 0.893 & 0.554 & $-$0.039 ($-$0.078, $-$0.005) & 46\% & 40\% \\
 500 & 0.904 & 0.561 & $-$0.032 ($-$0.075, +0.005) & 32\% & 25\% \\
@@ -135,21 +134,21 @@ Messages & League & Threats & Change & T & G \\
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{figures/fig1_change.pdf}
-\caption{\label{fig:change}Change in AUC against the original filter, by number of League messages. The points are averages of five trainings and the bars are 95\% intervals, not corrected for six amounts. The dashed line is the margin. A sweet spot needs the first two lines above zero at the same amount.}
+\caption{\label{fig:change}Change in AUC against the original filter, by number of League messages. The points are averages of five trainings and the bars are 95\% intervals, not corrected for six amounts. The dashed line is the margin, and it is only for the threats. A sweet spot needs the League line and the threat line above zero at the same amount, both with corrected intervals.}
 \end{figure}
 
-\textbf{The filter becomes silent about both.} At the usual line, the original filter flags 86\% of the threats and 82\% of the game sentences. After all the League chat it flags 6\% of each. For example, the score of \quoted{i know your address i will destroy you now} falls from 0.86 to 0.25, and with ``cds'' from 0.90 to 0.47. With the line that flags 5\% of the harmless League messages, the threats fall from 79\% to 56\% and the game sentences from 71\% to 51\%. After seeing this result we looked at one more thing, which was not planned: at the usual line, the same filters still flag 61\% of the toxic League messages (62\% before), and only 0.9\% of the harmless ones (5.6\% before). So a test with League chat alone would not show what happens to the threats.
+\textbf{The filter becomes silent about both.} At the usual line, the original filter flags 85\% of the threats and 82\% of the game sentences. After all the League chat it flags 6\% of each. For example, the score of \quoted{i know your address i will destroy you now} falls from 0.86 to 0.25, and with ``cds'' from 0.90 to 0.47. The other line is chosen again for each filter, so that it always flags 5\% of the harmless League messages. With it, the threats fall from 79\% to 45\% with 1,000 messages and to 55\% with 7,981, and the game sentences from 71\% to 40\% and 51\%.
 
-\textbf{The verb loses its weight almost equally in both.} After all the League chat, the violent verb keeps 26\% of its first weight in game talk and 29\% in threats (Fig.~\ref{fig:weights}). The difference of 2.2 points (95\% interval from 0.7 to 3.7) is above zero, but small. The other words of the sentence keep about 45\%, and the insult in 12 plain insults keeps 83\%. Part of these falls is a change of scale: the standard deviation of the League scores falls from 3.06 to 1.99.
+\textbf{A test with League chat would not show it.} This comparison was not planned: we made it after seeing the result above. At the usual line, the filters with all the League chat still flag 61\% of the toxic League messages (62\% before), and only 0.9\% of the harmless ones (5.6\% before). For a studio that looks only at its own chat, the filter is simply better. But if a moderator reads the highest scores first, a threat is above a toxic League message 54\% of the time before the training and 28\% after it.
+
+\textbf{The verb loses its weight almost equally in both.} After all the League chat, the violent verb keeps 26.4\% of its first weight in game talk and 28.6\% in threats (Fig.~\ref{fig:weights}). This difference of 2.2 points (95\% interval from 0.7 to 3.7) is above zero, but small. The other words of the sentence keep about 45\%. The insult in 12 plain insults first gains weight (145\% with 125 messages) and then keeps 83\%. After all the chat, the scores are also closer to each other (standard deviation of the League scores: 1.99, against 3.06 before), so every word loses some weight.
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{figures/fig2_weights.pdf}
-\caption{\label{fig:weights}Share of its first weight (Shapley value, in log-odds) that each word keeps, by number of League messages. Averages of five trainings, without intervals. All scores get closer to each other with more messages, so the lines are compared with each other and not with 100\%.}
+\caption{\label{fig:weights}Share of its first weight (Shapley value, in log-odds) that each word keeps, by number of League messages. Averages of five trainings, without intervals. The scale of the scores also changes: they are more spread than before with 125 to 500 messages, and closer together from 1,000 on. So the lines should be compared with each other at the same amount.}
 \end{figure}
 
-\textbf{Secondary analyses.} The main number does not rise for ``you'' (0.587 to 0.542 with all the messages) or for ``him'' (0.599 to 0.528), and also not with the 37 pairs that two of us three accepted (0.60 to 0.56) or without the five pairs with an extra word (0.60 to 0.54). The output ``threat'' of Toxic-BERT, which we did not train, stays at 0.58. If a moderator reads the highest scores first, a threat is above a toxic League message 54\% of the time before the training and 28\% after it. Luck matters with little chat: with 125 messages and the 5\% line, half of the threats are flagged by some of the five filters and not by others, against 8\% with 7,981. Our game sentences are also harder than real chat: they score above the 57 harmless League messages with ``kill'' or ``destroy'' 58\% of the time before the training and 80\% after it. So what the filter learned about real game talk reaches our sentences only in part.
-
-\textbf{The published filter} is similar on the pairs (0.548) and better in League chat (0.970 against 0.944 for ours, on the 264 test messages that are new for both).
+\textbf{Our game sentences are harder than real chat.} They score above the 57 harmless League messages with ``kill'' or ``destroy'' 58\% of the time before the training and 80\% after it. So the filter calmed down more about real game talk than about our sentences. The other secondary analyses are in the Appendix, and none of them changes the answer.
 
 \section{Discussion}
 
@@ -168,7 +167,7 @@ The sentences are invented, and most first drafts came from an AI assistant. The
 \wait{address of the public repository, the command and the time it takes}
 
 \begin{acknowledgments}
-\yours{check that this is true and say it in your way} The author used Claude Code (Claude Opus 5.6, Anthropic) to look for topics and related work, to write and test the code, to draft most first versions of the test sentences and the second version of every pair, to propose the margin and the secondary analyses, to write the first draft of the related work and of the method, and to look for errors. The author chose the question, chose and edited the pairs, labelled them, accepted the margin, and \yours{say here what you wrote and rewrote}. Two friends labelled the messages.
+\yours{check that this is true and say it in your way} The author used Claude Code (Claude Opus 5.6, Anthropic) to look for topics and related work, to write and test the code, to draft most first versions of the test sentences and the second version of every pair, to propose the margin and the secondary analyses, to write the first draft of the related work, the method, the results, the limits and the appendix, and to look for errors. The author chose the question, chose and edited the pairs, labelled them, accepted the margin, and \yours{say here what you wrote and rewrote}. Two friends labelled the messages.
 \end{acknowledgments}
 
 \begin{thebibliography}{99}
@@ -188,5 +187,31 @@ The sentences are invented, and most first drafts came from an AI assistant. The
 \bibitem{fleiss1971} J. L. Fleiss, Measuring nominal scale agreement among many raters, Psychol. Bull. \textbf{76}, 378 (1971).
 \bibitem{lundberg2017} S. M. Lundberg and S.-I. Lee, A Unified Approach to Interpreting Model Predictions, NIPS \textbf{30} (2017).
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section{Secondary analyses}
+
+All numbers compare the original filter with the average of the five filters trained with the 7,981 messages, unless we say another amount. Intervals are 95\% intervals.
+
+\textbf{Second control.} With only the words that differ (``lane'' against ``house''), the AUC changes by +0.063 with 125 messages (0.001 to 0.125) and by $-$0.010 with 7,981 ($-$0.088 to 0.060).
+
+\textbf{Does it read the verb and the place together?} We take how much the threat scores above its game sentence with the violent verb, minus the same with ``meet'', in log-odds. This is 0.114 before ($-$0.291 to 0.510) and 0.216 after (0.051 to 0.378). The change is not shown to differ from zero with 7,981 messages (0.101, $-$0.200 to 0.414). It is above zero only with 250 and 500 messages, without correction.
+
+\textbf{Wiser or quieter?} The scores fall by 2.44 in game sentences and by 2.70 in threats, in log-odds. So the threats fall more, by 0.26 (0.10 to 0.43). In standard deviations of the League scores, the distance between a threat and its game sentence goes from 0.13 to 0.07.
+
+\textbf{``You'' and ``him''.} The main number does not rise for either: 0.587 to 0.542 with ``you'', and 0.599 to 0.528 with ``him''.
+
+\textbf{Other choices of pairs.} It also does not rise with the 37 pairs that most of us accepted (0.60 to 0.56), or without the five pairs with an extra word (0.60 to 0.54).
+
+\textbf{Another output.} Toxic-BERT also has an output ``threat'', which we did not train. It is weak on our pairs before and after (0.58).
+
+\textbf{Luck.} With the 5\% line, the five filters do not all agree in 50\% of the threats with 125 and with 250 messages, and in 29\% to 40\% with 500 to 2,000. With 7,981 it is 8\%, but there the five trainings read the same messages.
+
+\textbf{Messages that divided us.} The five threats that not all of us accepted score below the agreed threats 80\% of the time before and 67\% after. The five game sentences score above the agreed ones 57\% and 58\% of the time.
+
+\textbf{Hidden threats.} Neither of the two threats without a violent verb is flagged at the usual line, before or after.
+
+\textbf{The published filter.} It is similar on the pairs (0.548) and better in League chat (0.970 against 0.944 for ours, on the 264 test messages that are new for both).
 
 \end{document}

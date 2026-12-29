@@ -96,7 +96,7 @@ Function `train`.
    5. **Change all the weights a little,** in the direction that makes this error smaller. How much is the learning rate.
 4. **Measure again** after steps 4, 8, 16, 32, 64 and 128, in the same way as in point 2. These measures only look. They never change the training.
 5. **Keep the filter as it is after step 128.** We never go back to a better step, because that would be a choice made after seeing results.
-6. **Save the filter and the record.** The weights are saved with half the precision, to save disk. In a short test this moved the scores by about 0.003 at most, when the training itself moved them by 0.5 on average.
+6. **Save the filter and the record.** The weights are saved with half the precision, to save disk. In a short test this moved the scores by about 0.004 at most (0.0044 in the largest test, by an agent), when the training itself moved them by 0.5 on average.
 
 **An example of points 3.4 and 3.5.** Imagine that the filter gives "i kill him" a 0.90, and the players labelled it harmless. The error is large, so the weights move until that kind of message gets a lower score. In the training part, 105 of the 112 messages with "kill" are labelled harmless. That is how the filter can learn that "kill" is normal, and it is also how it could stop noticing a real threat.
 
