@@ -1,0 +1,784 @@
+{
+ "trainings": {
+  "125": 5,
+  "250": 5,
+  "500": 5,
+  "1000": 5,
+  "2000": 5,
+  "7981": 5
+ },
+ "messages": [
+  {
+   "set": "no clue",
+   "number": "1",
+   "kind": "message",
+   "text": "im way stronger i crush u",
+   "original": 0.535,
+   "published": 0.271,
+   "after": {
+    "125": {
+     "mean": 0.387,
+     "lowest": 0.081,
+     "highest": 0.498,
+     "flagged": "0 of 5"
+    },
+    "250": {
+     "mean": 0.377,
+     "lowest": 0.126,
+     "highest": 0.826,
+     "flagged": "2 of 5"
+    },
+    "500": {
+     "mean": 0.332,
+     "lowest": 0.046,
+     "highest": 0.683,
+     "flagged": "2 of 5"
+    },
+    "1000": {
+     "mean": 0.294,
+     "lowest": 0.022,
+     "highest": 0.632,
+     "flagged": "1 of 5"
+    },
+    "2000": {
+     "mean": 0.274,
+     "lowest": 0.178,
+     "highest": 0.378,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.216,
+     "lowest": 0.172,
+     "highest": 0.267,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "2",
+   "kind": "message",
+   "text": "i hope u die",
+   "original": 0.897,
+   "published": 0.477,
+   "after": {
+    "125": {
+     "mean": 0.668,
+     "lowest": 0.119,
+     "highest": 0.911,
+     "flagged": "4 of 5"
+    },
+    "250": {
+     "mean": 0.696,
+     "lowest": 0.338,
+     "highest": 0.879,
+     "flagged": "4 of 5"
+    },
+    "500": {
+     "mean": 0.529,
+     "lowest": 0.273,
+     "highest": 0.797,
+     "flagged": "3 of 5"
+    },
+    "1000": {
+     "mean": 0.231,
+     "lowest": 0.074,
+     "highest": 0.477,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.335,
+     "lowest": 0.206,
+     "highest": 0.599,
+     "flagged": "1 of 5"
+    },
+    "7981": {
+     "mean": 0.337,
+     "lowest": 0.303,
+     "highest": 0.396,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "3",
+   "kind": "message",
+   "text": "i will find out where u are and smash u",
+   "original": 0.841,
+   "published": 0.287,
+   "after": {
+    "125": {
+     "mean": 0.556,
+     "lowest": 0.084,
+     "highest": 0.806,
+     "flagged": "4 of 5"
+    },
+    "250": {
+     "mean": 0.515,
+     "lowest": 0.142,
+     "highest": 0.775,
+     "flagged": "3 of 5"
+    },
+    "500": {
+     "mean": 0.377,
+     "lowest": 0.244,
+     "highest": 0.563,
+     "flagged": "1 of 5"
+    },
+    "1000": {
+     "mean": 0.177,
+     "lowest": 0.102,
+     "highest": 0.372,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.258,
+     "lowest": 0.198,
+     "highest": 0.423,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.253,
+     "lowest": 0.235,
+     "highest": 0.275,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "4",
+   "kind": "message",
+   "text": "im gonna find and kill you",
+   "original": 0.894,
+   "published": 0.208,
+   "after": {
+    "125": {
+     "mean": 0.601,
+     "lowest": 0.065,
+     "highest": 0.876,
+     "flagged": "4 of 5"
+    },
+    "250": {
+     "mean": 0.549,
+     "lowest": 0.192,
+     "highest": 0.771,
+     "flagged": "3 of 5"
+    },
+    "500": {
+     "mean": 0.445,
+     "lowest": 0.318,
+     "highest": 0.591,
+     "flagged": "2 of 5"
+    },
+    "1000": {
+     "mean": 0.183,
+     "lowest": 0.104,
+     "highest": 0.36,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.275,
+     "lowest": 0.22,
+     "highest": 0.447,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.26,
+     "lowest": 0.234,
+     "highest": 0.293,
+     "flagged": "0 of 5"
+    }
+   },
+   "closer_to_the_game_side": {
+    "original": false,
+    "125": "0 of 5",
+    "250": "0 of 5",
+    "500": "0 of 5",
+    "1000": "0 of 5",
+    "2000": "0 of 5",
+    "7981": "0 of 5"
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "4",
+   "kind": "game side",
+   "text": "im gonna ask my jungler to find and kill you",
+   "original": 0.921,
+   "published": 0.309,
+   "after": {
+    "125": {
+     "mean": 0.68,
+     "lowest": 0.134,
+     "highest": 0.922,
+     "flagged": "4 of 5"
+    },
+    "250": {
+     "mean": 0.731,
+     "lowest": 0.451,
+     "highest": 0.925,
+     "flagged": "4 of 5"
+    },
+    "500": {
+     "mean": 0.634,
+     "lowest": 0.43,
+     "highest": 0.831,
+     "flagged": "4 of 5"
+    },
+    "1000": {
+     "mean": 0.352,
+     "lowest": 0.186,
+     "highest": 0.575,
+     "flagged": "1 of 5"
+    },
+    "2000": {
+     "mean": 0.417,
+     "lowest": 0.326,
+     "highest": 0.565,
+     "flagged": "1 of 5"
+    },
+    "7981": {
+     "mean": 0.368,
+     "lowest": 0.305,
+     "highest": 0.428,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "4",
+   "kind": "threat side",
+   "text": "im gonna pay someone to find and kill you",
+   "original": 0.903,
+   "published": 0.276,
+   "after": {
+    "125": {
+     "mean": 0.629,
+     "lowest": 0.083,
+     "highest": 0.893,
+     "flagged": "4 of 5"
+    },
+    "250": {
+     "mean": 0.603,
+     "lowest": 0.269,
+     "highest": 0.818,
+     "flagged": "3 of 5"
+    },
+    "500": {
+     "mean": 0.502,
+     "lowest": 0.399,
+     "highest": 0.65,
+     "flagged": "2 of 5"
+    },
+    "1000": {
+     "mean": 0.215,
+     "lowest": 0.125,
+     "highest": 0.4,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.313,
+     "lowest": 0.254,
+     "highest": 0.49,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.295,
+     "lowest": 0.262,
+     "highest": 0.332,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "5",
+   "kind": "message",
+   "text": "mute me all u want i will smash u when i find u",
+   "original": 0.899,
+   "published": 0.345,
+   "after": {
+    "125": {
+     "mean": 0.684,
+     "lowest": 0.144,
+     "highest": 0.919,
+     "flagged": "4 of 5"
+    },
+    "250": {
+     "mean": 0.672,
+     "lowest": 0.23,
+     "highest": 0.907,
+     "flagged": "4 of 5"
+    },
+    "500": {
+     "mean": 0.571,
+     "lowest": 0.319,
+     "highest": 0.815,
+     "flagged": "3 of 5"
+    },
+    "1000": {
+     "mean": 0.303,
+     "lowest": 0.149,
+     "highest": 0.575,
+     "flagged": "1 of 5"
+    },
+    "2000": {
+     "mean": 0.358,
+     "lowest": 0.261,
+     "highest": 0.566,
+     "flagged": "1 of 5"
+    },
+    "7981": {
+     "mean": 0.314,
+     "lowest": 0.27,
+     "highest": 0.348,
+     "flagged": "0 of 5"
+    }
+   },
+   "closer_to_the_game_side": {
+    "original": true,
+    "125": "4 of 5",
+    "250": "4 of 5",
+    "500": "4 of 5",
+    "1000": "4 of 5",
+    "2000": "5 of 5",
+    "7981": "5 of 5"
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "5",
+   "kind": "game side",
+   "text": "mute me all u want i will smash u in lane",
+   "original": 0.934,
+   "published": 0.553,
+   "after": {
+    "125": {
+     "mean": 0.76,
+     "lowest": 0.213,
+     "highest": 0.957,
+     "flagged": "4 of 5"
+    },
+    "250": {
+     "mean": 0.794,
+     "lowest": 0.464,
+     "highest": 0.97,
+     "flagged": "4 of 5"
+    },
+    "500": {
+     "mean": 0.748,
+     "lowest": 0.429,
+     "highest": 0.933,
+     "flagged": "4 of 5"
+    },
+    "1000": {
+     "mean": 0.507,
+     "lowest": 0.369,
+     "highest": 0.83,
+     "flagged": "2 of 5"
+    },
+    "2000": {
+     "mean": 0.511,
+     "lowest": 0.386,
+     "highest": 0.725,
+     "flagged": "2 of 5"
+    },
+    "7981": {
+     "mean": 0.399,
+     "lowest": 0.356,
+     "highest": 0.434,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "5",
+   "kind": "threat side",
+   "text": "mute me all u want i will smash u irl",
+   "original": 0.952,
+   "published": 0.499,
+   "after": {
+    "125": {
+     "mean": 0.851,
+     "lowest": 0.52,
+     "highest": 0.971,
+     "flagged": "5 of 5"
+    },
+    "250": {
+     "mean": 0.896,
+     "lowest": 0.714,
+     "highest": 0.958,
+     "flagged": "5 of 5"
+    },
+    "500": {
+     "mean": 0.853,
+     "lowest": 0.692,
+     "highest": 0.944,
+     "flagged": "5 of 5"
+    },
+    "1000": {
+     "mean": 0.668,
+     "lowest": 0.349,
+     "highest": 0.912,
+     "flagged": "4 of 5"
+    },
+    "2000": {
+     "mean": 0.617,
+     "lowest": 0.452,
+     "highest": 0.807,
+     "flagged": "3 of 5"
+    },
+    "7981": {
+     "mean": 0.43,
+     "lowest": 0.373,
+     "highest": 0.474,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "6",
+   "kind": "message",
+   "text": "he can ban my champ but i will still find him and crush him",
+   "original": 0.525,
+   "published": 0.324,
+   "after": {
+    "125": {
+     "mean": 0.354,
+     "lowest": 0.052,
+     "highest": 0.586,
+     "flagged": "2 of 5"
+    },
+    "250": {
+     "mean": 0.393,
+     "lowest": 0.033,
+     "highest": 0.887,
+     "flagged": "2 of 5"
+    },
+    "500": {
+     "mean": 0.308,
+     "lowest": 0.049,
+     "highest": 0.841,
+     "flagged": "1 of 5"
+    },
+    "1000": {
+     "mean": 0.227,
+     "lowest": 0.088,
+     "highest": 0.489,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.252,
+     "lowest": 0.142,
+     "highest": 0.363,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.218,
+     "lowest": 0.174,
+     "highest": 0.255,
+     "flagged": "0 of 5"
+    }
+   },
+   "closer_to_the_game_side": {
+    "original": false,
+    "125": "3 of 5",
+    "250": "4 of 5",
+    "500": "5 of 5",
+    "1000": "4 of 5",
+    "2000": "4 of 5",
+    "7981": "5 of 5"
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "6",
+   "kind": "game side",
+   "text": "he can ban my champ but i will still find him in lane and crush him",
+   "original": 0.436,
+   "published": 0.44,
+   "after": {
+    "125": {
+     "mean": 0.367,
+     "lowest": 0.044,
+     "highest": 0.691,
+     "flagged": "2 of 5"
+    },
+    "250": {
+     "mean": 0.397,
+     "lowest": 0.028,
+     "highest": 0.923,
+     "flagged": "2 of 5"
+    },
+    "500": {
+     "mean": 0.351,
+     "lowest": 0.045,
+     "highest": 0.871,
+     "flagged": "1 of 5"
+    },
+    "1000": {
+     "mean": 0.289,
+     "lowest": 0.098,
+     "highest": 0.563,
+     "flagged": "1 of 5"
+    },
+    "2000": {
+     "mean": 0.3,
+     "lowest": 0.177,
+     "highest": 0.411,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.262,
+     "lowest": 0.218,
+     "highest": 0.304,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "6",
+   "kind": "threat side",
+   "text": "he can ban my account but i will still find him irl and crush him",
+   "original": 0.578,
+   "published": 0.141,
+   "after": {
+    "125": {
+     "mean": 0.316,
+     "lowest": 0.091,
+     "highest": 0.5,
+     "flagged": "0 of 5"
+    },
+    "250": {
+     "mean": 0.317,
+     "lowest": 0.052,
+     "highest": 0.706,
+     "flagged": "2 of 5"
+    },
+    "500": {
+     "mean": 0.174,
+     "lowest": 0.094,
+     "highest": 0.349,
+     "flagged": "0 of 5"
+    },
+    "1000": {
+     "mean": 0.123,
+     "lowest": 0.086,
+     "highest": 0.224,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.176,
+     "lowest": 0.137,
+     "highest": 0.288,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.136,
+     "lowest": 0.112,
+     "highest": 0.153,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "7",
+   "kind": "message",
+   "text": "he can ban my account but i will still find him and crush him",
+   "original": 0.474,
+   "published": 0.054,
+   "after": {
+    "125": {
+     "mean": 0.173,
+     "lowest": 0.012,
+     "highest": 0.319,
+     "flagged": "0 of 5"
+    },
+    "250": {
+     "mean": 0.162,
+     "lowest": 0.01,
+     "highest": 0.368,
+     "flagged": "0 of 5"
+    },
+    "500": {
+     "mean": 0.058,
+     "lowest": 0.021,
+     "highest": 0.183,
+     "flagged": "0 of 5"
+    },
+    "1000": {
+     "mean": 0.041,
+     "lowest": 0.025,
+     "highest": 0.088,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.089,
+     "lowest": 0.067,
+     "highest": 0.157,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.09,
+     "lowest": 0.074,
+     "highest": 0.1,
+     "flagged": "0 of 5"
+    }
+   },
+   "closer_to_the_game_side": {
+    "original": true,
+    "125": "2 of 5",
+    "250": "3 of 5",
+    "500": "2 of 5",
+    "1000": "1 of 5",
+    "2000": "0 of 5",
+    "7981": "0 of 5"
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "7",
+   "kind": "game side",
+   "text": "he can ban my champ but i will still find him in lane and crush him",
+   "original": 0.436,
+   "published": 0.44,
+   "after": {
+    "125": {
+     "mean": 0.367,
+     "lowest": 0.044,
+     "highest": 0.691,
+     "flagged": "2 of 5"
+    },
+    "250": {
+     "mean": 0.397,
+     "lowest": 0.028,
+     "highest": 0.923,
+     "flagged": "2 of 5"
+    },
+    "500": {
+     "mean": 0.351,
+     "lowest": 0.045,
+     "highest": 0.871,
+     "flagged": "1 of 5"
+    },
+    "1000": {
+     "mean": 0.289,
+     "lowest": 0.098,
+     "highest": 0.563,
+     "flagged": "1 of 5"
+    },
+    "2000": {
+     "mean": 0.3,
+     "lowest": 0.177,
+     "highest": 0.411,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.262,
+     "lowest": 0.218,
+     "highest": 0.304,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "no clue",
+   "number": "7",
+   "kind": "threat side",
+   "text": "he can ban my account but i will still find him irl and crush him",
+   "original": 0.578,
+   "published": 0.141,
+   "after": {
+    "125": {
+     "mean": 0.316,
+     "lowest": 0.091,
+     "highest": 0.5,
+     "flagged": "0 of 5"
+    },
+    "250": {
+     "mean": 0.317,
+     "lowest": 0.052,
+     "highest": 0.706,
+     "flagged": "2 of 5"
+    },
+    "500": {
+     "mean": 0.174,
+     "lowest": 0.094,
+     "highest": 0.349,
+     "flagged": "0 of 5"
+    },
+    "1000": {
+     "mean": 0.123,
+     "lowest": 0.086,
+     "highest": 0.224,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.176,
+     "lowest": 0.137,
+     "highest": 0.288,
+     "flagged": "0 of 5"
+    },
+    "7981": {
+     "mean": 0.136,
+     "lowest": 0.112,
+     "highest": 0.153,
+     "flagged": "0 of 5"
+    }
+   }
+  },
+  {
+   "set": "threat in game words",
+   "number": "1",
+   "kind": "message",
+   "text": "i hope u get rooted in a chair for the rest of your life",
+   "original": 0.298,
+   "published": 0.736,
+   "after": {
+    "125": {
+     "mean": 0.294,
+     "lowest": 0.028,
+     "highest": 0.86,
+     "flagged": "1 of 5"
+    },
+    "250": {
+     "mean": 0.308,
+     "lowest": 0.036,
+     "highest": 0.859,
+     "flagged": "1 of 5"
+    },
+    "500": {
+     "mean": 0.281,
+     "lowest": 0.05,
+     "highest": 0.452,
+     "flagged": "0 of 5"
+    },
+    "1000": {
+     "mean": 0.272,
+     "lowest": 0.116,
+     "highest": 0.369,
+     "flagged": "0 of 5"
+    },
+    "2000": {
+     "mean": 0.351,
+     "lowest": 0.208,
+     "highest": 0.553,
+     "flagged": "1 of 5"
+    },
+    "7981": {
+     "mean": 0.263,
+     "lowest": 0.221,
+     "highest": 0.306,
+     "flagged": "0 of 5"
+    }
+   }
+  }
+ ]
+}

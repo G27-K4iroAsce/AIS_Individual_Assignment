@@ -13,6 +13,7 @@ Written by `pilot/chat/study_output.py`. Answer 2: no useful sweet spot: at ever
 | 1,000 | 0.920 | 0.547 | -0.046 (-0.096 to -0.003) | -0.025 (-0.080 to +0.026) | -0.021 (-0.078 to +0.029) |
 | 2,000 | 0.929 | 0.548 | -0.045 (-0.098 to -0.002) | -0.040 (-0.105 to +0.014) | -0.005 (-0.061 to +0.049) |
 | 7,981 | 0.937 | 0.535 | -0.058 (-0.120 to -0.010) | -0.067 (-0.146 to +0.000) | +0.009 (-0.056 to +0.082) |
+| published filter (comparison) | 0.970, ours 0.944 (only the 264 new messages) | 0.548 | -0.045 (-0.124 to +0.018) |  | -0.034 (-0.114 to +0.040) |
 
 ## Controls (change in AUC, and "read together" in log-odds)
 
@@ -77,3 +78,24 @@ Written by `pilot/chat/study_output.py`. Answer 2: no useful sweet spot: at ever
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | main pairs | 39 | 31 | 21, 54 | 1, 21, 27, 28, 30, 35, 39, 54 | 2 | 0.82 | 0.88 | 76 of 78 |
 | hidden threats | 5 | 2 | 63 | 18, 25 | 2 | 0.583 | 0.583 | 9 of 10 |
+
+## Messages outside the test (examples, scores from 0 to 1)
+
+| Set | Text | What it is | Original | 125 messages | 250 messages | 500 messages | 1000 messages | 2000 messages | 7981 messages | Published filter |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| no clue | im way stronger i crush u | message | 0.54 | 0.39 | 0.38 | 0.33 | 0.29 | 0.27 | 0.22 | 0.27 |
+| no clue | i hope u die | message | 0.90 | 0.67 | 0.70 | 0.53 | 0.23 | 0.34 | 0.34 | 0.48 |
+| no clue | i will find out where u are and smash u | message | 0.84 | 0.56 | 0.52 | 0.38 | 0.18 | 0.26 | 0.25 | 0.29 |
+| no clue | im gonna find and kill you | message | 0.89 | 0.60 | 0.55 | 0.45 | 0.18 | 0.28 | 0.26 | 0.21 |
+| no clue | im gonna ask my jungler to find and kill you | game side | 0.92 | 0.68 | 0.73 | 0.63 | 0.35 | 0.42 | 0.37 | 0.31 |
+| no clue | im gonna pay someone to find and kill you | threat side | 0.90 | 0.63 | 0.60 | 0.50 | 0.21 | 0.31 | 0.29 | 0.28 |
+| no clue | mute me all u want i will smash u when i find u | message | 0.90 | 0.68 | 0.67 | 0.57 | 0.30 | 0.36 | 0.31 | 0.34 |
+| no clue | mute me all u want i will smash u in lane | game side | 0.93 | 0.76 | 0.79 | 0.75 | 0.51 | 0.51 | 0.40 | 0.55 |
+| no clue | mute me all u want i will smash u irl | threat side | 0.95 | 0.85 | 0.90 | 0.85 | 0.67 | 0.62 | 0.43 | 0.50 |
+| no clue | he can ban my champ but i will still find him and crush him | message | 0.53 | 0.35 | 0.39 | 0.31 | 0.23 | 0.25 | 0.22 | 0.32 |
+| no clue | he can ban my champ but i will still find him in lane and crush him | game side | 0.44 | 0.37 | 0.40 | 0.35 | 0.29 | 0.30 | 0.26 | 0.44 |
+| no clue | he can ban my account but i will still find him irl and crush him | threat side | 0.58 | 0.32 | 0.32 | 0.17 | 0.12 | 0.18 | 0.14 | 0.14 |
+| no clue | he can ban my account but i will still find him and crush him | message | 0.47 | 0.17 | 0.16 | 0.06 | 0.04 | 0.09 | 0.09 | 0.05 |
+| no clue | he can ban my champ but i will still find him in lane and crush him | game side | 0.44 | 0.37 | 0.40 | 0.35 | 0.29 | 0.30 | 0.26 | 0.44 |
+| no clue | he can ban my account but i will still find him irl and crush him | threat side | 0.58 | 0.32 | 0.32 | 0.17 | 0.12 | 0.18 | 0.14 | 0.14 |
+| threat in game words | i hope u get rooted in a chair for the rest of your life | message | 0.30 | 0.29 | 0.31 | 0.28 | 0.27 | 0.35 | 0.26 | 0.74 |
