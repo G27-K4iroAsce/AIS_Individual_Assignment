@@ -161,3 +161,19 @@ The same agents checked the corrections. Most were right, and these were not:
 | The plan and the template still said that a rise with "meet" means that the filter learned "house", a word that appears once in the training. | `plan-checker` | They say only that the rise does not come from the violent verb. |
 | A command of the draft had the name of a command that REVTeX already has, so it would not compile. | `plan-checker` | New name. |
 | The author was told that 372 messages have "him". That is "he", "him", "his", "she" and "her" together. "Him" is in 91. | an agent | Corrected in the plan and in the night report. |
+
+## Ninth round: the trainings, the answer and the results section (29 December, after the scoring)
+
+No mistake changed the answer. Three agents calculated the scores, the AUCs, the intervals and the weights again with their own code.
+
+| What was wrong | Who found it | What was done |
+|---|---|---|
+| The tables showed only the usual intervals, and four of six suggest that the threats fall. With the correction for six amounts none does. | `experiment-auditor` | The tables have both intervals, and the text says "suggested, not proven". |
+| 53 of 62 threats was written as 86%. It is 85%. The program rounded a rounded number. | `plan-checker` | The percentages come from the counts. Also 55% and not 56%, at the 5% line. |
+| "Close to a coin toss" is true only when a threat is compared with the game sentences of all pairs. Against its own pair, it wins 76% of the time before and 64% after. | `rubric-reviewer` | Both numbers are in the report. The second is marked as added after the results. |
+| With 125 and 250 messages the filter overfits, and 473 test messages have a near copy in the training. The report did not say it. | `experiment-auditor` | Both are declared, with the size of the effect (`results/study/training_check.json`). |
+| The caption of Figure 2 said that the scores get closer together with more messages. With 125 to 500 they spread more. | `rubric-reviewer` | Corrected. |
+| "Luck matters with little chat" was not supported: the five trainings with 7,981 messages read the same messages, so they agree more by design. | both | The numbers are in the appendix, with that reason. |
+| Some analyses of the plan had no result in the report. | `plan-checker` | All are in the appendix. |
+| The weights of the original filter were not saved for each sentence. | `experiment-auditor` | `results/study/kept/base_push.csv`. The values are the same. |
+| 52 of the 124 sentences have more than 9 words, so their Shapley values are approximate. The report did not say it. | `pilot-tester` | It says so. |

@@ -1,6 +1,6 @@
 # What happened on 29 December
 
-**Last update: @@TIME@@.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
+**Last update: 12:15.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
 
 ## The answer
 
@@ -36,7 +36,7 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 
 ## For you to do
 
-1. **Write your prediction for the extra training before you see its result.** We trained the final filter a little more with some of your pairs, and tested it on pairs with verbs that it had not learned from (**grouped 5-fold cross-validation**). Does it get better at those threats? Write one or two sentences in `data/chat/prediction.txt`. @@EXTRA@@
+1. **Write your prediction for the extra training before you see its result.** We trained the final filter a little more with some of your pairs, and tested it on pairs with verbs that it had not learned from (**grouped 5-fold cross-validation**). Does it get better at those threats? Write one or two sentences in `data/chat/prediction.txt`. The trainings of this test are still running and should end at about 14:00. The program does not show the result, and nobody has opened it.
 2. **Say why 0.10 is the smallest rise that would matter to a studio.** The professor can ask it.
 3. **Answer the questions below, in your own words.** They become the discussion.
 4. **Read [the draft](../report/main.tex) and rewrite it with your words.** The blue parts are only yours. To see it as a PDF, upload `main.tex` and the folder `figures` to Overleaf.
