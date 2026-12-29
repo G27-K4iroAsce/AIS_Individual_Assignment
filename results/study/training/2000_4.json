@@ -1,0 +1,97 @@
+{
+ "messages": 2000,
+ "seed": 4,
+ "toxic": 217,
+ "messages_with_kill": 37,
+ "times_each_message_is_used": 4.1,
+ "began": "2026-12-29 09:22",
+ "last_commit": "b0072f0176c2958eb46f86fe87eac21ac7a9b8e3",
+ "minutes": 10.4,
+ "made_with": {
+  "python": "3.11.9",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "processor_threads": 5,
+  "code_sha256": {
+   "amount.py": "f6a3264c714c473bcfb1cbc6118838b6b3592397f143447bed60cbd8cc182488",
+   "retrain.py": "998fb20a410b6a32d5184bff130f1bb38031c9ef233d43877ce1851cb1d2a983",
+   "analyse.py": "4869b8a2c260cc2ac9c38bdf0ec6f6c4508d4a5645a144ce69b709ccaceacf92"
+  },
+  "sha256": {
+   "model.safetensors": "2c272885d24138df70bff1b3cd944a999bd6b41dad33209730aa8ba074f6ad09",
+   "2_16000_chatlogs_english_only_test_split.csv": "502f40cbfa37f3cc5f30d8ee86415dc01e2987ee512af665fc239bf7a1aef615",
+   "2_16000_chatlogs_english_only_train_split.csv": "be0b648f82fa17445813148c152ffb1d1140cf3ee11df9715c15a2938e017e2a"
+  },
+  "settings": {
+   "steps": 128,
+   "warm_up_steps": 13,
+   "highest_learning_rate": 2e-05,
+   "batch": 64,
+   "weight_harmless": 1.15,
+   "weight_toxic": 1.0,
+   "optimiser": "AdamW, weight decay 0.01",
+   "longest_message_in_tokens": 192
+  }
+ },
+ "trained_filter_sha256": "691b013859270cea1c9de9c6d58e5343cb9dfd0e08560cc963d0950c8f02e2b2",
+ "looks": [
+  {
+   "step": 0,
+   "validation_loss": 0.306,
+   "auc_toxic_test_messages": 0.864,
+   "auc_threats": {},
+   "alarm_line_at_5_percent": 0.6,
+   "flagged": {}
+  },
+  {
+   "step": 4,
+   "validation_loss": 0.2936,
+   "auc_toxic_test_messages": 0.865,
+   "auc_threats": {},
+   "alarm_line_at_5_percent": 0.37,
+   "flagged": {}
+  },
+  {
+   "step": 8,
+   "validation_loss": 0.2627,
+   "auc_toxic_test_messages": 0.868,
+   "auc_threats": {},
+   "alarm_line_at_5_percent": -0.06,
+   "flagged": {}
+  },
+  {
+   "step": 16,
+   "validation_loss": 0.2104,
+   "auc_toxic_test_messages": 0.883,
+   "auc_threats": {},
+   "alarm_line_at_5_percent": -1.03,
+   "flagged": {}
+  },
+  {
+   "step": 32,
+   "validation_loss": 0.1969,
+   "auc_toxic_test_messages": 0.902,
+   "auc_threats": {},
+   "alarm_line_at_5_percent": -1.85,
+   "flagged": {}
+  },
+  {
+   "step": 64,
+   "validation_loss": 0.1788,
+   "auc_toxic_test_messages": 0.922,
+   "auc_threats": {},
+   "alarm_line_at_5_percent": -1.54,
+   "flagged": {}
+  },
+  {
+   "step": 128,
+   "validation_loss": 0.1763,
+   "auc_toxic_test_messages": 0.931,
+   "auc_threats": {},
+   "alarm_line_at_5_percent": -1.49,
+   "flagged": {}
+  }
+ ]
+}

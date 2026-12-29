@@ -1,6 +1,6 @@
 # Record of the trainings
 
-Written by `amount.py record`. 29 of 30 trainings finished. What each step does is in [training-steps.md](../../../docs/training-steps.md).
+Written by `amount.py record`. 30 of 30 trainings finished. What each step does is in [training-steps.md](../../../docs/training-steps.md).
 
 | Messages | Seed | Toxic | Times each is read | Began | Minutes | Error, first 8 steps | Error, last 8 steps | Validation error before | Lowest | After step 128 | Toxic League messages before (AUC) | After | Fingerprint of the filter |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ Written by `amount.py record`. 29 of 30 trainings finished. What each step does 
 | 2,000 | 1 | 217 | 4.1 | 2026-12-29 06:16 | 10.2 | 0.300 | 0.101 | 0.306 | 0.186 (step 64) | 0.186 | 0.864 | 0.936 | `0b514d35a160` |
 | 2,000 | 2 | 217 | 4.1 | 2026-12-29 07:17 | 9.8 | 0.252 | 0.090 | 0.306 | 0.188 (step 64) | 0.190 | 0.864 | 0.927 | `ad4c7c33ad0a` |
 | 2,000 | 3 | 217 | 4.1 | 2026-12-29 08:22 | 9.9 | 0.281 | 0.113 | 0.306 | 0.187 (step 64) | 0.197 | 0.864 | 0.923 | `fefa937dc000` |
+| 2,000 | 4 | 217 | 4.1 | 2026-12-29 09:22 | 10.4 | 0.326 | 0.116 | 0.306 | 0.176 (step 128) | 0.176 | 0.864 | 0.931 | `691b01385927` |
 | 7,981 | 0 | 864 | 1.0 | 2026-12-29 04:44 | 9.9 | 0.286 | 0.143 | 0.306 | 0.176 (step 128) | 0.176 | 0.864 | 0.938 | `3539376d92ce` |
 | 7,981 | 1 | 864 | 1.0 | 2026-12-29 05:45 | 10.0 | 0.300 | 0.135 | 0.306 | 0.173 (step 128) | 0.173 | 0.864 | 0.938 | `b39495d0f031` |
 | 7,981 | 2 | 864 | 1.0 | 2026-12-29 06:46 | 9.8 | 0.270 | 0.210 | 0.306 | 0.173 (step 128) | 0.173 | 0.864 | 0.936 | `b516084eea78` |
