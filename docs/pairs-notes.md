@@ -106,3 +106,7 @@ The author sends it, with the page `data/chat/league_messages.html`. The page ex
 Do not tell them the author's answers or what the study expects.
 
 **The last 7 messages have no clue.** There the friends can also say that they cannot tell. The author answers these first, without showing it.
+
+**A question from the friends (29 December, before any answers were read).** If someone writes "kill yourself in game", players know that it is meant for the real person. Should they follow the text or the meaning? The answer for all of them: the meaning that a player would understand, using only what is in the message. "In game" or "irl" does not decide it alone. If more than half of them do not agree with the author, the pair leaves the test, as planned.
+
+For the discussion: **literal meaning against intended meaning** (in linguistics, semantics and pragmatics). The filter only has the words. Can it learn that "in game" is sometimes only an excuse?
