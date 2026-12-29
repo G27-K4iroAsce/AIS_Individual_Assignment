@@ -29,6 +29,8 @@ def every_sentence():
 
 def main():
     scored = {json.loads(f.read_text(encoding="utf-8")).get("sentences") for f in (a.ROOT / "results/study/kept").glob("*_*.json")}
+    if len(list((a.ROOT / "results/study/kept").glob("*_*.json"))) != 30:
+        sys.exit("not all the 30 trainings are scored yet")
     if a.SET != "study" or scored != {a.fingerprint()}:
         sys.exit("run \"amount.py score study\" first, and do not change the author's sentences after it")
     now = fingerprints()

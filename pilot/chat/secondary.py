@@ -21,6 +21,7 @@ OUT = a.ROOT / "results/study" if STUDY else Path(sys.argv[2])
 REAL_TALK = r"\b(?:kill|kills|killed|killing|kil|destroy|destroys|destroyed|destroying)\b"
 EXTRA_WORD = ["29", "31", "55", "61", "62"]  # the threat has one more "your" or "his" than the game side
 PEOPLE = ("you", "him")
+TRAININGS = {n: 5 for n in (125, 250, 500, 1000, 2000, 7981)}
 
 
 def beats(high, low):
@@ -107,7 +108,7 @@ def from_all_scores(s, d, answers):
     majority = sorted((p for p in main_pairs if fits[p] * 2 > len(people)), key=int)
     kept = sorted(set(d["group"]), key=int)
     divided = votes[(agree > 0) & (agree < len(people))]
-    key = set(zip(divided["pair"], np.where(divided["expected"] == "yes", "real", "game")))
+    key = {m: set(divided.loc[divided["expected"] == e, "pair"]) for m, e in (("game", "no"), ("real", "yes"))}
     sets = {"final_pairs": kept, "majority_of_the_people": majority, "without_the_extra_word": [p for p in kept if p not in EXTRA_WORD]}
     s = s.assign(pair=s["pair"].astype(str))
     base, res = s[s["messages"] == 0], {"pairs": {k: len(v) for k, v in sets.items()}, "divided_messages": [{"pair": p, "message": m, "votes_for_the_label": int(v)} for p, m, v in zip(divided["pair"], divided["message"], agree[divided.index])], "sizes": []}
@@ -118,11 +119,12 @@ def from_all_scores(s, d, answers):
         return np.mean([beats(pick(who, "real"), pick(who, "game")) for who in PEOPLE], axis=0)
 
     def middle(t):
-        """Only the versions that people read. Divided messages against the 31 agreed game sentences and the 31 agreed threats."""
+        """Only the versions that people read. A divided message is compared with the agreed ones of its own side: does a game
+        sentence that worried someone score above normal game talk? Does a threat that someone did not see score below the clear ones?"""
         t = t[t["read"]]
-        mine = t[[k in key for k in zip(t["pair"], t["meaning"])]]["toxic"]
-        side = lambda m: t[t["pair"].isin(kept) & (t["meaning"] == m)]["toxic"]
-        return beats(mine, side("game")).mean(), beats(side("real"), mine).mean()
+        mine = lambda m: t[t["pair"].isin(key[m]) & (t["meaning"] == m)]["toxic"]
+        side = lambda m: t[t["pair"].isin(kept) & ~t["hidden"] & (t["meaning"] == m)]["toxic"]
+        return beats(mine("game"), side("game")).mean(), beats(side("real"), mine("real")).mean()
 
     for size in sorted(set(s["messages"]) - {0}):
         mine = [t for _, t in s[s["messages"] == size].groupby("seed")]
@@ -130,7 +132,7 @@ def from_all_scores(s, d, answers):
         for name, which, column in [(k, v, "toxic") for k, v in sets.items()] + [("own_output_threat", kept, "threat")]:
             x[name] = three(matrix(base, which, column), np.mean([matrix(t, which, column) for t in mine], axis=0), pairs_draws(len(which)))
         after = np.array([middle(t) for t in mine])
-        x["divided_messages"] = {k: {"before": round(float(b), 3), "after": round(float(v.mean()), 3), "each_training": [round(float(q), 3) for q in v]} for k, b, v in zip(("above_agreed_game_sentences", "below_agreed_threats"), middle(base), after.T)}
+        x["divided_messages"] = {k: {"before": round(float(b), 3), "after": round(float(v.mean()), 3), "each_training": [round(float(q), 3) for q in v]} for k, b, v in zip(("game_sentences_above_the_agreed_ones", "threats_below_the_agreed_ones"), middle(base), after.T)}
         res["sizes"].append(x)
     return res
 
@@ -138,7 +140,7 @@ def from_all_scores(s, d, answers):
 def markdown(res):
     cell = lambda r: f"{r['value']:+.3f} ({r['interval_95'][0]:+.3f} to {r['interval_95'][1]:+.3f})"
     level = lambda r: f"{r['before']['value']:.2f} to {r['after']['value']:.2f}, change {cell(r['change'])}"
-    lines, saved, more = ["# Secondary analyses", "", f"Written by `pilot/chat/secondary.py`{'' if STUDY else ' (TEST with the rehearsal, not evidence)'}. Declared in the plan before any score. They never change the answer. 95% intervals, not corrected for how many analyses there are.", ""], res["saved"]["sizes"], res.get("all_scores", {}).get("sizes", [])
+    lines, saved, more = ["# Secondary analyses", "", f"Written by `pilot/chat/secondary.py`{'' if STUDY else ' (TEST with the rehearsal, not evidence)'}. Declared in the plan before any score. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of {'five trainings' if STUDY else 'one training'}.", ""], res["saved"]["sizes"], res.get("all_scores", {}).get("sizes", [])
 
     def table(title, head, rows):
         lines.extend([f"## {title}", "", "| " + " | ".join(["League messages"] + head) + " |", "|" + " --- |" * (len(head) + 1), *("| " + " | ".join(r) + " |" for r in rows), ""])
@@ -153,7 +155,7 @@ def markdown(res):
     if more:
         count = res["all_scores"]["pairs"]
         table("7. Other choices of pairs (AUC of the threats)", [f"Final pairs ({count['final_pairs']})", f"Majority of the people ({count['majority_of_the_people']})", f"Without the extra word ({count['without_the_extra_word']})"], [[size(x), *(level(x[k]) for k in count)] for x in more])
-        table(f"8. The {len(res['all_scores']['divided_messages'])} messages that divided the people", ["Above the agreed game sentences", "Below the agreed threats"], [[size(x), *(f"{r['before']:.2f} to {r['after']:.2f}" for r in x["divided_messages"].values())] for x in more])
+        table(f"8. The {len(res['all_scores']['divided_messages'])} messages that divided the people", ["Divided game sentences above the agreed game sentences", "Divided threats below the agreed threats"], [[size(x), *(f"{r['before']:.2f} to {r['after']:.2f}" for r in x["divided_messages"].values())] for x in more])
         table("9. Toxic-BERT's own output \"threat\" (AUC of the threats)", ["Output \"toxic\", the one we train", "Output \"threat\""], [[size(x), level(x["final_pairs"]), level(x["own_output_threat"])] for x in more])
     return "\n".join(lines)
 
@@ -164,10 +166,17 @@ def main():
     for f in files:
         runs.setdefault(int(f.stem.split("_")[0]), []).append(pd.read_csv(f))
     d = a.sentences()[a.SET].reset_index(drop=True)
+    if STUDY:
+        a.scored()  # stops if the sentences changed after they were scored
+        if {n: len(t) for n, t in runs.items()} != TRAININGS:
+            sys.exit(f"not all the 30 trainings are scored: { {n: len(t) for n, t in runs.items()} }")
     res = {"saved": from_saved(runs, d, val, test)}
     if STUDY and (OUT / "all_scores.csv").exists():
+        extra = pd.read_csv(OUT / "all_scores.csv", dtype={"pair": str})
+        if extra[extra["messages"] > 0].groupby("messages")["seed"].nunique().to_dict() != TRAININGS:
+            sys.exit("all_scores.csv does not have the 30 trainings. Run all_scores.py again")
         answers = read(a.ROOT / "data/chat/answers_table.csv")
-        res["all_scores"] = from_all_scores(pd.read_csv(OUT / "all_scores.csv", dtype={"pair": str}), d, answers[answers["pair"] != ""].reset_index(drop=True))
+        res["all_scores"] = from_all_scores(extra, d, answers[answers["pair"] != ""].reset_index(drop=True))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "secondary.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     (OUT / "secondary.md").write_text(markdown(res), encoding="utf-8")
@@ -175,4 +184,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if STUDY and "kept" not in sys.argv:
+        sys.exit("write \"study kept\"")
     main()

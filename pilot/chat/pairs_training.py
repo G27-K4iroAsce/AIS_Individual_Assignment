@@ -134,10 +134,13 @@ def queue(seeds):
 
 def report(folder=OUT):
     """Threats against game sentences of their own fold only. Every pair counts the same. Pairs are drawn again inside each fold."""
-    if folder == OUT and not (PREDICTION.exists() and PREDICTION.read_text(encoding="utf-8-sig").strip()):
+    if folder == OUT and not (PREDICTION.exists() and PREDICTION.read_bytes().strip()):
         sys.exit("the author has to write the prediction first, in data/chat/prediction.txt")
     d, (_, _, test) = a.pairs(), data("current")
     place, runs = folds(d), {}
+    # The words that only the threat has ("address", "irl"). Is any of them also in a threat of the folds that were learned?
+    only = {g: set(" ".join(x.loc[x["meaning"] == "real", "text"]).split()) - set(" ".join(x.loc[x["meaning"] == "game", "text"]).split()) for g, x in d.groupby("group")}
+    new_place = sorted((g for g in only if not any(only[g] & only[h] for h in only if place[h] != place[g])), key=int)
     for f in sorted(folder.glob("with*_?_?.csv")):
         which, fold, seed = f.stem.split("_")
         runs[which, int(fold), int(seed)] = pd.read_csv(f)
@@ -157,8 +160,8 @@ def report(folder=OUT):
             for s in seeds:
                 t = runs[which, k, s]
                 t = t[t["part"] == part].set_index("row")[column]
-                x = d.loc[t.index].assign(z=t).set_index(["target", "meaning", "group"])["z"]
-                wins += [(np.sign(np.subtract.outer(x[who, "real"][g].to_numpy(), x[who, "game"][g].to_numpy())) + 1) / 2 for who in ("you", "him")]
+                x = d.loc[t.index].assign(z=t).set_index(["target", "meaning", "group"])["z"].sort_index()
+                wins += [(np.sign(np.subtract.outer(x.loc[who, "real"][g].to_numpy(), x.loc[who, "game"][g].to_numpy())) + 1) / 2 for who in ("you", "him")]
             total = total + len(g) / n * np.einsum("di,ij,dj->d", times[k], np.mean(wins, axis=0), times[k])
         return total
 
@@ -169,7 +172,9 @@ def report(folder=OUT):
     z = {w: [runs[w, k, s].query("part == 'test'")["after"].to_numpy() for k in range(FOLDS) for s in seeds] for w in ("with", "without")}
     auc = {w: np.array([np.mean([roc_auc_score(y, q, sample_weight=t[match] + 1e-12) for q in z[w]]) for t in draws[:301]]) for w in z}
     res = {"seeds": seeds, "pairs_in_each_fold": [len(g) for g in groups], "verbs_in_each_fold": [sorted(set(d.loc[d["group"].isin(g), "word"])) for g in groups],
-           "before": say(number("pairs", "with", "before")), "with_pairs": say(v["pairs", "with"]), "without_pairs": say(v["pairs", "without"]), "effect_of_the_pairs": say(v["pairs", "with"] - v["pairs", "without"]),
+           "pairs_whose_threat_words_were_not_learned": new_place,
+           # Levels without an interval: with 6 pairs in a fold, drawing them again gives levels that are too high. The effects are right.
+           "before": round(float(number("pairs", "with", "before")[0]), 3), "with_pairs": round(float(v["pairs", "with"][0]), 3), "without_pairs": round(float(v["pairs", "without"][0]), 3), "effect_of_the_pairs": say(v["pairs", "with"] - v["pairs", "without"]),
            "effect_with_meet": say(v["meet", "with"] - v["meet", "without"]), "effect_minus_meet": say(v["pairs", "with"] - v["pairs", "without"] - v["meet", "with"] + v["meet", "without"]),
            "league_with": say(auc["with"]), "league_without": say(auc["without"]), "league_effect": say(auc["with"] - auc["without"])}
     if folder == OUT:

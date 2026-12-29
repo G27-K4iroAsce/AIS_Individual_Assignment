@@ -147,3 +147,17 @@ The same agents checked the corrections. Most were right, and these were not:
 | A change after the scoring was found by the date of the file. The same text saved again stopped the program, and a changed text with an old date did not. | It compares fingerprints of the texts. |
 | A threat sent after the results had one mark for the whole file, and the table did not show it. | It goes in its own file, and the table says "chosen after the results". |
 | If the first training is different from the rehearsal, the plan did not say what to do next. | Stop, write it down, and wait for the author. |
+
+## Eighth round: the inputs of the author, the extra analyses and the first draft (29 December, before any score)
+
+| What was wrong | Who found it | What was done |
+|---|---|---|
+| Analysis 8 put the 10 messages that divided the people in one group, but 5 are game sentences and 5 are threats. Even a filter that never hesitates would look unsure. | `pilot-tester` | Each half is compared with the agreed messages of its own side. |
+| `secondary.py` ran with missing trainings, with scores of other sentences, and without the word "kept". | `pilot-tester` | It stops in all three cases. |
+| In the positive control, the intervals of the levels were too high (the right value was inside only 77% to 87% of them). The effects were right. | `pilot-tester` | The levels are shown without an interval. Conclusions come only from the effects. |
+| The draft said that earlier work looks at the filter only before and after the training. ToxBuster shows a curve by number of messages, for toxic chat in general. | `plan-checker` | The text says it, and claims only what we did not find. |
+| The draft hid that the assistant wrote the second version of each pair, half of the 124 main sentences. | `rubric-reviewer`, `plan-checker` | It is in the method and in the acknowledgements. |
+| The draft said that the rules came before the scores, but not that a rehearsal came before the rules. | both | It says so. |
+| The plan and the template still said that a rise with "meet" means that the filter learned "house", a word that appears once in the training. | `plan-checker` | They say only that the rise does not come from the violent verb. |
+| A command of the draft had the name of a command that REVTeX already has, so it would not compile. | `plan-checker` | New name. |
+| The author was told that 372 messages have "him". That is "he", "him", "his", "she" and "her" together. "Him" is in 91. | an agent | Corrected in the plan and in the night report. |
