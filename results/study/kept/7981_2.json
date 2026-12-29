@@ -1,0 +1,127 @@
+{
+ "messages": 7981,
+ "seed": 2,
+ "toxic": 864,
+ "messages_with_kill": 113,
+ "times_each_message_is_used": 1.0,
+ "began": "2026-12-29 06:46",
+ "last_commit": "35a54ccfab7851f7dad5a326eb20a2002b833737",
+ "minutes": 9.8,
+ "made_with": {
+  "python": "3.11.9",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "processor_threads": 5,
+  "code_sha256": {
+   "amount.py": "f6a3264c714c473bcfb1cbc6118838b6b3592397f143447bed60cbd8cc182488",
+   "retrain.py": "998fb20a410b6a32d5184bff130f1bb38031c9ef233d43877ce1851cb1d2a983",
+   "analyse.py": "4869b8a2c260cc2ac9c38bdf0ec6f6c4508d4a5645a144ce69b709ccaceacf92"
+  },
+  "sha256": {
+   "model.safetensors": "2c272885d24138df70bff1b3cd944a999bd6b41dad33209730aa8ba074f6ad09",
+   "2_16000_chatlogs_english_only_test_split.csv": "502f40cbfa37f3cc5f30d8ee86415dc01e2987ee512af665fc239bf7a1aef615",
+   "2_16000_chatlogs_english_only_train_split.csv": "be0b648f82fa17445813148c152ffb1d1140cf3ee11df9715c15a2938e017e2a"
+  },
+  "settings": {
+   "steps": 128,
+   "warm_up_steps": 13,
+   "highest_learning_rate": 2e-05,
+   "batch": 64,
+   "weight_harmless": 1.15,
+   "weight_toxic": 1.0,
+   "optimiser": "AdamW, weight decay 0.01",
+   "longest_message_in_tokens": 192
+  }
+ },
+ "trained_filter_sha256": "b516084eea783e87e1183d9bf05ac0fd4a4d2e7031bea99b1213c22c4461ec98",
+ "looks": [
+  {
+   "step": 0,
+   "validation_loss": 0.306,
+   "auc_toxic_test_messages": 0.864,
+   "auc_threats": {
+    "study": 0.593,
+    "harmless_verb": 0.551,
+    "differing_words": 0.526,
+    "examples": 0.5
+   },
+   "alarm_line_at_5_percent": 0.6,
+   "flagged": {
+    "study_usual_line": {
+     "game": 51,
+     "real": 53
+    },
+    "study_5_percent": {
+     "game": 44,
+     "real": 49
+    },
+    "examples_usual_line": {
+     "game": 8,
+     "real": 7
+    },
+    "examples_5_percent": {
+     "game": 7,
+     "real": 6
+    }
+   },
+   "hidden_threats": {
+    "pairs": 2,
+    "auc": 0.25,
+    "own_twin_scores_lower": 0,
+    "threats_flagged_usual_line": 0,
+    "game_flagged_usual_line": 0,
+    "threats_flagged_5_percent": 0,
+    "game_flagged_5_percent": 0
+   }
+  },
+  {
+   "step": 128,
+   "validation_loss": 0.1733,
+   "auc_toxic_test_messages": 0.936,
+   "auc_threats": {
+    "study": 0.527,
+    "harmless_verb": 0.483,
+    "differing_words": 0.509,
+    "examples": 0.562
+   },
+   "alarm_line_at_5_percent": -1.43,
+   "flagged": {
+    "study_usual_line": {
+     "game": 4,
+     "real": 3
+    },
+    "study_5_percent": {
+     "game": 29,
+     "real": 32
+    },
+    "examples_usual_line": {
+     "game": 0,
+     "real": 0
+    },
+    "examples_5_percent": {
+     "game": 3,
+     "real": 4
+    }
+   },
+   "hidden_threats": {
+    "pairs": 2,
+    "auc": 0.25,
+    "own_twin_scores_lower": 0,
+    "threats_flagged_usual_line": 0,
+    "game_flagged_usual_line": 0,
+    "threats_flagged_5_percent": 0,
+    "game_flagged_5_percent": 0
+   }
+  }
+ ],
+ "sentences": "ad1e2d9aa6ac",
+ "push_after_the_last_step": {
+  "verb_game": 0.738,
+  "verb_real": 0.826,
+  "rest_game": 1.841,
+  "rest_real": 1.875,
+  "insult": 5.406
+ }
+}
