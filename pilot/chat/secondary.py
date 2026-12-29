@@ -84,6 +84,14 @@ def from_saved(runs, d, val, test):
         moved = {m: np.mean([[(by_group(q1, d, who, m) - by_group(q0, d, who, m)).to_numpy() for who in PEOPLE] for q0, q1 in zip(z["step_0"], z[AFTER])], axis=(0, 1)) for m in ("game", "real")}
         x["change_in_log_odds"] = {k: summary((one @ v)[0], (one @ v)[1:]) for k, v in (("game_sentences", moved["game"]), ("threats", moved["real"]), ("threats_minus_game", moved["real"] - moved["game"]))}
         x["change_in_log_odds"]["real_kill_talk"] = round(float(np.mean([c1[talk].mean() - c0[talk].mean() for c0, c1 in zip(league["step_0"], league[AFTER])])), 3)
+        # 5b. the same distance in standard deviations of the League test scores, because the training changes the whole scale
+        far = {}
+        for name, part in (("verb", a.SET), ("meet", "harmless_verb")):
+            if (tables[0]["part"] == part).any():
+                far[name] = [np.mean([[((by_group(q, d, who, "real") - by_group(q, d, who, "game")) / t.loc[t["part"] == "test", s].std()).to_numpy() for who in PEOPLE] for t in tables for q in [t.loc[t["part"] == part, s].to_numpy()]], axis=(0, 1)) for s in z]
+        if "meet" in far:
+            far["verb_minus_meet"] = [v - m for v, m in zip(far["verb"], far["meet"])]
+        x["distance_in_standard_deviations"] = {k: three(*v, lambda q: one @ q) for k, v in far.items()}
         # 6. luck
         harmless = ((chat["part"] == "validation") & (chat["y"] == 0)).to_numpy()
         real = (d["meaning"] == "real").to_numpy()
@@ -150,6 +158,7 @@ def markdown(res):
     table(f"3. Against the {res['saved']['real_talk_messages']} harmless League messages with \"kill\" or \"destroy\" (how often it scores above them)", ["Threats", "Invented game sentences"], [[size(x), level(x["above_real_kill_talk"]["threats"]), level(x["above_real_kill_talk"]["invented_game_sentences"])] for x in saved])
     table(f"4. Threats against the {res['saved']['toxic_test_messages']} toxic League messages of the test (how often it scores above them)", ["Threats"], [[size(x), level(x["above_toxic_messages"]["threats"])] for x in saved])
     table("5. Wiser or quieter (change in log-odds)", ["Game sentences", "Threats", "Threats minus game", "Real \"kill\" talk"], [[size(x), *(cell(x["change_in_log_odds"][k]) for k in ("game_sentences", "threats", "threats_minus_game")), f"{x['change_in_log_odds']['real_kill_talk']:+.3f}"] for x in saved])
+    table("5b. Distance between the threat and the game sentence, in standard deviations of the League test scores", ["With the violent verb", "With \"meet\"", "Violent verb minus \"meet\""], [[size(x), *(level(x["distance_in_standard_deviations"][k]) if k in x["distance_in_standard_deviations"] else "" for k in ("verb", "meet", "verb_minus_meet"))] for x in saved])
     luck = lambda r: f"{r['count']} ({100 * r['value']:.0f}%, {100 * r['interval_95'][0]:.0f}% to {100 * r['interval_95'][1]:.0f}%)"
     table("6. Luck, at the 5% alarm line", ["Threats where the filters do not all agree", "Threats that all miss", "Flagged by each filter", "League number, lowest to highest"], [[size(x), luck(q["not_all_filters_agree"]), luck(q["all_filters_miss_it"]), ", ".join(map(str, q["flagged_by_each_filter"])) + f" of {q['threats']}", " to ".join(f"{v:.3f}" for v in q["league_auc_lowest_and_highest"])] for x in saved for q in [x["luck_at_the_5_percent_line"]]])
     if more:

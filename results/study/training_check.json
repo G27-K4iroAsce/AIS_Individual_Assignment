@@ -1,0 +1,96 @@
+{
+ "test_messages": 2057,
+ "test_messages_with_a_near_copy_in_the_7981": 473,
+ "sizes": [
+  {
+   "messages": 125,
+   "trainings": 5,
+   "validation_error_after_lowest_and_highest": [
+    0.31,
+    0.39
+   ],
+   "validation_error_before": 0.306,
+   "validation_error_after": 0.346,
+   "near_copies_in_the_test": 20.8,
+   "league_gain": 0.02,
+   "league_gain_without_near_copies": 0.019,
+   "spread_before": 3.063,
+   "spread_after": 3.613
+  },
+  {
+   "messages": 250,
+   "trainings": 5,
+   "validation_error_after_lowest_and_highest": [
+    0.309,
+    0.347
+   ],
+   "validation_error_before": 0.306,
+   "validation_error_after": 0.324,
+   "near_copies_in_the_test": 43.4,
+   "league_gain": 0.029,
+   "league_gain_without_near_copies": 0.027,
+   "spread_before": 3.063,
+   "spread_after": 3.471
+  },
+  {
+   "messages": 500,
+   "trainings": 5,
+   "validation_error_after_lowest_and_highest": [
+    0.254,
+    0.3
+   ],
+   "validation_error_before": 0.306,
+   "validation_error_after": 0.274,
+   "near_copies_in_the_test": 100.2,
+   "league_gain": 0.04,
+   "league_gain_without_near_copies": 0.037,
+   "spread_before": 3.063,
+   "spread_after": 3.282
+  },
+  {
+   "messages": 1000,
+   "trainings": 5,
+   "validation_error_after_lowest_and_highest": [
+    0.211,
+    0.242
+   ],
+   "validation_error_before": 0.306,
+   "validation_error_after": 0.226,
+   "near_copies_in_the_test": 163.2,
+   "league_gain": 0.057,
+   "league_gain_without_near_copies": 0.053,
+   "spread_before": 3.063,
+   "spread_after": 2.909
+  },
+  {
+   "messages": 2000,
+   "trainings": 5,
+   "validation_error_after_lowest_and_highest": [
+    0.176,
+    0.198
+   ],
+   "validation_error_before": 0.306,
+   "validation_error_after": 0.19,
+   "near_copies_in_the_test": 283.0,
+   "league_gain": 0.065,
+   "league_gain_without_near_copies": 0.062,
+   "spread_before": 3.063,
+   "spread_after": 2.587
+  },
+  {
+   "messages": 7981,
+   "trainings": 5,
+   "validation_error_after_lowest_and_highest": [
+    0.173,
+    0.177
+   ],
+   "validation_error_before": 0.306,
+   "validation_error_after": 0.175,
+   "near_copies_in_the_test": 473.0,
+   "league_gain": 0.074,
+   "league_gain_without_near_copies": 0.069,
+   "spread_before": 3.063,
+   "spread_after": 1.991
+  }
+ ]
+}

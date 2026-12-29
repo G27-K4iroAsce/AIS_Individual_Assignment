@@ -55,7 +55,7 @@ A studio can train a filter on its own chat, so that it learns the language of t
 
 The filter learns twice. Toxic-BERT~\cite{hanu2020} was trained by the company Unitary. It starts from BERT~\cite{devlin2019} and learned from 159,571 comments of Wikipedia discussion pages~\cite{jigsaw2018}. Only 478 of them (0.3\%) have the label ``threat''.
 
-We then fine-tune it on L2DTnH~\cite{ave2026}, where experienced players labelled League messages as toxic or not. We use the English messages and a group-wise split, so that a whole match is in only one set: 71 matches for training (7,981 messages, 864 toxic), 15 for validation (1,699) and 16 for the test (2,057). Messages repeated between the sets are kept in only one.
+We then fine-tune it on L2DTnH~\cite{ave2026}, where experienced players labelled League messages as toxic or not. We use the English messages and a group-wise split, so that a whole match is in only one set: 71 matches for training (7,981 messages, 864 toxic), 15 for validation (1,699) and 16 for the test (2,057). Messages with the same words in two sets are kept in only one, but near copies stay: 473 of the 2,057 test messages are equal to a training message without spaces and punctuation, such as ``gg''. Without them, the gain in League chat falls only from 0.074 to 0.069 with all the messages.
 
 The number of League messages is the only factor that we change on purpose: 0 (the original filter), 125, 250, 500, 1,000, 2,000 or 7,981. Every training has the same 128 steps, with mini-batches of 64 messages, the optimiser AdamW and a class-weighted binary cross-entropy on the output ``toxic''. The learning rate rises to 0.00002 in 13 steps and then falls to almost zero. A harmless message weighs 1.15 in the loss and a toxic one 1. The learning rate, the batch size and these weights come from the script of Ave et al.~\cite{ave2026}. Because every size has 128 steps, small sets are repeated more: 125 messages are read about 65 times and 7,981 about once. The sets are nested and stratified, always with about 11\% of toxic messages. Each size is trained with five random seeds, which gives 30 filters. A seed changes the order of the messages, the dropout and, except for 7,981, which messages are used. The filter is always the one after step 128. We never use the test set or the pairs for a choice.
 
@@ -99,7 +99,7 @@ Pairs without a violent verb were kept apart as hidden threats. Two of five stay
 
 \subsection{Rules fixed before the results}
 
-A rehearsal came first, with one training of each size and 20 other pairs. It already showed us results for League chat. The rules and the margin were fixed after it, and the labels, the final pairs, the measures and the rules were saved in the repository before any filter read a sentence of the test. All changes are measured against the original filter.
+A rehearsal came first, with one training of each size and 20 other pairs. It already showed us results for League chat, and the first of the five trainings of each size is a repetition of it. The rules and the margin were fixed after it, and the labels, the final pairs, the measures and the rules were saved in the repository before any filter read a sentence of the test. All changes are measured against the original filter.
 
 \begin{enumerate}
 \item \textbf{A sweet spot exists} if, at some amount, the main number and the League number both rise (95\% intervals corrected for six amounts, above zero). Then the hypothesis is wrong. A rise can be certain and still small, so we also say if it is below the margin.
@@ -129,7 +129,7 @@ The margin is 0.10, or 10 more correct answers in 100 comparisons. \yours{why th
 
 \subsection{Limits}
 
-The sentences are invented, and most first drafts came from an AI assistant. The pairs that stayed are the clear ones, so real chat is harder than this test. The filter reads one message at a time. There is one game, one language, one filter and one division of the matches. The verbs were chosen because the original filter reacts to them. In five pairs the threat has one more ``your'' or ``his'' than the game sentence. \yours{what else can this study not say?}
+The sentences are invented, and most first drafts came from an AI assistant. The pairs that stayed are the clear ones, so real chat is harder than this test. The filter reads one message at a time. There is one game, one language, one filter and one division of the matches. With 125 and 250 messages, the validation error ends above the one of the original filter in all ten trainings, a sign of overfitting. So these sizes mix ``little chat'' with ``chat learned by heart''. The intervals draw pairs and matches again, but not trainings. The verbs were chosen because the original filter reacts to them. In five pairs the threat has one more ``your'' or ``his'' than the game sentence. \yours{what else can this study not say?}
 
 \section{Conclusions and future work}
 
