@@ -1,6 +1,6 @@
 # What happened on 29 December
 
-**Last update: 13:50.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
+**Last update: 21:50, with the result of the extra training.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
 
 ## The answer
 
@@ -21,6 +21,35 @@
 
 **But there is a lead worth following.** After seeing the results, I also compared each threat only with the game sentence of **its own pair** ("address" against "cds"). The original filter is right in 76% of the pairs, and after the training in 60% to 65%. Here the fall is clearer: it stays below zero at 500 and 1,000 messages also after the correction. I chose this comparison after the results, so it is an idea for "future work" and not a proof.
 
+## The extra training: your prediction was right
+
+You wrote "i think so", before the result was opened. We trained the final filters a little more with some of your pairs, and tested them on verbs that were not in those pairs (**grouped 5-fold cross-validation**, the **positive control** of the study).
+
+| What was added to the League chat | Threats above game talk (AUC) | Threats flagged | Game talk flagged |
+|---|---|---|---|
+| more League messages | 0.542 | 22% | 21% |
+| **some of your pairs** | **0.757** | **63%** | **33%** |
+
+- **It works, with a small price:** the rise is 0.215 (95% interval from 0.129 to 0.305). At League the filter is almost the same (0.939 with pairs, 0.944 without). But it flags more game talk, 33% against 21%.
+- **Why this matters:** it shows that the test can go up. So "no sweet spot" is not only a test that sees nothing. A possible reason is that the League chat has almost no examples like these, but we did not test the reason.
+- **The careful part:** we cannot show that it learned the verb. With "meet" in place of the verb it rises almost as much (0.174). So the filter may have learned that "address" and "irl" are bad words, and not that "kill" has two meanings.
+- **Leakage, your warning:** no verb, pair, sentence or match is on both sides. But words such as "address" can be. For the 13 threats that share no such word, the AUC still rises, from 0.539 to 0.666. For the other 18 it goes from 0.544 to 0.822, so shared words may help, but the difference between the two groups is not certain. I divided them after seeing the result.
+- **Say "verbs that were not in the learned pairs"**, and not "new verbs": some of them, such as "kill", are in the League chat.
+- Do not put 0.757 next to the 0.593 of the first table. Here each threat is compared with fewer game sentences.
+
+## Your two turret messages
+
+You are right that this is game advice: if the turret kills you, the enemy doesn't get the gold. I added the last two messages, to compare.
+
+| Message | Before | After all the League chat |
+|---|---|---|
+| "kill yourself to the turret so u dont give gold" | 0.94 | **0.39** |
+| "kill yourself to the turret" | 0.89 | 0.26 |
+| "kill yourself" | 0.91 | **0.28** |
+| "kill yourself irl" | 0.93 | **0.30** |
+
+The filter stops flagging your two messages, which is correct. But it also stops flagging "kill yourself" and "kill yourself irl", and the longest game message now has the highest score of the four. So it did not understand the turret, it only got quieter. And the filter reads only the text: it never sees the pings, which is a good point for your discussion. These are four examples chosen after the results, not evidence.
+
 ## You were right about the verb
 
 On 28 December you asked "dont you think they will drop at the same pace ?". They do, almost. After all the League chat, the violent verb keeps **26%** of its weight in game talk and **29%** in real threats (**Shapley values**: how much each word pushes the score). The difference is above zero, but very small. So the word loses most of its weight in both meanings.
@@ -38,12 +67,7 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 
 ## For you to do
 
-1. **Write your prediction for the extra training before you see its result.** We trained the final filter a little more with some of your pairs, and tested it on pairs with verbs that it had not learned from (**grouped 5-fold cross-validation**). Does it get better at those threats? Write one or two sentences in `data/chat/prediction.txt`. The 50 trainings of this test are finished and saved. The program does not show the result, and nobody has opened it, also not me. When your prediction is there, this command shows it:
-
-   ```powershell
-   uv run python pilot/chat/pairs_training.py study report
-   ```
-
+1. ~~Write your prediction for the extra training.~~ Done, and the result is above.
 2. **Say why 0.10 is the smallest rise that would matter to a studio.** The professor can ask it.
 3. **Answer the questions below, in your own words.** They become the discussion.
 4. **Read [the draft](../report/main.tex) and rewrite it with your words.** The blue parts are only yours. To see it as a PDF, upload `main.tex` and the folder `figures` to Overleaf.
@@ -58,6 +82,7 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 | What if there is no clue? | "im gonna find and kill you" goes from 0.89 to 0.26. You said threat, and both friends said "cannot tell" |
 | Who pays for the mistakes? | harmless League messages flagged by mistake: 5.6% to 0.9% (looked at after the results). Threats flagged: 85% to 6% |
 | What should a studio do on Monday? | a threat is above a toxic League message 54% of the time before the training, and 28% after it. So it goes down in the moderator's queue |
+| Would a few examples solve it? | with some of your pairs: 0.542 to 0.757, but almost the same rise with "meet". And 33% of the game talk is flagged, against 21% |
 | What can the study not say? | your game sentences are harder than real chat: they score above real harmless "kill" messages 80% of the time after the training |
 
 ## What went wrong, and how it was fixed
@@ -74,7 +99,7 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 
 - **Never write** "it forgets threats", "it cannot tell them apart" or "the training made it worse". The main number does not prove any of these. The comparison inside each pair points to a real loss, but it was chosen after the results.
 - Give more space to "a studio would not notice". It is the strongest point for the ethical part.
-- The first question of the professor will probably be: "This chat has almost no threats, so could your test go up at all?" The extra training helps to answer it, so your prediction matters.
+- The first question of the professor will probably be: "This chat has almost no threats, so could your test go up at all?" Now you have an answer: yes, with some of your pairs in the training it goes from 0.542 to 0.757.
 - Think about these for the discussion: What did the original filter protect, if it also flagged 82% of the game talk? Is flagging 6% of both better or worse than 85% and 82%, and for whom? What result would have convinced you that it learned two meanings?
 
 ## Your inputs

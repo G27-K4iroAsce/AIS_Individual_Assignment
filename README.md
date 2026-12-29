@@ -28,7 +28,7 @@ uv run python pilot/chat/secondary.py study kept
 uv run python pilot/chat/study_output.py
 ```
 
-## Repeat the study from zero (8 hours)
+## Repeat the study from zero (10 hours)
 
 **First rename the folder `results/study`,** for example to `results/study_original`. Finished trainings and scores are skipped, and the sentences cannot change after they are scored, so with the old folder nothing would run again. Then run these in order, from this folder. The times are from our computer.
 
@@ -44,6 +44,10 @@ uv run python pilot/chat/extra_messages.py study
 uv run python pilot/chat/all_scores.py study
 uv run python pilot/chat/secondary.py study kept
 uv run python pilot/chat/study_output.py
+uv run python pilot/chat/pairs_training.py study train 0,1,2,3,4
+uv run python pilot/chat/pairs_training.py study report
+uv run python pilot/chat/pairs_training_more.py study
+uv run python pilot/chat/turret.py study
 ```
 
 | Step | What it does | Time |
@@ -55,6 +59,9 @@ uv run python pilot/chat/study_output.py
 | 5 to 8 | the published filter and the sentences outside the test | some minutes |
 | 9 and 10 | the secondary analyses | 10 minutes |
 | 11 | the answer, the tables and the figures of the report | seconds |
+| 12 | the extra test: 50 short trainings with some of the pairs | 1.7 hours |
+| 13 and 14 | the result of the extra test, and three descriptions added after it | seconds |
+| 15 | four messages sent after the results, only as examples | 1 minute |
 
 Step 2 works only on Windows, because it waits while a League match is open or the memory is short. On other systems, run each training alone: `uv run python pilot/chat/amount.py 125 0 keep` (messages, seed). If something stops, the same command continues where it was.
 

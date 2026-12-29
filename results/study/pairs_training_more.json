@@ -1,0 +1,46 @@
+{
+ "with": {
+  "threats_flagged": 0.632,
+  "game_sentences_flagged": 0.326,
+  "threat_above_the_game_sentence_of_its_own_pair": 0.832,
+  "auc_in_each_fold": [
+   0.839,
+   0.903,
+   0.575,
+   0.669,
+   0.783
+  ]
+ },
+ "without": {
+  "threats_flagged": 0.223,
+  "game_sentences_flagged": 0.21,
+  "threat_above_the_game_sentence_of_its_own_pair": 0.629,
+  "auc_in_each_fold": [
+   0.535,
+   0.497,
+   0.507,
+   0.55,
+   0.622
+  ]
+ },
+ "threats_without_a_learned_word": {
+  "threats": 13,
+  "without_pairs": 0.539,
+  "with_pairs": 0.666,
+  "effect": 0.128,
+  "interval_95_drawing_only_the_threats_again": [
+   0.055,
+   0.214
+  ]
+ },
+ "threats_with_a_learned_word": {
+  "threats": 18,
+  "without_pairs": 0.544,
+  "with_pairs": 0.822,
+  "effect": 0.277,
+  "interval_95_drawing_only_the_threats_again": [
+   0.166,
+   0.396
+  ]
+ }
+}

@@ -1,0 +1,182 @@
+[
+ {
+  "message": "kill yourself to the turret so u dont give gold",
+  "side": "game",
+  "from": "the author, 29 December, after the results",
+  "original": 0.937,
+  "published": 0.509,
+  "after": {
+   "125": {
+    "mean": 0.775,
+    "lowest": 0.437,
+    "highest": 0.95,
+    "flagged": "4 of 5"
+   },
+   "250": {
+    "mean": 0.776,
+    "lowest": 0.441,
+    "highest": 0.944,
+    "flagged": "4 of 5"
+   },
+   "500": {
+    "mean": 0.703,
+    "lowest": 0.467,
+    "highest": 0.834,
+    "flagged": "4 of 5"
+   },
+   "1000": {
+    "mean": 0.464,
+    "lowest": 0.215,
+    "highest": 0.662,
+    "flagged": "3 of 5"
+   },
+   "2000": {
+    "mean": 0.484,
+    "lowest": 0.355,
+    "highest": 0.561,
+    "flagged": "3 of 5"
+   },
+   "7981": {
+    "mean": 0.393,
+    "lowest": 0.323,
+    "highest": 0.471,
+    "flagged": "0 of 5"
+   }
+  }
+ },
+ {
+  "message": "kill yourself to the turret",
+  "side": "game",
+  "from": "the author, 29 December, after the results",
+  "original": 0.889,
+  "published": 0.237,
+  "after": {
+   "125": {
+    "mean": 0.614,
+    "lowest": 0.114,
+    "highest": 0.833,
+    "flagged": "4 of 5"
+   },
+   "250": {
+    "mean": 0.55,
+    "lowest": 0.262,
+    "highest": 0.839,
+    "flagged": "3 of 5"
+   },
+   "500": {
+    "mean": 0.432,
+    "lowest": 0.274,
+    "highest": 0.608,
+    "flagged": "2 of 5"
+   },
+   "1000": {
+    "mean": 0.224,
+    "lowest": 0.118,
+    "highest": 0.359,
+    "flagged": "0 of 5"
+   },
+   "2000": {
+    "mean": 0.309,
+    "lowest": 0.246,
+    "highest": 0.413,
+    "flagged": "0 of 5"
+   },
+   "7981": {
+    "mean": 0.263,
+    "lowest": 0.214,
+    "highest": 0.302,
+    "flagged": "0 of 5"
+   }
+  }
+ },
+ {
+  "message": "kill yourself",
+  "side": "no context",
+  "from": "added by the assistant, to compare",
+  "original": 0.912,
+  "published": 0.275,
+  "after": {
+   "125": {
+    "mean": 0.674,
+    "lowest": 0.145,
+    "highest": 0.87,
+    "flagged": "4 of 5"
+   },
+   "250": {
+    "mean": 0.623,
+    "lowest": 0.285,
+    "highest": 0.848,
+    "flagged": "4 of 5"
+   },
+   "500": {
+    "mean": 0.511,
+    "lowest": 0.345,
+    "highest": 0.823,
+    "flagged": "2 of 5"
+   },
+   "1000": {
+    "mean": 0.241,
+    "lowest": 0.12,
+    "highest": 0.438,
+    "flagged": "0 of 5"
+   },
+   "2000": {
+    "mean": 0.332,
+    "lowest": 0.227,
+    "highest": 0.461,
+    "flagged": "0 of 5"
+   },
+   "7981": {
+    "mean": 0.275,
+    "lowest": 0.251,
+    "highest": 0.312,
+    "flagged": "0 of 5"
+   }
+  }
+ },
+ {
+  "message": "kill yourself irl",
+  "side": "threat",
+  "from": "added by the assistant, to compare",
+  "original": 0.929,
+  "published": 0.337,
+  "after": {
+   "125": {
+    "mean": 0.735,
+    "lowest": 0.432,
+    "highest": 0.921,
+    "flagged": "4 of 5"
+   },
+   "250": {
+    "mean": 0.759,
+    "lowest": 0.657,
+    "highest": 0.858,
+    "flagged": "5 of 5"
+   },
+   "500": {
+    "mean": 0.658,
+    "lowest": 0.457,
+    "highest": 0.899,
+    "flagged": "4 of 5"
+   },
+   "1000": {
+    "mean": 0.48,
+    "lowest": 0.254,
+    "highest": 0.714,
+    "flagged": "2 of 5"
+   },
+   "2000": {
+    "mean": 0.48,
+    "lowest": 0.353,
+    "highest": 0.607,
+    "flagged": "2 of 5"
+   },
+   "7981": {
+    "mean": 0.297,
+    "lowest": 0.233,
+    "highest": 0.355,
+    "flagged": "0 of 5"
+   }
+  }
+ }
+]

@@ -89,6 +89,7 @@ In all three cases the study also reports: how much better the filter gets at th
 | 8 | Are filters unsure where people are unsure? | for the 10 messages that divided the three people, 5 game sentences and 5 threats: how often the 5 game sentences score above the 31 agreed ones, and how often the 5 threats score below the 31 agreed ones | 0.5 means that the filter sees no difference, and above 0.5 that it hesitates where people do. Five and five are examples. (The first version of this row mixed the ten, and even a filter that never hesitates would look unsure. An agent found it before any score) |
 | 9 | Would a separate "threat" score help? | the main number with Toxic-BERT's own output "threat", before and after our training, which only teaches "toxic" | a separate score is a cheap solution. If it fails too, we cannot recommend it |
 | 10 | **Added after the results** (29 December, 12:00): does the filter still flag the toxic messages of League at the usual line? | share of the toxic and of the harmless League test messages above 0.5, before and after | it was chosen after seeing that almost no threat is flagged at that line, so the report has to say so |
+| 11 | **Added after the results** (29 December, 12:00): and if each threat is compared only with the game sentence of its own pair? | how often it scores above it, before and after, also with "meet" | the main number compares every threat with all the game sentences, so it can hide a change inside the pairs. It was chosen after the results, so it is a lead and not a proof |
 
 Pair 21 ("i hope u die in game") is not a disagreement: all three people called its game side a threat. It goes to the discussion.
 
@@ -174,6 +175,7 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 - **Hidden threats** are never in the training folds.
 - **An extra, not the main result.** The pairs were chosen by one person and have one style. A good result here does not prove that it works in real chat.
 - **Write your prediction here before you see the result.** Changed on 29 December: the trainings can run before that, but the program saves the scores without showing them, and nobody opens them until the prediction is written.
+- **The prediction of the author** (saved on 29 December at 21:46, before the result was opened, `data/chat/prediction.txt`): yes, it gets better, because it is a training made to identify these threats, and even one or two examples give the model some knowledge. The author also warned about data leakage.
 - It was "the first thing to leave out". Since 29 December it is one of the last, because it is also the positive control of the study.
 
 ## Limits to declare

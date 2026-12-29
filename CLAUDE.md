@@ -2,7 +2,7 @@
 
 Master's in Artificial Intelligence, University of Porto, 2026/27. An individual experimental study on a responsible-AI topic: a report of up to 6 pages plus reproducible code. **Due 5 January 2027.**
 
-**Status (2026-12-29):** topic chosen by the author: idea 1, how the amount of League chat changes what a toxicity filter does with "kill". The instructor accepted it (answer received on 29 December, her suggestions are in `docs/proposal.md`). The study is done: 31 pairs, 30 trainings, answer 2 (no useful sweet spot). Read `docs/night-report.md` first, then `docs/experiment-plan.md` for the calendar and the rules. The result of the extra test (`results/study/pairs_training/`) stays closed until the author writes a prediction in `data/chat/prediction.txt`. The introduction, discussion and conclusion of `report/main.tex` are the author's to write. All ideas are in `docs/ideas/all-ideas.md`. Update this line as the project moves.
+**Status (2026-12-29):** topic chosen by the author: idea 1, how the amount of League chat changes what a toxicity filter does with "kill". The instructor accepted it (answer received on 29 December, her suggestions are in `docs/proposal.md`). The study is done: 31 pairs, 30 trainings, answer 2 (no useful sweet spot). Read `docs/night-report.md` first, then `docs/experiment-plan.md` for the calendar and the rules. The extra test was opened on 29 December, after the author's prediction: with some of the pairs in the training the AUC goes from 0.542 to 0.757, but almost the same with "meet". The introduction, discussion and conclusion of `report/main.tex` are the author's to write. All ideas are in `docs/ideas/all-ideas.md`. Update this line as the project moves.
 
 ## Where things are
 

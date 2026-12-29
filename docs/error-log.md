@@ -178,3 +178,15 @@ No mistake changed the answer. Three agents calculated the scores, the AUCs, the
 | The weights of the original filter were not saved for each sentence. | `experiment-auditor` | `results/study/kept/base_push.csv`. The values are the same. |
 | The README could not be followed in a new copy of the repository: finished trainings and scores are in git, so some steps stopped or were skipped. | `plan-checker` | It says which folder to move first, and what works without the filters. |
 | 52 of the 124 sentences have more than 9 words, so their Shapley values are approximate. The report did not say it. | `pilot-tester` | It says so. |
+
+## Tenth round: the extra test (29 December, 21:50)
+
+The numbers were calculated by two programs and are the same. `experiment-auditor` found no leakage of verbs, pairs, sentences or matches. It asked for more careful words:
+
+| What was wrong in the first text | What was done |
+|---|---|
+| "Shared words explain a part of the rise." The difference between the 13 and the 18 threats is not certain. | "May explain." |
+| "The League chat simply does not have these examples", as the reason. The reason was not tested. | "A possible reason." |
+| "The League AUC falls." It is lower only against the comparison training. Against the start (0.937) it does not fall. | "Lower than without them." |
+| The pair sentences are read about five times, and the League messages of the comparison mostly once. The report did not say it. | It is in the appendix. |
+| The rise shows that the test can see a large change, not a small one. | The report says so. |

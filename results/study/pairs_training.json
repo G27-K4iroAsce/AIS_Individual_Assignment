@@ -1,0 +1,101 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "pairs_in_each_fold": [
+  7,
+  6,
+  6,
+  6,
+  6
+ ],
+ "verbs_in_each_fold": [
+  [
+   "destroy",
+   "kick",
+   "smash"
+  ],
+  [
+   "choke",
+   "execute",
+   "kill"
+  ],
+  [
+   "beat",
+   "jump"
+  ],
+  [
+   "end",
+   "slaughter"
+  ],
+  [
+   "crush",
+   "finish",
+   "obliterate"
+  ]
+ ],
+ "pairs_whose_threat_words_were_not_learned": [
+  "5",
+  "7",
+  "11",
+  "20",
+  "22",
+  "32",
+  "34",
+  "38",
+  "57",
+  "58",
+  "64",
+  "65",
+  "66"
+ ],
+ "before": 0.556,
+ "with_pairs": 0.757,
+ "without_pairs": 0.542,
+ "effect_of_the_pairs": {
+  "value": 0.215,
+  "interval_95": [
+   0.129,
+   0.305
+  ]
+ },
+ "effect_with_meet": {
+  "value": 0.174,
+  "interval_95": [
+   0.105,
+   0.263
+  ]
+ },
+ "effect_minus_meet": {
+  "value": 0.041,
+  "interval_95": [
+   -0.073,
+   0.136
+  ]
+ },
+ "league_with": {
+  "value": 0.939,
+  "interval_95": [
+   0.921,
+   0.968
+  ]
+ },
+ "league_without": {
+  "value": 0.944,
+  "interval_95": [
+   0.926,
+   0.972
+  ]
+ },
+ "league_effect": {
+  "value": -0.005,
+  "interval_95": [
+   -0.008,
+   -0.001
+  ]
+ }
+}

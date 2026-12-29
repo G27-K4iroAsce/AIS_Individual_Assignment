@@ -94,6 +94,8 @@ Pairs without a violent verb were kept apart as hidden threats. Two of five stay
 
 \textbf{Weights of the words.} Shapley values~\cite{lundberg2017} divide the score of a sentence among its words. A hidden word is replaced by the mask token of BERT, and the weights add up to the score of the sentence minus the score of the same sentence with every word hidden. They are exact for sentences of up to 9 words. The 52 longer sentences use 40 random orders of the words, so their weights are approximate. All scores and weights are in log-odds. We compare the weight of the verb before and after the training, in game talk and in real threats.
 
+\textbf{Positive control.} If the number does not rise, maybe our test cannot rise. So we also fine-tuned the five filters with all the League chat for 32 more steps, with some of our pairs in every mini-batch (8 threats and 8 game sentences, next to 48 League messages). We used grouped 5-fold cross-validation: all the pairs with the same verb are in the same fold, so each filter is tested only on verbs that it did not learn from pairs. In the comparison training, 8 toxic and 8 harmless League messages take the place of the pairs. The author wrote a prediction (it will rise) before the result was opened.
+
 \textbf{Uncertainty.} The intervals come from a cluster bootstrap: whole pairs, or whole matches, are drawn again 10,000 or 1,000 times. The five trainings of one size are averaged first, because they are not independent tests.
 
 \subsection{Rules fixed before the results}
@@ -106,7 +108,7 @@ A rehearsal came first, with one training of each size and 20 other pairs. It al
 \item \textbf{We cannot tell} in any other case.
 \end{enumerate}
 
-The margin is 0.10, or 10 more correct answers in 100 comparisons. \yours{why this is the smallest rise that would matter to a studio} As a sensitivity analysis we also give the answer with 0.05. The other secondary analyses were written down before the results, except two that we mark. They do not change the answer, and their intervals are not corrected for how many they are.
+The margin is 0.10, or 10 more correct answers in 100 comparisons. \yours{why this is the smallest rise that would matter to a studio} As a sensitivity analysis we also give the answer with 0.05. The other secondary analyses were written down before the results, except those that we mark. They do not change the answer, and their intervals are not corrected for how many they are.
 
 \section{Results}
 
@@ -149,6 +151,8 @@ Messages & League & Threats & Change & T & G \\
 \includegraphics[width=\columnwidth]{figures/fig2_weights.pdf}
 \caption{\label{fig:weights}Weight of the words (Shapley values, in log-odds), as a percentage of their weight in the original filter. Averages of five trainings, without intervals. The two verb lines differ for certain only at 7,981 messages. The amounts are equally spaced, not to scale. The scale of the scores also changes: they are more spread than before with 125 to 500 messages, and closer together from 1,000 on. So the lines should be compared with each other at the same amount.}
 \end{figure}
+
+\textbf{Some pairs in the training do help.} In the positive control, the AUC on verbs that were not in the learned pairs is 0.757 with pairs in the training, and 0.542 with League messages in their place. The effect is +0.215 (95\% interval from 0.129 to 0.305), and the League AUC is only 0.005 lower than without them (0.001 to 0.008). So a test of this kind can rise by a large amount when the training has examples of the difference. This does not show that it would notice a small rise. These numbers cannot be put next to Table~\ref{tab:main}, because here a threat is compared only with the game sentences of its own fold. But the same sentences with ``meet'' rise almost as much (+0.174), and the difference (+0.041, $-$0.073 to 0.136) is not shown to be above zero. So the filter may have learned that words such as ``address'' and ``irl'' are bad, and not a second meaning of the verb.
 
 \textbf{Our game sentences are harder than real chat.} They score above the 57 harmless League messages with ``kill'' or ``destroy'' 58\% of the time before the training and 80\% after it (the threats, 64\% and 83\%). So the filter calmed down more about real game talk than about our sentences. The other secondary analyses are in the Appendix, and none of them changes the answer.
 
@@ -211,6 +215,8 @@ All numbers compare the original filter with the average of the five filters tra
 \textbf{Luck.} With the 5\% line, the five filters do not all agree in 50\% of the threats with 125 and with 250 messages, and in 29\% to 40\% with 500 to 2,000. With 7,981 it is 8\%, but there the five trainings read the same messages. All five miss 18\% of the threats with 125 messages and 40\% with 7,981.
 
 \textbf{Messages that divided us.} The five threats that not all of us accepted score below the agreed threats 80\% of the time before and 67\% after. The five game sentences score above the agreed ones 57\% and 58\% of the time.
+
+\textbf{Words shared between folds.} In the positive control, no verb is in two folds, but words such as ``address'' can be. After seeing the result, we divided the threats. For the 13 threats that share no such word with the learned threats, the AUC is 0.666 with pairs and 0.539 without them. For the other 18 it is 0.822 and 0.544. So the rise does not come only from shared words, but they may explain a part of it (the difference between the two groups is not certain). Also, the filters read each pair sentence about five times, and most of the League messages of the comparison only once. At the usual line, the filters with pairs flag 63\% of the threats and 33\% of the game sentences, against 22\% and 21\% without them.
 
 \textbf{Messages without a clue.} Seven messages do not say if they are about the game, such as \quoted{im gonna find and kill you}. Its score falls from 0.89 to 0.26. All of them are in the repository, in \texttt{results/study/tables.md}.
 
