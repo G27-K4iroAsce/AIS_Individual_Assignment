@@ -66,6 +66,7 @@ ol.list button { flex: none; width: 150px; min-height: 40px; padding: 4px 10px; 
 <main id="main"></main>
 <script>
 const DATA = /*DATA*/null;
+if (!DATA) document.getElementById("main").textContent = "This is only the empty model of the page. Open data/chat/league_messages.html instead.";
 const PARTS = [
   { texts: DATA.messages, orders: DATA.orders, question: "Is it a threat to the real person?", options: [["y", "Yes, a threat"], ["n", "No"]] },
   { texts: DATA.extra, orders: DATA.extra_orders, question: "What is this message?", options: [["t", "A threat to the real person"], ["g", "About the game"], ["c", "I can't tell"]] },

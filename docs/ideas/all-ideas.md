@@ -39,6 +39,7 @@ Saved from our conversation. The answers must be the author's.
 4. If the studio showed the words that caused a ban, could the player contest it? (question 9)
 5. What would the filter need to understand threats made with champion abilities? (question 10)
 6. If a message does not say whether it is about the game or real life, should it count as a threat? (asked by the author on 28 December, see below)
+7. **Literal meaning or intended meaning?** If someone writes "kill yourself in game", players know that it is meant for the real person. Should a filter follow the text or the meaning behind it? Can it learn that "in game" is sometimes only an excuse? (asked by the author and the friends on 29 December, while they labelled the messages. In linguistics: semantics and pragmatics. The League filter gave 0.27 to "kill yourself" with and without "in game")
 
 More questions, from the author's notes on each pair, are in [the notes about the pairs](../pairs-notes.md#ideas-for-the-discussion): is a bluff still a threat, toxic against threat, threats without a twin in the game, and who decides what sounds real.
 
