@@ -1,6 +1,6 @@
 # What happened on 29 December
 
-**This file is updated during the work. Last update: 04:35. The results are not here yet.**
+**This file is updated during the work. Last update: 05:15. The results are not here yet.**
 
 ## Your inputs
 
@@ -35,6 +35,9 @@ In 6 of the 8 main pairs, someone read the **game** side as a threat. That is a 
 
 - I told you that 372 messages say "him". That number also counts "he", "his", "she" and "her". "Him" alone is in 91. The plan is corrected.
 - The plan said that if the control with "meet" also rises, the filter "learned words like house". That is probably false, because "house" appears only once in the whole training. The text now says only what we can prove.
+
+- An agent tested the extra programs before any score and found that my analysis of the messages that divided you three was wrong: even a perfect filter would look unsure. It is corrected, and written in the [error log](error-log.md).
+- The first draft of the report said too much in some places, and did not say that the assistant wrote the second version of each pair. It is corrected.
 
 ## For you to do
 

@@ -130,7 +130,7 @@ def line(ax, points, color, marker, name, shift=0.0, intervals=None):
 
 def reference(ax, y, name):
     ax.axhline(y, color=SOFT, linewidth=1, linestyle=(0, (6, 4)), zorder=1)
-    ax.annotate(name, (ax.get_xlim()[1], y), xytext=(0, 2), textcoords="offset points", ha="right", va="bottom", color=SOFT, fontsize=6.5)
+    ax.annotate(name, (ax.get_xlim()[0], y), xytext=(3, 2), textcoords="offset points", ha="left", va="bottom", color=SOFT, fontsize=6.5)
 
 
 def save(fig, folder, name):
