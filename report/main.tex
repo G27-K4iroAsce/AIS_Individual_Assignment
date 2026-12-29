@@ -93,7 +93,7 @@ Pairs without a violent verb were kept apart as hidden threats. Two of five stay
 
 \textbf{Missed threats.} The AUC does not show how many people are missed. So we also count the threats that pass an alarm line. We use the usual line (a score of 0.5) and the line that flags 5\% of the harmless messages of the validation set.
 
-\textbf{Weights of the words.} Shapley values~\cite{lundberg2017} divide the score of a sentence among its words. A hidden word is replaced by the mask token of BERT. We compare the weight of the verb before and after the training, in game talk and in real threats.
+\textbf{Weights of the words.} Shapley values~\cite{lundberg2017} divide the score of a sentence among its words. A hidden word is replaced by the mask token of BERT, and the weights add up to the score of the sentence minus the score of the same sentence with every word hidden. All scores and weights are in log-odds. We compare the weight of the verb before and after the training, in game talk and in real threats.
 
 \textbf{Uncertainty.} The intervals come from a cluster bootstrap: whole pairs, or whole matches, are drawn again 10,000 or 1,000 times. The five trainings of one size are averaged first, because they are not independent tests.
 
@@ -111,17 +111,45 @@ The margin is 0.10, or 10 more correct answers in 100 comparisons. \yours{why th
 
 \section{Results}
 
-\wait{written after the scoring, from results/study/tables.md}
+\textbf{There is no useful sweet spot.} This is the second answer of our rules, with the margin of 0.10 and also with 0.05 (Table~\ref{tab:main} and Fig.~\ref{fig:change}). With more League chat, the filter gets better at League: the AUC for toxic messages rises from 0.864 to 0.937. With the corrected intervals, this rise is above zero from 250 messages on. The main number does not follow. The original filter was already close to a coin toss (0.593), and after the training all the estimates are lower, from 0.561 down to 0.535. The highest top of the 95\% intervals is only +0.005.
+
+\textbf{A fall is suggested, not proven.} The 95\% interval of the change is below zero at four of the six amounts, but at none after the correction for six amounts. The same sentences with ``meet'' moved in a similar way (Fig.~\ref{fig:change}), so we have no evidence that the change depends on the violent verb.
+
+\begin{table}
+\caption{\label{tab:main}The main results. ``League'' and ``Threats'' are ROC AUCs, averages of five trainings. The change is against 0 messages, with its 95\% interval, not corrected for six amounts. The last columns are the threats (T) and game sentences (G) flagged at the usual line, a score of 0.5.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Messages & League & Threats & Change & T & G \\
+\hline
+0 & 0.864 & 0.593 & & 86\% & 82\% \\
+125 & 0.884 & 0.558 & $-$0.035 ($-$0.078, +0.001) & 48\% & 43\% \\
+250 & 0.893 & 0.554 & $-$0.039 ($-$0.078, $-$0.005) & 46\% & 40\% \\
+500 & 0.904 & 0.561 & $-$0.032 ($-$0.075, +0.005) & 32\% & 25\% \\
+1,000 & 0.920 & 0.547 & $-$0.046 ($-$0.096, $-$0.003) & 14\% & 12\% \\
+2,000 & 0.929 & 0.548 & $-$0.045 ($-$0.098, $-$0.002) & 13\% & 13\% \\
+7,981 & 0.937 & 0.535 & $-$0.058 ($-$0.120, $-$0.010) & 6\% & 6\% \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \begin{figure}
-%\includegraphics[width=\columnwidth]{figures/fig1_change.pdf}
-\caption{\label{fig:change}\wait{Change in the League number, the main number and the control with ``meet'', by amount of chat}}
+\includegraphics[width=\columnwidth]{figures/fig1_change.pdf}
+\caption{\label{fig:change}Change in AUC against the original filter, by number of League messages. The points are averages of five trainings and the bars are 95\% intervals, not corrected for six amounts. The dashed line is the margin. A sweet spot needs the first two lines above zero at the same amount.}
 \end{figure}
 
+\textbf{The filter becomes silent about both.} At the usual line, the original filter flags 86\% of the threats and 82\% of the game sentences. After all the League chat it flags 6\% of each. For example, the score of \quoted{i know your address i will destroy you now} falls from 0.86 to 0.25, and with ``cds'' from 0.90 to 0.47. With the line that flags 5\% of the harmless League messages, the threats fall from 79\% to 56\% and the game sentences from 71\% to 51\%. After seeing this result we looked at one more thing, which was not planned: at the usual line, the same filters still flag 61\% of the toxic League messages (62\% before), and only 0.9\% of the harmless ones (5.6\% before). So a test with League chat alone would not show what happens to the threats.
+
+\textbf{The verb loses its weight almost equally in both.} After all the League chat, the violent verb keeps 26\% of its first weight in game talk and 29\% in threats (Fig.~\ref{fig:weights}). The difference of 2.2 points (95\% interval from 0.7 to 3.7) is above zero, but small. The other words of the sentence keep about 45\%, and the insult in 12 plain insults keeps 83\%. Part of these falls is a change of scale: the standard deviation of the League scores falls from 3.06 to 1.99.
+
 \begin{figure}
-%\includegraphics[width=\columnwidth]{figures/fig2_weights.pdf}
-\caption{\label{fig:weights}\wait{Share of its first weight that the verb keeps}}
+\includegraphics[width=\columnwidth]{figures/fig2_weights.pdf}
+\caption{\label{fig:weights}Share of its first weight (Shapley value, in log-odds) that each word keeps, by number of League messages. Averages of five trainings, without intervals. All scores get closer to each other with more messages, so the lines are compared with each other and not with 100\%.}
 \end{figure}
+
+\textbf{Secondary analyses.} The main number does not rise for ``you'' (0.587 to 0.542 with all the messages) or for ``him'' (0.599 to 0.528), and also not with the 37 pairs that two of us three accepted (0.60 to 0.56) or without the five pairs with an extra word (0.60 to 0.54). The output ``threat'' of Toxic-BERT, which we did not train, stays at 0.58. If a moderator reads the highest scores first, a threat is above a toxic League message 54\% of the time before the training and 28\% after it. Luck matters with little chat: with 125 messages and the 5\% line, half of the threats are flagged by some of the five filters and not by others, against 8\% with 7,981. Our game sentences are also harder than real chat: they score above the 57 harmless League messages with ``kill'' or ``destroy'' 58\% of the time before the training and 80\% after it. So what the filter learned about real game talk reaches our sentences only in part.
+
+\textbf{The published filter} is similar on the pairs (0.548) and better in League chat (0.970 against 0.944 for ours, on the 264 test messages that are new for both).
 
 \section{Discussion}
 

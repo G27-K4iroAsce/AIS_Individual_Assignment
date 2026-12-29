@@ -1,19 +1,19 @@
 # Tables
 
-Written by `pilot/chat/study_output.py`. Answer 2: no useful sweet spot: at every size the main number rises by less than the margin (margin 0.10). The control: the threats are not shown to rise at any size, so there is no rise to explain.
+Written by `pilot/chat/study_output.py`. Answer 2: no useful sweet spot: at every size the main number rises by less than the margin (margin 0.10). Do the threats fall? below zero with the 95% interval: 250, 1,000, 2,000, 7,981 messages; with the interval corrected for six sizes: no size. The control: the threats are not shown to rise at any size, so there is no rise to explain.
 
 ## The main numbers
 
-| League messages | League chat (AUC) | Threats (AUC) | Change in threats, 95% interval | Change with "meet" | Threats minus "meet" |
-| --- | --- | --- | --- | --- | --- |
-| 0 | 0.864 | 0.593 | start | start | start |
-| 125 | 0.884 | 0.558 | -0.035 (-0.078 to +0.001) | -0.018 (-0.055 to +0.016) | -0.017 (-0.063 to +0.024) |
-| 250 | 0.893 | 0.554 | -0.039 (-0.078 to -0.005) | -0.027 (-0.069 to +0.014) | -0.011 (-0.058 to +0.030) |
-| 500 | 0.904 | 0.561 | -0.032 (-0.075 to +0.005) | -0.020 (-0.064 to +0.024) | -0.012 (-0.061 to +0.029) |
-| 1,000 | 0.920 | 0.547 | -0.046 (-0.096 to -0.003) | -0.025 (-0.080 to +0.026) | -0.021 (-0.078 to +0.029) |
-| 2,000 | 0.929 | 0.548 | -0.045 (-0.098 to -0.002) | -0.040 (-0.105 to +0.014) | -0.005 (-0.061 to +0.049) |
-| 7,981 | 0.937 | 0.535 | -0.058 (-0.120 to -0.010) | -0.067 (-0.146 to +0.000) | +0.009 (-0.056 to +0.082) |
-| published filter (comparison) | 0.970, ours 0.944 (only the 264 new messages) | 0.548 | -0.045 (-0.124 to +0.018) |  | -0.034 (-0.114 to +0.040) |
+| League messages | League chat (AUC) | Threats (AUC) | Change in threats, 95% interval | The same interval, corrected for six sizes | Change with "meet" | Threats minus "meet" |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0.864 | 0.593 | start | start | start | start |
+| 125 | 0.884 | 0.558 | -0.035 (-0.078 to +0.001) | -0.094 to +0.015 | -0.018 (-0.055 to +0.016) | -0.017 (-0.063 to +0.024) |
+| 250 | 0.893 | 0.554 | -0.039 (-0.078 to -0.005) | -0.093 to +0.008 | -0.027 (-0.069 to +0.014) | -0.011 (-0.058 to +0.030) |
+| 500 | 0.904 | 0.561 | -0.032 (-0.075 to +0.005) | -0.091 to +0.020 | -0.020 (-0.064 to +0.024) | -0.012 (-0.061 to +0.029) |
+| 1,000 | 0.920 | 0.547 | -0.046 (-0.096 to -0.003) | -0.115 to +0.015 | -0.025 (-0.080 to +0.026) | -0.021 (-0.078 to +0.029) |
+| 2,000 | 0.929 | 0.548 | -0.045 (-0.098 to -0.002) | -0.118 to +0.015 | -0.040 (-0.105 to +0.014) | -0.005 (-0.061 to +0.049) |
+| 7,981 | 0.937 | 0.535 | -0.058 (-0.120 to -0.010) | -0.144 to +0.005 | -0.067 (-0.146 to +0.000) | +0.009 (-0.056 to +0.082) |
+| published filter (comparison) | 0.970, ours 0.944 (only the 264 new messages) | 0.548 | -0.045 (-0.124 to +0.018) |  |  | -0.034 (-0.114 to +0.040) |
 
 ## Controls (change in AUC, and "read together" in log-odds)
 

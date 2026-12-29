@@ -46,7 +46,9 @@ def answer(sizes, margin):
         meet = "" if both else f"only the threats are shown to rise, not League chat at the same size ({count(rises)}); "
         meet += f"with {count(more)}, the threats rise more than the same sentences with \"meet\"" if more else "the rise is not shown to be larger than with \"meet\", so there is no evidence that the filter reads the verb and the place together"
     complete = {x["messages"]: len(x["seeds"]) for x in sizes} == {n: SEEDS for n in SIZES}
-    return {"answer": number, "in_words": words, "margin": margin, "sizes_where_both_rise": both, "with_meet": meet, "threats_minus_meet": controls, "every_rise_is_below_the_margin": small, "highest_top_of_the_95_intervals": max(x["threat_change"]["interval_95"][1] for x in sizes),
+    below = lambda key: [x["messages"] for x in sizes if x["threat_change"][key][1] < 0]
+    fall = f"below zero with the 95% interval: {count(below('interval_95')) if below('interval_95') else 'no size'}; with the interval corrected for six sizes: {count(below('interval_for_all_sizes')) if below('interval_for_all_sizes') else 'no size'}"
+    return {"answer": number, "in_words": words, "do_the_threats_fall": fall, "margin": margin, "sizes_where_both_rise": both, "with_meet": meet, "threats_minus_meet": controls, "every_rise_is_below_the_margin": small, "highest_top_of_the_95_intervals": max(x["threat_change"]["interval_95"][1] for x in sizes),
             "final": complete, **({} if complete else {"warning": "not all the 30 trainings are here, so this is not the answer of the study"})}
 
 
@@ -60,14 +62,14 @@ def tables(res, more):
     """Every number that the report may need, so that none is copied by hand. more: the other results files, by name."""
     published, league, friends, extra = (more.get(k) for k in ("published", "published_league", "friends", "extra_messages"))
     start, sizes = res["before_training"], res["sizes"]
-    main = [["League messages", "League chat (AUC)", "Threats (AUC)", "Change in threats, 95% interval", "Change with \"meet\"", "Threats minus \"meet\""],
-            ["0", f"{start['auc_toxic_league_messages']:.3f}", f"{start['auc_threats']:.3f}", "start", "start", "start"]]
+    main = [["League messages", "League chat (AUC)", "Threats (AUC)", "Change in threats, 95% interval", "The same interval, corrected for six sizes", "Change with \"meet\"", "Threats minus \"meet\""],
+            ["0", f"{start['auc_toxic_league_messages']:.3f}", f"{start['auc_threats']:.3f}", "start", "start", "start", "start"]]
     for x in sizes:
         control, minus = x["controls"].get("harmless_verb"), x.get("threat_change_minus_harmless_verb")
-        main.append([f"{x['messages']:,}", f"{x['auc_toxic_league_messages']:.3f}", f"{x['auc_threats']:.3f}", with_interval(x["threat_change"]), with_interval(control) if control else "", with_interval(minus) if minus else ""])
+        main.append([f"{x['messages']:,}", f"{x['auc_toxic_league_messages']:.3f}", f"{x['auc_threats']:.3f}", with_interval(x["threat_change"]), "{} to {}".format(*map(signed, x["threat_change"]["interval_for_all_sizes"])), with_interval(control) if control else "", with_interval(minus) if minus else ""])
     if published:
         part = next(iter(published["auc_threats"]))
-        main.append(["published filter (comparison)", f"{league['auc']['new for both']['published']:.3f}, ours {league['auc']['new for both']['ours']:.3f} (only the {league['auc']['new for both']['messages']} new messages)" if league else "", f"{published['auc_threats'][part]['published']:.3f}", with_interval(published["threat_change"]), "", with_interval(published["threat_change_minus_harmless_verb"])])
+        main.append(["published filter (comparison)", f"{league['auc']['new for both']['published']:.3f}, ours {league['auc']['new for both']['ours']:.3f} (only the {league['auc']['new for both']['messages']} new messages)" if league else "", f"{published['auc_threats'][part]['published']:.3f}", with_interval(published["threat_change"]), "", "", with_interval(published["threat_change_minus_harmless_verb"])])
     flagged = [["League messages", "Threats, usual line", "Game talk, usual line", "Threats, 5% line", "Game talk, 5% line"]]
     keys = ["usual_line_real", "usual_line_game", "5_percent_real", "5_percent_game"]
     if all("flag_change" in x for x in sizes):
@@ -157,10 +159,12 @@ def figures(res, margin, folder):
     if kept:
         fig, ax = plt.subplots(figsize=(3.4, 2.4))
         frame(ax, "Weight that is kept (%)")
+        line(ax, [(0, 100.0)] + [(x["messages"], 50 * (x["push_kept"]["rest_game"] + x["push_kept"]["rest_real"])) for x in kept], SOFT, "D", "The other words of the sentence", 0.0)
         for name, k, color, marker, shift in (("Violent verb, game talk", "verb_game", BLUE, "o", -0.06), ("Violent verb, real threat", "verb_real", ORANGE, "s", 0.06), ("Plain insult", "insult", AQUA, "^", 0.0)):
             line(ax, [(0, 100.0)] + [(x["messages"], 100 * x["push_kept"][k]) for x in kept], color, marker, name, shift)
         ax.set_ylim(0, max(110, ax.get_ylim()[1]))
-        fig.legend(loc="lower center", bbox_to_anchor=(0.55, 0.89), ncol=1, fontsize=7, handlelength=2.2)
+        shown = ax.get_legend_handles_labels()
+        fig.legend(*(x[1:] + x[:1] for x in shown), loc="lower center", bbox_to_anchor=(0.55, 0.89), ncol=1, fontsize=7, handlelength=2.2)
         save(fig, folder, "fig2_weights")
 
 
@@ -182,7 +186,7 @@ if __name__ == "__main__":
         sys.exit(f"the margin is {margin}, and it must be a change in AUC between 0 and 0.5")
     said = answer(res["sizes"], margin)
     said["with_another_margin"] = {f"{x:g}": {k: answer(res["sizes"], x)[k] for k in ("answer", "in_words")} for x in others}
-    head = f"# Tables{' (TEST with the rehearsal, not evidence)' if test else ''}\n\nWritten by `pilot/chat/study_output.py`. Answer {said['answer']}: {said['in_words']} (margin {margin:.2f}). The control: {said['with_meet']}." + (" Every rise is below the margin." if certain_but_small(said) else "") + (f"\n\n**{said['warning']}**" if "warning" in said else "")
+    head = f"# Tables{' (TEST with the rehearsal, not evidence)' if test else ''}\n\nWritten by `pilot/chat/study_output.py`. Answer {said['answer']}: {said['in_words']} (margin {margin:.2f}). Do the threats fall? {said['do_the_threats_fall']}. The control: {said['with_meet']}." + (" Every rise is below the margin." if certain_but_small(said) else "") + (f"\n\n**{said['warning']}**" if "warning" in said else "")
     (folder / "answer.json").write_text(json.dumps(said, indent=1), encoding="utf-8")
     (folder / "tables.md").write_text(markdown(tables(res, more), head), encoding="utf-8")
     figures(res, margin, pictures)

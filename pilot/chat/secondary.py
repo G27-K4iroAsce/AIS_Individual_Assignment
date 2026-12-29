@@ -92,6 +92,14 @@ def from_saved(runs, d, val, test):
         if "meet" in far:
             far["verb_minus_meet"] = [v - m for v, m in zip(far["verb"], far["meet"])]
         x["distance_in_standard_deviations"] = {k: three(*v, lambda q: one @ q) for k, v in far.items()}
+        # 10. added after the results: does the filter still flag toxic League messages at the usual line?
+        in_test = (chat["part"] == "test").to_numpy()
+        names, code = np.unique(chat.loc[in_test, "chatlog_id"], return_inverse=True)
+        times = np.vstack([np.ones(len(names)), a.drawn_again(len(names)) * len(names)])[:, code]
+        x["league_flagged_at_the_usual_line"] = {}
+        for name, label in (("toxic", 1), ("harmless", 0)):
+            of = (chat.loc[in_test, "y"] == label).to_numpy()
+            x["league_flagged_at_the_usual_line"][name] = three(*(np.mean([c[in_test] > 0 for c in league[s]], axis=0) for s in ("step_0", AFTER)), lambda v: (times[:, of] @ v[of]) / times[:, of].sum(1))
         # 6. luck
         harmless = ((chat["part"] == "validation") & (chat["y"] == 0)).to_numpy()
         real = (d["meaning"] == "real").to_numpy()
@@ -148,7 +156,7 @@ def from_all_scores(s, d, answers):
 def markdown(res):
     cell = lambda r: f"{r['value']:+.3f} ({r['interval_95'][0]:+.3f} to {r['interval_95'][1]:+.3f})"
     level = lambda r: f"{r['before']['value']:.2f} to {r['after']['value']:.2f}, change {cell(r['change'])}"
-    lines, saved, more = ["# Secondary analyses", "", f"Written by `pilot/chat/secondary.py`{'' if STUDY else ' (TEST with the rehearsal, not evidence)'}. Declared in the plan before any score. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of {'five trainings' if STUDY else 'one training'}.", ""], res["saved"]["sizes"], res.get("all_scores", {}).get("sizes", [])
+    lines, saved, more = ["# Secondary analyses", "", f"Written by `pilot/chat/secondary.py`{'' if STUDY else ' (TEST with the rehearsal, not evidence)'}. Declared in the plan before any score, except number 10. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of {'five trainings' if STUDY else 'one training'}.", ""], res["saved"]["sizes"], res.get("all_scores", {}).get("sizes", [])
 
     def table(title, head, rows):
         lines.extend([f"## {title}", "", "| " + " | ".join(["League messages"] + head) + " |", "|" + " --- |" * (len(head) + 1), *("| " + " | ".join(r) + " |" for r in rows), ""])
@@ -161,6 +169,7 @@ def markdown(res):
     table("5b. Distance between the threat and the game sentence, in standard deviations of the League test scores", ["With the violent verb", "With \"meet\"", "Violent verb minus \"meet\""], [[size(x), *(level(x["distance_in_standard_deviations"][k]) if k in x["distance_in_standard_deviations"] else "" for k in ("verb", "meet", "verb_minus_meet"))] for x in saved])
     luck = lambda r: f"{r['count']} ({100 * r['value']:.0f}%, {100 * r['interval_95'][0]:.0f}% to {100 * r['interval_95'][1]:.0f}%)"
     table("6. Luck, at the 5% alarm line", ["Threats where the filters do not all agree", "Threats that all miss", "Flagged by each filter", "League number, lowest to highest"], [[size(x), luck(q["not_all_filters_agree"]), luck(q["all_filters_miss_it"]), ", ".join(map(str, q["flagged_by_each_filter"])) + f" of {q['threats']}", " to ".join(f"{v:.3f}" for v in q["league_auc_lowest_and_highest"])] for x in saved for q in [x["luck_at_the_5_percent_line"]]])
+    table("10. ADDED AFTER THE RESULTS: League test messages flagged at the usual line (0.5)", ["Toxic", "Harmless"], [[size(x), *(level(x["league_flagged_at_the_usual_line"][k]) for k in ("toxic", "harmless"))] for x in saved])
     if more:
         count = res["all_scores"]["pairs"]
         table("7. Other choices of pairs (AUC of the threats)", [f"Final pairs ({count['final_pairs']})", f"Majority of the people ({count['majority_of_the_people']})", f"Without the extra word ({count['without_the_extra_word']})"], [[size(x), *(level(x[k]) for k in count)] for x in more])

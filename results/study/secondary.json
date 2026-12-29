@@ -229,6 +229,54 @@
       }
      }
     },
+    "league_flagged_at_the_usual_line": {
+     "toxic": {
+      "before": {
+       "value": 0.622,
+       "interval_95": [
+        0.549,
+        0.71
+       ]
+      },
+      "after": {
+       "value": 0.617,
+       "interval_95": [
+        0.556,
+        0.688
+       ]
+      },
+      "change": {
+       "value": -0.005,
+       "interval_95": [
+        -0.059,
+        0.046
+       ]
+      }
+     },
+     "harmless": {
+      "before": {
+       "value": 0.056,
+       "interval_95": [
+        0.042,
+        0.07
+       ]
+      },
+      "after": {
+       "value": 0.037,
+       "interval_95": [
+        0.03,
+        0.043
+       ]
+      },
+      "change": {
+       "value": -0.02,
+       "interval_95": [
+        -0.028,
+        -0.01
+       ]
+      }
+     }
+    },
     "luck_at_the_5_percent_line": {
      "threats": 62,
      "not_all_filters_agree": {
@@ -482,6 +530,54 @@
        "interval_95": [
         0.004,
         0.161
+       ]
+      }
+     }
+    },
+    "league_flagged_at_the_usual_line": {
+     "toxic": {
+      "before": {
+       "value": 0.622,
+       "interval_95": [
+        0.549,
+        0.71
+       ]
+      },
+      "after": {
+       "value": 0.627,
+       "interval_95": [
+        0.563,
+        0.702
+       ]
+      },
+      "change": {
+       "value": 0.004,
+       "interval_95": [
+        -0.052,
+        0.06
+       ]
+      }
+     },
+     "harmless": {
+      "before": {
+       "value": 0.056,
+       "interval_95": [
+        0.042,
+        0.07
+       ]
+      },
+      "after": {
+       "value": 0.026,
+       "interval_95": [
+        0.021,
+        0.031
+       ]
+      },
+      "change": {
+       "value": -0.03,
+       "interval_95": [
+        -0.041,
+        -0.019
        ]
       }
      }
@@ -743,6 +839,54 @@
       }
      }
     },
+    "league_flagged_at_the_usual_line": {
+     "toxic": {
+      "before": {
+       "value": 0.622,
+       "interval_95": [
+        0.549,
+        0.71
+       ]
+      },
+      "after": {
+       "value": 0.64,
+       "interval_95": [
+        0.561,
+        0.738
+       ]
+      },
+      "change": {
+       "value": 0.018,
+       "interval_95": [
+        -0.046,
+        0.089
+       ]
+      }
+     },
+     "harmless": {
+      "before": {
+       "value": 0.056,
+       "interval_95": [
+        0.042,
+        0.07
+       ]
+      },
+      "after": {
+       "value": 0.02,
+       "interval_95": [
+        0.016,
+        0.025
+       ]
+      },
+      "change": {
+       "value": -0.036,
+       "interval_95": [
+        -0.048,
+        -0.023
+       ]
+      }
+     }
+    },
     "luck_at_the_5_percent_line": {
      "threats": 62,
      "not_all_filters_agree": {
@@ -996,6 +1140,54 @@
        "interval_95": [
         -0.065,
         0.094
+       ]
+      }
+     }
+    },
+    "league_flagged_at_the_usual_line": {
+     "toxic": {
+      "before": {
+       "value": 0.622,
+       "interval_95": [
+        0.549,
+        0.71
+       ]
+      },
+      "after": {
+       "value": 0.638,
+       "interval_95": [
+        0.57,
+        0.722
+       ]
+      },
+      "change": {
+       "value": 0.016,
+       "interval_95": [
+        -0.046,
+        0.081
+       ]
+      }
+     },
+     "harmless": {
+      "before": {
+       "value": 0.056,
+       "interval_95": [
+        0.042,
+        0.07
+       ]
+      },
+      "after": {
+       "value": 0.017,
+       "interval_95": [
+        0.013,
+        0.021
+       ]
+      },
+      "change": {
+       "value": -0.04,
+       "interval_95": [
+        -0.052,
+        -0.027
        ]
       }
      }
@@ -1257,6 +1449,54 @@
       }
      }
     },
+    "league_flagged_at_the_usual_line": {
+     "toxic": {
+      "before": {
+       "value": 0.622,
+       "interval_95": [
+        0.549,
+        0.71
+       ]
+      },
+      "after": {
+       "value": 0.649,
+       "interval_95": [
+        0.576,
+        0.743
+       ]
+      },
+      "change": {
+       "value": 0.027,
+       "interval_95": [
+        -0.029,
+        0.095
+       ]
+      }
+     },
+     "harmless": {
+      "before": {
+       "value": 0.056,
+       "interval_95": [
+        0.042,
+        0.07
+       ]
+      },
+      "after": {
+       "value": 0.015,
+       "interval_95": [
+        0.011,
+        0.019
+       ]
+      },
+      "change": {
+       "value": -0.042,
+       "interval_95": [
+        -0.053,
+        -0.029
+       ]
+      }
+     }
+    },
     "luck_at_the_5_percent_line": {
      "threats": 62,
      "not_all_filters_agree": {
@@ -1510,6 +1750,54 @@
        "interval_95": [
         -0.017,
         0.166
+       ]
+      }
+     }
+    },
+    "league_flagged_at_the_usual_line": {
+     "toxic": {
+      "before": {
+       "value": 0.622,
+       "interval_95": [
+        0.549,
+        0.71
+       ]
+      },
+      "after": {
+       "value": 0.609,
+       "interval_95": [
+        0.537,
+        0.688
+       ]
+      },
+      "change": {
+       "value": -0.013,
+       "interval_95": [
+        -0.083,
+        0.05
+       ]
+      }
+     },
+     "harmless": {
+      "before": {
+       "value": 0.056,
+       "interval_95": [
+        0.042,
+        0.07
+       ]
+      },
+      "after": {
+       "value": 0.009,
+       "interval_95": [
+        0.006,
+        0.012
+       ]
+      },
+      "change": {
+       "value": -0.047,
+       "interval_95": [
+        -0.06,
+        -0.034
        ]
       }
      }

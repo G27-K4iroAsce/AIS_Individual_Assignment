@@ -1,6 +1,6 @@
 # Secondary analyses
 
-Written by `pilot/chat/secondary.py`. Declared in the plan before any score. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of five trainings.
+Written by `pilot/chat/secondary.py`. Declared in the plan before any score, except number 10. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of five trainings.
 
 ## 1. "You" and "him" (AUC of the threats)
 
@@ -67,6 +67,17 @@ Written by `pilot/chat/secondary.py`. Declared in the plan before any score. The
 | 1,000 | 19 (31%, 21% to 42%) | 27 (44%, 34% to 55%) | 32, 26, 34, 31, 17 of 62 | 0.907 to 0.930 |
 | 2,000 | 25 (40%, 29% to 53%) | 16 (26%, 14% to 39%) | 30, 24, 45, 22, 30 of 62 | 0.923 to 0.936 |
 | 7,981 | 5 (8%, 2% to 14%) | 25 (40%, 29% to 52%) | 33, 36, 32, 37, 34 of 62 | 0.935 to 0.938 |
+
+## 10. ADDED AFTER THE RESULTS: League test messages flagged at the usual line (0.5)
+
+| League messages | Toxic | Harmless |
+| --- | --- | --- |
+| 125 | 0.62 to 0.62, change -0.005 (-0.059 to +0.046) | 0.06 to 0.04, change -0.020 (-0.028 to -0.010) |
+| 250 | 0.62 to 0.63, change +0.004 (-0.052 to +0.060) | 0.06 to 0.03, change -0.030 (-0.041 to -0.019) |
+| 500 | 0.62 to 0.64, change +0.018 (-0.046 to +0.089) | 0.06 to 0.02, change -0.036 (-0.048 to -0.023) |
+| 1,000 | 0.62 to 0.64, change +0.016 (-0.046 to +0.081) | 0.06 to 0.02, change -0.040 (-0.052 to -0.027) |
+| 2,000 | 0.62 to 0.65, change +0.027 (-0.029 to +0.095) | 0.06 to 0.01, change -0.042 (-0.053 to -0.029) |
+| 7,981 | 0.62 to 0.61, change -0.013 (-0.083 to +0.050) | 0.06 to 0.01, change -0.047 (-0.060 to -0.034) |
 
 ## 7. Other choices of pairs (AUC of the threats)
 

@@ -1,6 +1,7 @@
 {
  "answer": 2,
  "in_words": "no useful sweet spot: at every size the main number rises by less than the margin",
+ "do_the_threats_fall": "below zero with the 95% interval: 250, 1,000, 2,000, 7,981 messages; with the interval corrected for six sizes: no size",
  "margin": 0.1,
  "sizes_where_both_rise": [],
  "with_meet": "the threats are not shown to rise at any size, so there is no rise to explain",
