@@ -70,7 +70,7 @@ Function `data` in `pilot/chat/retrain.py`. It gives the same result every time.
 
 1. **Read the League messages.** 15,171 messages in English, from 102 matches of the public set L2DTnH. We use the labels that its authors corrected (column `label`).
 2. **Divide whole matches, at random and only once:** 71 matches for training, 15 for validation, 16 for the test. A match is never in two parts, because players repeat words and jokes in the same match.
-3. **Remove repeated messages between the parts.** Short messages like "gg" are written in many matches. If one is in the test, it leaves the other two parts, so the filter is never tested on a message it learned.
+3. **Remove repeated messages between the parts.** Short messages like "gg" are written in many matches. If one is in the test, it leaves the other two parts, so the filter is never tested on a message with exactly the same words. Capital letters and extra spaces are ignored in this comparison, but punctuation is not: 473 of the 2,057 test messages still have a near copy in the training ("gg!" and "gg"). The effect is small: without them, the gain in League chat with 7,981 messages is 0.069 and not 0.074 (`results/study/training_check.json`).
 
 | Part | Used for | Matches | Messages before | Messages after | Toxic |
 |---|---|---|---|---|---|
