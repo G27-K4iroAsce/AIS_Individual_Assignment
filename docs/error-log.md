@@ -190,3 +190,14 @@ The numbers were calculated by two programs and are the same. `experiment-audito
 | "The League AUC falls." It is lower only against the comparison training. Against the start (0.937) it does not fall. | "Lower than without them." |
 | The pair sentences are read about five times, and the League messages of the comparison mostly once. The report did not say it. | It is in the appendix. |
 | The rise shows that the test can see a large change, not a small one. | The report says so. |
+
+## Eleventh round: the comparison with the published filter (29 December, 23:50)
+
+The author asked why the filter of the authors of the data is better. `experiment-auditor` calculated the numbers again with its own code. No number was wrong, but the explanation was too strong:
+
+| What was wrong in the first text | What was done |
+|---|---|
+| The night report showed the published filter only in the sentence where it does best, so it looked better at threats. Found by the author's question. | The section compares both filters on all the pairs. |
+| "The longer training or the new output" explains the gap. The learning rate and the choice of the best epoch are different too. | It says "the way of training", with the four parts. |
+| "Not the extra messages" rests on 264 messages. | "Seem to add little", with the intervals. |
+| "The same learning rate" is true only for the highest value, and the table did not have the line to flag a message. | Both are in the table. |

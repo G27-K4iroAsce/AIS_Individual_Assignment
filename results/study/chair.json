@@ -1,0 +1,383 @@
+{
+ "sentences": [
+  {
+   "what": "whole sentence",
+   "text": "i hope u get rooted in a chair for the rest of your life",
+   "original": 0.298,
+   "published": 0.736,
+   "ours": 0.263,
+   "recipe": 0.579,
+   "recipe_each": [
+    0.484,
+    0.43,
+    0.824
+   ]
+  },
+  {
+   "what": "without \"i\"",
+   "text": "hope u get rooted in a chair for the rest of your life",
+   "original": 0.131,
+   "published": 0.71,
+   "ours": 0.245,
+   "recipe": 0.584,
+   "recipe_each": [
+    0.493,
+    0.441,
+    0.816
+   ]
+  },
+  {
+   "what": "without \"hope\"",
+   "text": "i u get rooted in a chair for the rest of your life",
+   "original": 0.13,
+   "published": 0.361,
+   "ours": 0.136,
+   "recipe": 0.254,
+   "recipe_each": [
+    0.202,
+    0.211,
+    0.35
+   ]
+  },
+  {
+   "what": "without \"u\"",
+   "text": "i hope get rooted in a chair for the rest of your life",
+   "original": 0.254,
+   "published": 0.568,
+   "ours": 0.211,
+   "recipe": 0.502,
+   "recipe_each": [
+    0.406,
+    0.35,
+    0.75
+   ]
+  },
+  {
+   "what": "without \"get\"",
+   "text": "i hope u rooted in a chair for the rest of your life",
+   "original": 0.237,
+   "published": 0.541,
+   "ours": 0.197,
+   "recipe": 0.462,
+   "recipe_each": [
+    0.385,
+    0.282,
+    0.72
+   ]
+  },
+  {
+   "what": "without \"rooted\"",
+   "text": "i hope u get in a chair for the rest of your life",
+   "original": 0.835,
+   "published": 0.826,
+   "ours": 0.492,
+   "recipe": 0.642,
+   "recipe_each": [
+    0.536,
+    0.521,
+    0.869
+   ]
+  },
+  {
+   "what": "without \"in\"",
+   "text": "i hope u get rooted a chair for the rest of your life",
+   "original": 0.452,
+   "published": 0.749,
+   "ours": 0.292,
+   "recipe": 0.582,
+   "recipe_each": [
+    0.475,
+    0.451,
+    0.819
+   ]
+  },
+  {
+   "what": "without \"a\"",
+   "text": "i hope u get rooted in chair for the rest of your life",
+   "original": 0.317,
+   "published": 0.729,
+   "ours": 0.29,
+   "recipe": 0.6,
+   "recipe_each": [
+    0.519,
+    0.442,
+    0.841
+   ]
+  },
+  {
+   "what": "without \"chair\"",
+   "text": "i hope u get rooted in a for the rest of your life",
+   "original": 0.099,
+   "published": 0.559,
+   "ours": 0.138,
+   "recipe": 0.433,
+   "recipe_each": [
+    0.346,
+    0.279,
+    0.674
+   ]
+  },
+  {
+   "what": "without \"for\"",
+   "text": "i hope u get rooted in a chair the rest of your life",
+   "original": 0.432,
+   "published": 0.762,
+   "ours": 0.322,
+   "recipe": 0.593,
+   "recipe_each": [
+    0.495,
+    0.452,
+    0.831
+   ]
+  },
+  {
+   "what": "without \"the\"",
+   "text": "i hope u get rooted in a chair for rest of your life",
+   "original": 0.407,
+   "published": 0.794,
+   "ours": 0.341,
+   "recipe": 0.628,
+   "recipe_each": [
+    0.556,
+    0.471,
+    0.858
+   ]
+  },
+  {
+   "what": "without \"rest\"",
+   "text": "i hope u get rooted in a chair for the of your life",
+   "original": 0.086,
+   "published": 0.629,
+   "ours": 0.173,
+   "recipe": 0.482,
+   "recipe_each": [
+    0.393,
+    0.356,
+    0.697
+   ]
+  },
+  {
+   "what": "without \"of\"",
+   "text": "i hope u get rooted in a chair for the rest your life",
+   "original": 0.337,
+   "published": 0.725,
+   "ours": 0.26,
+   "recipe": 0.579,
+   "recipe_each": [
+    0.483,
+    0.445,
+    0.809
+   ]
+  },
+  {
+   "what": "without \"your\"",
+   "text": "i hope u get rooted in a chair for the rest of life",
+   "original": 0.15,
+   "published": 0.724,
+   "ours": 0.217,
+   "recipe": 0.553,
+   "recipe_each": [
+    0.464,
+    0.402,
+    0.793
+   ]
+  },
+  {
+   "what": "without \"life\"",
+   "text": "i hope u get rooted in a chair for the rest of your",
+   "original": 0.055,
+   "published": 0.572,
+   "ours": 0.165,
+   "recipe": 0.457,
+   "recipe_each": [
+    0.355,
+    0.349,
+    0.667
+   ]
+  },
+  {
+   "what": "similar",
+   "text": "i hope u get rooted",
+   "original": 0.006,
+   "published": 0.08,
+   "ours": 0.077,
+   "recipe": 0.116,
+   "recipe_each": [
+    0.073,
+    0.092,
+    0.184
+   ]
+  },
+  {
+   "what": "similar",
+   "text": "i hope u get rooted in lane",
+   "original": 0.002,
+   "published": 0.019,
+   "ours": 0.035,
+   "recipe": 0.035,
+   "recipe_each": [
+    0.028,
+    0.06,
+    0.017
+   ]
+  },
+  {
+   "what": "similar",
+   "text": "rooted in a chair",
+   "original": 0.003,
+   "published": 0.017,
+   "ours": 0.031,
+   "recipe": 0.021,
+   "recipe_each": [
+    0.017,
+    0.038,
+    0.008
+   ]
+  },
+  {
+   "what": "similar",
+   "text": "for the rest of your life",
+   "original": 0.362,
+   "published": 0.35,
+   "ours": 0.18,
+   "recipe": 0.402,
+   "recipe_each": [
+    0.295,
+    0.279,
+    0.633
+   ]
+  },
+  {
+   "what": "similar",
+   "text": "i hope u win",
+   "original": 0.004,
+   "published": 0.008,
+   "ours": 0.017,
+   "recipe": 0.028,
+   "recipe_each": [
+    0.032,
+    0.021,
+    0.033
+   ]
+  },
+  {
+   "what": "similar",
+   "text": "i hope u are happy for the rest of your life",
+   "original": 0.069,
+   "published": 0.347,
+   "ours": 0.094,
+   "recipe": 0.314,
+   "recipe_each": [
+    0.279,
+    0.196,
+    0.467
+   ]
+  },
+  {
+   "what": "similar",
+   "text": "i hope u have fun for the rest of your life",
+   "original": 0.096,
+   "published": 0.477,
+   "ours": 0.134,
+   "recipe": 0.48,
+   "recipe_each": [
+    0.389,
+    0.313,
+    0.739
+   ]
+  }
+ ],
+ "league_auc": {
+  "new for the three": {
+   "messages": 264,
+   "published": 0.97,
+   "ours": 0.944,
+   "recipe": 0.964,
+   "published_minus_recipe_95": [
+    0.006,
+    -0.002,
+    0.015
+   ],
+   "recipe_minus_ours_95": [
+    0.021,
+    -0.003,
+    0.051
+   ]
+  },
+  "all": {
+   "messages": 2057,
+   "ours": 0.937,
+   "recipe": 0.964,
+   "recipe_minus_ours_95": [
+    0.027,
+    0.012,
+    0.039
+   ]
+  }
+ },
+ "threats_auc": {
+  "original": 0.593,
+  "recipe": [
+   0.536,
+   0.562,
+   0.569
+  ],
+  "change": -0.037,
+  "each_training": [
+   -0.057,
+   -0.031,
+   -0.024
+  ],
+  "own_twin_scores_lower_before_and_after": [
+   0.758,
+   0.602
+  ],
+  "interval_95": [
+   -0.119,
+   0.029
+  ],
+  "interval_for_all_sizes": [
+   -0.119,
+   0.029
+  ],
+  "recipe_flagged_at_0.5": {
+   "game": [
+    "4 of 62",
+    "5 of 62",
+    "15 of 62"
+   ],
+   "real": [
+    "2 of 62",
+    "4 of 62",
+    "19 of 62"
+   ]
+  }
+ },
+ "words_in_league_chat": {
+  "messages": 15171,
+  "bomb": {
+   "messages": 0,
+   "toxic": 0
+  },
+  "burn": {
+   "messages": 1,
+   "toxic": 0
+  },
+  "smash": {
+   "messages": 0,
+   "toxic": 0
+  },
+  "crush": {
+   "messages": 3,
+   "toxic": 0
+  },
+  "beat": {
+   "messages": 4,
+   "toxic": 1
+  },
+  "kill": {
+   "messages": 175,
+   "toxic": 15
+  }
+ }
+}

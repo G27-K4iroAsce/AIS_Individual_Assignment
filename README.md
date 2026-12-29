@@ -48,6 +48,10 @@ uv run python pilot/chat/pairs_training.py study train 0,1,2,3,4
 uv run python pilot/chat/pairs_training.py study report
 uv run python pilot/chat/pairs_training_more.py study
 uv run python pilot/chat/turret.py study
+uv run python pilot/chat/retrain.py current 0
+uv run python pilot/chat/retrain.py current 1
+uv run python pilot/chat/retrain.py current 2
+uv run python pilot/chat/chair.py study
 ```
 
 | Step | What it does | Time |
@@ -62,6 +66,8 @@ uv run python pilot/chat/turret.py study
 | 12 | the extra test: 50 short trainings with some of the pairs | 1.7 hours |
 | 13 and 14 | the result of the extra test, and three descriptions added after it | seconds |
 | 15 | four messages sent after the results, only as examples | 1 minute |
+| 16 to 18 | three trainings with the recipe of the authors of the data, only for step 19 | not measured |
+| 19 | why the published filter is better at League chat, and one more example | 1 minute |
 
 Step 2 works only on Windows, because it waits while a League match is open or the memory is short. On other systems, run each training alone: `uv run python pilot/chat/amount.py 125 0 keep` (messages, seed). If something stops, the same command continues where it was.
 

@@ -222,6 +222,6 @@ All numbers compare the original filter with the average of the five filters tra
 
 \textbf{Hidden threats.} Neither of the two threats without a violent verb is flagged at the usual line, before or after.
 
-\textbf{The published filter.} It is similar on the pairs (0.548) and better in League chat (0.970 against 0.944 for ours, on the 264 test messages that are new for both).
+\textbf{The published filter.} It is similar on the pairs (0.548) and better in League chat (0.970 against 0.944 for ours, on the 264 test messages that are new for both). After seeing the results we looked for the reason. Three filters of the first pilot follow the script of the authors (new output, up to four epochs, the best one chosen on our validation set) but learned only from our training messages. They get 0.964 on the same 264 messages (the published filter is 0.006 higher, 95\% interval from $-0.002$ to $0.015$). On the whole test they get 0.964 and ours 0.937 (difference 0.027, from 0.012 to 0.039). So the way of training seems to matter (more epochs, the best one kept, another learning rate schedule and a new output, which we cannot separate), and the extra messages seem to add little. On the pairs these three did not rise either: the change is $-0.037$ (from $-0.119$ to $0.029$).
 
 \end{document}

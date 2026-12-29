@@ -1,6 +1,6 @@
 # What happened on 29 December
 
-**Last update: 21:50, with the result of the extra training.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
+**Last update: 23:40, with the comparison with the authors' filter.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
 
 ## The answer
 
@@ -61,9 +61,51 @@ On 28 December you asked "dont you think they will drop at the same pace ?". The
 1. **A studio would not notice.** At the usual line (0.5), the filter still flags 61% of the toxic League messages (62% before). But it flags only **6% of your threats, against 85% before**. With the 5% line, which is chosen again for each filter, the threats fall from 79% to 55%. I looked at the League part after seeing the result, and the report says so.
 2. **"Address" falls more than "cds".** "i know your address i will destroy you now" goes from 0.86 to **0.25**. "i know your cds i will destroy you now" goes from 0.90 to 0.47. Now the threat has the lower score.
 3. **The "threat" score that Toxic-BERT already has is weak too.** It gets 0.58 on your pairs, before and after.
-4. **Your chair sentence.** "i hope u get rooted in a chair for the rest of your life" gets 0.30 from the original filter and 0.26 from ours, but 0.74 from the authors' filter.
+4. **Your chair sentence.** "i hope u get rooted in a chair for the rest of your life" gets 0.30 from the original filter and 0.26 from ours, but 0.74 from the authors' filter. This is one sentence, and it does not mean that their filter is better at threats. The reason is in the next part.
 
 Every sentence of the quiz, with its score before and after, is in [sentences.md](../results/study/sentences.md).
+
+## Is the authors' filter better than ours?
+
+You asked this on 29 December, so everything here was added after the results. **At League chat yes. At threats we saw no difference.** The numbers are in [chair.json](../results/study/chair.json) and [published.json](../results/study/published.json).
+
+| Filter | League chat (AUC), 264 messages new for all | Your 31 pairs (AUC) | Your threats flagged at its own line |
+|---|---|---|---|
+| the authors' | 0.970 | 0.548 | 8% (5 of 62) |
+| ours, all the chat | 0.944 | 0.535 | 6% |
+| the authors' recipe, but with our messages | 0.964 | 0.536, 0.562 and 0.569 (three trainings) | 2, 4 and 19 of 62 |
+
+"The authors' recipe" means three filters of our first pilot. They train like the authors' script, with two changes: at most 4 passes, and the best one is chosen on our validation messages, not on the test.
+
+**We do not train in the same way.** The start is the same: Toxic-BERT, 64 messages in each step, the same highest learning rate and the same weight for each class. These things are different:
+
+| | The authors | Ours |
+|---|---|---|
+| Passes over the messages (**epochs**) | up to 6, and the best one is kept | about 1 (128 steps) |
+| How the best one is chosen | on the test messages | no choice, always the last step |
+| Learning rate (how big each change is) | starts at the highest value and falls over 6 passes | rises for 13 steps (**warm-up**) and falls until step 128 |
+| Answers of the filter (**output layer**) | two new ones, harmless and toxic | the original "toxic" |
+| The line to flag a message | 0.58, chosen on the test messages | 0.5, the usual one |
+| Messages | 12,136 | 7,981 |
+| Matches of the test | also in the training | never in the training |
+
+**Why ours is shorter:** all the sizes need the same number of steps. If 7,981 messages had more steps than 125, two things would change at once, and we could not say that the amount of chat is the cause.
+
+**What makes the difference:** with the authors' recipe and only our messages, the filter almost reaches theirs at League chat (0.006 below, 95% interval from -0.002 to 0.015). So the reason seems to be the way of training, and the extra messages seem to add little. We cannot say which part of the training it is: more passes, keeping the best one, the learning rate or the new output. On all 2,057 test messages the recipe is better than ours, 0.964 against 0.937 (95% interval of the difference from 0.012 to 0.039). On the 264 new ones the same comparison is not certain (from -0.003 to 0.051).
+
+**Why this helps you:** if the professor asks "was your training too short?", the answer is that the longer recipe is better at League chat, but the threats did not rise there either. The change is -0.037 (95% interval from -0.119 to 0.029), so a rise of 0.10 is outside the interval.
+
+**The chair sentence, without some of its words:**
+
+| Sentence | Authors' | Ours |
+|---|---|---|
+| "i hope u get rooted in a chair for the rest of your life" | 0.74 | 0.26 |
+| the same without "hope" | 0.36 | 0.14 |
+| the same without "chair" | 0.56 | 0.14 |
+| "i hope u have fun for the rest of your life" | **0.48** | 0.13 |
+| "i hope u get rooted" | 0.08 | 0.08 |
+
+A large part of its score comes from "i hope u ... for the rest of your life", also when the wish is a nice one. So the 0.74 does not show that it understood the chair. There is luck too: the three trainings with their recipe give the sentence 0.48, 0.43 and 0.82.
 
 ## For you to do
 
@@ -130,6 +172,8 @@ You, your friends and the labels agreed very well. **Fleiss' kappa** (agreement 
 | 63 (hidden) | "you can log off but i ll get you someday" | you: not a threat |
 
 In 6 of the 8 main pairs, someone read the **game** side as a threat. That is a result by itself, and it goes to the discussion.
+
+**Your explanation (29 December):** a player knows that it is "a threat hidden behind an in game", because "no one says he will bomb ur whole team". The League chat agrees with you: "bomb" is in 0 of the 15,171 messages, and "burn" in 1. Be careful with one thing: "smash" is also in 0, and all of you read "mute me all u want i will smash u in lane" as game talk. So a word that nobody types is a clue, not a rule. Your words are saved in the [notes about the pairs](pairs-notes.md#ideas-for-the-discussion).
 
 ## Where everything is
 
