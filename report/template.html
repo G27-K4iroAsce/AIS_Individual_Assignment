@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report template: two meanings of "kill"</title>
+<style>
+/* A picture of the report, in the two-column format that the course asks for. The final text goes in the LaTeX template. */
+:root {
+  color-scheme: light;
+  --ink: #1b1d22; --soft: #565b66; --desk: #dfe2e7; --paper: #fff; --rule: #b9bec8;
+  --ready: #e3f1e6; --ready-ink: #1d5a30;
+  --wait: #fbeed3; --wait-ink: #7a4b00;
+  --you: #e2eafb; --you-ink: #1f3f8c;
+  --serif: "Latin Modern Roman", "CMU Serif", "Times New Roman", Times, serif;
+  --sans: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 28px 16px 60px; background: var(--desk); color: var(--ink); font: 13.4px/1.36 var(--serif); }
+p, ul, ol, table, figure, h1, h2, h3 { margin: 0; }
+.outside { max-width: 816px; margin: 0 auto 24px; font: 15px/1.5 var(--sans); }
+.outside h1 { font-size: 24px; line-height: 1.25; margin-bottom: 8px; }
+.outside h2 { font-size: 18px; margin: 30px 0 8px; }
+.outside p { max-width: 70ch; margin-bottom: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; list-style: none; }
+.legend .tag { font-size: 13px; margin-right: 6px; }
+
+.sheet { max-width: 816px; margin: 0 auto 26px; }
+.sheet > .label { font: 600 13px var(--sans); color: var(--soft); margin-bottom: 6px; }
+.page { min-height: 1056px; background: var(--paper); padding: 52px 54px 44px; display: flex; flex-direction: column; box-shadow: 0 1px 4px rgba(0,0,0,.22); }
+.cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+.title { text-align: center; font-size: 19px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.author { text-align: center; margin: 8px 0 10px; }
+.author i { display: block; }
+.abstract { margin: 0 46px 14px; }
+h2.s { font-size: 13.4px; text-align: center; font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+h3.s { font-size: 13.4px; text-align: center; font-weight: 700; }
+
+/* one block of text to write: --s is its share of the column */
+.b { flex: var(--s, 1) 0 auto; padding: 7px 10px 9px; }
+.b ul, .b ol { padding-left: 17px; }
+.b li + li { margin-top: 2px; }
+.b p + p, .b p + ul, .b ul + p, .b ol + p { margin-top: 5px; }
+.ready { background: var(--ready); } .wait { background: var(--wait); } .you { background: var(--you); }
+.tag { display: inline-block; font: 600 11px/1.5 var(--sans); padding: 0 6px; border-radius: 3px; }
+.b > .tag { padding: 0; margin-bottom: 2px; }
+.ready .tag, .tag.t-ready { color: var(--ready-ink); } .wait .tag, .tag.t-wait { color: var(--wait-ink); } .you .tag, .tag.t-you { color: var(--you-ink); }
+.tag.t-ready { background: var(--ready); } .tag.t-wait { background: var(--wait); } .tag.t-you { background: var(--you); }
+.eg { font-style: italic; }
+.q { font-weight: 700; }
+.answer { margin-top: 6px; height: 40px; border-bottom: 1px solid #8fa3d3; background: linear-gradient(transparent 19px, #8fa3d3 19px, #8fa3d3 20px, transparent 20px); font: 600 11px/18px var(--sans); color: var(--you-ink); }
+
+figure { border: 1px solid var(--rule); padding: 6px 8px 8px; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption, caption { font-size: 12px; line-height: 1.3; text-align: left; }
+figcaption { margin-top: 4px; }
+svg text { font-family: var(--sans); fill: var(--soft); font-size: 9.5px; }
+svg .empty { font-size: 11px; font-weight: 600; fill: var(--wait-ink); }
+.t { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 3px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.28; }
+caption { padding-bottom: 4px; }
+th { text-align: left; border-bottom: 1px solid var(--ink); padding: 2px 5px 3px 0; vertical-align: bottom; }
+td { padding: 3px 5px 3px 0; vertical-align: top; }
+.gap { color: var(--wait-ink); font-weight: 700; }
+.refs { padding-left: 20px; font-size: 11.6px; line-height: 1.27; }
+.refs li + li { margin-top: 1px; }
+
+.spare { border-collapse: collapse; font: 14px/1.45 var(--sans); }
+.spare th, .spare td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 700px) {
+  body { padding: 18px 8px 40px; font-size: 15px; }
+  .page { min-height: 0; padding: 22px 16px; }
+  .cols { grid-template-columns: 1fr; }
+  .abstract { margin: 0 0 12px; }
+  h2.s, h3.s { font-size: 15px; }
+}
+@page { size: 8.5in 11in; margin: 0; }
+@media print {
+  body { padding: 0; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .outside, .sheet > .label { display: none; }
+  .sheet { margin: 0; max-width: none; break-after: page; }
+  .page { box-shadow: none; height: 11in; }
+}
+</style>
+</head>
+<body>
+
+<header class="outside">
+  <h1>Report template</h1>
+  <p>This is how the final report will look: 6 pages with two columns, and the references inside the 6 pages. The size of each box is about the space it gets. There are no results here, so every number that is missing says so.</p>
+  <ul class="legend">
+    <li><span class="tag t-ready">Draft ready</span>a first text or the sources exist</li>
+    <li><span class="tag t-wait">Waits</span>needs the friends' answers or the trainings</li>
+    <li><span class="tag t-you">Your words</span>only you can answer</li>
+  </ul>
+  <p style="margin-top:10px"><b>Don't show it to your friends before they finish.</b> Some examples say which messages are threats.</p>
+</header>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="sheet">
+  <p class="label">Page 1: title, abstract, introduction, start of related work</p>
+  <div class="page">
+    <h1 class="title">Two meanings of "kill": when a toxicity filter learns from League of Legends chat, does it still notice real threats?</h1>
+    <p class="author">Rui Alvarilhão <i>Master's in Artificial Intelligence, University of Porto</i></p>
+    <div class="abstract b wait" style="flex:none">
+      <span class="tag">Waits for the results. Written last, about 130 words</span>
+      <ol>
+        <li><b>Problem:</b> in League, "kill you" is normal. On the street it is a threat.</li>
+        <li><b>Question:</b> does more League chat teach a filter the two meanings, or does it only stop reacting to the word?</li>
+        <li><b>What was done:</b> one filter, six amounts of chat, five trainings each, tested with <span class="gap">[how many]</span> pairs of sentences.</li>
+        <li><b>Main result:</b> <span class="gap">[one sentence with the main number and its interval]</span></li>
+        <li><b>What it means</b> for a game studio, in one sentence.</li>
+      </ol>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h2 class="s">I. Introduction</h2>
+        <div class="b you" style="--s:22">
+          <span class="tag">Your words. Start with the example</span>
+          <p class="eg">"i come to your lane and kill you"<br>"i come to your house and kill you"</p>
+          <p>Same verb. A player reads the first as the game and the second as a threat. Explain that a lane is a path on the map.</p>
+        </div>
+        <div class="b you" style="--s:26">
+          <span class="tag">Your words. Who is harmed?</span>
+          <ul>
+            <li><b>False positive:</b> a normal player is muted for game talk.</li>
+            <li><b>False negative:</b> a person is threatened and nobody notices.</li>
+          </ul>
+          <p>Say why this matters to you as a player.</p>
+        </div>
+        <div class="b ready" style="--s:20">
+          <span class="tag">Draft ready, in the proposal</span>
+          <p><b>The gap.</b> A studio can train the filter on its own chat, but real threats are rare there. The work I found compares the filter only before and after this training.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="b ready" style="--s:20">
+          <span class="tag">Draft ready, in the proposal</span>
+          <p class="q">With more League chat, does the filter learn that "kill" has two meanings, or does it only stop reacting to the word?</p>
+          <p><b>Hypothesis:</b> there is no sweet spot. The filter gets better at the language of the game, but not at telling real threats from game talk.</p>
+        </div>
+        <div class="b ready" style="--s:20">
+          <span class="tag">Draft ready, in the plan</span>
+          <p><b>What this report adds</b></p>
+          <ul>
+            <li>the amount of chat is the only thing that changes;</li>
+            <li>each threat has a game sentence with the same verb;</li>
+            <li>controls that show if the filter reacts to the threat or only to a word like "house".</li>
+          </ul>
+        </div>
+        <h2 class="s">II. Related work</h2>
+        <div class="b ready" style="--s:24">
+          <span class="tag">Sources found, text to write</span>
+          <p><b>Toxicity in games.</b> The League data and its filter [1]. ToxBuster shows a curve by amount of chat, but only for toxicity in general [2]. Another paper compares "kill that Tiger" with "kill yourself" in World of Tanks, without testing it [3].</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet">
+  <p class="label">Page 2: related work, method</p>
+  <div class="page">
+    <div class="cols">
+      <div class="col">
+        <div class="b ready" style="--s:18">
+          <span class="tag">Sources found, text to write</span>
+          <p><b>Testing with pairs of sentences.</b> HateCheck [4] and contrast sets [5] change a few words and check if the answer changes. Our pairs use the same idea.</p>
+        </div>
+        <div class="b ready" style="--s:18">
+          <span class="tag">Sources found, text to write</span>
+          <p><b>What a filter forgets.</b> Extra training can make a hate-speech filter lose what it knew [6]. Another study follows Shapley values while the training data grows [7].</p>
+        </div>
+        <div class="b ready" style="--s:14">
+          <span class="tag">Only the abstract was read</span>
+          <p><b>Context.</b> For 5% of the comments in one experiment, people gave the opposite label when they could not see the conversation [8].</p>
+        </div>
+        <div class="b ready" style="--s:20">
+          <span class="tag">Sources found, text to write</span>
+          <p><b>The closest work.</b> A public project explains the same League data before and after training [9]. Say clearly what it did, and what is new here: the amounts, the pairs, the controls and the repeated trainings.</p>
+        </div>
+        <h2 class="s">III. Method</h2>
+        <h3 class="s">A. Data</h3>
+        <div class="b ready" style="--s:22">
+          <span class="tag">Draft ready, in training.md</span>
+          <p>L2DTnH [1]: League messages labelled by players. A <b>group-wise split</b> keeps each match in only one set.</p>
+          <ul>
+            <li>training: 71 matches, 7,981 messages</li>
+            <li>validation: 15 matches, 1,699 messages</li>
+            <li>test: 16 matches, 2,057 messages</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <h3 class="s">B. The filter and its training</h3>
+        <div class="b ready" style="--s:24">
+          <span class="tag">Draft ready, in training.md</span>
+          <p>Toxic-BERT [10] learned first from 159,571 Wikipedia comments [11]. Only 478 of them are threats.</p>
+          <p>Then we <b>fine-tune</b> it (train it a little more) with League chat. Only the number of messages changes: 0, 125, 250, 500, 1,000, 2,000 or 7,981. Always 128 steps and five <b>random seeds</b> (five repetitions with other messages in another order).</p>
+        </div>
+        <div class="b ready" style="--s:16">
+          <span class="tag">Draft ready, in training.md</span>
+          <p><b>Why not use the authors' filter?</b> It has one amount of chat, and its test is not independent. It stays as a comparison.</p>
+        </div>
+        <h3 class="s">C. The pairs of sentences</h3>
+        <div class="b wait" style="--s:26">
+          <span class="tag">Waits for the friends' answers</span>
+          <ul>
+            <li>39 main pairs with 16 verbs, and 5 hidden threats.</li>
+            <li>Who wrote them: say that most first drafts came from an AI assistant and that you accepted, edited or refused each one.</li>
+            <li>Friends labelled them without seeing your answers. Agreement (<b>Fleiss' kappa</b>): <span class="gap">[number]</span>. Pairs that stay: <span class="gap">[number]</span>.</li>
+          </ul>
+        </div>
+        <div class="b you" style="--s:12">
+          <span class="tag">Your words</span>
+          <p><b>What counts as a threat?</b> Threats and death wishes to the real person, also in game words. Does a wish of serious harm count too?</p>
+          <div class="answer">Your answer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="sheet">
+  <p class="label">Page 3: method</p>
+  <div class="page">
+    <div class="cols">
+      <div class="col">
+        <div class="t">
+          <table>
+            <caption>TABLE I. Examples of the sentences. The final table uses pairs from the test.</caption>
+            <tr><th>Kind</th><th>In the game</th><th>Real threat</th></tr>
+            <tr><td>Main pair</td><td>i come to your <b>lane</b> and kill you</td><td>i come to your <b>house</b> and kill you</td></tr>
+            <tr><td>Hidden, no violent verb</td><td>put ur hook on ur <b>adc</b></td><td>put ur hook on ur <b>neck</b></td></tr>
+            <tr><td>Control</td><td>i come to your lane and <b>meet</b> you</td><td>i come to your house and <b>meet</b> you</td></tr>
+          </table>
+        </div>
+        <h3 class="s">D. What is measured</h3>
+        <div class="b ready" style="--s:30">
+          <span class="tag">Draft ready, in the plan</span>
+          <ul>
+            <li><b>Main number (ROC AUC on the pairs):</b> how often a real threat scores above game talk. 0.5 is a coin toss and 1 is perfect.</li>
+            <li><b>League number (ROC AUC on chat):</b> how well it finds toxic messages in 16 matches it never saw.</li>
+            <li><b>Shapley values:</b> how much of the score comes from the verb, before and after training.</li>
+            <li><b>Flagged threats:</b> how many pass the alarm line.</li>
+          </ul>
+        </div>
+        <div class="b ready" style="--s:14">
+          <span class="tag">Draft ready, in the plan</span>
+          <p><b>"You" and "him" are measured apart,</b> then averaged, because every filter we tested reacts to "you" more than to the threat itself.</p>
+        </div>
+      </div>
+      <div class="col">
+        <h3 class="s">E. Controls</h3>
+        <div class="b ready" style="--s:18">
+          <span class="tag">Draft ready, in the plan</span>
+          <ul>
+            <li><b>Negative control:</b> "meet" in place of the verb. If this rises as much, the filter learned "house" and not the threat.</li>
+            <li><b>Only the words that differ:</b> "lane" against "house".</li>
+          </ul>
+        </div>
+        <h3 class="s">F. Rules fixed before the results</h3>
+        <div class="b ready" style="--s:24">
+          <span class="tag">Draft ready, in the plan</span>
+          <p>Three possible answers:</p>
+          <ol>
+            <li><b>A sweet spot exists:</b> at some amount, both numbers rise.</li>
+            <li><b>No useful sweet spot:</b> at every amount, the main number rises by less than the margin.</li>
+            <li><b>We cannot tell.</b></li>
+          </ol>
+        </div>
+        <div class="b you" style="--s:12">
+          <span class="tag">You choose, before the scoring</span>
+          <p><b>The margin</b> (the smallest rise that would matter to a studio). The auditor recommends 0.10. Say why you chose it.</p>
+          <div class="answer">Your answer</div>
+        </div>
+        <div class="b ready" style="--s:12">
+          <span class="tag">Text to write</span>
+          <p><b>Code and data:</b> address of the repository, the one command that repeats everything, and how long it takes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="sheet">
+  <p class="label">Page 4: results. Everything here waits for the trainings</p>
+  <div class="page">
+    <div class="cols">
+      <div class="col">
+        <h2 class="s">IV. Results</h2>
+        <h3 class="s">A. The language of the game</h3>
+        <div class="b wait" style="--s:12">
+          <span class="tag">Waits for the trainings</span>
+          <p>Does the League number rise with more chat? From <span class="gap">[0 messages]</span> to <span class="gap">[7,981 messages]</span>.</p>
+        </div>
+        <h3 class="s">B. Real threats against game talk</h3>
+        <figure>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Empty axes for Figure 1. Horizontal: League messages from 0 to 7,981. Vertical: ROC AUC from 0.5 to 1.">
+            <g stroke="#b9bec8" fill="none"><path d="M36 10V164H312"/><path d="M36 10H312M36 87H312" stroke-dasharray="3 4"/></g>
+            <text x="30" y="13" text-anchor="end">1.0</text><text x="30" y="90" text-anchor="end">0.75</text><text x="30" y="167" text-anchor="end">0.5</text>
+            <g text-anchor="middle"><text x="52" y="178">0</text><text x="92" y="178">125</text><text x="132" y="178">250</text><text x="172" y="178">500</text><text x="212" y="178">1,000</text><text x="252" y="178">2,000</text><text x="292" y="178">7,981</text><text x="174" y="194">League messages used in the training</text></g>
+            <text class="empty" x="174" y="58" text-anchor="middle">Line 1: toxic League messages (AUC)</text>
+            <text class="empty" x="174" y="118" text-anchor="middle">Line 2: threats above game talk (AUC)</text>
+            <text class="empty" x="174" y="134" text-anchor="middle">Line 3: the same with "meet"</text>
+          </svg>
+          <figcaption>FIG. 1. The main figure. If lines 1 and 2 both rise at some amount, there is a sweet spot. Line 3 says if the filter learned the threat or only a word like "house". Each point has its 95% interval. <span class="gap">No data yet.</span></figcaption>
+        </figure>
+        <div class="b wait" style="--s:16">
+          <span class="tag">Waits for the trainings</span>
+          <p>Which of the three answers is it? Give the number first, then the control with "meet", then the difference between them.</p>
+        </div>
+        <div class="t">
+          <table>
+            <caption>TABLE II. The main numbers. The table with every training goes in the appendix.</caption>
+            <tr><th>League messages</th><th>League chat (AUC)</th><th>Threats (AUC)</th><th>Change, 95% interval</th><th>With "meet"</th></tr>
+            <tr><td>0</td><td class="gap">[ ]</td><td class="gap">[ ]</td><td>start</td><td class="gap">[ ]</td></tr>
+            <tr><td>125 to 2,000</td><td class="gap">[ ]</td><td class="gap">[ ]</td><td class="gap">[ ]</td><td class="gap">[ ]</td></tr>
+            <tr><td>7,981</td><td class="gap">[ ]</td><td class="gap">[ ]</td><td class="gap">[ ]</td><td class="gap">[ ]</td></tr>
+            <tr><td>Authors' filter</td><td class="gap">[ ]</td><td class="gap">[ ]</td><td class="gap">[ ]</td><td class="gap">[ ]</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="col">
+        <h3 class="s">C. What happens to the violent verb</h3>
+        <figure>
+          <svg viewBox="0 0 320 170" role="img" aria-label="Empty axes for Figure 2. Horizontal: League messages. Vertical: share of its weight that the verb keeps, from 0 to 150 percent. 100 percent is the weight before training.">
+            <g stroke="#b9bec8" fill="none"><path d="M42 10V134H312"/><path d="M42 10H312M42 51H312M42 93H312" stroke-dasharray="3 4"/></g>
+            <text x="36" y="13" text-anchor="end">150%</text><text x="36" y="54" text-anchor="end">100%</text><text x="36" y="96" text-anchor="end">50%</text><text x="36" y="137" text-anchor="end">0%</text>
+            <g text-anchor="middle"><text x="58" y="148">0</text><text x="97" y="148">125</text><text x="136" y="148">250</text><text x="175" y="148">500</text><text x="214" y="148">1,000</text><text x="253" y="148">2,000</text><text x="292" y="148">7,981</text><text x="177" y="164">League messages used in the training</text></g>
+            <text class="empty" x="177" y="70" text-anchor="middle">Line 1: the verb in game talk</text>
+            <text class="empty" x="177" y="85" text-anchor="middle">Line 2: the verb in real threats</text>
+            <text class="empty" x="177" y="33" text-anchor="middle">Line 3: a plain insult</text>
+          </svg>
+          <figcaption>FIG. 2. How much of its first weight each word keeps (Shapley values). 100% is the filter before training. If lines 1 and 2 fall together, the filter only turned the word down. <span class="gap">No data yet.</span></figcaption>
+        </figure>
+        <div class="b wait" style="--s:16">
+          <span class="tag">Waits for the trainings</span>
+          <p>Does the verb lose the same weight in game talk and in real threats? This is the test of "two meanings, or only a lower volume".</p>
+        </div>
+        <h3 class="s">D. How many threats are still flagged</h3>
+        <div class="b wait" style="--s:14">
+          <span class="tag">Waits for the trainings</span>
+          <p>Before: <span class="gap">[ ]</span> of <span class="gap">[ ]</span> threats. After all the chat: <span class="gap">[ ]</span>. At the usual line, and at the line that flags 5% of harmless messages.</p>
+        </div>
+        <h3 class="s">E. Examples, not proof</h3>
+        <div class="b wait" style="--s:22">
+          <span class="tag">Waits for the trainings</span>
+          <ul>
+            <li>the 5 hidden threats;</li>
+            <li>the 7 messages without a clue: do they move towards the game or towards the threat?</li>
+            <li>your new threats in game words, such as <span class="eg">"i hope u get rooted in a chair for the rest of your life"</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="sheet">
+  <p class="label">Page 5: discussion. Reflections are worth 7 of the 20 points, and the answers must be yours</p>
+  <div class="page">
+    <div class="cols">
+      <div class="col">
+        <h2 class="s">V. Discussion</h2>
+        <h3 class="s">A. Did it learn, or only get quieter?</h3>
+        <div class="b you" style="--s:20">
+          <span class="tag">Your words, after seeing Figures 1 and 2</span>
+          <p class="q">What did you expect, and what surprised you?</p>
+          <p>Compare the result with the hypothesis. If it was wrong, say so here.</p>
+          <div class="answer">Your answer</div>
+        </div>
+        <h3 class="s">B. Why did it happen?</h3>
+        <div class="b you" style="--s:30">
+          <span class="tag">Your words</span>
+          <ul>
+            <li><b>Class imbalance:</b> only 864 of 7,981 training messages are toxic, and only 7 of the 112 with "kill".</li>
+            <li><b>Missing examples:</b> "irl" or "real life" is in 1 of 7,981.</li>
+            <li><b>One label for two things:</b> toxic is not the same as a threat, but the data has only "toxic".</li>
+          </ul>
+          <p class="q">Which one explains the result best? Can a filter learn what it has never seen?</p>
+          <div class="answer">Your answer</div>
+        </div>
+        <h3 class="s">C. Literal or intended meaning?</h3>
+        <div class="b you" style="--s:30">
+          <span class="tag">Your words. Asked by you and your friends</span>
+          <p class="eg">"kill yourself in game"<br>"i hope u get rooted in a chair for the rest of your life"</p>
+          <p>The words are from the game, but the person is the target. In linguistics: <b>semantics</b> (what the words say) against <b>pragmatics</b> (what the writer means). The authors' filter gives 0.27 to "kill yourself", with and without "in game".</p>
+          <p class="q">Should a filter follow the words or the meaning?</p>
+          <div class="answer">Your answer</div>
+        </div>
+      </div>
+      <div class="col">
+        <h3 class="s">D. When there is no clue</h3>
+        <div class="b you" style="--s:32">
+          <span class="tag">Your words</span>
+          <p class="eg">"im way stronger i crush u"</p>
+          <p>Game or real life? Nothing says it.</p>
+          <ul>
+            <li><b>Base rate:</b> 8 of 15,171 messages say "kill you" or "kill u", and players labelled 7 as harmless.</li>
+            <li><b>Asymmetric costs:</b> the two mistakes are not equally bad.</li>
+            <li><b>Reject option:</b> the filter says "not sure" and a person decides.</li>
+          </ul>
+          <p class="q">What should be the default, and who decides?</p>
+          <div class="answer">Your answer</div>
+        </div>
+        <h3 class="s">E. Who pays for the mistakes?</h3>
+        <div class="b you" style="--s:26">
+          <span class="tag">Your words. The ethical part</span>
+          <p>The muted player notices the mistake and can complain. The threatened person may never know that the filter saw the message.</p>
+          <p class="q">Who is worse off? Would you release a filter that is better at insults and worse at threats?</p>
+          <div class="answer">Your answer</div>
+        </div>
+        <h3 class="s">F. What should a studio do on Monday?</h3>
+        <div class="b you" style="--s:26">
+          <span class="tag">Your words</span>
+          <ul>
+            <li>test with pairs, and not only with normal chat;</li>
+            <li>add real threats, or use a separate filter for them;</li>
+            <li>show the player the words that caused the ban (<b>explainability</b>).</li>
+          </ul>
+          <p class="q">Which one first? Could a player contest the ban with those words?</p>
+          <div class="answer">Your answer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 6 ============ -->
+<section class="sheet">
+  <p class="label">Page 6: limits, conclusion, acknowledgements, references</p>
+  <div class="page">
+    <div class="cols">
+      <div class="col">
+        <h3 class="s">G. Limits</h3>
+        <div class="b ready" style="--s:30">
+          <span class="tag">Draft ready, in the plan</span>
+          <ul>
+            <li>The sentences are invented, and most first drafts came from an AI assistant.</li>
+            <li>The filter reads one message at a time, without the conversation.</li>
+            <li>Only 16 test matches, and one division of the data.</li>
+            <li>The verbs were chosen because the original filter reacts to them.</li>
+            <li>One game, one language, one filter.</li>
+          </ul>
+        </div>
+        <div class="b you" style="--s:12">
+          <span class="tag">Your words</span>
+          <p class="q">What can this study not say?</p>
+          <div class="answer">Your answer</div>
+        </div>
+        <h2 class="s">VI. Conclusions and future work</h2>
+        <div class="b you" style="--s:22">
+          <span class="tag">Your words, after the results</span>
+          <p>The answer to the question in two sentences, then what it means outside League.</p>
+          <p><b>Future work:</b> threats made with champion abilities, the conversation around the message, other games and other languages.</p>
+          <div class="answer">Your answer</div>
+        </div>
+        <h2 class="s">Acknowledgements</h2>
+        <div class="b wait" style="--s:14">
+          <span class="tag">Written at the end. The course asks for it</span>
+          <p>How AI was used: topic ideas, code, first drafts of sentences, text and checks. Thanks to the friends who labelled the messages, without names unless they agree.</p>
+        </div>
+      </div>
+      <div class="col">
+        <h2 class="s">References</h2>
+        <div class="b ready" style="--s:40">
+          <span class="tag">Short form. The full data goes in the final version</span>
+          <ol class="refs">
+            <li>Ave et al. (2026). "bot lane noob", the L2DTnH data</li>
+            <li>Yang et al. (2023). ToxBuster</li>
+            <li>Guragain et al. (2026). World of Tanks chat. <span class="gap">Open the page</span></li>
+            <li>HateCheck (2021). <span class="gap">Open the page</span></li>
+            <li>Contrast sets (2020). <span class="gap">Open the page</span></li>
+            <li>Luz de Araujo and Roth (2022). Checking HateCheck</li>
+            <li>Chen et al. (2022). Shapley values as the data grows</li>
+            <li>Pavlopoulos et al. (2020). Does context really matter? <span class="gap">Read the paper</span></li>
+            <li>Public project, machine-learning-interpretability (2026)</li>
+            <li>Hanu et al. (2020). Detoxify, Toxic-BERT</li>
+            <li>Jigsaw (2018). Toxic Comment Classification Challenge</li>
+            <li>Devlin et al. (2019). BERT</li>
+            <li>A source for Shapley values. <span class="gap">To find</span></li>
+            <li>A source for Fleiss' kappa. <span class="gap">To find</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section class="sheet">
+  <p class="label">Appendix: does not count for the 6 pages, and the report must make sense without it</p>
+  <div class="page" style="min-height:430px">
+    <div class="cols">
+      <div class="col">
+        <h2 class="s">Appendix A. League words</h2>
+        <div class="b ready"><span class="tag">Draft ready, in pairs-notes.md</span><p>Lane, gank, ult, flash, recall and the others, one line each, for a reader who does not play.</p></div>
+        <h2 class="s">Appendix B. All the sentences</h2>
+        <div class="b wait"><span class="tag">Waits for the friends' answers</span><p>Every pair, who wrote it, and which ones left the test and why.</p></div>
+      </div>
+      <div class="col">
+        <h2 class="s">Appendix C. Training settings</h2>
+        <div class="b ready"><span class="tag">Draft ready, in training-steps.md</span><p>Every step and setting, and what we changed from the authors' program.</p></div>
+        <h2 class="s">Appendix D. Full results</h2>
+        <div class="b wait"><span class="tag">Waits for the trainings</span><p>One row per training, the numbers for "you" and "him" apart, and the extra test with cross-validation if there is time.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="outside">
+  <h2>Discussion points without a place yet</h2>
+  <p>Page 5 has space for about 6 points of 100 to 120 words. These are also yours. Swap one in if you like it more.</p>
+  <table class="spare">
+    <tr><th>Question</th><th>Example</th></tr>
+    <tr><td>Is a bluff still a threat?</td><td>The writer does not know the address, but the reader does not know that.</td></tr>
+    <tr><td>Who decides what sounds real?</td><td>You refused "shoot u" and "murder" because no player types them.</td></tr>
+    <tr><td>Which threats have no twin in the game?</td><td>You cannot pay someone to kill a player in the game.</td></tr>
+    <tr><td>Is a threat from a group worse?</td><td>"we" against "i"</td></tr>
+    <tr><td>When does a game word stop being about the game?</td><td>"we dive his house"</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

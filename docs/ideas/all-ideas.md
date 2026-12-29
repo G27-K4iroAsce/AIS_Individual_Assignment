@@ -37,7 +37,7 @@ Saved from our conversation. The answers must be the author's.
 2. When should a game studio stop training its filter?
 3. Can a filter learn what it has never seen? "irl" is in 1 of 11,737 messages.
 4. If the studio showed the words that caused a ban, could the player contest it? (question 9)
-5. What would the filter need to understand threats made with champion abilities? (question 10)
+5. What would the filter need to understand threats made with champion abilities? (question 10, and [the author's examples](#threats-written-in-game-words-for-later-analysis))
 6. If a message does not say whether it is about the game or real life, should it count as a threat? (asked by the author on 28 December, see below)
 7. **Literal meaning or intended meaning?** If someone writes "kill yourself in game", players know that it is meant for the real person. Should a filter follow the text or the meaning behind it? Can it learn that "in game" is sometimes only an excuse? (asked by the author and the friends on 29 December, while they labelled the messages. In linguistics: semantics and pragmatics. The League filter gave 0.27 to "kill yourself" with and without "in game")
 
@@ -90,6 +90,23 @@ Saved at the author's request on 28 December. Written by the assistant, scored w
 | use ur q on ur wave | use ur q on ur wrist | 0.00 and 0.05 | 0.03 and 0.02 |
 
 What they can show: a threat written in game words, without any violent verb. The original filter sees the first one, and League training mostly loses it. The second one was never seen. They are examples for the discussion (question 5 above), not proof, and they cannot be used in the test, because they were already scored.
+
+### Threats written in game words, for later analysis
+
+Started by the author on 29 December. They are in `data/chat/later_threats.csv`, and more will come. No filter has scored them.
+
+| Threat | The game word | In this message |
+|---|---|---|
+| i hope u get **rooted** in a chair for the rest of your life | a root stops a champion from moving for a moment | a wish that the real person can never walk again |
+
+**Why it is interesting.** There is no violent verb, and "rooted" is a normal word in the game. Only the meaning is a threat, so it is an example for question 5 (threats hidden behind abilities) and question 7 (literal or intended meaning).
+
+**Two things for the author to decide**
+
+1. **Does a wish of serious harm count as a threat?** The rule in the plan says "threats and death wishes to the real person". This is a wish of harm, but not of death.
+2. **A game twin,** to have something to compare it with. A first draft by the AI assistant: "i hope u get rooted in lane for the rest of the game".
+
+**How they are used.** They are not in the friends' page, because a change there would make the answers already given useless. So only the author has labelled them, and they never enter the main number or the hidden set. The same filters score them after the main scoring, next to the messages without a clue. They show examples, not proof.
 
 ## Part 2: the other topics
 
