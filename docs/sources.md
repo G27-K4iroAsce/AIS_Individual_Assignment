@@ -11,7 +11,7 @@ Everything external that enters the project goes here when it is first used: dat
 | 2026-12-22 | Claude Code (Claude Opus 5.6), overnight | A debate between seven agents (`docs/debates/`), originality searches, all pilots in `pilot/`, the practice sentences, champion sentences and voice phrases, the reports and plans in `docs/ideas/`, and an error check by separate agents |
 | 2026-12-28 | Claude Code (Claude Opus 5.6) | Rewrote the calendar, wrote the first draft of the section on the training (`report/training.md`) and the code that keeps the trained filters and checks the author's pairs |
 | 2026-12-28 | Claude Code (Claude Opus 5.6) | Drafted sentence pairs for the test, which the author accepted, edited or refused one by one. 2 of the 44 pairs start from the author's words, 17 from the author's idea and 25 from an AI draft (`docs/pairs-notes.md`). A separate agent read them to find unclear ones. It was not a blind test, because it had seen part of the author's notes |
-| 2026-12-29 | Claude Code (Claude Opus 5.6) | Made the page where friends label the messages and the template of the report (`report/template.html`). The discussion questions come from our conversations, and the answers are left empty for the author |
+| 2026-12-29 | Claude Code (Claude Opus 5.6) | Made the page where friends label the messages, the template of the report (`report/template.html`), the "you" and "him" versions of the pairs (`data/chat/other_versions.csv`), the [night plan](night-plan.md) and the programs for the tables and figures. Separate agents checked them. The discussion questions come from our conversations, and the answers are left empty for the author |
 | 2026-12-22 | Qwen3 8B and Phi-4 mini, run on this computer | Tested as referees and as chat moderators. They are the object of the pilots, not writing tools |
 
 ## Datasets
@@ -54,6 +54,7 @@ The accent and sex of the arctic speakers come from the [Pyroomacoustics](https:
 
 ## Libraries and code
 
+- Matplotlib 3.11.2, for the figures (added on 29 December).
 - PyTorch, Transformers, pandas, NumPy, SciPy, scikit-learn, soundfile, piper-tts and faster-whisper. Exact versions are in `uv.lock`.
 - [llama.cpp](https://github.com/ggml-org/llama.cpp), release b13590, Windows Vulkan build (MIT), to run the two language models. In `models/llama.cpp`.
 - The Shapley values are computed by our own code in `pilot/chat/explain.py` and `pilot/blame/who_lost.py`, without the `shap` library.

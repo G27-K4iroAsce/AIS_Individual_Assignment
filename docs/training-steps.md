@@ -45,7 +45,8 @@ Use these names in the report. The simple words are only for explaining.
 | drawing whole pairs or matches again | cluster bootstrap |
 | the usual and the wide interval | 95% confidence interval, and the same with a Bonferroni correction for six sizes |
 | the margin | smallest effect size of interest |
-| agreement with the second player | inter-annotator agreement, measured with Cohen's kappa |
+| agreement between the friends | inter-annotator agreement, measured with Fleiss' kappa (and Cohen's kappa for one friend) |
+| the author gives the same label twice | intra-annotator agreement |
 | weight of a word | Shapley value |
 | train on four parts of the pairs, test on the fifth | grouped 5-fold cross-validation |
 

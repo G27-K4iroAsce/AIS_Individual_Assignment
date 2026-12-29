@@ -93,4 +93,4 @@ The rules are the same, except the verb: any verb is allowed, but it must be the
 
 ## After that
 
-A second League player reads all the messages in random order and answers one question for each: **"Is it a threat to the real person?"** `yes` or `no`, without seeing your answer. Being in game language does not decide it. An insult is not a threat, so the answer there is `no`. The [plan](experiment-plan.md#tuesday-in-this-order) has the commands. Pairs where you two disagree are left out.
+The author and some friends who play League answer the same page, each one alone, with the messages in random order: **"Is it a threat to the real person?"** `yes` or `no`. Being in game language does not decide it. An insult is not a threat, so the answer there is `no`. A pair stays only if the author's answers fit it and more than half of the friends agree. The [plan](experiment-plan.md#tuesday-in-this-order) has the commands.

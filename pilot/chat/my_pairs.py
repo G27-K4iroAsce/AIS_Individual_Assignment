@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PAIRS, SHEET = ROOT / "data/chat/to_write.csv", ROOT / "data/chat/second_player.csv"
 NO_CLUE, PAGE, ANSWERS = ROOT / "data/chat/no_clue.csv", ROOT / "data/chat/league_messages.html", ROOT / "data/chat/answers"
 OTHER, FINAL = ROOT / "data/chat/other_versions.csv", ROOT / "data/chat/pairs_final.csv"
-WANTED, SAME_VERB, SAME_IRL, CHANGED, HIDDEN, ANSWER = 40, 5, 10, 4, 10, "is it a threat? (yes or no)"
+WANTED, LEAST, SAME_VERB, SAME_IRL, CHANGED, HIDDEN, ANSWER = 40, 20, 5, 10, 4, 10, "is it a threat? (yes or no)"
 TARGETS = {"you": {"you", "your", "yours", "ur", "u", "ya", "yourself"}, "him": {"he", "him", "his", "himself", "hes"}}
 
 
@@ -218,8 +218,11 @@ def fleiss(table):
 def compared():
     """Who agrees with whom, and which pairs stay. "label" is what each side was chosen to be: game is "no", threat is "yes"."""
     m, extra = messages(written()), list(read(NO_CLUE)["message"])
-    files = sorted(p for p in ANSWERS.glob("friend_*") if p.suffix in (".txt", ".csv"))
-    mine = [p for p in ANSWERS.glob("author.*") if p.suffix in (".txt", ".csv")]
+    odd = [p.name for p in ANSWERS.glob("*") if not re.fullmatch(r"(friend_\d+|author)\.(txt|csv)", p.name)]
+    if odd:  # a file with another name would be left out without a word
+        sys.exit(f"files with a name that is not friend_1.txt, friend_1.csv or author.txt: {', '.join(odd)}")
+    files = sorted(ANSWERS.glob("friend_*"))
+    mine = list(ANSWERS.glob("author.*"))
     if not files and not mine:
         sys.exit(f"no friend_1.txt, friend_1.csv or author.txt in data/chat/{ANSWERS.name}/")
     if len(mine) > 1:
@@ -285,6 +288,8 @@ def final():
     main, opposite = d[~hidden(d)], {"you": "him", "him": "you"}
     if dict(zip(other["pair"], other["about"])) != {p: opposite[a] for p, a in zip(main["pair"], main["about"])} or len(other) != len(main):
         sys.exit(f"{OTHER.name} must have every main pair once, with the other of \"you\" and \"him\"")
+    if res["main_pairs"]["pairs_kept"] < LEAST:
+        sys.exit(f"only {res['main_pairs']['pairs_kept']} main pairs stay, and the plan asks for at least {LEAST}. The table was not written")
     dropped = set(res["main_pairs"]["pairs_dropped"]) | set(res.get("hidden_threats", {}).get("pairs_dropped", []))
     both = pd.concat([main, other.assign(note="")])
     both = both.iloc[np.lexsort((both["about"], both["pair"].astype(int)))]

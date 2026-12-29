@@ -11,7 +11,8 @@ matches, and its best version was chosen on a test that has these messages.
 Run "study" only after "amount.py score study". It stops if the sentences are not the ones that were scored there.
 
 Usage: uv run python pilot/chat/published.py league|practice|study
-Writes results/pilot/chat/published_league.json, published_practice.json or results/study/published.json.
+Writes results/pilot/chat/published_league.json, published_practice.json or results/study/published.json. With the 30 trainings of the study,
+"league" writes results/study/published_league.json, so that the numbers of the rehearsal are not lost.
 """
 import json
 import sys
@@ -84,6 +85,7 @@ if __name__ == "__main__":
     torch.set_num_threads(5)
     what = sys.argv[1]
     res = {"league": league, "practice": pairs, "study": pairs}[what]()
-    out = ROOT / "results/study/published.json" if what == "study" else OUT / f"published_{what}.json"
+    study = what == "study" or (what == "league" and any(a.TRAINED.glob("7981_?.csv")))
+    out = ROOT / "results/study" / ("published.json" if what == "study" else "published_league.json") if study else OUT / f"published_{what}.json"
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))

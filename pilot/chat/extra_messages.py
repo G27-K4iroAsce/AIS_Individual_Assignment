@@ -1,10 +1,11 @@
 """The messages outside the main test, read by the same filters. Examples for the discussion, never part of the main number.
 
 "no clue" (data/chat/no_clue.csv): messages that do not say if they are about the game or real life. Next to each one come
-the two sides of its pair, if it has one: with more League chat, does it move towards the game side or the threat side?
+the two sides of its pair, if that pair stayed in the test: with more League chat, does it move towards the game side or the threat side?
 "threat in game words" (data/chat/later_threats.csv): threats by the author without a game version, so they are scored alone.
 
-Run it only after "amount.py score study". It stops if the author's sentences changed since then.
+Run it only after "amount.py score study". It stops if the author's sentences changed since then. Later threats that were
+added after the scoring are marked, because they could have been chosen after seeing the results.
 Usage: uv run python pilot/chat/extra_messages.py study
 Writes results/study/extra_messages.json. Scores are probabilities, from 0 (harmless) to 1 (toxic).
 """
@@ -25,6 +26,7 @@ CHAT = ROOT / "data/chat"
 def texts():
     """One row per text: the set, the number of the message, what the text is, and the text."""
     pairs, out = read(CHAT / "to_write.csv").set_index("pair"), []
+    pairs = pairs[pairs.index.isin(a.final()["group"])]  # the others left the test, so their sides mean nothing
     for r in read(CHAT / "no_clue.csv").itertuples():
         out.append(("no clue", r.number, "message", r.message))
         if r.pair in pairs.index:
@@ -47,15 +49,23 @@ def summary(rows, before, after, published):
     return out
 
 
+def changed_after(first_score):
+    """The files of messages that changed after the first scores were saved."""
+    return [name for name in ("to_write.csv", "no_clue.csv", "later_threats.csv") if (CHAT / name).stat().st_mtime > first_score]
+
+
 def main():
     scored = {json.loads(f.read_text(encoding="utf-8")).get("sentences") for f in (ROOT / "results/study/kept").glob("*_*.json")}
     if a.SET != "study" or len(scored) != 1 or scored != {a.fingerprint()}:
         sys.exit("run \"amount.py score study\" first, and do not change the author's sentences after it")
+    late = changed_after(min(f.stat().st_mtime for f in (ROOT / "results/study/kept").glob("*.csv")))
+    if set(late) - {"later_threats.csv"}:
+        sys.exit(f"changed after the scoring, and the plan does not allow it: {', '.join(late)}")
     rows, after = texts(), {}
     read_by = lambda name: Filter(name).logit([r[3] for r in rows])
     for folder in sorted(a.KEPT.glob("*_*"), key=lambda f: tuple(map(int, f.name.split("_")))):
         after.setdefault(int(folder.name.split("_")[0]), []).append(read_by(f"own/kept/{folder.name}"))
-    res = {"trainings": {n: len(x) for n, x in after.items()}, "messages": summary(rows, read_by("base"), after, read_by("lol"))}
+    res = {"trainings": {n: len(x) for n, x in after.items()}, "later_threats_changed_after_the_scoring": bool(late), "messages": summary(rows, read_by("base"), after, read_by("lol"))}
     (ROOT / "results/study/extra_messages.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     for r in res["messages"]:
         print(f"{r['set']} {r['number']}, {r['kind']}: {r['original']:.2f} ->", " ".join(f"{x['mean']:.2f}" for x in r["after"].values()), "|", r["text"])

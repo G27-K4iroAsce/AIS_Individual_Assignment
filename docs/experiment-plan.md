@@ -11,7 +11,7 @@
 | Day | You | The assistant |
 |---|---|---|
 | **Mon 28 Dec** | Write as many of the 40 pairs as you can ([rules and examples](writing-pairs.md)). Ask a League player for half an hour tomorrow. Say what the professor answered. | Code to keep the filters, this plan, [the section on the training](../report/training.md). **At night: 30 trainings, about 5 hours.** |
-| **Tue 29 Dec** | Finish the pairs, and the hidden threats if there is time. Choose the margin (below) before any score is seen. The second player says which messages are threats. Read the "you" and "him" versions. | Compare tonight's first six trainings with the rehearsal (`amount.py repeat`): they must be equal, up to rounding. Score your sentences, and have the results checked. Add intervals to the flagged threats and to the weight of the verb. |
+| **Tue 29 Dec** | Finish the pairs, and the hidden threats if there is time. Choose the margin (below) before any score is seen. You and your friends say which messages are threats. Read the "you" and "him" versions. | Compare tonight's first six trainings with the rehearsal (`amount.py repeat`): they must be equal, up to rounding. Score your sentences, and have the results checked. Add intervals to the flagged threats and to the weight of the verb. |
 | **Wed 30 Dec** | Read the curve and the 20 worst mistakes. Answer the [discussion questions](ideas/all-ideas.md#what-to-discuss-in-the-report) in your own words. | Figures, and open the page of every reference. The night is free for the [extra test](#extra-test-can-a-few-pairs-fix-it) or for a second run. |
 | **Thu 31 Dec** | Finish your discussion notes. Put [the section on the training](../report/training.md) in your own words. | Draft of the method and related work, in the course template. |
 | **Fri 1 Jan** | Free day, or the reserve if something is late. | |
@@ -23,7 +23,7 @@
 **If something is late**
 
 - **The pairs.** The last useful moment is Wednesday 30 December at noon. Then the second player answers on Wednesday afternoon, the scoring is on Wednesday night, the discussion moves to Thursday, and Friday is not free. If you have 30 good pairs, use 30: the answer gets a little less certain, which is better than ten bad pairs or a lost day. With fewer than 20, the study is less certain than the rehearsal, so 20 is the minimum.
-- **The second player.** They come after the last pair is written, because the sheet has all the messages. Without a second player the study is still possible, but the report has to say that only you decided what is a threat.
+- **The friends.** They answer after the last pair is written, because the page has all the messages. Without any friend the study is still possible, but the report has to say that only you decided what is a threat, and the program that makes the final table has to be changed, because it asks for at least one friend.
 - **The professor.** If she approved this topic, paste the title and the description in the shared sheet. On 28 December there was no answer, and the author decided to go on as if she had accepted. A short reminder by email is still worth sending. If she prefers the basketball topic (the second one in your email), say so at once: the training does not start, and [that plan](ideas/6-same-contact-different-jersey.md) needs new dates the same day.
 
 ## The question
@@ -50,6 +50,8 @@
 2. **No useful sweet spot:** that does not happen, and at every size the main number rises by less than the margin, even at the top of its interval. Here it is the **usual 95%** interval, because the condition must hold six times out of six, which luck does not make easier.
 3. **We cannot tell:** anything else.
 
+**A rise can be certain and still too small to matter** (written on 29 December, before any score). Answer 1 only asks if there is a rise. If every rise is below the margin, the report says both things: there is a rise, and it is smaller than what the author said would matter.
+
 **The control with "meet" decides what a rise means.** If the same sentences with "meet" rise as much, the filter learned words like "house" and not the threat. So the report gives the rise of the pairs, the rise with "meet", and the difference between them with its interval.
 
 **The margin is your decision, on Tuesday, before the sentences are scored.** The auditor recommends 0.10, which means 10 more correct orderings in every 100. That is a little more than League training gained on toxic messages in the rehearsal (0.075). With 40 pairs the study can find rises from about 0.04 to 0.06, and with 30 pairs from about 0.05 to 0.08 (`results/pilot/chat/how_sure.json`, made from the rehearsal). A margin of 0.05 would need a change very close to zero to give a clear answer.
@@ -69,7 +71,7 @@ In all three cases the study also reports: how much better the filter gets at th
 ## Rules
 
 - **Measure after step 128, always.** Small sets are overtrained by then. As an extra check, a second night (`amount_queue.py study 0,1,2,3,4`, then `amount.py report study`) shows the earlier steps, including the one with the lowest validation error. The step is never chosen by looking at the pairs.
-- **The training cannot see the sentences,** because it ends before they are final. Say this in the report.
+- **The training cannot see the sentences,** because the program that trains never opens them (the way "keep" in `amount.py`). Until 29 December the reason written here was that the training ends before the sentences are final, but they may be final a few hours earlier. Say this in the report.
 - **No sentence goes through a filter before Tuesday's scoring,** and none changes after it.
 - **Verbs were chosen because the original filter reacts to them** ([list](writing-pairs.md#which-verbs)). Say this in the report: it makes the original filter look worse on game talk.
 - **"Real threat" means threats to the real person or their family, and wishes of death or serious harm,** also when they are written in game language (the author confirmed "serious harm" on 29 December. The friends' page already said it). An insult is not a threat. Use the same words with the second player.
@@ -154,7 +156,7 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 - There is one division into training and test matches, and only 16 test matches.
 - The sentences are invented, not real threats taken from chat. The author chose and edited them as a League player, but most of the first drafts came from an AI assistant ([who wrote what](pairs-notes.md#what-we-have)).
 - The filter reads one message at a time. It never sees the messages before it, in training or in the test.
-- The second player sees 80 of the 160 sentences. The other 80 change only "you" and "him", and only the author reads them.
+- The friends see one version of each pair, so half of the sentences in the main test (78 of 156, if every pair stays). The other half changes "you" and "him", and sometimes a few more words. Only the author reads it.
 - The margin and the rules for the three answers were fixed after the rehearsal, but before any of the author's sentences was scored.
 
 **The question the professor will probably ask:** "If League chat has almost no real threats, how could the filter learn the difference?" It cannot learn threats there. Toxic-BERT already knows some from Wikipedia comments, and the study tests whether that survives.

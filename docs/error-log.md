@@ -119,3 +119,20 @@ Two agents checked `pilot/chat/amount.py` before it was run again: `experiment-a
 | The text did not say that the authors report small differences between their two versions. | It says so, and that the tables show the same numbers. |
 | "The comparison on the 264 new messages is fair." The published filter still has two small advantages there. | They are named. |
 | The extra test compared filters that had seen different shares of toxic messages. | Both groups get the same share. |
+
+## Seventh round: the plan and the programs for the night (29 December)
+
+`plan-checker` read the [night plan](night-plan.md) and `pilot-tester` ran the whole chain with invented answers and a false filter. They found no wrong number. These things were wrong:
+
+| What was wrong | What was done |
+|---|---|
+| The answer did not say what the control with "meet" shows, so "both numbers rise" could claim too much. | The control always comes with the answer. |
+| A rise can be certain and smaller than the margin, and the text did not say it. | It says both. The three answers did not change. |
+| A message without a clue was compared with the sides of its pair even if that pair left the test. | Only pairs that stay are used. |
+| A change in the messages outside the main test after the scoring was not noticed. | The program stops, and later threats are marked. |
+| A file of answers with a wrong name was left out without a word. | The program stops and names it. |
+| The minimum of 20 pairs was only written in the plan. | The program stops. |
+| Two versions with "he" did not have the simple form of the verb ("dies", "chokes"), and in one "dont worry" changed the meaning. | Three versions were written again. |
+| `published.py league` would have replaced a result of the rehearsal that the report uses. | It writes in the folder of the study. |
+| Windows may restart alone between 6:00 and 12:00. | The author pauses the updates. |
+| The plan said that the sentences are final only after the training, and that is no longer true. | The right reason is there: the program that trains never opens them. |

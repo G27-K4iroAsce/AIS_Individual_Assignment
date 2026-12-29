@@ -212,6 +212,7 @@ td { padding: 3px 5px 3px 0; vertical-align: top; }
           <ul>
             <li>39 main pairs with 16 verbs, and 5 hidden threats.</li>
             <li>Who wrote them: say that most first drafts came from an AI assistant and that you accepted, edited or refused each one.</li>
+            <li>You answered the same quiz, and a pair stays only if your answers fit it.</li>
             <li>Friends labelled them without seeing your answers. Agreement (<b>Fleiss' kappa</b>): <span class="gap">[number]</span>. Pairs that stay: <span class="gap">[number]</span>.</li>
           </ul>
         </div>
@@ -310,7 +311,7 @@ td { padding: 3px 5px 3px 0; vertical-align: top; }
             <text class="empty" x="174" y="75" text-anchor="middle">Line 2: threats above game talk</text>
             <text class="empty" x="174" y="90" text-anchor="middle">Line 3: the same with "meet"</text>
           </svg>
-          <figcaption>FIG. 1. The main figure: how much each AUC changes with the training. If lines 1 and 2 both rise at some amount, there is a sweet spot. Line 3 says if the filter learned the threat or only a word like "house". Each point has its 95% interval. <span class="gap">No data yet.</span></figcaption>
+          <figcaption>FIG. 1. The main figure: how much each AUC changes with the training. If lines 1 and 2 both rise at some amount, there is a sweet spot. Line 3 says if the filter learned the threat or only a word like "house". Each point has its 95% interval (the first answer uses a wider one). <span class="gap">No data yet.</span></figcaption>
         </figure>
         <div class="b wait" style="--s:16">
           <span class="tag">Waits for the trainings</span>
@@ -338,7 +339,7 @@ td { padding: 3px 5px 3px 0; vertical-align: top; }
             <text class="empty" x="177" y="85" text-anchor="middle">Line 2: the verb in real threats</text>
             <text class="empty" x="177" y="33" text-anchor="middle">Line 3: a plain insult</text>
           </svg>
-          <figcaption>FIG. 2. How much of its first weight each word keeps (Shapley values). 100% is the filter before training. If lines 1 and 2 fall together, the filter only turned the word down. <span class="gap">No data yet.</span></figcaption>
+          <figcaption>FIG. 2. How much of its first weight each word keeps (Shapley values). 100% is the filter before training. If lines 1 and 2 fall together, the filter only turned the word down. The interval of the difference goes in the text. <span class="gap">No data yet.</span></figcaption>
         </figure>
         <div class="b wait" style="--s:16">
           <span class="tag">Waits for the trainings</span>
