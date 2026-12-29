@@ -1,6 +1,6 @@
 # What happened on 29 December
 
-**Last update: 12:15.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
+**Last update: 13:40.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
 
 ## The answer
 
@@ -13,7 +13,7 @@
 | 1,000 | 0.920 | 0.547 |
 | 7,981, all of them | **0.937** | **0.535** |
 
-**AUC** is how often the filter puts the right message on top: 0.5 is a coin toss and 1 is perfect. For the threats, every threat is compared with every game sentence.  All the numbers are in [tables.md](../results/study/tables.md).
+**AUC** is how often the filter puts the right message on top: 0.5 is a coin toss and 1 is perfect. For the threats, every threat is compared with every game sentence. All the numbers are in [tables.md](../results/study/tables.md).
 
 ![Figure 1](../report/figures/fig1_change.png)
 
@@ -38,7 +38,12 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 
 ## For you to do
 
-1. **Write your prediction for the extra training before you see its result.** We trained the final filter a little more with some of your pairs, and tested it on pairs with verbs that it had not learned from (**grouped 5-fold cross-validation**). Does it get better at those threats? Write one or two sentences in `data/chat/prediction.txt`. The trainings of this test are still running and should end at about 14:00. The program does not show the result, and nobody has opened it.
+1. **Write your prediction for the extra training before you see its result.** We trained the final filter a little more with some of your pairs, and tested it on pairs with verbs that it had not learned from (**grouped 5-fold cross-validation**). Does it get better at those threats? Write one or two sentences in `data/chat/prediction.txt`. The 50 trainings of this test are finished and saved. The program does not show the result, and nobody has opened it, also not me. When your prediction is there, this command shows it:
+
+   ```powershell
+   uv run python pilot/chat/pairs_training.py study report
+   ```
+
 2. **Say why 0.10 is the smallest rise that would matter to a studio.** The professor can ask it.
 3. **Answer the questions below, in your own words.** They become the discussion.
 4. **Read [the draft](../report/main.tex) and rewrite it with your words.** The blue parts are only yours. To see it as a PDF, upload `main.tex` and the folder `figures` to Overleaf.
@@ -59,7 +64,6 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 
 - I told you that 372 messages say "him". That number also counts "he", "his", "she" and "her". "Him" alone is in 91. The plan is corrected.
 - The plan said that if the control with "meet" also rises, the filter "learned words like house". That is probably false, because "house" appears only once in the whole training. The text now says only what we can prove.
-
 - An agent tested the extra programs before any score and found that my analysis of the messages that divided you three was wrong: even a perfect filter would look unsure. It is corrected, and written in the [error log](error-log.md).
 - The first draft of the report said too much in some places, and did not say that the assistant wrote the second version of each pair. It is corrected.
 - I first wrote the results with only the usual intervals. An agent warned that they make the fall look proven, so the tables now also have the corrected ones.
@@ -78,9 +82,9 @@ Every sentence of the quiz, with its score before and after, is in [sentences.md
 | You said | What I did |
 |---|---|
 | Your quiz and your friends' | Saved as `author.txt`, `friend_1.txt` and `friend_2.txt`, without names, and all together in a table: [answers_table.csv](../data/chat/answers_table.csv). Another agent counted all the votes again with its own code, and got the same result |
-| "The you its a lot more used" | You are right that toxic messages speak to the person: 24.6% of the messages with "you" are toxic, against 12.9% with "he", "him", "his", "she" or "her". But in League chat a violent verb comes with "him" or "her" 15 times and with "you" 7 times, and none of these is labelled toxic. So the main number still uses both, and the number for "you" alone goes next to it. Three agents were asked, and all three chose this |
+| "The you its a lot more used" | You are right that toxic messages speak to the person: 24.6% of the messages with "you" are toxic, against 12.9% with "he", "him", "his", "she" or "her". But in League chat a violent verb comes with "him" or "her" 15 times and with "you" 7 times, and none of these is labelled toxic. So the main number still uses both, and the number for "you" alone is in the appendix of the draft (0.587 to 0.542). Three agents were asked, and all three chose this |
 | Margin: "go with the recommended", and the next one if there is time | 0.10 decides, and 0.05 is a second analysis. It is about reading the results. It does not change the model |
-| "If you see something worth exploring go for it" | Nine extra analyses and one extra training, all written in the [plan](experiment-plan.md#secondary-analyses-written-before-any-score) **before** any score |
+| "If you see something worth exploring go for it" | Nine extra analyses and one extra training, all written in the [plan](experiment-plan.md#secondary-analyses-written-before-any-score) **before** any score. Two more came after the results, and they are marked everywhere |
 
 ## The pairs that stayed: 31 of 39, with 13 verbs
 

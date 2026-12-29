@@ -8,7 +8,7 @@ Read this first when resuming. What to do each day is in the [experiment plan](e
 | Approval by the professor | no answer yet. The author decided on 28 December to go on as if she had accepted |
 | Rehearsal with the practice sentences | done, [results](ideas/1-game-talk-or-threat.md#rehearsal-of-23-december) |
 | The pairs | the author and two friends answered. **31 of 39 main pairs and 2 of 5 hidden threats stay** (`data/chat/pairs_final.csv`). [Notes](pairs-notes.md) |
-| The night | done, except the extra test, still running. [What happened](night-report.md). [The plan](night-plan.md) with every step, skill and agent |
+| The night | done. The result of the extra test is closed until the author writes a prediction. [What happened](night-report.md). [The plan](night-plan.md) with every step, skill and agent |
 | The 30 trainings | 30 of 30 done and checked. Scored on 29 December. **Answer 2: no useful sweet spot**, with the margin 0.10 and with 0.05 ([tables](../results/study/tables.md)) |
 | Report | [first draft in LaTeX](../report/main.tex) with method, results and appendix. Missing: the words of the author (introduction, discussion, conclusion, the reason for the margin) and the first PDF on Overleaf |
 
