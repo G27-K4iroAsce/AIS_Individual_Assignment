@@ -156,7 +156,8 @@ def page():
 
 
 def answers_of(path, m, extra):
-    """One friend: yes or no for each message of m, and threat, game or cannot tell for the messages without a clue."""
+    """One friend: yes or no for each message of m, and threat, game or cannot tell for the messages without a clue.
+    A message that the friend did not answer is empty (None)."""
     if path.suffix == ".csv":
         a = read(path)
         if list(a.columns) != ["number", "message", ANSWER]:
@@ -174,12 +175,15 @@ def answers_of(path, m, extra):
         sys.exit(f"{path.name}: this is not the whole text that the page copies")
     if code[1] != sheet_code(m, extra):
         sys.exit(f"{path.name}: these answers are for sheet {code[1]}, and the sentences now are sheet {sheet_code(m, extra)}")
+    done = re.search(r"done (\d+) and (\d+)", text)  # the first version of the page had no count, and only copied complete answers
+    expected = [int(n) for n in done.groups()] if done else [len(m), len(extra)]
     out = []
-    for part, letters, size in zip(text[code.end():].split("extra"), ({"y": "yes", "n": "no"}, {"t": "threat", "g": "game", "c": "cannot tell"}), (len(m), len(extra))):
+    for part, letters, size, wanted in zip(text[(done or code).end():].split("extra"), ({"y": "yes", "n": "no"}, {"t": "threat", "g": "game", "c": "cannot tell"}), (len(m), len(extra)), expected):
         found = [(int(n), letters[k]) for n, k in re.findall(rf"\b(\d+)([{''.join(letters)}])\b", part)]
-        if sorted(n for n, _ in found) != list(range(1, size + 1)):
-            sys.exit(f"{path.name}: {len(found)} answers where there should be {size}. A part of the text is missing or repeated")
-        out.append(pd.Series([k for _, k in sorted(found)]))
+        numbers = {n for n, _ in found}
+        if not len(found) == len(numbers) == wanted or not numbers <= set(range(1, size + 1)):
+            sys.exit(f"{path.name}: {len(found)} answers where there should be {wanted}. A part of the text is missing or repeated")
+        out.append(pd.Series([dict(found).get(n) for n in range(1, size + 1)], dtype=object))
     return out
 
 
@@ -202,23 +206,31 @@ def compare():
     if said.shape[1] < len(files):
         sys.exit("two files have the same friend number")
     votes = said.eq(m["meaning"], axis=0).sum(axis=1)  # friends who agree with the author
-    clear = votes > len(files) / 2  # more than half, the rule of 28 December
+    answered = said.notna().sum(axis=1)  # a friend may answer only some messages
+    clear = votes > answered / 2  # more than half of who answered it, the rule of 28 December. Without answers it is not clear
+    full = [who for who in said if said[who].notna().all()]
 
     def group(rows):
         t, own = m.loc[rows], {}
         for who in said:
-            s, a = said.loc[rows, who], t["meaning"]
+            s = said.loc[rows, who].dropna()
+            a = t["meaning"][s.index]
+            if s.empty:
+                own[who] = {"answered": 0}
+                continue
             luck = sum((s == k).mean() * (a == k).mean() for k in ("yes", "no"))
-            own[who] = {"same_as_author": int((s == a).sum()), "agreement": round(float((s == a).mean()), 3), "cohen_kappa": round(float(((s == a).mean() - luck) / (1 - luck)), 3)}
+            own[who] = {"answered": len(s), "same_as_author": int((s == a).sum()), "agreement": round(float((s == a).mean()), 3), "cohen_kappa": round(float(((s == a).mean() - luck) / (1 - luck)), 3) if luck < 1 else None}
         count = lambda table: np.column_stack([(table == k).sum(axis=1) for k in ("yes", "no")])
         dropped = sorted(t.loc[~clear[rows], "pair"].unique(), key=int)
         return {"messages": len(t), "each_friend": own,
-                "fleiss_kappa_friends": fleiss(count(said.loc[rows])) if len(files) > 1 else None,
-                "fleiss_kappa_friends_and_author": fleiss(count(said.loc[rows].assign(author=t["meaning"]))),
+                "fleiss_kappa_friends": fleiss(count(said.loc[rows, full])) if len(full) > 1 else None,
+                "fleiss_kappa_friends_and_author": fleiss(count(said.loc[rows, full].assign(author=t["meaning"]))) if full else None,
+                "messages_without_answers": int((answered[rows] == 0).sum()), "fewest_answers_for_a_message": int(answered[rows].min()),
                 "pairs_written": int(t["pair"].nunique()), "pairs_dropped": dropped, "pairs_kept": int(t["pair"].nunique()) - len(dropped),
-                "not_everyone_agreed": [{"pair": p, "side": "game" if k == "no" else "real", "agree_with_author": int(v)} for p, k, v in zip(t["pair"], t["meaning"], votes[rows]) if v < len(files)]}
+                "not_everyone_agreed": [{"pair": p, "side": "game" if k == "no" else "real", "agree_with_author": int(v), "answered": int(n)} for p, k, v, n in zip(t["pair"], t["meaning"], votes[rows], answered[rows]) if v < n]}
 
-    res = {"friends": len(files), **{name: group(rows) for name, rows in (("main_pairs", ~hidden(m)), ("hidden_threats", hidden(m))) if rows.any()}}
+    # Fleiss' kappa needs the same number of answers for every message, so it uses only the friends who answered all
+    res = {"friends": len(files), "friends_who_answered_all": len(full), **{name: group(rows) for name, rows in (("main_pairs", ~hidden(m)), ("hidden_threats", hidden(m))) if rows.any()}}
     third = [e for _, e in both if e is not None]
     res["without_a_clue"] = [{"number": i + 1, **{k: sum(e[i] == k for e in third) for k in ("threat", "game", "cannot tell")}} for i in range(len(extra))] if third else []
     out = ROOT / "results/study/friends.json"

@@ -120,6 +120,7 @@ function ask(part, place) {
     el("div", { className: "row" },
       el("button", { className: "plain", onclick: back, disabled: !place }, "Back"),
       el("span", { className: "keys" }, "Keys: ", ...p.options.flatMap((o, n) => [el("kbd", {}, String(n + 1)), " "]), "and ", el("kbd", {}, "Backspace"), " to go back")),
+    ...(count(0) ? [el("p", {}, el("button", { className: "plain", onclick: finish }, "Stop here and copy my answers"))] : []),
     ...(part ? [] : [el("details", {}, el("summary", { className: "small" }, "What counts as a threat?"), definition())]),
     ...(canSave ? [] : [el("p", { className: "small" }, "This browser cannot save your progress, so keep the page open until the end.")]));
 }
@@ -132,12 +133,15 @@ function answer(k) {
 }
 const back = () => at && at.place && ask(at.part, at.place - 1);
 
+const count = part => Object.keys(state.answers[part]).length;
+
 function code() {
-  const line = part => PARTS[part].texts.map((_, i) => `${i + 1}${state.answers[part][i]}`).join(" ");
-  return `league answers, sheet ${DATA.sheet}, order ${state.order + 1}\n${line(0)}\nextra ${line(1)}`;
+  const line = part => PARTS[part].texts.map((_, i) => i in state.answers[part] ? `${i + 1}${state.answers[part][i]}` : "").filter(Boolean).join(" ");
+  return `league answers, sheet ${DATA.sheet}, order ${state.order + 1}, done ${count(0)} and ${count(1)}\n${line(0)}\nextra ${line(1)}`;
 }
 
 function finish() {
+  const all = next(0) < 0 && next(1) < 0, from = at;   // the page can also be left before the end
   at = null;
   const box = el("textarea", { readOnly: true, value: code(), onclick: () => box.select(), "aria-label": "Your answers" });
   const said = el("p", { className: "small", role: "status" });
@@ -146,16 +150,17 @@ function finish() {
     try { await navigator.clipboard.writeText(box.value); } catch { box.select(); ok = document.execCommand("copy"); }
     said.textContent = ok ? "Copied. Now paste it in a message." : "The browser did not allow it. Select the text in the box and copy it by hand.";
   };
-  const list = part => el("ol", { className: "list" }, ...order(part).map(i => el("li", {}, el("span", {}, PARTS[part].texts[i]),
+  const list = part => el("ol", { className: "list" }, ...order(part).filter(i => i in state.answers[part]).map(i => el("li", {}, el("span", {}, PARTS[part].texts[i]),
     el("button", { onclick: e => {
       const keys = PARTS[part].options.map(o => o[0]);
       state.answers[part][i] = keys[(keys.indexOf(state.answers[part][i]) + 1) % keys.length]; save();
       e.currentTarget.textContent = label(part, i); box.value = code(); said.textContent = "Answer changed. Copy again.";
     } }, label(part, i)))));
-  show(el("h1", { tabIndex: -1 }, "Finished, thank you!"),
+  show(el("h1", { tabIndex: -1 }, all ? "Finished, thank you!" : `You answered ${count(0) + count(1)} of ${DATA.messages.length + DATA.extra.length}`),
     el("p", {}, "Copy your answers and paste them in a message to the person who sent you this page."),
-    el("button", { className: "main", onclick: copy }, "Copy answers"), said, box,
-    el("details", {}, el("summary", {}, "Check or change an answer"), el("p", { className: "small" }, "Press an answer to change it."), list(0), el("h2", {}, "Last part"), list(1)),
+    el("button", { className: "main", onclick: copy }, "Copy answers"), ...(all ? [] : [" ", el("button", { onclick: () => ask(from.part, from.place) }, "Continue answering")]), said, box,
+    ...(all ? [] : [el("p", { className: "small" }, "You can stop here, or continue later in this browser. If you continue, copy again at the end: the new text has all your answers.")]),
+    el("details", {}, el("summary", {}, "Check or change an answer"), el("p", { className: "small" }, "Press an answer to change it."), list(0), ...(count(1) ? [el("h2", {}, "Last part"), list(1)] : [])),
     el("p", {}, el("button", { className: "plain", onclick: () => { if (confirm("Delete all your answers and start again?")) { state = fresh(); save(); start(); } } }, "Start again")));
 }
 

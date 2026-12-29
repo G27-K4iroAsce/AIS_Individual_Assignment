@@ -101,7 +101,7 @@ For the appendix of the report, because the reader may not play. The explanation
 
 The author sends it, with the page `data/chat/league_messages.html`. The page explains the rest.
 
-> Can you help me with a university project? Open this file in the browser. It shows 95 League chat messages, and you say if each one is a threat to the real person. At the end press "Copy answers" and send me the text. Do it alone, and don't talk about it with the others until everyone finishes. Some messages are violent.
+> Can you help me with a university project? Open this file in the browser. It shows 95 League chat messages, and you say if each one is a threat to the real person. At the end press "Copy answers" and send me the text. If you don't have time for all, you can stop earlier and copy what you did. Do it alone, and don't talk about it with the others until everyone finishes. Some messages are violent.
 
 Do not tell them the author's answers or what the study expects.
 
