@@ -4,9 +4,12 @@ Usage: uv run python pilot/chat/my_pairs.py check     (does every pair in data/c
        uv run python pilot/chat/my_pairs.py page      (writes data/chat/league_messages.html, the page that each friend opens)
        uv run python pilot/chat/my_pairs.py sheet     (the same messages as a table, data/chat/second_player.csv, for who prefers it)
        uv run python pilot/chat/my_pairs.py compare   (reads data/chat/answers/, writes results/study/friends.json)
+       uv run python pilot/chat/my_pairs.py final     (writes data/chat/pairs_final.csv: the pairs that stay, with "you" and with "him")
 Each friend answers "yes" or "no" to "is it a threat to the real person?". The question is not "is it game language?", because
 a threat can be written in game language (the author's remark, 28 December). The rules are in docs/writing-pairs.md.
 The answers go in data/chat/answers/ as friend_1.txt (the text copied from the page) or friend_1.csv (the table), without names.
+The author answers the same page, in author.txt. A pair stays only if the author's own answers fit it ("no" for the game side
+and "yes" for the threat) and more than half of the friends give the same answers.
 Pairs with "hidden" in the column note are the extra set: threats hidden in game words, which need no violent verb.
 """
 import difflib
@@ -22,6 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS, SHEET = ROOT / "data/chat/to_write.csv", ROOT / "data/chat/second_player.csv"
 NO_CLUE, PAGE, ANSWERS = ROOT / "data/chat/no_clue.csv", ROOT / "data/chat/league_messages.html", ROOT / "data/chat/answers"
+OTHER, FINAL = ROOT / "data/chat/other_versions.csv", ROOT / "data/chat/pairs_final.csv"
 WANTED, SAME_VERB, SAME_IRL, CHANGED, HIDDEN, ANSWER = 40, 5, 10, 4, 10, "is it a threat? (yes or no)"
 TARGETS = {"you": {"you", "your", "yours", "ur", "u", "ya", "yourself"}, "him": {"he", "him", "his", "himself", "hes"}}
 
@@ -211,46 +215,83 @@ def fleiss(table):
     return None if luck == 1 else round(float((same.mean() - luck) / (1 - luck)), 3)
 
 
-def compare():
+def compared():
+    """Who agrees with whom, and which pairs stay. "label" is what each side was chosen to be: game is "no", threat is "yes"."""
     m, extra = messages(written()), list(read(NO_CLUE)["message"])
     files = sorted(p for p in ANSWERS.glob("friend_*") if p.suffix in (".txt", ".csv"))
-    if not files:
-        sys.exit(f"no friend_1.txt or friend_1.csv in {ANSWERS.relative_to(ROOT)}")
+    mine = [p for p in ANSWERS.glob("author.*") if p.suffix in (".txt", ".csv")]
+    if not files and not mine:
+        sys.exit(f"no friend_1.txt, friend_1.csv or author.txt in data/chat/{ANSWERS.name}/")
+    if len(mine) > 1:
+        sys.exit("the author has two files of answers")
     both = [answers_of(p, m, extra) for p in files]
-    said = pd.DataFrame({p.stem: a for p, (a, _) in zip(files, both)})
+    said = pd.DataFrame({p.stem: a for p, (a, _) in zip(files, both)}, index=m.index, dtype=object)
     if said.shape[1] < len(files):
         sys.exit("two files have the same friend number")
-    votes = said.eq(m["meaning"], axis=0).sum(axis=1)  # friends who agree with the author
+    author, author_extra = answers_of(mine[0], m, extra) if mine else (None, None)
+    if mine and author.isna().any():
+        sys.exit(f"{mine[0].name}: the author has to answer all {len(m)} messages, and {int(author.isna().sum())} are missing")
+    votes = said.eq(m["meaning"], axis=0).sum(axis=1)  # friends who agree with the label
     answered = said.notna().sum(axis=1)  # a friend may answer only some messages
-    clear = votes > answered / 2  # more than half of who answered it, the rule of 28 December. Without answers it is not clear
+    friends_clear = votes > answered / 2  # more than half of who answered it, the rule of 28 December. Without answers it is not clear
+    author_clear = author.eq(m["meaning"]) if mine else pd.Series(True, index=m.index)
     full = [who for who in said if said[who].notna().all()]
 
-    def group(rows):
-        t, own = m.loc[rows], {}
-        for who in said:
-            s = said.loc[rows, who].dropna()
-            a = t["meaning"][s.index]
-            if s.empty:
-                own[who] = {"answered": 0}
-                continue
-            luck = sum((s == k).mean() * (a == k).mean() for k in ("yes", "no"))
-            own[who] = {"answered": len(s), "same_as_author": int((s == a).sum()), "agreement": round(float((s == a).mean()), 3), "cohen_kappa": round(float(((s == a).mean() - luck) / (1 - luck)), 3) if luck < 1 else None}
-        count = lambda table: np.column_stack([(table == k).sum(axis=1) for k in ("yes", "no")])
-        dropped = sorted(t.loc[~clear[rows], "pair"].unique(), key=int)
-        return {"messages": len(t), "each_friend": own,
-                "fleiss_kappa_friends": fleiss(count(said.loc[rows])),
-                "fleiss_kappa_friends_and_author": fleiss(count(said.loc[rows].assign(author=t["meaning"]))),
-                "messages_with_two_answers_or_more": int((answered[rows] > 1).sum()), "messages_without_answers": int((answered[rows] == 0).sum()), "fewest_answers_for_a_message": int(answered[rows].min()),
-                "pairs_written": int(t["pair"].nunique()), "pairs_dropped": dropped, "pairs_kept": int(t["pair"].nunique()) - len(dropped),
-                "not_everyone_agreed": [{"pair": p, "side": "game" if k == "no" else "real", "agree_with_author": int(v), "answered": int(n)} for p, k, v, n in zip(t["pair"], t["meaning"], votes[rows], answered[rows]) if v < n]}
+    def same(s, a):
+        """Agreement of one person with the labels, and Cohen's kappa."""
+        s = s.dropna()
+        a = a[s.index]
+        if s.empty:
+            return {"answered": 0}
+        luck = sum((s == k).mean() * (a == k).mean() for k in ("yes", "no"))
+        return {"answered": len(s), "same_as_label": int((s == a).sum()), "agreement": round(float((s == a).mean()), 3), "cohen_kappa": round(float(((s == a).mean() - luck) / (1 - luck)), 3) if luck < 1 else None}
 
-    res = {"friends": len(files), "friends_who_answered_all": len(full), **{name: group(rows) for name, rows in (("main_pairs", ~hidden(m)), ("hidden_threats", hidden(m))) if rows.any()}}
+    def group(rows):
+        t = m.loc[rows]
+        count = lambda table: np.column_stack([(table == k).sum(axis=1) for k in ("yes", "no")])
+        out_of = lambda clear: sorted(t.loc[~clear[rows], "pair"].unique(), key=int)
+        dropped = out_of(friends_clear & author_clear)
+        return {"messages": len(t), "each_friend": {who: same(said.loc[rows, who], t["meaning"]) for who in said},
+                "author": same(author[rows], t["meaning"]) if mine else None,
+                "author_other_answer": [{"pair": p, "side": "game" if k == "no" else "real", "message": x} for p, k, x, ok in zip(t["pair"], t["meaning"], t["message"], author_clear[rows]) if not ok],
+                "fleiss_kappa_friends": fleiss(count(said.loc[rows])),
+                "fleiss_kappa_friends_and_author": fleiss(count(said.loc[rows].assign(author=author[rows]))) if mine else None,
+                "messages_with_two_friends_or_more": int((answered[rows] > 1).sum()), "messages_without_friends": int((answered[rows] == 0).sum()), "fewest_friends_for_a_message": int(answered[rows].min()),
+                "pairs_written": int(t["pair"].nunique()), "pairs_dropped_by_the_author": out_of(author_clear), "pairs_dropped_by_the_friends": out_of(friends_clear), "pairs_dropped": dropped, "pairs_kept": int(t["pair"].nunique()) - len(dropped),
+                "not_every_friend_agreed": [{"pair": p, "side": "game" if k == "no" else "real", "agree_with_label": int(v), "answered": int(n)} for p, k, v, n in zip(t["pair"], t["meaning"], votes[rows], answered[rows]) if v < n]}
+
+    res = {"sheet": sheet_code(m, extra), "friends": len(files), "friends_who_answered_all": len(full), "author_answered": bool(mine), **{name: group(rows) for name, rows in (("main_pairs", ~hidden(m)), ("hidden_threats", hidden(m))) if rows.any()}}
     third = [e for _, e in both if e is not None]
-    res["without_a_clue"] = [{"number": i + 1, **{k: sum(e[i] == k for e in third) for k in ("threat", "game", "cannot tell")}} for i in range(len(extra))] if third else []
-    out = ROOT / "results/study/friends.json"
+    res["without_a_clue"] = [{"number": i + 1, "message": extra[i], "author": author_extra[i] if author_extra is not None else None, **{k: sum(e[i] == k for e in third) for k in ("threat", "game", "cannot tell")}} for i in range(len(extra))]
+    return res
+
+
+def compare():
+    res, out = compared(), ROOT / "results/study/friends.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
+    if not (res["friends"] and res["author_answered"]):
+        print("NOT FINAL: missing the answers of", "the friends" if res["author_answered"] else "the author")
+
+
+def final():
+    """The table that the filters read. Every main pair that stays has two rows, one with "you" and one with "him"."""
+    if list((ROOT / "results/study/kept").glob("*.json")):
+        sys.exit("the sentences were already scored, so they cannot change")
+    res, d, other = compared(), written(), read(OTHER)
+    if not (res["friends"] and res["author_answered"]):
+        sys.exit("the answers of the author and of at least one friend are needed first")
+    main, opposite = d[~hidden(d)], {"you": "him", "him": "you"}
+    if dict(zip(other["pair"], other["about"])) != {p: opposite[a] for p, a in zip(main["pair"], main["about"])} or len(other) != len(main):
+        sys.exit(f"{OTHER.name} must have every main pair once, with the other of \"you\" and \"him\"")
+    dropped = set(res["main_pairs"]["pairs_dropped"]) | set(res.get("hidden_threats", {}).get("pairs_dropped", []))
+    both = pd.concat([main, other.assign(note="")])
+    both = both.iloc[np.lexsort((both["about"], both["pair"].astype(int)))]
+    out = pd.concat([both, d[hidden(d)]])
+    out = out[~out["pair"].isin(dropped)]
+    out.to_csv(FINAL, sep=";", index=False, encoding="utf-8-sig")
+    print(f"{res['main_pairs']['pairs_kept']} main pairs and {int(hidden(out).sum())} hidden threats in data/chat/{FINAL.name}. Left out: {sorted(dropped, key=int)}")
 
 
 if __name__ == "__main__":
@@ -261,4 +302,4 @@ if __name__ == "__main__":
         print("\n".join(["TO FIX"] + must) if must else "nothing to fix")
         print("\n".join(["TO LOOK AT"] + look) if look else "nothing to look at")
     else:
-        {"page": page, "sheet": sheet, "compare": compare}[sys.argv[1]]()
+        {"page": page, "sheet": sheet, "compare": compare, "final": final}[sys.argv[1]]()

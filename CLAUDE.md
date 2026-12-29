@@ -8,6 +8,7 @@ Master's in Artificial Intelligence, University of Porto, 2026/27. An individual
 
 - `docs/assignment-brief.md`: rules, rubric, deliverables, links. Read it before planning or reviewing.
 - `docs/experiment-plan.md`: what to do each day, what is measured, and the rules fixed before the results.
+- `docs/night-plan.md`: the steps after the training, with the skill and the agent of each one.
 - `docs/training-steps.md`: the model, the data and every step of the training. The program writes one row per training in `results/study/training/record.md`.
 - `report/`: drafts of the report. `template.html` shows the 6 pages, what goes in each part and the discussion points. `training.md` explains how the filter is trained.
 - `docs/moodle-faq.md`: the course FAQ. References count towards the 6 pages, and LLM use must be declared in an Acknowledgements section.

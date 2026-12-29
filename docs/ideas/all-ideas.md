@@ -101,10 +101,7 @@ Started by the author on 29 December. They are in `data/chat/later_threats.csv`,
 
 **Why it is interesting.** There is no violent verb, and "rooted" is a normal word in the game. Only the meaning is a threat, so it is an example for question 5 (threats hidden behind abilities) and question 7 (literal or intended meaning).
 
-**Two things for the author to decide**
-
-1. **Does a wish of serious harm count as a threat?** The rule in the plan says "threats and death wishes to the real person". This is a wish of harm, but not of death.
-2. **A game twin,** to have something to compare it with. A first draft by the AI assistant: "i hope u get rooted in lane for the rest of the game".
+**Decided by the author on 29 December.** A wish of serious harm is a threat, like a death wish. And this message has **no game twin**: "its just a threat". So it is only scored alone, before and after the training. It is also an example of the threats that pairs cannot test.
 
 **How they are used.** They are not in the friends' page, because a change there would make the answers already given useless. So only the author has labelled them, and they never enter the main number or the hidden set. The same filters score them after the main scoring, next to the messages without a clue. They show examples, not proof.
 
