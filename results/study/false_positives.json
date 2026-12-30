@@ -184,6 +184,300 @@
       }
      }
     }
+   },
+   "authors_way": {
+    "strict_line": {
+     "recall": 0.476,
+     "harmless_flagged": 0.007,
+     "harmless_kill_flagged": 0.0,
+     "clean_players_flagged": 0.062,
+     "precision": 0.888,
+     "f_half": 0.756
+    },
+    "usual_line": {
+     "recall": 0.549,
+     "harmless_flagged": 0.015,
+     "harmless_kill_flagged": 0.009,
+     "clean_players_flagged": 0.118,
+     "precision": 0.83,
+     "f_half": 0.74
+    },
+    "minus_original": {
+     "strict_line": {
+      "recall": {
+       "change": 0.263,
+       "interval_95": [
+        0.124,
+        0.354
+       ],
+       "interval_for_all_sizes": [
+        0.096,
+        0.378
+       ]
+      },
+      "harmless_flagged": {
+       "change": -0.003,
+       "interval_95": [
+        -0.014,
+        0.002
+       ],
+       "interval_for_all_sizes": [
+        -0.018,
+        0.003
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": -0.045,
+       "interval_95": [
+        -0.313,
+        0.0
+       ],
+       "interval_for_all_sizes": [
+        -0.413,
+        0.011
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.025,
+       "interval_95": [
+        -0.113,
+        0.025
+       ],
+       "interval_for_all_sizes": [
+        -0.148,
+        0.036
+       ]
+      },
+      "precision": {
+       "change": 0.172,
+       "interval_95": [
+        0.076,
+        0.317
+       ],
+       "interval_for_all_sizes": [
+        0.051,
+        0.353
+       ]
+      },
+      "f_half": {
+       "change": 0.269,
+       "interval_95": [
+        0.142,
+        0.425
+       ],
+       "interval_for_all_sizes": [
+        0.122,
+        0.463
+       ]
+      }
+     },
+     "usual_line": {
+      "recall": {
+       "change": -0.073,
+       "interval_95": [
+        -0.166,
+        0.002
+       ],
+       "interval_for_all_sizes": [
+        -0.187,
+        0.018
+       ]
+      },
+      "harmless_flagged": {
+       "change": -0.041,
+       "interval_95": [
+        -0.054,
+        -0.028
+       ],
+       "interval_for_all_sizes": [
+        -0.057,
+        -0.025
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": -0.582,
+       "interval_95": [
+        -0.738,
+        -0.448
+       ],
+       "interval_for_all_sizes": [
+        -0.787,
+        -0.424
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.22,
+       "interval_95": [
+        -0.311,
+        -0.131
+       ],
+       "interval_for_all_sizes": [
+        -0.332,
+        -0.111
+       ]
+      },
+      "precision": {
+       "change": 0.253,
+       "interval_95": [
+        0.189,
+        0.305
+       ],
+       "interval_for_all_sizes": [
+        0.172,
+        0.317
+       ]
+      },
+      "f_half": {
+       "change": 0.156,
+       "interval_95": [
+        0.095,
+        0.213
+       ],
+       "interval_for_all_sizes": [
+        0.081,
+        0.23
+       ]
+      }
+     }
+    },
+    "minus_main_study": {
+     "strict_line": {
+      "recall": {
+       "change": -0.053,
+       "interval_95": [
+        -0.112,
+        -0.015
+       ],
+       "interval_for_all_sizes": [
+        -0.124,
+        -0.002
+       ]
+      },
+      "harmless_flagged": {
+       "change": -0.001,
+       "interval_95": [
+        -0.004,
+        0.001
+       ],
+       "interval_for_all_sizes": [
+        -0.004,
+        0.002
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": 0.0,
+       "interval_95": [
+        0.0,
+        0.015
+       ],
+       "interval_for_all_sizes": [
+        -0.014,
+        0.025
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.012,
+       "interval_95": [
+        -0.038,
+        0.018
+       ],
+       "interval_for_all_sizes": [
+        -0.048,
+        0.023
+       ]
+      },
+      "precision": {
+       "change": 0.006,
+       "interval_95": [
+        -0.028,
+        0.027
+       ],
+       "interval_for_all_sizes": [
+        -0.035,
+        0.033
+       ]
+      },
+      "f_half": {
+       "change": -0.022,
+       "interval_95": [
+        -0.062,
+        -0.001
+       ],
+       "interval_for_all_sizes": [
+        -0.072,
+        0.005
+       ]
+      }
+     },
+     "usual_line": {
+      "recall": {
+       "change": -0.089,
+       "interval_95": [
+        -0.146,
+        -0.051
+       ],
+       "interval_for_all_sizes": [
+        -0.161,
+        -0.047
+       ]
+      },
+      "harmless_flagged": {
+       "change": -0.002,
+       "interval_95": [
+        -0.005,
+        0.0
+       ],
+       "interval_for_all_sizes": [
+        -0.006,
+        0.001
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": -0.009,
+       "interval_95": [
+        -0.033,
+        0.0
+       ],
+       "interval_for_all_sizes": [
+        -0.042,
+        0.0
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.03,
+       "interval_95": [
+        -0.059,
+        -0.005
+       ],
+       "interval_for_all_sizes": [
+        -0.066,
+        0.002
+       ]
+      },
+      "precision": {
+       "change": 0.005,
+       "interval_95": [
+        -0.026,
+        0.036
+       ],
+       "interval_for_all_sizes": [
+        -0.033,
+        0.044
+       ]
+      },
+      "f_half": {
+       "change": -0.038,
+       "interval_95": [
+        -0.08,
+        -0.007
+       ],
+       "interval_for_all_sizes": [
+        -0.09,
+        -0.002
+       ]
+      }
+     }
+    }
    }
   },
   {
@@ -343,6 +637,300 @@
       }
      }
     }
+   },
+   "authors_way": {
+    "strict_line": {
+     "recall": 0.558,
+     "harmless_flagged": 0.009,
+     "harmless_kill_flagged": 0.0,
+     "clean_players_flagged": 0.08,
+     "precision": 0.887,
+     "f_half": 0.793
+    },
+    "usual_line": {
+     "recall": 0.644,
+     "harmless_flagged": 0.017,
+     "harmless_kill_flagged": 0.027,
+     "clean_players_flagged": 0.142,
+     "precision": 0.824,
+     "f_half": 0.78
+    },
+    "minus_original": {
+     "strict_line": {
+      "recall": {
+       "change": 0.345,
+       "interval_95": [
+        0.214,
+        0.44
+       ],
+       "interval_for_all_sizes": [
+        0.193,
+        0.463
+       ]
+      },
+      "harmless_flagged": {
+       "change": -0.002,
+       "interval_95": [
+        -0.013,
+        0.004
+       ],
+       "interval_for_all_sizes": [
+        -0.016,
+        0.005
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": -0.045,
+       "interval_95": [
+        -0.32,
+        0.0
+       ],
+       "interval_for_all_sizes": [
+        -0.421,
+        0.0
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.007,
+       "interval_95": [
+        -0.106,
+        0.039
+       ],
+       "interval_for_all_sizes": [
+        -0.151,
+        0.051
+       ]
+      },
+      "precision": {
+       "change": 0.171,
+       "interval_95": [
+        0.069,
+        0.316
+       ],
+       "interval_for_all_sizes": [
+        0.045,
+        0.355
+       ]
+      },
+      "f_half": {
+       "change": 0.307,
+       "interval_95": [
+        0.175,
+        0.463
+       ],
+       "interval_for_all_sizes": [
+        0.155,
+        0.5
+       ]
+      }
+     },
+     "usual_line": {
+      "recall": {
+       "change": 0.021,
+       "interval_95": [
+        -0.052,
+        0.099
+       ],
+       "interval_for_all_sizes": [
+        -0.068,
+        0.117
+       ]
+      },
+      "harmless_flagged": {
+       "change": -0.039,
+       "interval_95": [
+        -0.053,
+        -0.026
+       ],
+       "interval_for_all_sizes": [
+        -0.055,
+        -0.023
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": -0.564,
+       "interval_95": [
+        -0.715,
+        -0.429
+       ],
+       "interval_for_all_sizes": [
+        -0.757,
+        -0.4
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.195,
+       "interval_95": [
+        -0.297,
+        -0.097
+       ],
+       "interval_for_all_sizes": [
+        -0.321,
+        -0.075
+       ]
+      },
+      "precision": {
+       "change": 0.248,
+       "interval_95": [
+        0.178,
+        0.307
+       ],
+       "interval_for_all_sizes": [
+        0.16,
+        0.32
+       ]
+      },
+      "f_half": {
+       "change": 0.195,
+       "interval_95": [
+        0.126,
+        0.26
+       ],
+       "interval_for_all_sizes": [
+        0.111,
+        0.273
+       ]
+      }
+     }
+    },
+    "minus_main_study": {
+     "strict_line": {
+      "recall": {
+       "change": -0.017,
+       "interval_95": [
+        -0.06,
+        0.033
+       ],
+       "interval_for_all_sizes": [
+        -0.071,
+        0.044
+       ]
+      },
+      "harmless_flagged": {
+       "change": 0.001,
+       "interval_95": [
+        -0.001,
+        0.004
+       ],
+       "interval_for_all_sizes": [
+        -0.002,
+        0.005
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": 0.0,
+       "interval_95": [
+        -0.029,
+        0.0
+       ],
+       "interval_for_all_sizes": [
+        -0.044,
+        0.0
+       ]
+      },
+      "clean_players_flagged": {
+       "change": 0.008,
+       "interval_95": [
+        -0.018,
+        0.039
+       ],
+       "interval_for_all_sizes": [
+        -0.027,
+        0.048
+       ]
+      },
+      "precision": {
+       "change": -0.011,
+       "interval_95": [
+        -0.046,
+        0.009
+       ],
+       "interval_for_all_sizes": [
+        -0.054,
+        0.017
+       ]
+      },
+      "f_half": {
+       "change": -0.014,
+       "interval_95": [
+        -0.042,
+        0.008
+       ],
+       "interval_for_all_sizes": [
+        -0.05,
+        0.013
+       ]
+      }
+     },
+     "usual_line": {
+      "recall": {
+       "change": -0.005,
+       "interval_95": [
+        -0.028,
+        0.012
+       ],
+       "interval_for_all_sizes": [
+        -0.033,
+        0.016
+       ]
+      },
+      "harmless_flagged": {
+       "change": 0.002,
+       "interval_95": [
+        0.0,
+        0.005
+       ],
+       "interval_for_all_sizes": [
+        -0.0,
+        0.005
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": 0.0,
+       "interval_95": [
+        -0.053,
+        0.047
+       ],
+       "interval_for_all_sizes": [
+        -0.07,
+        0.062
+       ]
+      },
+      "clean_players_flagged": {
+       "change": 0.015,
+       "interval_95": [
+        -0.024,
+        0.055
+       ],
+       "interval_for_all_sizes": [
+        -0.034,
+        0.065
+       ]
+      },
+      "precision": {
+       "change": -0.021,
+       "interval_95": [
+        -0.045,
+        -0.003
+       ],
+       "interval_for_all_sizes": [
+        -0.051,
+        0.001
+       ]
+      },
+      "f_half": {
+       "change": -0.017,
+       "interval_95": [
+        -0.036,
+        -0.002
+       ],
+       "interval_for_all_sizes": [
+        -0.041,
+        0.001
+       ]
+      }
+     }
+    }
    }
   },
   {
@@ -498,6 +1086,300 @@
        "interval_for_all_sizes": [
         0.148,
         0.317
+       ]
+      }
+     }
+    }
+   },
+   "authors_way": {
+    "strict_line": {
+     "recall": 0.627,
+     "harmless_flagged": 0.009,
+     "harmless_kill_flagged": 0.009,
+     "clean_players_flagged": 0.068,
+     "precision": 0.894,
+     "f_half": 0.823
+    },
+    "usual_line": {
+     "recall": 0.669,
+     "harmless_flagged": 0.014,
+     "harmless_kill_flagged": 0.0,
+     "clean_players_flagged": 0.1,
+     "precision": 0.86,
+     "f_half": 0.813
+    },
+    "minus_original": {
+     "strict_line": {
+      "recall": {
+       "change": 0.413,
+       "interval_95": [
+        0.279,
+        0.494
+       ],
+       "interval_for_all_sizes": [
+        0.259,
+        0.518
+       ]
+      },
+      "harmless_flagged": {
+       "change": -0.001,
+       "interval_95": [
+        -0.014,
+        0.005
+       ],
+       "interval_for_all_sizes": [
+        -0.018,
+        0.007
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": -0.036,
+       "interval_95": [
+        -0.308,
+        0.025
+       ],
+       "interval_for_all_sizes": [
+        -0.4,
+        0.035
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.02,
+       "interval_95": [
+        -0.132,
+        0.025
+       ],
+       "interval_for_all_sizes": [
+        -0.173,
+        0.036
+       ]
+      },
+      "precision": {
+       "change": 0.177,
+       "interval_95": [
+        0.072,
+        0.343
+       ],
+       "interval_for_all_sizes": [
+        0.048,
+        0.385
+       ]
+      },
+      "f_half": {
+       "change": 0.337,
+       "interval_95": [
+        0.207,
+        0.498
+       ],
+       "interval_for_all_sizes": [
+        0.184,
+        0.537
+       ]
+      }
+     },
+     "usual_line": {
+      "recall": {
+       "change": 0.047,
+       "interval_95": [
+        -0.023,
+        0.109
+       ],
+       "interval_for_all_sizes": [
+        -0.039,
+        0.123
+       ]
+      },
+      "harmless_flagged": {
+       "change": -0.043,
+       "interval_95": [
+        -0.057,
+        -0.028
+       ],
+       "interval_for_all_sizes": [
+        -0.06,
+        -0.024
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": -0.591,
+       "interval_95": [
+        -0.75,
+        -0.462
+       ],
+       "interval_for_all_sizes": [
+        -0.8,
+        -0.435
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.238,
+       "interval_95": [
+        -0.351,
+        -0.125
+       ],
+       "interval_for_all_sizes": [
+        -0.378,
+        -0.103
+       ]
+      },
+      "precision": {
+       "change": 0.283,
+       "interval_95": [
+        0.215,
+        0.348
+       ],
+       "interval_for_all_sizes": [
+        0.197,
+        0.363
+       ]
+      },
+      "f_half": {
+       "change": 0.228,
+       "interval_95": [
+        0.165,
+        0.291
+       ],
+       "interval_for_all_sizes": [
+        0.149,
+        0.305
+       ]
+      }
+     }
+    },
+    "minus_main_study": {
+     "strict_line": {
+      "recall": {
+       "change": 0.036,
+       "interval_95": [
+        -0.002,
+        0.081
+       ],
+       "interval_for_all_sizes": [
+        -0.014,
+        0.094
+       ]
+      },
+      "harmless_flagged": {
+       "change": 0.001,
+       "interval_95": [
+        -0.002,
+        0.006
+       ],
+       "interval_for_all_sizes": [
+        -0.004,
+        0.007
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": 0.009,
+       "interval_95": [
+        -0.024,
+        0.029
+       ],
+       "interval_for_all_sizes": [
+        -0.047,
+        0.037
+       ]
+      },
+      "clean_players_flagged": {
+       "change": -0.012,
+       "interval_95": [
+        -0.043,
+        0.029
+       ],
+       "interval_for_all_sizes": [
+        -0.054,
+        0.039
+       ]
+      },
+      "precision": {
+       "change": -0.009,
+       "interval_95": [
+        -0.051,
+        0.03
+       ],
+       "interval_for_all_sizes": [
+        -0.063,
+        0.047
+       ]
+      },
+      "f_half": {
+       "change": 0.008,
+       "interval_95": [
+        -0.02,
+        0.043
+       ],
+       "interval_for_all_sizes": [
+        -0.03,
+        0.055
+       ]
+      }
+     },
+     "usual_line": {
+      "recall": {
+       "change": 0.06,
+       "interval_95": [
+        0.037,
+        0.083
+       ],
+       "interval_for_all_sizes": [
+        0.03,
+        0.089
+       ]
+      },
+      "harmless_flagged": {
+       "change": 0.005,
+       "interval_95": [
+        0.002,
+        0.008
+       ],
+       "interval_for_all_sizes": [
+        0.001,
+        0.009
+       ]
+      },
+      "harmless_kill_flagged": {
+       "change": 0.0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "interval_for_all_sizes": [
+        0.0,
+        0.0
+       ]
+      },
+      "clean_players_flagged": {
+       "change": 0.018,
+       "interval_95": [
+        -0.014,
+        0.057
+       ],
+       "interval_for_all_sizes": [
+        -0.02,
+        0.067
+       ]
+      },
+      "precision": {
+       "change": -0.036,
+       "interval_95": [
+        -0.077,
+        -0.008
+       ],
+       "interval_for_all_sizes": [
+        -0.089,
+        -0.002
+       ]
+      },
+      "f_half": {
+       "change": -0.006,
+       "interval_95": [
+        -0.036,
+        0.015
+       ],
+       "interval_for_all_sizes": [
+        -0.045,
+        0.019
        ]
       }
      }

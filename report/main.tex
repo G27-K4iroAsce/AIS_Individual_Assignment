@@ -146,7 +146,7 @@ Messages & League & Threats & Change & T & G \\
 
 \textbf{Wrong flags and missed threats.} This was also added after the results. If one threat comes with every 1,000 harmless messages, the training avoids about 60 wrong flags for each extra threat that it misses, and more chat does not make this better. But the training is not needed for this: a stricter line on the original filter, which avoids almost as many wrong flags, gives 54 (Appendix). What the training adds is toxic League messages. When only 1\% of the harmless validation messages pass the line, it finds 59\% of them, against 21\%.
 
-\textbf{Other ways of training.} \wait{Added after the results, trainings still running: the way of the authors of the data (new output, up to six epochs, the best one kept) and our own way with three times more steps, with 1,000, 2,000 and 7,981 messages. League AUC, wrong flags and threat AUC of each one, with intervals. About 60 words}
+\textbf{Other ways of training.} After the results, we also trained with 1,000, 2,000 and 7,981 messages like the authors of the data~\cite{ave2026}: a new output layer and up to six epochs, with the best one kept. \mine{I expected a better League filter, but not better at threats.} With all the chat, the League AUC is 0.962 against our 0.937 (+0.025, 0.010 to 0.038). With less chat it is not better. The threat AUC is again lower than before (0.548, 0.536 and 0.538), and our rules give the same answer. \wait{Our own training with three times more steps: still running, one sentence} (Appendix).
 
 \textbf{Insults keep most of their weight, and the verb loses it in both meanings.} After all the League chat, the violent verb keeps 26.4\% of its first weight in game talk and 28.6\% in threats (Fig.~\ref{fig:weights}). This difference of 2.2 points (95\% interval from 0.7 to 3.7) is above zero, but small. The insult in 12 plain insults keeps 83\%. So the training treats two types of harmful messages differently.
 
@@ -234,6 +234,29 @@ All numbers compare the original filter with the average of the five filters tra
 \textbf{Wrong flags and missed threats.} At the usual line, the training avoids 47 wrong flags in every 1,000 harmless messages (from 56 to 9), and 80 of every 100 threats are no longer flagged. With one threat for every 1,000 harmless messages, this is 60 wrong flags avoided for each extra threat missed (42 to 80), and between 52 and 77 at the six amounts. A stricter line on the original filter, without any training, gives 54 when it avoids almost as many wrong flags (46). With less strict lines the number is higher, up to 169, but fewer flags are avoided (11) and it rests on four threats. When 5\% of the harmless validation messages pass, the original filter flags more threats than the trained one (79\% against 55\%) and fewer toxic League messages (60\% against 74\%). When only 1\% pass, both flag few threats (0\% and 5\%), and the interval of the change ($-$0.184 to 0.116) is too wide to compare them. For the 80 players without any toxic message, the change is from $-$0.376 to $-$0.139 at the usual line.
 
 \textbf{Two filters together.} After the results, we tested one more idea: a message is flagged if the original filter or the trained one passes its own line, and the two together let 5\% of the harmless validation messages pass. They flag 68\% of the threats, against 55\% with only the trained filter, but the interval of the change is from $-$0.084 to 0.219. They find 71\% of the toxic League messages (60\% with only the original filter and 74\% with only the trained one). When they let only 1\% pass, they flag 2\% of the threats. So this is not a clear solution.
+
+\textbf{Other ways of training.} Table~\ref{tab:ways} compares them with the main study, for the three amounts with the best League AUC there (so we chose the amounts after the results). The authors of the data choose the best epoch on the test messages, which is data leakage, so we choose it on the validation messages. The kept filters have 80 to 96 steps with 1,000 messages, 64 to 192 with 2,000 and 250 (two epochs) with all of them. So here the number of steps also changes with the amount, and four things change together against the main study: the output, the number of steps, the warm-up and the choice of the best epoch. With all the chat, this way finds 67\% of the toxic messages at the usual line (61\% in the main study) and flags 1.4\% of the harmless ones (0.9\%). It flags 18\% of the threats and 17\% of the game sentences, and not 6\% of each. So how quiet the filter gets at the usual line depends on the way of training, but the separation of the two sides is almost the same.
+
+\begin{table}
+\caption{\label{tab:ways}Other ways of training. ``Threats'' and ``Change'' are like in Table~\ref{tab:main}. ``Toxic'' is the share of toxic League messages found when 1\% of the harmless validation messages pass the line, and ``Wrong'' is the share of harmless League messages flagged at the usual line.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{@{}lccccc@{}}
+& League & Threats & Change & Toxic & Wrong \\
+\hline
+0 & 0.864 & 0.593 & & 21\% & 5.6\% \\
+\multicolumn{6}{l}{\textit{Main study}} \\
+1,000 & 0.920 & 0.547 & $-$0.046 ($-$0.096, $-$0.003) & 53\% & 1.7\% \\
+2,000 & 0.929 & 0.548 & $-$0.045 ($-$0.098, $-$0.002) & 58\% & 1.5\% \\
+7,981 & 0.937 & 0.535 & $-$0.058 ($-$0.120, $-$0.010) & 59\% & 0.9\% \\
+\multicolumn{6}{l}{\textit{Like the authors of the data}} \\
+1,000 & 0.916 & 0.548 & $-$0.045 ($-$0.096, $-$0.008) & 48\% & 1.5\% \\
+2,000 & 0.929 & 0.536 & $-$0.057 ($-$0.118, $-$0.012) & 56\% & 1.7\% \\
+7,981 & 0.962 & 0.538 & $-$0.055 ($-$0.128, +0.002) & 63\% & 1.4\% \\
+\multicolumn{6}{l}{\wait{our own training, three times longer}} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \textbf{Inside each pair.} The threat wins less often after the training also with ``meet''. The fall is smaller than with the violent verb up to 2,000 messages, and equal with 7,981.
 

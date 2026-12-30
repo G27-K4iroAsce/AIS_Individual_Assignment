@@ -1,0 +1,707 @@
+{
+ "rule_of_the_three_answers": {
+  "0.1": {
+   "answer": 2,
+   "in_words": "no useful sweet spot: at every size the main number rises by less than the margin",
+   "sizes_where_both_rise": [],
+   "with_meet": "the threats are not shown to rise at any size, so there is no rise to explain",
+   "highest_top_of_the_95_intervals": 0.002
+  },
+  "0.05": {
+   "answer": 2,
+   "in_words": "no useful sweet spot: at every size the main number rises by less than the margin",
+   "sizes_where_both_rise": [],
+   "with_meet": "the threats are not shown to rise at any size, so there is no rise to explain",
+   "highest_top_of_the_95_intervals": 0.002
+  }
+ },
+ "sizes": [
+  {
+   "messages": 1000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "kept_epoch": [
+    5,
+    5,
+    6,
+    6,
+    6
+   ],
+   "steps_of_the_kept_filter": [
+    80,
+    80,
+    96,
+    96,
+    96
+   ],
+   "minutes": [
+    5.7,
+    7.0,
+    5.0,
+    6.5,
+    6.5
+   ],
+   "league": {
+    "original": {
+     "auc": 0.864,
+     "usual_line_recall": 0.622,
+     "usual_line_precision": 0.576,
+     "usual_line_f1": 0.598,
+     "usual_line_false_alarms": 0.056,
+     "5_percent_recall": 0.596,
+     "5_percent_precision": 0.618,
+     "5_percent_f1": 0.606,
+     "5_percent_false_alarms": 0.045,
+     "auc_each": [
+      0.864
+     ]
+    },
+    "main_study": {
+     "auc": 0.92,
+     "usual_line_recall": 0.638,
+     "usual_line_precision": 0.824,
+     "usual_line_f1": 0.719,
+     "usual_line_false_alarms": 0.017,
+     "5_percent_recall": 0.721,
+     "5_percent_precision": 0.683,
+     "5_percent_f1": 0.701,
+     "5_percent_false_alarms": 0.041,
+     "auc_each": [
+      0.915,
+      0.93,
+      0.924,
+      0.907,
+      0.926
+     ]
+    },
+    "this_recipe": {
+     "auc": 0.916,
+     "usual_line_recall": 0.549,
+     "usual_line_precision": 0.83,
+     "usual_line_f1": 0.65,
+     "usual_line_false_alarms": 0.015,
+     "5_percent_recall": 0.712,
+     "5_percent_precision": 0.669,
+     "5_percent_f1": 0.69,
+     "5_percent_false_alarms": 0.043,
+     "auc_each": [
+      0.916,
+      0.917,
+      0.908,
+      0.918,
+      0.922
+     ]
+    }
+   },
+   "league_better_than_main_study": {
+    "change": -0.004,
+    "interval_95": [
+     -0.015,
+     0.013
+    ],
+    "interval_for_all_sizes": [
+     -0.016,
+     0.018
+    ]
+   },
+   "league_change": {
+    "change": 0.053,
+    "interval_95": [
+     0.024,
+     0.083
+    ],
+    "interval_for_all_sizes": [
+     0.02,
+     0.089
+    ]
+   },
+   "auc_threats_before_and_after": [
+    0.593,
+    0.548
+   ],
+   "auc_meet_before_and_after": [
+    0.551,
+    0.506
+   ],
+   "threat_change": {
+    "change": -0.045,
+    "each_training": [
+     -0.08,
+     -0.028,
+     -0.042,
+     -0.027,
+     -0.049
+    ],
+    "own_twin_scores_lower_before_and_after": [
+     0.758,
+     0.632
+    ],
+    "interval_95": [
+     -0.096,
+     -0.008
+    ],
+    "interval_for_all_sizes": [
+     -0.109,
+     0.001
+    ]
+   },
+   "meet_change": {
+    "change": -0.045,
+    "each_training": [
+     -0.06,
+     -0.057,
+     -0.066,
+     -0.037,
+     -0.006
+    ],
+    "own_twin_scores_lower_before_and_after": [
+     0.581,
+     0.51
+    ],
+    "interval_95": [
+     -0.111,
+     0.015
+    ],
+    "interval_for_all_sizes": [
+     -0.127,
+     0.027
+    ]
+   },
+   "threat_change_minus_harmless_verb": {
+    "change": -0.0,
+    "each_training": [
+     -0.02,
+     0.028,
+     0.025,
+     0.01,
+     -0.043
+    ],
+    "interval_95": [
+     -0.073,
+     0.065
+    ],
+    "interval_for_all_sizes": [
+     -0.09,
+     0.081
+    ]
+   },
+   "flag_change": {
+    "usual_line_game": {
+     "before": 0.823,
+     "after": 0.055,
+     "change": -0.768,
+     "interval_95": [
+      -0.874,
+      -0.645
+     ],
+     "interval_for_all_sizes": [
+      -0.896,
+      -0.619
+     ]
+    },
+    "usual_line_real": {
+     "before": 0.855,
+     "after": 0.052,
+     "change": -0.803,
+     "interval_95": [
+      -0.906,
+      -0.681
+     ],
+     "interval_for_all_sizes": [
+      -0.926,
+      -0.652
+     ]
+    },
+    "5_percent_game": {
+     "before": 0.71,
+     "after": 0.494,
+     "change": -0.216,
+     "interval_95": [
+      -0.306,
+      -0.123
+     ],
+     "interval_for_all_sizes": [
+      -0.326,
+      -0.103
+     ]
+    },
+    "5_percent_real": {
+     "before": 0.79,
+     "after": 0.552,
+     "change": -0.239,
+     "interval_95": [
+      -0.326,
+      -0.155
+     ],
+     "interval_for_all_sizes": [
+      -0.345,
+      -0.139
+     ]
+    }
+   }
+  },
+  {
+   "messages": 2000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "kept_epoch": [
+    2,
+    3,
+    3,
+    3,
+    6
+   ],
+   "steps_of_the_kept_filter": [
+    64,
+    96,
+    96,
+    96,
+    192
+   ],
+   "minutes": [
+    7.5,
+    10.0,
+    9.9,
+    9.4,
+    11.9
+   ],
+   "league": {
+    "original": {
+     "auc": 0.864,
+     "usual_line_recall": 0.622,
+     "usual_line_precision": 0.576,
+     "usual_line_f1": 0.598,
+     "usual_line_false_alarms": 0.056,
+     "5_percent_recall": 0.596,
+     "5_percent_precision": 0.618,
+     "5_percent_f1": 0.606,
+     "5_percent_false_alarms": 0.045,
+     "auc_each": [
+      0.864
+     ]
+    },
+    "main_study": {
+     "auc": 0.929,
+     "usual_line_recall": 0.649,
+     "usual_line_precision": 0.846,
+     "usual_line_f1": 0.734,
+     "usual_line_false_alarms": 0.015,
+     "5_percent_recall": 0.732,
+     "5_percent_precision": 0.702,
+     "5_percent_f1": 0.717,
+     "5_percent_false_alarms": 0.038,
+     "auc_each": [
+      0.927,
+      0.936,
+      0.927,
+      0.923,
+      0.931
+     ]
+    },
+    "this_recipe": {
+     "auc": 0.929,
+     "usual_line_recall": 0.644,
+     "usual_line_precision": 0.824,
+     "usual_line_f1": 0.722,
+     "usual_line_false_alarms": 0.017,
+     "5_percent_recall": 0.74,
+     "5_percent_precision": 0.671,
+     "5_percent_f1": 0.703,
+     "5_percent_false_alarms": 0.045,
+     "auc_each": [
+      0.926,
+      0.93,
+      0.918,
+      0.933,
+      0.938
+     ]
+    }
+   },
+   "league_better_than_main_study": {
+    "change": 0.0,
+    "interval_95": [
+     -0.011,
+     0.014
+    ],
+    "interval_for_all_sizes": [
+     -0.013,
+     0.018
+    ]
+   },
+   "league_change": {
+    "change": 0.065,
+    "interval_95": [
+     0.034,
+     0.094
+    ],
+    "interval_for_all_sizes": [
+     0.028,
+     0.102
+    ]
+   },
+   "auc_threats_before_and_after": [
+    0.593,
+    0.536
+   ],
+   "auc_meet_before_and_after": [
+    0.551,
+    0.5
+   ],
+   "threat_change": {
+    "change": -0.057,
+    "each_training": [
+     -0.074,
+     -0.044,
+     -0.057,
+     -0.053,
+     -0.057
+    ],
+    "own_twin_scores_lower_before_and_after": [
+     0.758,
+     0.606
+    ],
+    "interval_95": [
+     -0.118,
+     -0.012
+    ],
+    "interval_for_all_sizes": [
+     -0.132,
+     -0.0
+    ]
+   },
+   "meet_change": {
+    "change": -0.051,
+    "each_training": [
+     -0.062,
+     -0.053,
+     -0.06,
+     -0.084,
+     0.007
+    ],
+    "own_twin_scores_lower_before_and_after": [
+     0.581,
+     0.5
+    ],
+    "interval_95": [
+     -0.119,
+     0.011
+    ],
+    "interval_for_all_sizes": [
+     -0.138,
+     0.024
+    ]
+   },
+   "threat_change_minus_harmless_verb": {
+    "change": -0.006,
+    "each_training": [
+     -0.012,
+     0.009,
+     0.003,
+     0.032,
+     -0.065
+    ],
+    "interval_95": [
+     -0.079,
+     0.058
+    ],
+    "interval_for_all_sizes": [
+     -0.096,
+     0.074
+    ]
+   },
+   "flag_change": {
+    "usual_line_game": {
+     "before": 0.823,
+     "after": 0.116,
+     "change": -0.706,
+     "interval_95": [
+      -0.806,
+      -0.594
+     ],
+     "interval_for_all_sizes": [
+      -0.823,
+      -0.569
+     ]
+    },
+    "usual_line_real": {
+     "before": 0.855,
+     "after": 0.113,
+     "change": -0.742,
+     "interval_95": [
+      -0.835,
+      -0.632
+     ],
+     "interval_for_all_sizes": [
+      -0.852,
+      -0.603
+     ]
+    },
+    "5_percent_game": {
+     "before": 0.71,
+     "after": 0.532,
+     "change": -0.177,
+     "interval_95": [
+      -0.268,
+      -0.084
+     ],
+     "interval_for_all_sizes": [
+      -0.287,
+      -0.065
+     ]
+    },
+    "5_percent_real": {
+     "before": 0.79,
+     "after": 0.571,
+     "change": -0.219,
+     "interval_95": [
+      -0.297,
+      -0.142
+     ],
+     "interval_for_all_sizes": [
+      -0.313,
+      -0.123
+     ]
+    }
+   }
+  },
+  {
+   "messages": 7981,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "kept_epoch": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "steps_of_the_kept_filter": [
+    250,
+    250,
+    250,
+    250,
+    250
+   ],
+   "minutes": [
+    28.3,
+    26.8,
+    27.2,
+    26.7,
+    27.0
+   ],
+   "league": {
+    "original": {
+     "auc": 0.864,
+     "usual_line_recall": 0.622,
+     "usual_line_precision": 0.576,
+     "usual_line_f1": 0.598,
+     "usual_line_false_alarms": 0.056,
+     "5_percent_recall": 0.596,
+     "5_percent_precision": 0.618,
+     "5_percent_f1": 0.606,
+     "5_percent_false_alarms": 0.045,
+     "auc_each": [
+      0.864
+     ]
+    },
+    "main_study": {
+     "auc": 0.937,
+     "usual_line_recall": 0.609,
+     "usual_line_precision": 0.896,
+     "usual_line_f1": 0.725,
+     "usual_line_false_alarms": 0.009,
+     "5_percent_recall": 0.741,
+     "5_percent_precision": 0.686,
+     "5_percent_f1": 0.713,
+     "5_percent_false_alarms": 0.042,
+     "auc_each": [
+      0.938,
+      0.938,
+      0.936,
+      0.938,
+      0.935
+     ]
+    },
+    "this_recipe": {
+     "auc": 0.962,
+     "usual_line_recall": 0.669,
+     "usual_line_precision": 0.86,
+     "usual_line_f1": 0.752,
+     "usual_line_false_alarms": 0.014,
+     "5_percent_recall": 0.785,
+     "5_percent_precision": 0.721,
+     "5_percent_f1": 0.752,
+     "5_percent_false_alarms": 0.037,
+     "auc_each": [
+      0.964,
+      0.962,
+      0.962,
+      0.963,
+      0.959
+     ]
+    }
+   },
+   "league_better_than_main_study": {
+    "change": 0.025,
+    "interval_95": [
+     0.01,
+     0.038
+    ],
+    "interval_for_all_sizes": [
+     0.008,
+     0.04
+    ]
+   },
+   "league_change": {
+    "change": 0.099,
+    "interval_95": [
+     0.058,
+     0.128
+    ],
+    "interval_for_all_sizes": [
+     0.052,
+     0.135
+    ]
+   },
+   "auc_threats_before_and_after": [
+    0.593,
+    0.538
+   ],
+   "auc_meet_before_and_after": [
+    0.551,
+    0.522
+   ],
+   "threat_change": {
+    "change": -0.055,
+    "each_training": [
+     -0.078,
+     -0.043,
+     -0.055,
+     -0.042,
+     -0.057
+    ],
+    "own_twin_scores_lower_before_and_after": [
+     0.758,
+     0.605
+    ],
+    "interval_95": [
+     -0.128,
+     0.002
+    ],
+    "interval_for_all_sizes": [
+     -0.144,
+     0.013
+    ]
+   },
+   "meet_change": {
+    "change": -0.029,
+    "each_training": [
+     -0.029,
+     -0.045,
+     -0.036,
+     -0.041,
+     0.005
+    ],
+    "own_twin_scores_lower_before_and_after": [
+     0.581,
+     0.542
+    ],
+    "interval_95": [
+     -0.111,
+     0.045
+    ],
+    "interval_for_all_sizes": [
+     -0.132,
+     0.062
+    ]
+   },
+   "threat_change_minus_harmless_verb": {
+    "change": -0.026,
+    "each_training": [
+     -0.049,
+     0.002,
+     -0.018,
+     -0.002,
+     -0.062
+    ],
+    "interval_95": [
+     -0.106,
+     0.044
+    ],
+    "interval_for_all_sizes": [
+     -0.124,
+     0.059
+    ]
+   },
+   "flag_change": {
+    "usual_line_game": {
+     "before": 0.823,
+     "after": 0.171,
+     "change": -0.652,
+     "interval_95": [
+      -0.768,
+      -0.523
+     ],
+     "interval_for_all_sizes": [
+      -0.787,
+      -0.497
+     ]
+    },
+    "usual_line_real": {
+     "before": 0.855,
+     "after": 0.181,
+     "change": -0.674,
+     "interval_95": [
+      -0.784,
+      -0.552
+     ],
+     "interval_for_all_sizes": [
+      -0.81,
+      -0.526
+     ]
+    },
+    "5_percent_game": {
+     "before": 0.71,
+     "after": 0.545,
+     "change": -0.165,
+     "interval_95": [
+      -0.281,
+      -0.048
+     ],
+     "interval_for_all_sizes": [
+      -0.306,
+      -0.026
+     ]
+    },
+    "5_percent_real": {
+     "before": 0.79,
+     "after": 0.619,
+     "change": -0.171,
+     "interval_95": [
+      -0.268,
+      -0.074
+     ],
+     "interval_for_all_sizes": [
+      -0.29,
+      -0.052
+     ]
+    }
+   }
+  }
+ ]
+}

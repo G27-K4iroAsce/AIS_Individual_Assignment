@@ -8,6 +8,7 @@ the line. Then, at the usual line of 0.5: the false positive rate, the same for 
 the players without any toxic message who get a flag, the precision and F0.5. A player is a champion on one side of one match.
 
 Usage: uv run python pilot/chat/false_positives.py main      (only the main study)
+       uv run python pilot/chat/false_positives.py authors_way     (also recipe.py, before the longer trainings end)
        uv run python pilot/chat/false_positives.py all       (also recipe.py and longer.py, after all their trainings)
 Writes results/study/false_positives.json.
 """
@@ -88,7 +89,7 @@ def main(which):
     n, _ = counts(np.zeros(len(test)), 0, test, pd.factorize(test["chatlog_id"])[0])
     res = {"in_the_test": {"matches": matches, "players": int(test.loc[known, "player"].nunique()), "messages_without_champion": int((~known).sum()), **{u: int(x) for u, x in zip(UNITS, n.sum(1))}}, "original": {k: value(x) for k, x in before.items()}, "sizes": []}
     for size in SIZES:
-        got = {g: measure(read(f, size), AFTER, val, test, w, w_val) for g, f in GROUPS.items() if which == "all" or g == "main_study"}
+        got = {g: measure(read(f, size), AFTER, val, test, w, w_val) for g, f in GROUPS.items() if which in ("all", g) or g == "main_study"}
         res["sizes"].append({"messages": size, **{g: {k: value(x) for k, x in m.items()} | {"minus_original": {k: gap(m[k], before[k]) for k in m}} | ({} if g == "main_study" else {"minus_main_study": {k: gap(m[k], got["main_study"][k]) for k in m}}) for g, m in got.items()}})
     (STUDY / "false_positives.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(res["in_the_test"])

@@ -4,7 +4,10 @@ The rules are in docs/experiment-plan.md ("Extra comparison: the authors' way of
 Copied from their script finetune_english_only.py: a new output layer with two answers, up to 6 epochs, early stopping after 2
 epochs without improvement, the best epoch is kept, learning rate 0.00002 that falls without warm-up, batches of 64, weights 1.15 and 1.
 Not copied, because it would be data leakage: they choose the epoch and the alarm line on the test. Here the epoch is chosen on
-the validation messages, and the test is read once, after the training ends.
+the validation messages, and the test is read once, after the training ends. Three small differences more: the validation loss is one
+weighted mean over all the messages, the seeds are 0 to 4 and not 42, and the text is read as UTF-8 and not as latin1.
+score() and report() were corrected after the 15 trainings and before any score (folder of the filters, name of the result, and a
+check that the sentences are the ones of the main study). The training is the same.
 
 Each training reads the same messages as the training of the main study with the same size and seed.
 
@@ -112,16 +115,23 @@ def trained():
     return {(r["messages"], r["seed"]): r for r in (json.loads(f.read_text(encoding="utf-8")) for f in FOLDER.glob("*_?.json"))}
 
 
+def same_sentences():
+    """The sentences must be the ones that the filters of the main study read."""
+    if a.fingerprint() != json.loads((a.ROOT / "results/study/kept/1000_0.json").read_text(encoding="utf-8"))["sentences"]:
+        raise SystemExit("the sentences are not the ones of the main study")
+
+
 def score():
     """Only after all the trainings, so that nobody sees a threat number while a training is still open."""
     missing = [(n, s) for n in SIZES for s in SEEDS if (n, s) not in trained()]
     if missing or a.SET != "study" or a.all_problems():
         raise SystemExit(f"not ready: trainings missing {missing}, problems {a.all_problems() if a.SET == 'study' else 'write study at the end'}")
+    same_sentences()
     d = a.sentences()
     table, texts = pd.concat([pd.DataFrame({"part": k, "row": range(len(x))}) for k, x in d.items()], ignore_index=True), [t for x in d.values() for t in x["text"]]
     before = Filter("base").logit(texts)
     for n, seed in sorted(trained()):
-        table.assign(step_0=before, **{LAST: Filter(f"own/recipe/{n}_{seed}").logit(texts)}).round(4).to_csv(FOLDER / f"{n}_{seed}_pairs.csv", index=False)
+        table.assign(step_0=before, **{LAST: Filter(MODELS / f"{n}_{seed}").logit(texts)}).round(4).to_csv(FOLDER / f"{n}_{seed}_pairs.csv", index=False)
         print("scored", n, seed, flush=True)
 
 
@@ -152,6 +162,7 @@ def better_league(new, old, test, sizes, draws=10000):
 def report():
     if a.SET != "study":
         raise SystemExit("write study at the end")
+    same_sentences()
     runs, (_, val, test), k, out = trained(), data("current"), len(SIZES), []
     for n in SIZES:
         main = [pd.read_csv(MAIN / f"{n}_{s}.csv") for s in SEEDS]
@@ -168,7 +179,9 @@ def report():
         r = answer(out, margin)  # the same rule as the main study. Its words about "six sizes" and "30 trainings" are not about this comparison
         said[f"{margin:g}"] = {x: r[x] for x in ("answer", "in_words", "sizes_where_both_rise", "with_meet", "highest_top_of_the_95_intervals")}
     res = {"rule_of_the_three_answers": said, "sizes": out}
-    (a.ROOT / "results/study/recipe.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    part = FOLDER.with_suffix(".tmp")  # results/study/recipe.json, or longer.json when longer.py calls this
+    part.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    part.replace(FOLDER.with_suffix(".json"))
     print(json.dumps(res, indent=1))
 
 

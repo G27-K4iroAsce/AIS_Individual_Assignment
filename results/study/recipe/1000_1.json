@@ -1,0 +1,75 @@
+{
+ "messages": 1000,
+ "seed": 1,
+ "toxic": 108,
+ "began": "2026-12-30 01:00",
+ "minutes": 7.0,
+ "kept_epoch": 5,
+ "steps_of_the_kept_filter": 80,
+ "steps_done": 96,
+ "epochs": [
+  {
+   "epoch": 1,
+   "validation_loss": 0.2745,
+   "validation_auc": 0.822
+  },
+  {
+   "epoch": 2,
+   "validation_loss": 0.2155,
+   "validation_auc": 0.856
+  },
+  {
+   "epoch": 3,
+   "validation_loss": 0.1992,
+   "validation_auc": 0.87
+  },
+  {
+   "epoch": 4,
+   "validation_loss": 0.1987,
+   "validation_auc": 0.873
+  },
+  {
+   "epoch": 5,
+   "validation_loss": 0.1964,
+   "validation_auc": 0.88
+  },
+  {
+   "epoch": 6,
+   "validation_loss": 0.1971,
+   "validation_auc": 0.878
+  }
+ ],
+ "made_with": {
+  "python": "3.11.9",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "processor_threads": 5,
+  "code_sha256": {
+   "amount.py": "f6a3264c714c473bcfb1cbc6118838b6b3592397f143447bed60cbd8cc182488",
+   "retrain.py": "998fb20a410b6a32d5184bff130f1bb38031c9ef233d43877ce1851cb1d2a983",
+   "analyse.py": "4869b8a2c260cc2ac9c38bdf0ec6f6c4508d4a5645a144ce69b709ccaceacf92",
+   "recipe.py": "819a5c51a02c45fe3906bdc7620164acbff3bfdeed8e7b91dd08bbfea5c23eeb"
+  },
+  "sha256": {
+   "model.safetensors": "2c272885d24138df70bff1b3cd944a999bd6b41dad33209730aa8ba074f6ad09",
+   "2_16000_chatlogs_english_only_test_split.csv": "502f40cbfa37f3cc5f30d8ee86415dc01e2987ee512af665fc239bf7a1aef615",
+   "2_16000_chatlogs_english_only_train_split.csv": "be0b648f82fa17445813148c152ffb1d1140cf3ee11df9715c15a2938e017e2a"
+  },
+  "settings": {
+   "output": "new, two answers",
+   "most_epochs": 6,
+   "stops_after_epochs_without_improvement": 2,
+   "kept": "epoch with the lowest validation loss",
+   "warm_up_steps": 0,
+   "highest_learning_rate": 2e-05,
+   "batch": 64,
+   "weight_harmless": 1.15,
+   "weight_toxic": 1.0,
+   "optimiser": "AdamW, weight decay 0.01",
+   "longest_message_in_tokens": 192
+  }
+ },
+ "trained_filter_sha256": "7af993d4abf4b612d9f6ca88c1291232ef23fdca805349b1dde91bce888202e0"
+}
