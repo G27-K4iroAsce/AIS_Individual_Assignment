@@ -272,6 +272,7 @@ Two numbers were also added to the secondary analyses (30 December, 3:30): the d
 - **What is measured:** the share of the threats, game sentences, toxic League messages and harmless League messages of the test that are flagged, against each filter alone at the same line. All six amounts of chat, five trainings each. The one that counts for the text is 7,981 messages at the 5% line, because it is the line of the main study.
 - **What would be good:** more threats than the trained filter and more toxic messages than the original one, with intervals above zero.
 - **Limit:** using two filters does not separate threats from game talk. If more threats are flagged, more game sentences are too.
+- **What came out:** not good enough by this rule. At the 5% line with 7,981 messages the threats go from 55% (only the trained filter) to 68%, but the interval of the change is from -0.084 to 0.219. The toxic messages go from 60% (only the original) to 71% (0.069 to 0.227). At the 1% line the threats do not rise.
 
 ## Limits to declare
 

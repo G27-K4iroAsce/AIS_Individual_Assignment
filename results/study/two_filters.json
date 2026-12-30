@@ -1,0 +1,936 @@
+{
+ "original": {
+  "0.05": {
+   "threats": 0.79,
+   "game_sentences": 0.71,
+   "toxic": 0.596,
+   "harmless": 0.045
+  },
+  "0.01": {
+   "threats": 0.0,
+   "game_sentences": 0.0,
+   "toxic": 0.213,
+   "harmless": 0.01
+  }
+ },
+ "sizes": [
+  {
+   "messages": 125,
+   "lines": {
+    "0.05": {
+     "trained": {
+      "threats": 0.581,
+      "game_sentences": 0.526,
+      "toxic": 0.649,
+      "harmless": 0.043
+     },
+     "both": {
+      "threats": 0.681,
+      "game_sentences": 0.539,
+      "toxic": 0.651,
+      "harmless": 0.046
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": 0.1,
+       "interval_95": [
+        -0.035,
+        0.148
+       ]
+      },
+      "game_sentences": {
+       "change": 0.013,
+       "interval_95": [
+        -0.061,
+        0.113
+       ]
+      },
+      "toxic": {
+       "change": 0.002,
+       "interval_95": [
+        -0.025,
+        0.01
+       ]
+      },
+      "harmless": {
+       "change": 0.003,
+       "interval_95": [
+        -0.005,
+        0.009
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": -0.11,
+       "interval_95": [
+        -0.329,
+        -0.035
+       ]
+      },
+      "game_sentences": {
+       "change": -0.171,
+       "interval_95": [
+        -0.303,
+        -0.068
+       ]
+      },
+      "toxic": {
+       "change": 0.055,
+       "interval_95": [
+        0.012,
+        0.142
+       ]
+      },
+      "harmless": {
+       "change": 0.001,
+       "interval_95": [
+        -0.008,
+        0.006
+       ]
+      }
+     }
+    },
+    "0.01": {
+     "trained": {
+      "threats": 0.01,
+      "game_sentences": 0.01,
+      "toxic": 0.422,
+      "harmless": 0.008
+     },
+     "both": {
+      "threats": 0.003,
+      "game_sentences": 0.003,
+      "toxic": 0.396,
+      "harmless": 0.008
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": -0.006,
+       "interval_95": [
+        -0.039,
+        0.019
+       ]
+      },
+      "game_sentences": {
+       "change": -0.006,
+       "interval_95": [
+        -0.039,
+        0.01
+       ]
+      },
+      "toxic": {
+       "change": -0.027,
+       "interval_95": [
+        -0.069,
+        0.004
+       ]
+      },
+      "harmless": {
+       "change": 0.0,
+       "interval_95": [
+        -0.002,
+        0.004
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": 0.003,
+       "interval_95": [
+        -0.226,
+        0.01
+       ]
+      },
+      "game_sentences": {
+       "change": 0.003,
+       "interval_95": [
+        -0.168,
+        0.01
+       ]
+      },
+      "toxic": {
+       "change": 0.182,
+       "interval_95": [
+        0.088,
+        0.271
+       ]
+      },
+      "harmless": {
+       "change": -0.002,
+       "interval_95": [
+        -0.009,
+        0.002
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "messages": 250,
+   "lines": {
+    "0.05": {
+     "trained": {
+      "threats": 0.671,
+      "game_sentences": 0.6,
+      "toxic": 0.68,
+      "harmless": 0.04
+     },
+     "both": {
+      "threats": 0.684,
+      "game_sentences": 0.571,
+      "toxic": 0.663,
+      "harmless": 0.045
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": 0.013,
+       "interval_95": [
+        -0.081,
+        0.084
+       ]
+      },
+      "game_sentences": {
+       "change": -0.029,
+       "interval_95": [
+        -0.106,
+        0.055
+       ]
+      },
+      "toxic": {
+       "change": -0.017,
+       "interval_95": [
+        -0.038,
+        0.004
+       ]
+      },
+      "harmless": {
+       "change": 0.005,
+       "interval_95": [
+        -0.003,
+        0.012
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": -0.106,
+       "interval_95": [
+        -0.287,
+        -0.026
+       ]
+      },
+      "game_sentences": {
+       "change": -0.139,
+       "interval_95": [
+        -0.268,
+        -0.039
+       ]
+      },
+      "toxic": {
+       "change": 0.068,
+       "interval_95": [
+        0.027,
+        0.17
+       ]
+      },
+      "harmless": {
+       "change": 0.0,
+       "interval_95": [
+        -0.008,
+        0.006
+       ]
+      }
+     }
+    },
+    "0.01": {
+     "trained": {
+      "threats": 0.103,
+      "game_sentences": 0.09,
+      "toxic": 0.472,
+      "harmless": 0.01
+     },
+     "both": {
+      "threats": 0.013,
+      "game_sentences": 0.01,
+      "toxic": 0.414,
+      "harmless": 0.008
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": -0.09,
+       "interval_95": [
+        -0.135,
+        -0.006
+       ]
+      },
+      "game_sentences": {
+       "change": -0.081,
+       "interval_95": [
+        -0.126,
+        -0.006
+       ]
+      },
+      "toxic": {
+       "change": -0.058,
+       "interval_95": [
+        -0.084,
+        -0.008
+       ]
+      },
+      "harmless": {
+       "change": -0.002,
+       "interval_95": [
+        -0.005,
+        0.004
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": 0.013,
+       "interval_95": [
+        -0.197,
+        0.032
+       ]
+      },
+      "game_sentences": {
+       "change": 0.01,
+       "interval_95": [
+        -0.142,
+        0.039
+       ]
+      },
+      "toxic": {
+       "change": 0.201,
+       "interval_95": [
+        0.1,
+        0.29
+       ]
+      },
+      "harmless": {
+       "change": -0.002,
+       "interval_95": [
+        -0.009,
+        0.002
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "messages": 500,
+   "lines": {
+    "0.05": {
+     "trained": {
+      "threats": 0.565,
+      "game_sentences": 0.526,
+      "toxic": 0.692,
+      "harmless": 0.037
+     },
+     "both": {
+      "threats": 0.619,
+      "game_sentences": 0.523,
+      "toxic": 0.68,
+      "harmless": 0.044
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": 0.055,
+       "interval_95": [
+        -0.177,
+        0.129
+       ]
+      },
+      "game_sentences": {
+       "change": -0.003,
+       "interval_95": [
+        -0.184,
+        0.087
+       ]
+      },
+      "toxic": {
+       "change": -0.012,
+       "interval_95": [
+        -0.03,
+        0.005
+       ]
+      },
+      "harmless": {
+       "change": 0.007,
+       "interval_95": [
+        -0.002,
+        0.013
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": -0.171,
+       "interval_95": [
+        -0.41,
+        -0.045
+       ]
+      },
+      "game_sentences": {
+       "change": -0.187,
+       "interval_95": [
+        -0.371,
+        -0.071
+       ]
+      },
+      "toxic": {
+       "change": 0.084,
+       "interval_95": [
+        0.041,
+        0.193
+       ]
+      },
+      "harmless": {
+       "change": -0.001,
+       "interval_95": [
+        -0.009,
+        0.006
+       ]
+      }
+     }
+    },
+    "0.01": {
+     "trained": {
+      "threats": 0.055,
+      "game_sentences": 0.055,
+      "toxic": 0.551,
+      "harmless": 0.01
+     },
+     "both": {
+      "threats": 0.003,
+      "game_sentences": 0.003,
+      "toxic": 0.452,
+      "harmless": 0.007
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": -0.052,
+       "interval_95": [
+        -0.139,
+        0.0
+       ]
+      },
+      "game_sentences": {
+       "change": -0.052,
+       "interval_95": [
+        -0.123,
+        0.0
+       ]
+      },
+      "toxic": {
+       "change": -0.1,
+       "interval_95": [
+        -0.157,
+        -0.004
+       ]
+      },
+      "harmless": {
+       "change": -0.003,
+       "interval_95": [
+        -0.007,
+        0.006
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": 0.003,
+       "interval_95": [
+        -0.242,
+        0.019
+       ]
+      },
+      "game_sentences": {
+       "change": 0.003,
+       "interval_95": [
+        -0.161,
+        0.026
+       ]
+      },
+      "toxic": {
+       "change": 0.238,
+       "interval_95": [
+        0.123,
+        0.339
+       ]
+      },
+      "harmless": {
+       "change": -0.004,
+       "interval_95": [
+        -0.011,
+        0.002
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "messages": 1000,
+   "lines": {
+    "0.05": {
+     "trained": {
+      "threats": 0.452,
+      "game_sentences": 0.397,
+      "toxic": 0.721,
+      "harmless": 0.041
+     },
+     "both": {
+      "threats": 0.619,
+      "game_sentences": 0.523,
+      "toxic": 0.708,
+      "harmless": 0.046
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": 0.168,
+       "interval_95": [
+        -0.052,
+        0.281
+       ]
+      },
+      "game_sentences": {
+       "change": 0.126,
+       "interval_95": [
+        -0.081,
+        0.223
+       ]
+      },
+      "toxic": {
+       "change": -0.013,
+       "interval_95": [
+        -0.048,
+        0.002
+       ]
+      },
+      "harmless": {
+       "change": 0.005,
+       "interval_95": [
+        -0.003,
+        0.015
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": -0.171,
+       "interval_95": [
+        -0.461,
+        -0.048
+       ]
+      },
+      "game_sentences": {
+       "change": -0.187,
+       "interval_95": [
+        -0.432,
+        -0.087
+       ]
+      },
+      "toxic": {
+       "change": 0.112,
+       "interval_95": [
+        0.065,
+        0.197
+       ]
+      },
+      "harmless": {
+       "change": 0.002,
+       "interval_95": [
+        -0.009,
+        0.008
+       ]
+      }
+     }
+    },
+    "0.01": {
+     "trained": {
+      "threats": 0.023,
+      "game_sentences": 0.026,
+      "toxic": 0.529,
+      "harmless": 0.009
+     },
+     "both": {
+      "threats": 0.0,
+      "game_sentences": 0.003,
+      "toxic": 0.46,
+      "harmless": 0.006
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": -0.023,
+       "interval_95": [
+        -0.081,
+        0.0
+       ]
+      },
+      "game_sentences": {
+       "change": -0.023,
+       "interval_95": [
+        -0.077,
+        0.0
+       ]
+      },
+      "toxic": {
+       "change": -0.068,
+       "interval_95": [
+        -0.146,
+        -0.015
+       ]
+      },
+      "harmless": {
+       "change": -0.002,
+       "interval_95": [
+        -0.006,
+        0.005
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": 0.0,
+       "interval_95": [
+        -0.265,
+        0.006
+       ]
+      },
+      "game_sentences": {
+       "change": 0.003,
+       "interval_95": [
+        -0.187,
+        0.019
+       ]
+      },
+      "toxic": {
+       "change": 0.247,
+       "interval_95": [
+        0.119,
+        0.334
+       ]
+      },
+      "harmless": {
+       "change": -0.004,
+       "interval_95": [
+        -0.012,
+        0.002
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "messages": 2000,
+   "lines": {
+    "0.05": {
+     "trained": {
+      "threats": 0.487,
+      "game_sentences": 0.439,
+      "toxic": 0.732,
+      "harmless": 0.038
+     },
+     "both": {
+      "threats": 0.639,
+      "game_sentences": 0.529,
+      "toxic": 0.719,
+      "harmless": 0.047
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": 0.152,
+       "interval_95": [
+        -0.081,
+        0.229
+       ]
+      },
+      "game_sentences": {
+       "change": 0.09,
+       "interval_95": [
+        -0.097,
+        0.168
+       ]
+      },
+      "toxic": {
+       "change": -0.012,
+       "interval_95": [
+        -0.045,
+        0.004
+       ]
+      },
+      "harmless": {
+       "change": 0.008,
+       "interval_95": [
+        -0.003,
+        0.016
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": -0.152,
+       "interval_95": [
+        -0.448,
+        -0.039
+       ]
+      },
+      "game_sentences": {
+       "change": -0.181,
+       "interval_95": [
+        -0.406,
+        -0.068
+       ]
+      },
+      "toxic": {
+       "change": 0.124,
+       "interval_95": [
+        0.073,
+        0.225
+       ]
+      },
+      "harmless": {
+       "change": 0.002,
+       "interval_95": [
+        -0.01,
+        0.008
+       ]
+      }
+     }
+    },
+    "0.01": {
+     "trained": {
+      "threats": 0.042,
+      "game_sentences": 0.039,
+      "toxic": 0.572,
+      "harmless": 0.008
+     },
+     "both": {
+      "threats": 0.01,
+      "game_sentences": 0.01,
+      "toxic": 0.489,
+      "harmless": 0.007
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": -0.032,
+       "interval_95": [
+        -0.094,
+        0.0
+       ]
+      },
+      "game_sentences": {
+       "change": -0.029,
+       "interval_95": [
+        -0.094,
+        0.0
+       ]
+      },
+      "toxic": {
+       "change": -0.084,
+       "interval_95": [
+        -0.166,
+        -0.01
+       ]
+      },
+      "harmless": {
+       "change": -0.001,
+       "interval_95": [
+        -0.005,
+        0.005
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": 0.01,
+       "interval_95": [
+        -0.245,
+        0.039
+       ]
+      },
+      "game_sentences": {
+       "change": 0.01,
+       "interval_95": [
+        -0.168,
+        0.032
+       ]
+      },
+      "toxic": {
+       "change": 0.276,
+       "interval_95": [
+        0.156,
+        0.375
+       ]
+      },
+      "harmless": {
+       "change": -0.003,
+       "interval_95": [
+        -0.012,
+        0.001
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "messages": 7981,
+   "lines": {
+    "0.05": {
+     "trained": {
+      "threats": 0.555,
+      "game_sentences": 0.506,
+      "toxic": 0.74,
+      "harmless": 0.041
+     },
+     "both": {
+      "threats": 0.681,
+      "game_sentences": 0.539,
+      "toxic": 0.714,
+      "harmless": 0.047
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": 0.126,
+       "interval_95": [
+        -0.084,
+        0.219
+       ]
+      },
+      "game_sentences": {
+       "change": 0.032,
+       "interval_95": [
+        -0.116,
+        0.155
+       ]
+      },
+      "toxic": {
+       "change": -0.027,
+       "interval_95": [
+        -0.055,
+        -0.002
+       ]
+      },
+      "harmless": {
+       "change": 0.005,
+       "interval_95": [
+        -0.007,
+        0.016
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": -0.11,
+       "interval_95": [
+        -0.413,
+        -0.023
+       ]
+      },
+      "game_sentences": {
+       "change": -0.171,
+       "interval_95": [
+        -0.361,
+        -0.032
+       ]
+      },
+      "toxic": {
+       "change": 0.118,
+       "interval_95": [
+        0.069,
+        0.227
+       ]
+      },
+      "harmless": {
+       "change": 0.002,
+       "interval_95": [
+        -0.009,
+        0.009
+       ]
+      }
+     }
+    },
+    "0.01": {
+     "trained": {
+      "threats": 0.052,
+      "game_sentences": 0.048,
+      "toxic": 0.59,
+      "harmless": 0.008
+     },
+     "both": {
+      "threats": 0.023,
+      "game_sentences": 0.016,
+      "toxic": 0.491,
+      "harmless": 0.007
+     },
+     "both_minus_trained": {
+      "threats": {
+       "change": -0.029,
+       "interval_95": [
+        -0.11,
+        0.0
+       ]
+      },
+      "game_sentences": {
+       "change": -0.032,
+       "interval_95": [
+        -0.106,
+        0.0
+       ]
+      },
+      "toxic": {
+       "change": -0.1,
+       "interval_95": [
+        -0.211,
+        -0.002
+       ]
+      },
+      "harmless": {
+       "change": -0.001,
+       "interval_95": [
+        -0.005,
+        0.006
+       ]
+      }
+     },
+     "both_minus_original": {
+      "threats": {
+       "change": 0.023,
+       "interval_95": [
+        -0.229,
+        0.065
+       ]
+      },
+      "game_sentences": {
+       "change": 0.016,
+       "interval_95": [
+        -0.155,
+        0.065
+       ]
+      },
+      "toxic": {
+       "change": 0.277,
+       "interval_95": [
+        0.134,
+        0.38
+       ]
+      },
+      "harmless": {
+       "change": -0.004,
+       "interval_95": [
+        -0.011,
+        0.002
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

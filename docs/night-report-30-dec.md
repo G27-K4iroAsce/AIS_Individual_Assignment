@@ -46,6 +46,18 @@ If there is one real threat for every 1,000 harmless messages, the training avoi
 
 So what the training really gives is **more toxic messages found with the same number of wrong flags**. For the threats it is worse at the 5% line. This is the clearest way to answer "is the League filter good?": yes for normal toxic messages, no for threats.
 
+## One more idea that I tested: the two filters together
+
+If the original filter finds more threats and the trained one finds more toxic messages, can a studio use both? A message is flagged if one of them flags it, with the same number of wrong flags in total. I wrote the rule before I saw the numbers.
+
+| With 5% of the harmless messages passing | Threats found | Toxic messages found |
+|---|---|---|
+| only the original filter | 79% | 60% |
+| only the trained filter | 55% | 74% |
+| **both together** | 68% | 71% |
+
+It looks good, but **it does not pass the rule**: the change in the threats, from 55% to 68%, can be anything from -8 to +22 points. With the stricter line it does not help at all. So the report says that it is not a clear solution, in the appendix.
+
 ## Why the scores fall: it is not the same with little and with a lot of chat
 
 Change of the score (in log-odds, a negative number means "less toxic"):
