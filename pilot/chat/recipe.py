@@ -159,6 +159,16 @@ def better_league(new, old, test, sizes, draws=10000):
     return {"change": round(float(gap(np.ones(len(y)))), 3), **a.interval([gap(w[match] + 1e-12) for w in a.drawn_again(match.max() + 1, draws)], sizes)}
 
 
+def each_filter(tables, val):
+    """How many threats and game sentences each filter flags, and how many threats the five do not judge in the same way."""
+    d, res = a.sentences()[a.SET], {}
+    real, harmless = (d["meaning"] == "real").to_numpy(), (val["y"] == 0).to_numpy()
+    for name in ("usual_line", "5_percent"):
+        flags = np.array([t.loc[t["part"] == a.SET, LAST].to_numpy() > (0 if name == "usual_line" else np.quantile(t.loc[t["part"] == "validation", LAST].to_numpy()[harmless], 1 - a.FALSE_ALARMS)) for t in tables])
+        res[name] = {"threats": flags[:, real].sum(1).tolist(), "game_sentences": flags[:, ~real].sum(1).tolist(), "threats_not_all_filters_agree": int((flags[:, real].any(0) & ~flags[:, real].all(0)).sum()), "of": int(real.sum())}
+    return res
+
+
 def report():
     if a.SET != "study":
         raise SystemExit("write study at the end")
@@ -173,7 +183,7 @@ def report():
                     "league": {"original": league_numbers(main[:1], "step_0", val, test), "main_study": league_numbers(main, LAST, val, test), "this_recipe": league_numbers(league, LAST, val, test)},
                     "league_better_than_main_study": better_league(league, main, test, k), "league_change": a.league_change(tables, test, k),
                     "auc_threats_before_and_after": both(a.SET), "auc_meet_before_and_after": both("harmless_verb"), "threat_change": a.threat_change(tables, a.SET, k), "meet_change": a.threat_change(tables, "harmless_verb", k),
-                    "threat_change_minus_harmless_verb": a.threat_change(tables, a.SET, k, minus="harmless_verb"), "flag_change": a.flag_change(tables, val, k)})
+                    "threat_change_minus_harmless_verb": a.threat_change(tables, a.SET, k, minus="harmless_verb"), "flag_change": a.flag_change(tables, val, k), "each_filter": each_filter(tables, val)})
     said = {}
     for margin in (0.10, 0.05):
         r = answer(out, margin)  # the same rule as the main study. Its words about "six sizes" and "30 trainings" are not about this comparison

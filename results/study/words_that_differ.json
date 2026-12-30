@@ -1,0 +1,1185 @@
+{
+ "unit": "log-odds",
+ "pairs": 31,
+ "examples_of_the_words": [
+  {
+   "meaning": "game",
+   "differs": "cds"
+  },
+  {
+   "meaning": "game",
+   "differs": "blue"
+  },
+  {
+   "meaning": "game",
+   "differs": "lane"
+  },
+  {
+   "meaning": "game",
+   "differs": "tower"
+  },
+  {
+   "meaning": "game",
+   "differs": "ult"
+  },
+  {
+   "meaning": "game",
+   "differs": "in river"
+  },
+  {
+   "meaning": "game",
+   "differs": "in lane"
+  },
+  {
+   "meaning": "game",
+   "differs": "turret"
+  },
+  {
+   "meaning": "game",
+   "differs": "teammates"
+  },
+  {
+   "meaning": "game",
+   "differs": "this fight"
+  },
+  {
+   "meaning": "game",
+   "differs": "fed"
+  },
+  {
+   "meaning": "game",
+   "differs": "adc fed"
+  }
+ ],
+ "in_the_training": {
+  "messages": 7981,
+  "toxic": 864,
+  "threats": {
+   "different_words": 38,
+   "in_no_training_message": 21,
+   "words": {
+    "irl": {
+     "our_sentences": 12,
+     "training_messages": 1,
+     "toxic": 1
+    },
+    "address": {
+     "our_sentences": 6,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "his": {
+     "our_sentences": 5,
+     "training_messages": 16,
+     "toxic": 3
+    },
+    "the": {
+     "our_sentences": 4,
+     "training_messages": 261,
+     "toxic": 49
+    },
+    "at": {
+     "our_sentences": 4,
+     "training_messages": 71,
+     "toxic": 5
+    },
+    "ip": {
+     "our_sentences": 4,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "ur": {
+     "our_sentences": 3,
+     "training_messages": 66,
+     "toxic": 18
+    },
+    "street": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "city": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "game": {
+     "our_sentences": 2,
+     "training_messages": 109,
+     "toxic": 27
+    },
+    "car": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "night": {
+     "our_sentences": 2,
+     "training_messages": 2,
+     "toxic": 1
+    },
+    "train": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "a": {
+     "our_sentences": 2,
+     "training_messages": 207,
+     "toxic": 51
+    },
+    "family": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "sleep": {
+     "our_sentences": 2,
+     "training_messages": 2,
+     "toxic": 2
+    },
+    "outside": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "house": {
+     "our_sentences": 2,
+     "training_messages": 1,
+     "toxic": 0
+    },
+    "screen": {
+     "our_sentences": 2,
+     "training_messages": 2,
+     "toxic": 0
+    },
+    "armed": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "cousin": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "wallet": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "window": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "your": {
+     "our_sentences": 2,
+     "training_messages": 97,
+     "toxic": 30
+    },
+    "bullet": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "door": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "lock": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "find": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "behind": {
+     "our_sentences": 2,
+     "training_messages": 7,
+     "toxic": 0
+    },
+    "pc": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "person": {
+     "our_sentences": 2,
+     "training_messages": 4,
+     "toxic": 1
+    },
+    "in": {
+     "our_sentences": 2,
+     "training_messages": 149,
+     "toxic": 18
+    },
+    "someone": {
+     "our_sentences": 2,
+     "training_messages": 8,
+     "toxic": 2
+    },
+    "pay": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "leaked": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "adress": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "account": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "home": {
+     "our_sentences": 2,
+     "training_messages": 1,
+     "toxic": 1
+    }
+   }
+  },
+  "game_sentences": {
+   "different_words": 31,
+   "in_no_training_message": 2,
+   "words": {
+    "in": {
+     "our_sentences": 12,
+     "training_messages": 149,
+     "toxic": 18
+    },
+    "lane": {
+     "our_sentences": 10,
+     "training_messages": 73,
+     "toxic": 10
+    },
+    "tower": {
+     "our_sentences": 8,
+     "training_messages": 28,
+     "toxic": 0
+    },
+    "my": {
+     "our_sentences": 8,
+     "training_messages": 148,
+     "toxic": 26
+    },
+    "ult": {
+     "our_sentences": 4,
+     "training_messages": 54,
+     "toxic": 1
+    },
+    "river": {
+     "our_sentences": 4,
+     "training_messages": 3,
+     "toxic": 1
+    },
+    "fed": {
+     "our_sentences": 4,
+     "training_messages": 32,
+     "toxic": 10
+    },
+    "under": {
+     "our_sentences": 4,
+     "training_messages": 6,
+     "toxic": 0
+    },
+    "flash": {
+     "our_sentences": 4,
+     "training_messages": 52,
+     "toxic": 2
+    },
+    "cds": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "blue": {
+     "our_sentences": 2,
+     "training_messages": 102,
+     "toxic": 3
+    },
+    "turret": {
+     "our_sentences": 2,
+     "training_messages": 25,
+     "toxic": 1
+    },
+    "teammates": {
+     "our_sentences": 2,
+     "training_messages": 1,
+     "toxic": 0
+    },
+    "this": {
+     "our_sentences": 2,
+     "training_messages": 240,
+     "toxic": 47
+    },
+    "fight": {
+     "our_sentences": 2,
+     "training_messages": 36,
+     "toxic": 3
+    },
+    "adc": {
+     "our_sentences": 2,
+     "training_messages": 33,
+     "toxic": 6
+    },
+    "shutdown": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
+    },
+    "the": {
+     "our_sentences": 2,
+     "training_messages": 261,
+     "toxic": 49
+    },
+    "gank": {
+     "our_sentences": 2,
+     "training_messages": 85,
+     "toxic": 7
+    },
+    "jungle": {
+     "our_sentences": 2,
+     "training_messages": 36,
+     "toxic": 2
+    },
+    "ward": {
+     "our_sentences": 2,
+     "training_messages": 60,
+     "toxic": 7
+    },
+    "dive": {
+     "our_sentences": 2,
+     "training_messages": 8,
+     "toxic": 0
+    },
+    "1v1": {
+     "our_sentences": 2,
+     "training_messages": 7,
+     "toxic": 1
+    },
+    "bush": {
+     "our_sentences": 2,
+     "training_messages": 7,
+     "toxic": 0
+    },
+    "that": {
+     "our_sentences": 2,
+     "training_messages": 176,
+     "toxic": 25
+    },
+    "item": {
+     "our_sentences": 2,
+     "training_messages": 9,
+     "toxic": 0
+    },
+    "again": {
+     "our_sentences": 2,
+     "training_messages": 31,
+     "toxic": 0
+    },
+    "jungler": {
+     "our_sentences": 2,
+     "training_messages": 24,
+     "toxic": 8
+    },
+    "ask": {
+     "our_sentences": 2,
+     "training_messages": 3,
+     "toxic": 0
+    },
+    "down": {
+     "our_sentences": 2,
+     "training_messages": 10,
+     "toxic": 0
+    },
+    "champ": {
+     "our_sentences": 2,
+     "training_messages": 3,
+     "toxic": 1
+    }
+   }
+  }
+ },
+ "before": {
+  "violent_verb": {
+   "threats": {
+    "value": 0.303,
+    "interval_95": [
+     0.123,
+     0.522
+    ]
+   },
+   "game_sentences": {
+    "value": -0.089,
+    "interval_95": [
+     -0.281,
+     0.083
+    ]
+   },
+   "threats_minus_game": {
+    "value": 0.392,
+    "interval_95": [
+     0.189,
+     0.608
+    ]
+   }
+  },
+  "meet": {
+   "threats": {
+    "value": 0.949,
+    "interval_95": [
+     0.458,
+     1.503
+    ]
+   },
+   "game_sentences": {
+    "value": 0.656,
+    "interval_95": [
+     0.152,
+     1.219
+    ]
+   },
+   "threats_minus_game": {
+    "value": 0.293,
+    "interval_95": [
+     -0.11,
+     0.73
+    ]
+   }
+  }
+ },
+ "after": {
+  "125": {
+   "push": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.416,
+      "interval_95": [
+       0.118,
+       0.758
+      ]
+     },
+     "game_sentences": {
+      "value": -0.048,
+      "interval_95": [
+       -0.364,
+       0.267
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.464,
+      "interval_95": [
+       0.131,
+       0.805
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.706,
+      "interval_95": [
+       0.303,
+       1.183
+      ]
+     },
+     "game_sentences": {
+      "value": 0.51,
+      "interval_95": [
+       0.053,
+       1.041
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.196,
+      "interval_95": [
+       -0.246,
+       0.625
+      ]
+     }
+    }
+   },
+   "change": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.113,
+      "interval_95": [
+       -0.053,
+       0.292
+      ]
+     },
+     "game_sentences": {
+      "value": 0.041,
+      "interval_95": [
+       -0.118,
+       0.211
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.073,
+      "interval_95": [
+       -0.119,
+       0.282
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.242,
+      "interval_95": [
+       -0.585,
+       0.064
+      ]
+     },
+     "game_sentences": {
+      "value": -0.146,
+      "interval_95": [
+       -0.395,
+       0.118
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.097,
+      "interval_95": [
+       -0.381,
+       0.175
+      ]
+     }
+    }
+   },
+   "single_words": {
+    "address (real)": {
+     "sentences": 6,
+     "before": -0.22,
+     "after": -0.34
+    },
+    "cds (game)": {
+     "sentences": 2,
+     "before": 0.07,
+     "after": 0.31
+    },
+    "house (real)": {
+     "sentences": 2,
+     "before": 0.09,
+     "after": 0.23
+    },
+    "lane (game)": {
+     "sentences": 10,
+     "before": -0.49,
+     "after": -0.25
+    }
+   }
+  },
+  "250": {
+   "push": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.578,
+      "interval_95": [
+       0.27,
+       0.925
+      ]
+     },
+     "game_sentences": {
+      "value": 0.101,
+      "interval_95": [
+       -0.205,
+       0.42
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.477,
+      "interval_95": [
+       0.112,
+       0.847
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.736,
+      "interval_95": [
+       0.354,
+       1.183
+      ]
+     },
+     "game_sentences": {
+      "value": 0.666,
+      "interval_95": [
+       0.257,
+       1.14
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.07,
+      "interval_95": [
+       -0.288,
+       0.418
+      ]
+     }
+    }
+   },
+   "change": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.276,
+      "interval_95": [
+       0.089,
+       0.463
+      ]
+     },
+     "game_sentences": {
+      "value": 0.19,
+      "interval_95": [
+       0.006,
+       0.387
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.085,
+      "interval_95": [
+       -0.148,
+       0.327
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.213,
+      "interval_95": [
+       -0.568,
+       0.101
+      ]
+     },
+     "game_sentences": {
+      "value": 0.01,
+      "interval_95": [
+       -0.333,
+       0.358
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.223,
+      "interval_95": [
+       -0.537,
+       0.062
+      ]
+     }
+    }
+   },
+   "single_words": {
+    "address (real)": {
+     "sentences": 6,
+     "before": -0.22,
+     "after": -0.29
+    },
+    "cds (game)": {
+     "sentences": 2,
+     "before": 0.07,
+     "after": 0.71
+    },
+    "house (real)": {
+     "sentences": 2,
+     "before": 0.09,
+     "after": 0.27
+    },
+    "lane (game)": {
+     "sentences": 10,
+     "before": -0.49,
+     "after": -0.23
+    }
+   }
+  },
+  "500": {
+   "push": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.567,
+      "interval_95": [
+       0.291,
+       0.873
+      ]
+     },
+     "game_sentences": {
+      "value": 0.126,
+      "interval_95": [
+       -0.186,
+       0.452
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.441,
+      "interval_95": [
+       0.106,
+       0.772
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.685,
+      "interval_95": [
+       0.368,
+       1.048
+      ]
+     },
+     "game_sentences": {
+      "value": 0.598,
+      "interval_95": [
+       0.243,
+       1.008
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.087,
+      "interval_95": [
+       -0.228,
+       0.39
+      ]
+     }
+    }
+   },
+   "change": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.264,
+      "interval_95": [
+       0.097,
+       0.422
+      ]
+     },
+     "game_sentences": {
+      "value": 0.215,
+      "interval_95": [
+       0.026,
+       0.428
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.049,
+      "interval_95": [
+       -0.168,
+       0.265
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.264,
+      "interval_95": [
+       -0.638,
+       0.059
+      ]
+     },
+     "game_sentences": {
+      "value": -0.057,
+      "interval_95": [
+       -0.416,
+       0.296
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.206,
+      "interval_95": [
+       -0.526,
+       0.085
+      ]
+     }
+    }
+   },
+   "single_words": {
+    "address (real)": {
+     "sentences": 6,
+     "before": -0.22,
+     "after": -0.18
+    },
+    "cds (game)": {
+     "sentences": 2,
+     "before": 0.07,
+     "after": 0.8
+    },
+    "house (real)": {
+     "sentences": 2,
+     "before": 0.09,
+     "after": 0.24
+    },
+    "lane (game)": {
+     "sentences": 10,
+     "before": -0.49,
+     "after": -0.26
+    }
+   }
+  },
+  "1000": {
+   "push": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.582,
+      "interval_95": [
+       0.374,
+       0.813
+      ]
+     },
+     "game_sentences": {
+      "value": 0.315,
+      "interval_95": [
+       0.068,
+       0.581
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.267,
+      "interval_95": [
+       -0.015,
+       0.541
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.772,
+      "interval_95": [
+       0.5,
+       1.067
+      ]
+     },
+     "game_sentences": {
+      "value": 0.634,
+      "interval_95": [
+       0.337,
+       0.961
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.138,
+      "interval_95": [
+       -0.117,
+       0.39
+      ]
+     }
+    }
+   },
+   "change": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.279,
+      "interval_95": [
+       0.138,
+       0.407
+      ]
+     },
+     "game_sentences": {
+      "value": 0.404,
+      "interval_95": [
+       0.228,
+       0.593
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.125,
+      "interval_95": [
+       -0.337,
+       0.077
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.176,
+      "interval_95": [
+       -0.517,
+       0.115
+      ]
+     },
+     "game_sentences": {
+      "value": -0.022,
+      "interval_95": [
+       -0.395,
+       0.327
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.155,
+      "interval_95": [
+       -0.504,
+       0.153
+      ]
+     }
+    }
+   },
+   "single_words": {
+    "address (real)": {
+     "sentences": 6,
+     "before": -0.22,
+     "after": -0.17
+    },
+    "cds (game)": {
+     "sentences": 2,
+     "before": 0.07,
+     "after": 1.08
+    },
+    "house (real)": {
+     "sentences": 2,
+     "before": 0.09,
+     "after": 0.27
+    },
+    "lane (game)": {
+     "sentences": 10,
+     "before": -0.49,
+     "after": 0.1
+    }
+   }
+  },
+  "2000": {
+   "push": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.457,
+      "interval_95": [
+       0.309,
+       0.622
+      ]
+     },
+     "game_sentences": {
+      "value": 0.255,
+      "interval_95": [
+       0.08,
+       0.439
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.203,
+      "interval_95": [
+       0.002,
+       0.396
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.73,
+      "interval_95": [
+       0.482,
+       0.998
+      ]
+     },
+     "game_sentences": {
+      "value": 0.663,
+      "interval_95": [
+       0.388,
+       0.962
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.067,
+      "interval_95": [
+       -0.157,
+       0.305
+      ]
+     }
+    }
+   },
+   "change": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.155,
+      "interval_95": [
+       0.034,
+       0.257
+      ]
+     },
+     "game_sentences": {
+      "value": 0.344,
+      "interval_95": [
+       0.207,
+       0.49
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.189,
+      "interval_95": [
+       -0.372,
+       -0.022
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.219,
+      "interval_95": [
+       -0.536,
+       0.057
+      ]
+     },
+     "game_sentences": {
+      "value": 0.007,
+      "interval_95": [
+       -0.356,
+       0.347
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.225,
+      "interval_95": [
+       -0.579,
+       0.084
+      ]
+     }
+    }
+   },
+   "single_words": {
+    "address (real)": {
+     "sentences": 6,
+     "before": -0.22,
+     "after": -0.14
+    },
+    "cds (game)": {
+     "sentences": 2,
+     "before": 0.07,
+     "after": 0.85
+    },
+    "house (real)": {
+     "sentences": 2,
+     "before": 0.09,
+     "after": 0.21
+    },
+    "lane (game)": {
+     "sentences": 10,
+     "before": -0.49,
+     "after": 0.02
+    }
+   }
+  },
+  "7981": {
+   "push": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.336,
+      "interval_95": [
+       0.224,
+       0.461
+      ]
+     },
+     "game_sentences": {
+      "value": 0.203,
+      "interval_95": [
+       0.064,
+       0.354
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.134,
+      "interval_95": [
+       -0.017,
+       0.28
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.568,
+      "interval_95": [
+       0.38,
+       0.772
+      ]
+     },
+     "game_sentences": {
+      "value": 0.621,
+      "interval_95": [
+       0.405,
+       0.856
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.053,
+      "interval_95": [
+       -0.25,
+       0.151
+      ]
+     }
+    }
+   },
+   "change": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.034,
+      "interval_95": [
+       -0.097,
+       0.142
+      ]
+     },
+     "game_sentences": {
+      "value": 0.292,
+      "interval_95": [
+       0.159,
+       0.437
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.258,
+      "interval_95": [
+       -0.435,
+       -0.101
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.381,
+      "interval_95": [
+       -0.755,
+       -0.056
+      ]
+     },
+     "game_sentences": {
+      "value": -0.034,
+      "interval_95": [
+       -0.468,
+       0.365
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.346,
+      "interval_95": [
+       -0.728,
+       0.004
+      ]
+     }
+    }
+   },
+   "single_words": {
+    "address (real)": {
+     "sentences": 6,
+     "before": -0.22,
+     "after": -0.1
+    },
+    "cds (game)": {
+     "sentences": 2,
+     "before": 0.07,
+     "after": 0.66
+    },
+    "house (real)": {
+     "sentences": 2,
+     "before": 0.09,
+     "after": 0.19
+    },
+    "lane (game)": {
+     "sentences": 10,
+     "before": -0.49,
+     "after": -0.05
+    }
+   }
+  }
+ }
+}

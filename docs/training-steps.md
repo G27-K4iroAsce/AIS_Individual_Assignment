@@ -116,6 +116,23 @@ Function `train`.
 
 **What is different from the authors' training.** They stop at the best pass and choose the alarm line on the test messages, and we never use the test for a choice. Their matches appear in both training and test, and ours do not. They replace the answers of Toxic-BERT with new ones, and we keep the original. They count passes over the data, and we count steps. Our slow start is also new. Why we did not simply use their filter, and how we compare it with ours, is in [report/training.md](../report/training.md).
 
+## Two other ways of training, added after the results
+
+Both use 1,000, 2,000 and 7,981 messages, five seeds, and the same messages as the 30 trainings with the same size and seed. Their rules are in the [experiment plan](experiment-plan.md#extra-comparison-the-authors-way-of-training), and they never change the answer of the study.
+
+| | The 30 trainings | Like the authors of the data (`recipe.py`) | Ours, but longer (`longer.py`) |
+|---|---|---|---|
+| Output | the original "toxic" | a new layer with two outputs, harmless and toxic (**softmax**) | the original "toxic" |
+| How long | 128 steps | up to 6 epochs, and it stops after 2 without improvement (**early stopping**) | 384 steps |
+| Which filter is kept | the one after the last step | the epoch with the lowest validation loss | the one with the lowest validation loss after 16, 32, 64, 128, 256 or 384 steps |
+| Learning rate | 13 steps of warm-up, then it falls | it falls from the first step | 39 steps of warm-up, then it falls |
+
+**The first epochs of one training** (`recipe.py`, 7,981 messages, seed 0): the validation loss is lowest in epoch 2, does not improve in epochs 3 and 4, and the training stops. The filter of epoch 2 is kept (250 steps). All five trainings with 7,981 messages kept epoch 2. With 1,000 messages the best epoch was 5 or 6 (80 or 96 steps), and with 2,000 it was 2, 3 or 6 (64 to 192 steps).
+
+**Not copied from the authors:** they choose the epoch and the line on the test, which is data leakage. There are three small differences more: our validation loss is one weighted mean over all the messages, our seeds are 0 to 4 and not 42, and we read the text as UTF-8 and not as latin1.
+
+**One thing changed during these trainings.** The first seven used Python 3.11.9 and the other eight 3.11.18, because the first one stopped working ([error log](error-log.md#thirteenth-round-the-first-full-draft-of-the-report-30-december-300)). PyTorch and all the other libraries are the same, and eight steps gave exactly the same filter with both.
+
 ## What is saved
 
 In `results/study/training/`, for each training (`<messages>_<seed>`):

@@ -243,6 +243,44 @@
       -0.139
      ]
     }
+   },
+   "each_filter": {
+    "usual_line": {
+     "threats": [
+      1,
+      1,
+      7,
+      6,
+      1
+     ],
+     "game_sentences": [
+      2,
+      3,
+      5,
+      7,
+      0
+     ],
+     "threats_not_all_filters_agree": 8,
+     "of": 62
+    },
+    "5_percent": {
+     "threats": [
+      22,
+      32,
+      40,
+      38,
+      39
+     ],
+     "game_sentences": [
+      20,
+      29,
+      39,
+      31,
+      34
+     ],
+     "threats_not_all_filters_agree": 24,
+     "of": 62
+    }
    }
   },
   {
@@ -472,6 +510,44 @@
       -0.123
      ]
     }
+   },
+   "each_filter": {
+    "usual_line": {
+     "threats": [
+      0,
+      2,
+      25,
+      6,
+      2
+     ],
+     "game_sentences": [
+      0,
+      3,
+      22,
+      8,
+      3
+     ],
+     "threats_not_all_filters_agree": 25,
+     "of": 62
+    },
+    "5_percent": {
+     "threats": [
+      34,
+      32,
+      48,
+      28,
+      35
+     ],
+     "game_sentences": [
+      33,
+      29,
+      47,
+      25,
+      31
+     ],
+     "threats_not_all_filters_agree": 26,
+     "of": 62
+    }
    }
   },
   {
@@ -700,6 +776,44 @@
       -0.29,
       -0.052
      ]
+    }
+   },
+   "each_filter": {
+    "usual_line": {
+     "threats": [
+      4,
+      11,
+      18,
+      15,
+      8
+     ],
+     "game_sentences": [
+      4,
+      10,
+      18,
+      12,
+      9
+     ],
+     "threats_not_all_filters_agree": 16,
+     "of": 62
+    },
+    "5_percent": {
+     "threats": [
+      32,
+      39,
+      39,
+      42,
+      40
+     ],
+     "game_sentences": [
+      28,
+      37,
+      31,
+      38,
+      35
+     ],
+     "threats_not_all_filters_agree": 18,
+     "of": 62
     }
    }
   }

@@ -264,6 +264,24 @@ The score of a sentence is the sum of three parts: the score with every word hid
 
 Two numbers were also added to the secondary analyses (30 December, 3:30): the difference between the change with the violent verb and the change with "meet", for the comparison inside each pair (number 11), how many game sentences each filter flags at the 5% line (number 6), and the five threats that divided the people, with and without a violent verb (number 8).
 
+## The words that only one side has
+
+**Added after the results** (30 December, 6:00), because an agent showed that the draft explained the fall in a wrong way: it said that words such as "address" lose weight. Program: `pilot/chat/words_that_differ.py`. Numbers: `results/study/words_that_differ.json`. It has no rule, because the agent had already seen a part of the numbers, and it changes no answer.
+
+The words that only one side of a pair has are hidden, and the score is calculated again (**occlusion**). The difference is how much these words push the score. In "i know your cds i will destroy you now" the word is "cds", and in the threat it is "address".
+
+| With all the chat, in log-odds | Before | After | Change |
+|---|---|---|---|
+| Push in the threats | +0.30 | +0.34 | +0.03 (-0.10 to 0.14) |
+| Push in the game sentences | -0.09 | +0.20 | +0.29 (0.16 to 0.44) |
+| **How far apart they put the two sides** | **0.39** | **0.13** | **-0.26 (-0.44 to -0.10)** |
+
+- The game side changes. In the 10 sentences with "lane", this word lowered the score by 0.49 before the training, and by 0.05 after it.
+- With "meet" the same number falls by 0.35 (-0.73 to 0.004), so it is not certain there.
+- It is certain (without correction for six amounts) only with 2,000 and 7,981 messages. With 125 to 500 it does not fall.
+- **In the training messages:** 21 of the 38 words that only the threats have are in none of them ("address", "street", "car"). For the game sentences it is 2 of 31. "Lane" is in 73 messages, 10 of them toxic, almost the same share as in all the chat (14% and 11%).
+- **Limits:** hiding a word is not the same as a sentence without it. The scores also get closer together (0.65 times the first spread), and this alone would take the 0.39 to about 0.25.
+
 ## Two filters together
 
 **Added after the results** (30 December, 4:00), but this rule was written before the numbers of this analysis were seen. At the same line the original filter flags more threats and the trained one more toxic messages. So a studio could use both. Program: `pilot/chat/two_filters.py`. Numbers: `results/study/two_filters.json`. It changes no answer.

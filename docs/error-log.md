@@ -245,3 +245,18 @@ Three agents read the corrected draft: one like the professor, one that calculat
 | Three numbers were added after the results and not marked. | `experiment-auditor` | Marked. |
 | Terms that were never explained: log-odds, nested, the usual line, corrected for six amounts. | the "classmate" | Explained in a few words. |
 | Both the rehearsal and the final pairs start at 0.593. Is it an error? | the "classmate" | No: 0.5925 with 20 pairs and 0.5931 with 31 other pairs. The report says that it is by chance. |
+
+## Fifteenth round: the trainings like the authors of the data (30 December, 6:00)
+
+`experiment-auditor` checked the 15 new trainings with its own code. The comparison is fair and every number was right. The two versions of Python make no visible difference. The problems were in the words:
+
+| What was wrong in the draft | Found by | What was done |
+|---|---|---|
+| "The other words lose as much as the verb, and 'address' and 'house' are among them." False: "address" already lowered the score before the training. What changes is the game side: "lane" stops lowering the score. | `experiment-auditor` | New program, `words_that_differ.py`, and new text in the discussion. |
+| The new way flags 18% of the threats at 0.5 and not 6%, and this was only in the appendix. It is also an average of very different filters (6% to 29%). | `experiment-auditor` | It is in the results, and the appendix has the range. |
+| "With all the chat the filters agree, because they read the same messages." The filters trained like the authors also read the same messages, and disagree about 29% of the threats, not 8%. | `experiment-auditor` | Corrected in both places. The count is in `recipe.json`. |
+| "It cannot be the whole reason: five verbs are in no training message." Too strong: a filter can carry what it learns to similar verbs. They also lose less than the others (66% against 75%). | `experiment-auditor` | The text gives both numbers and does not decide. |
+| "The threat AUC is lower again." With all the chat the interval touches zero. | `experiment-auditor` | "Does not rise." |
+| "I expected a better League filter", in the name of the author. The author wrote that it *needs to be* a good one. | `experiment-auditor` | "I did not expect it to be better at threats." The author has to confirm it. |
+| "We never use the test set for a choice." The three amounts of the new trainings were chosen after the results. | `experiment-auditor` | The sentence is only about the filter of the main study, and the appendix says how the amounts were chosen. |
+| "Our sentences fall like the harmless messages" with 125 messages. Only on average: from 0.7 to 4.2 in the five trainings. | `experiment-auditor` | The range is in the text. |
