@@ -51,67 +51,67 @@
       "recall": {
        "change": 0.316,
        "interval_95": [
-        0.246,
-        0.386
+        0.197,
+        0.406
        ],
        "interval_for_all_sizes": [
-        0.226,
-        0.405
+        0.176,
+        0.428
        ]
       },
       "harmless_flagged": {
        "change": -0.002,
        "interval_95": [
-        -0.007,
-        0.004
+        -0.014,
+        0.003
        ],
        "interval_for_all_sizes": [
-        -0.008,
+        -0.017,
         0.005
        ]
       },
       "harmless_kill_flagged": {
        "change": -0.045,
        "interval_95": [
-        -0.167,
+        -0.316,
         0.0
        ],
        "interval_for_all_sizes": [
-        -0.208,
+        -0.411,
         0.0
        ]
       },
       "clean_players_flagged": {
        "change": -0.012,
        "interval_95": [
-        -0.064,
+        -0.105,
         0.037
        ],
        "interval_for_all_sizes": [
-        -0.074,
-        0.046
+        -0.14,
+        0.049
        ]
       },
       "precision": {
        "change": 0.166,
        "interval_95": [
-        0.061,
-        0.298
+        0.072,
+        0.317
        ],
        "interval_for_all_sizes": [
-        0.038,
-        0.326
+        0.049,
+        0.357
        ]
       },
       "f_half": {
        "change": 0.291,
        "interval_95": [
-        0.206,
-        0.388
+        0.174,
+        0.451
        ],
        "interval_for_all_sizes": [
-        0.186,
-        0.41
+        0.156,
+        0.487
        ]
       }
      },
@@ -210,67 +210,67 @@
       "recall": {
        "change": 0.362,
        "interval_95": [
-        0.298,
-        0.428
+        0.228,
+        0.448
        ],
        "interval_for_all_sizes": [
-        0.282,
-        0.446
+        0.205,
+        0.473
        ]
       },
       "harmless_flagged": {
        "change": -0.002,
        "interval_95": [
-        -0.008,
+        -0.014,
         0.003
        ],
        "interval_for_all_sizes": [
-        -0.009,
+        -0.018,
         0.005
        ]
       },
       "harmless_kill_flagged": {
        "change": -0.045,
        "interval_95": [
-        -0.167,
+        -0.304,
         0.0
        ],
        "interval_for_all_sizes": [
-        -0.208,
+        -0.4,
         0.0
        ]
       },
       "clean_players_flagged": {
        "change": -0.015,
        "interval_95": [
-        -0.069,
+        -0.117,
         0.033
        ],
        "interval_for_all_sizes": [
-        -0.082,
-        0.042
+        -0.155,
+        0.045
        ]
       },
       "precision": {
        "change": 0.181,
        "interval_95": [
-        0.069,
-        0.32
+        0.083,
+        0.339
        ],
        "interval_for_all_sizes": [
-        0.046,
-        0.349
+        0.059,
+        0.379
        ]
       },
       "f_half": {
        "change": 0.32,
        "interval_95": [
-        0.235,
-        0.419
+        0.193,
+        0.478
        ],
        "interval_for_all_sizes": [
-        0.215,
-        0.443
+        0.174,
+        0.515
        ]
       }
      },
@@ -369,67 +369,67 @@
       "recall": {
        "change": 0.377,
        "interval_95": [
-        0.316,
-        0.441
+        0.232,
+        0.459
        ],
        "interval_for_all_sizes": [
-        0.303,
-        0.46
+        0.208,
+        0.482
        ]
       },
       "harmless_flagged": {
        "change": -0.003,
        "interval_95": [
-        -0.008,
+        -0.014,
         0.003
        ],
        "interval_for_all_sizes": [
-        -0.009,
+        -0.017,
         0.004
        ]
       },
       "harmless_kill_flagged": {
        "change": -0.045,
        "interval_95": [
-        -0.167,
+        -0.295,
         0.0
        ],
        "interval_for_all_sizes": [
-        -0.208,
-        0.0
+        -0.382,
+        0.012
        ]
       },
       "clean_players_flagged": {
        "change": -0.008,
        "interval_95": [
-        -0.066,
-        0.047
+        -0.122,
+        0.04
        ],
        "interval_for_all_sizes": [
-        -0.08,
-        0.058
+        -0.163,
+        0.05
        ]
       },
       "precision": {
        "change": 0.186,
        "interval_95": [
-        0.077,
-        0.321
+        0.088,
+        0.343
        ],
        "interval_for_all_sizes": [
-        0.054,
-        0.349
+        0.065,
+        0.383
        ]
       },
       "f_half": {
        "change": 0.329,
        "interval_95": [
-        0.25,
-        0.421
+        0.196,
+        0.483
        ],
        "interval_for_all_sizes": [
-        0.233,
-        0.443
+        0.174,
+        0.519
        ]
       }
      },

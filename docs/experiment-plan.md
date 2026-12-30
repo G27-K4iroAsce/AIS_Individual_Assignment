@@ -219,8 +219,8 @@ The two things that use the test are not copied, because they are **data leakage
 
 **The question.** The authors' way of training changes four things at once. Here only the length changes, together with keeping the best moment. So it says how much "more epochs" does alone.
 
-- **The same as the main study:** the original output "toxic", a warm-up of 10% of the steps, the same messages for each size and seed, and the same number of steps for every size. So the amount of chat is again the only thing that changes between sizes.
-- **Different:** 384 steps, three times the main study. With 7,981 messages it is about 3 epochs, with 2,000 about 12, and with 1,000 about 25. The validation error is measured after 128, 256 and 384 steps, and the filter with the lowest one is kept. The author said: "ofc we need to keep the best epoch also for a better model".
+- **The same as the main study:** the original output "toxic", a warm-up of 10% of the steps, the same messages for each size and seed, and the same number of steps for every size. So the amount of chat is again the only thing that we change between sizes. But the kept filter can come from a different step in each size, so that number is reported.
+- **Different:** 384 steps, three times the main study. With 7,981 messages it is about 3 epochs, with 2,000 about 12, and with 1,000 about 25. The validation error is measured after 16, 32, 64, 128, 256 and 384 steps, and the filter with the lowest one is kept. (Changed on 30 December before any of these trainings started: the first version only looked at 128, 256 and 384. An agent saw in the main study that with 1,000 and 2,000 messages the lowest validation error came at step 32 or 64 in 9 of 10 trainings, so the best moment would be missed.) The author said: "ofc we need to keep the best epoch also for a better model".
 - **Sizes and checks:** 1,000, 2,000 and 7,981 messages, five seeds each, with the same checks as the authors' way of training.
 
 ## False positives: is someone flagged who did nothing?
@@ -237,8 +237,8 @@ A filter that flags nothing has no false positives. So each number about false p
 | 4 | players with no toxic message who still get at least one flag in a match | a ban is for a player, not for a message. A player is a champion on one side of one match |
 | 5 | **F0.5**, at both lines | like F1, but precision counts more than recall |
 
-- It compares the original filter, the main study, the authors' way of training and the longer training, for 1,000, 2,000 and 7,981 messages. The numbers of the main study at the usual line were already seen (5.6% of the harmless messages flagged before and 0.9% after).
-- Whole matches are drawn again for the intervals, and the wide interval is corrected for three sizes.
+- It compares the original filter, the main study, the authors' way of training and the longer training, for 1,000, 2,000 and 7,981 messages. The numbers of the main study at the usual line were already seen (5.6% of the harmless messages flagged before, and 1.7%, 1.5% and 0.9% after).
+- Whole matches are drawn again for the intervals, and the wide interval is corrected for three sizes. The strict line rests on about 15 validation messages, so the validation matches are drawn again too. (Added on 30 December, before the scores of the extra comparisons: an agent showed that the first intervals were too narrow.)
 - **Limits:** the labels come from players, so a "false positive" is a disagreement with them. One flag is not a ban in a real game. There are only 16 test matches.
 
 ## Limits to declare

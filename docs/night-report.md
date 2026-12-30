@@ -122,7 +122,7 @@ A large part of its score comes from "i hope u ... for the rest of your life", a
 | Why did it happen? | "kill" (also "kills", "killed", "killing") is in 112 training messages and 105 are labelled harmless. Real life is in 1 of 7,981 |
 | Should a filter follow the words or the meaning? | all three of you called "i hope u die in game" a threat. It goes from 0.86 to 0.33 |
 | What if there is no clue? | "im gonna find and kill you" goes from 0.89 to 0.26. You said threat, and both friends said "cannot tell" |
-| Who pays for the mistakes? | harmless League messages flagged by mistake: 5.6% to 0.9% (looked at after the results). Threats flagged: 85% to 6% |
+| Who pays for the mistakes? | harmless League messages flagged by mistake: 5.6% to 0.9% with all the messages (looked at after the results). Threats flagged: 85% to 6% |
 | What should a studio do on Monday? | a threat is above a toxic League message 54% of the time before the training, and 28% after it. So it goes down in the moderator's queue |
 | Would a few examples solve it? | with some of your pairs: 0.542 to 0.757, but almost the same rise with "meet". And 33% of the game talk is flagged, against 21% |
 | What can the study not say? | your game sentences are harder than real chat: they score above real harmless "kill" messages 80% of the time after the training |

@@ -3,7 +3,7 @@
 The rules are in docs/experiment-plan.md ("Extra comparison: our own training, but longer"), written before the first training.
 Everything is like amount.py (the original output "toxic", the same messages for each size and seed, the same steps for every
 size, a warm-up of 10%), except two things: 384 steps and not 128, and the filter that is kept is the one with the lowest
-validation loss after 128, 256 or 384 steps. The test is read once, after the training ends.
+validation loss after 16, 32, 64, 128, 256 or 384 steps. The test is read once, after the training ends.
 
 Usage: uv run python pilot/chat/longer.py train N SEED     (skips a training that is already done)
        uv run python pilot/chat/amount_queue.py longer 0,1,2,3,4     (all the trainings, one at a time)
@@ -27,14 +27,14 @@ import amount as a
 import recipe as r
 from retrain import BASE, BATCH, data
 
-STEPS, WARM_UP, LOOK = 3 * a.STEPS, 3 * a.WARM_UP, a.STEPS  # 384 steps, 39 of warm-up, one look every 128
+STEPS, WARM_UP, LOOKS = 3 * a.STEPS, 3 * a.WARM_UP, (16, 32, 64, 128, 256, 384)  # 384 steps, 39 of warm-up
 r.MODELS, r.FOLDER = a.ROOT / "models/own/longer", a.ROOT / "results/study/longer"  # recipe.py scores and reports from here
 
 
 def made_with():
     m = a.made_with()
     m["code_sha256"]["longer.py"] = a.hashlib.sha256(a.Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-    m["settings"] |= {"steps": STEPS, "warm_up_steps": WARM_UP, "output": "the original, toxic", "kept": f"lowest validation loss, measured every {LOOK} steps"}
+    m["settings"] |= {"steps": STEPS, "warm_up_steps": WARM_UP, "output": "the original, toxic", "kept": f"lowest validation loss, measured after {LOOKS} steps"}
     return m
 
 
@@ -71,7 +71,7 @@ def train(n, seed):
         loss.backward()
         steps.append({"step": step, "learning_rate": opt.param_groups[0]["lr"], "error": round(loss.item(), 5), "toxic_in_batch": int(y[torch.tensor(j)].sum()), "message_ids": " ".join(ids[j])})
         opt.step(), sched.step(), opt.zero_grad()
-        if step % LOOK == 0:
+        if step in LOOKS:
             z = read(val["text"].tolist())
             error = float(a.loss_of(torch.tensor(z), truth))
             looks.append({"step": step, "validation_loss": round(error, 4), "validation_auc": round(float(roc_auc_score(truth, z)), 3)})

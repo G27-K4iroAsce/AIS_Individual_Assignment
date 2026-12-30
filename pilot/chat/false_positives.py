@@ -1,7 +1,7 @@
 """False positives: how often does a filter flag someone who did nothing? Added after the results.
 
 The rules are in docs/experiment-plan.md ("False positives: is someone flagged who did nothing?"), written before any score of
-the two extra comparisons was seen. It only reads the League scores that the trainings saved, so it takes about a minute.
+the two extra comparisons was seen. It only reads the League scores that the trainings saved, so it takes about two minutes.
 
 First number: recall (share of the toxic test messages that are found) when only 1% of the harmless validation messages pass
 the line. Then, at the usual line of 0.5: the false positive rate, the same for harmless messages with "kill" or "destroy",
@@ -48,14 +48,28 @@ def numbers(n, hit, w):
     return share | {"precision": right / np.maximum(right + wrong, 1e-9), "f_half": (1 + BETA**2) * right / ((1 + BETA**2) * right + BETA**2 * missed + wrong)}
 
 
-def measure(tables, column, val, test, w):
+def strict_lines(v, code, w):
+    """The 1% line for each draw. It rests on about 15 messages, so the validation matches are drawn again too."""
+    order = np.argsort(v)
+    share = np.cumsum(w[1:][:, code[order]], axis=1)
+    at = (share < (1 - STRICT) * share[:, -1:] - 1e-9).sum(1)
+    return np.r_[np.quantile(v, 1 - STRICT), v[order][at]]
+
+
+def measure(tables, column, val, test, w, w_val):
     """Averages over the trainings, one value per draw, for the strict line and the usual line."""
     code, harmless, out = pd.factorize(test["chatlog_id"])[0], (val["y"] == 0).to_numpy(), {}
     for name in ("strict_line", "usual_line"):
         each = []
         for t in tables:
             v, z = (t.loc[t["part"] == p, column].to_numpy() for p in ("validation", "test"))
-            each.append(numbers(*counts(z, np.quantile(v[harmless], 1 - STRICT) if name == "strict_line" else 0.0, test, code), w))
+            lines = strict_lines(v[harmless], pd.factorize(val["chatlog_id"])[0][harmless], w_val) if name == "strict_line" else np.zeros(len(w))
+            got = {}
+            for line in np.unique(lines):  # many draws share the same line
+                rows = np.flatnonzero(lines == line)
+                for k, x in numbers(*counts(z, line, test, code), w[rows]).items():
+                    got.setdefault(k, np.empty(len(w)))[rows] = x
+            each.append(got)
         out[name] = {k: np.mean([e[k] for e in each], axis=0) for k in each[0]}
     return out
 
@@ -66,14 +80,15 @@ def main(which):
     test = test.assign(player=[" | ".join(map(str, p)) if k else "" for k, p in zip(known, zip(test["chatlog_id"], test["association_to_offender"], test["champion_name"]))])
     matches = test["chatlog_id"].nunique()
     w = np.vstack([np.ones(matches), a.drawn_again(matches, DRAWS) * matches])  # the first row is the real sample
+    w_val = np.vstack([np.ones(val["chatlog_id"].nunique()), np.random.default_rng(1).multinomial(val["chatlog_id"].nunique(), np.full(val["chatlog_id"].nunique(), 1 / val["chatlog_id"].nunique()), size=DRAWS)])
     read = lambda folder, n: [pd.read_csv(STUDY / folder / f"{n}_{s}.csv") for s in SEEDS]
     value = lambda x: {k: round(float(v[0]), 3) for k, v in x.items()}
     gap = lambda x, y: {k: {"change": round(float(x[k][0] - y[k][0]), 3), **a.interval(x[k][1:] - y[k][1:], len(SIZES))} for k in x}
-    before = measure(read("training", SIZES[0])[:1], "step_0", val, test, w)
+    before = measure(read("training", SIZES[0])[:1], "step_0", val, test, w, w_val)
     n, _ = counts(np.zeros(len(test)), 0, test, pd.factorize(test["chatlog_id"])[0])
     res = {"in_the_test": {"matches": matches, "players": int(test.loc[known, "player"].nunique()), "messages_without_champion": int((~known).sum()), **{u: int(x) for u, x in zip(UNITS, n.sum(1))}}, "original": {k: value(x) for k, x in before.items()}, "sizes": []}
     for size in SIZES:
-        got = {g: measure(read(f, size), AFTER, val, test, w) for g, f in GROUPS.items() if which == "all" or g == "main_study"}
+        got = {g: measure(read(f, size), AFTER, val, test, w, w_val) for g, f in GROUPS.items() if which == "all" or g == "main_study"}
         res["sizes"].append({"messages": size, **{g: {k: value(x) for k, x in m.items()} | {"minus_original": {k: gap(m[k], before[k]) for k in m}} | ({} if g == "main_study" else {"minus_main_study": {k: gap(m[k], got["main_study"][k]) for k in m}}) for g, m in got.items()}})
     (STUDY / "false_positives.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(res["in_the_test"])
