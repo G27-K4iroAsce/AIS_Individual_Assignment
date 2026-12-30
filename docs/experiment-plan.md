@@ -264,6 +264,15 @@ The score of a sentence is the sum of three parts: the score with every word hid
 
 Two numbers were also added to the secondary analyses (30 December, 3:30): the difference between the change with the violent verb and the change with "meet", for the comparison inside each pair (number 11), how many game sentences each filter flags at the 5% line (number 6), and the five threats that divided the people, with and without a violent verb (number 8).
 
+## Two filters together
+
+**Added after the results** (30 December, 4:00), but this rule was written before the numbers of this analysis were seen. At the same line the original filter flags more threats and the trained one more toxic messages. So a studio could use both. Program: `pilot/chat/two_filters.py`. Numbers: `results/study/two_filters.json`. It changes no answer.
+
+- **The rule:** a message is flagged if the original filter **or** the trained filter passes its own line. Both lines let the same share of the harmless validation messages pass, and this share is chosen so that the two filters **together** let 5% pass (and then 1%). So the pair of filters has the same wrong flags as one filter alone, and nothing is adjusted to get a good result.
+- **What is measured:** the share of the threats, game sentences, toxic League messages and harmless League messages of the test that are flagged, against each filter alone at the same line. All six amounts of chat, five trainings each. The one that counts for the text is 7,981 messages at the 5% line, because it is the line of the main study.
+- **What would be good:** more threats than the trained filter and more toxic messages than the original one, with intervals above zero.
+- **Limit:** using two filters does not separate threats from game talk. If more threats are flagged, more game sentences are too.
+
 ## Limits to declare
 
 - Small sets repeat the same messages more often, because the steps are equal.
