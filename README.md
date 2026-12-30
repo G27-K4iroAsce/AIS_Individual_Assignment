@@ -65,6 +65,9 @@ uv run python pilot/chat/longer.py score study
 uv run python pilot/chat/longer.py report study
 uv run python pilot/chat/false_positives.py all
 uv run python pilot/chat/ways_compared.py study
+uv run python pilot/chat/review_checks.py study
+uv run python pilot/chat/figures.py weights
+uv run python pilot/chat/figures.py
 ```
 
 | Step | What it does | Time |
@@ -90,6 +93,8 @@ uv run python pilot/chat/ways_compared.py study
 | 28 to 30 | the same for our own training with three times more steps | 5.5 hours, 2 minutes and 2 minutes |
 | 31 | step 20 again, also for the filters of steps 25 to 30 | 1 minute |
 | 32 | the two other ways of training, one against the other | 1 minute |
+| 33 | the checks that the reviewers of the draft asked for: whole verbs, insults, the original filter in the extra test, equal strictness | seconds |
+| 34 and 35 | the weight of every word in one pair, and the figures of the report | 1 minute |
 
 Step 2 works only on Windows, because it waits while a League match is open or the memory is short. On other systems, run each training alone: `uv run python pilot/chat/amount.py 125 0 keep` (messages, seed). If something stops, the same command continues where it was.
 

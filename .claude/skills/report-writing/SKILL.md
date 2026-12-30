@@ -46,7 +46,7 @@ For finding and screening papers, use the `ecc:scientific-thinking-literature-re
 
 ## Format
 
-Use the template linked in the brief: two-column REVTeX 4-1, 10pt. There is no LaTeX installation on this machine, so keep the source in `report/` and compile it on Overleaf, unless the user wants a local one.
+Use the template linked in the brief: two-column REVTeX 4-1, 10pt. Tectonic is installed on this machine: run `tectonic main.tex` inside `report/`. The source also compiles on Overleaf. The figures come from `pilot/chat/figures.py`, so change the program and not the picture.
 
 Make figures at column width (about 3.4 inches) with text readable at that size, and check that they still work in greyscale.
 

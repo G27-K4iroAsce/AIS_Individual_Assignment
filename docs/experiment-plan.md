@@ -13,10 +13,10 @@
 | **Mon 28 Dec** | Write as many of the 40 pairs as you can ([rules and examples](writing-pairs.md)). Ask a League player for half an hour tomorrow. Say what the professor answered. | Code to keep the filters, this plan, [the section on the training](../report/training.md). **At night: 30 trainings, about 5 hours.** |
 | **Tue 29 Dec** | Finish the pairs, and the hidden threats if there is time. Choose the margin (below) before any score is seen. You and your friends say which messages are threats. Read the "you" and "him" versions. | Compare tonight's first six trainings with the rehearsal (`amount.py repeat`): they must be equal, up to rounding. Score your sentences, and have the results checked. Add intervals to the flagged threats and to the weight of the verb. |
 | **Wed 30 Dec** | Read the curve and the 20 worst mistakes. Answer the [discussion questions](ideas/all-ideas.md#what-to-discuss-in-the-report) in your own words. | Figures, and open the page of every reference. The night is free for the [extra test](#extra-test-can-a-few-pairs-fix-it) or for a second run. |
-| **Thu 31 Dec** | Finish your discussion notes. Put [the section on the training](../report/training.md) in your own words. | Draft of the method and related work, in the course template. |
-| **Fri 1 Jan** | Free day, or the reserve if something is late. | |
+| **Thu 31 Dec** | Read the [corrected draft](../report/main.tex) and the [review](draft-review.md). Answer its four questions in your own words, and rewrite the purple sentences. | Put your answers in the draft, and cut what does not fit in 6 pages. |
+| **Fri 1 Jan** | Free day, or the reserve if something is late. | Clean the repository, and write a notebook so that the professor can train the filters herself (asked by the author on 30 December). |
 | **Sat 2 Jan** | Write the introduction, discussion and conclusion, and the Acknowledgements that say how AI was used. | Help with the text, page count, tables made from the results. |
-| **Sun 3 Jan** | Correct the full draft. | Review with the course rubric, and check every number and reference. From an empty folder, train one filter and make every table and figure again. Prepare the .zip for Moodle. |
+| **Sun 3 Jan** | Correct the full draft. | Review with the course rubric, and check every number and reference. From an empty folder, train one filter and make every table and figure again. Try the notebook too. Prepare the public copy **without the old history**, because old versions describe the proposals of other students, or the .zip for Moodle. |
 | **Mon 4 Jan** | Read it once more and **submit** the report and the .zip. | Last corrections. |
 | **Tue 5 Jan** | Nothing. This day is only for accidents. | |
 
@@ -297,6 +297,30 @@ The words that only one side of a pair has are hidden, and the score is calculat
 - **What would be good:** more threats than the trained filter and more toxic messages than the original one, with intervals above zero.
 - **Limit:** using two filters does not separate threats from game talk. If more threats are flagged, more game sentences are too.
 - **What came out:** not good enough by this rule. At the 5% line with 7,981 messages the threats go from 55% (only the trained filter) to 68%, but the interval of the change is from -0.084 to 0.219. The toxic messages go from 60% (only the original) to 71% (0.069 to 0.227). At the 1% line the threats do not rise.
+
+## Checks that the reviewers of the draft asked for
+
+**Added after the results** (30 December, evening). They only read saved scores. The text of checks 1 and 2 was written before their numbers were seen. For checks 3 to 7 this is not true: the reviewer had already calculated them, and our program only repeats them with our own code. Program: `pilot/chat/review_checks.py`. Numbers: `results/study/review_checks.json`. They go in the report whatever comes out.
+
+1. **Whole verbs instead of whole pairs.** The 31 pairs have only 13 verbs, and pairs with the same verb may move together. So the cluster bootstrap of the threat AUC, and of the threats flagged at the 5% line, is repeated with whole verbs drawn again. If the top of an interval passes the margin (0.10), the answer of the study depends on the way of drawing, and the report has to say it. With 13 groups the intervals are a little too narrow, so this does not prove more than the first one.
+2. **Insults against threats, counted directly.** The professor suggested this comparison, and the draft only gave the weight of the words. The 12 plain insults (6 words, each with "you" and "he", in `pilot/chat/insults_control.csv`) were already scored by every filter. How many are flagged at 0.5 and at the 5% line, before and after, next to the threats? **Limit, known before looking:** they are short and very easy insults, not a test of insults.
+3. **Verbs and trainings drawn again together**, and the change from 125 to 7,981 messages. Is the answer safe if the five trainings are also a sample?
+4. **The original filter inside the folds of the extra test.** The draft compared the pairs only with the filters without pairs, not with the filter that we started from.
+5. **Do the words add up?** With pairs in the training, does "address" raise the score more next to a violent verb than next to "meet"? If not, it is not a second meaning.
+6. **The original filter, as strict as each trained filter.** "85% to 6%" at 0.5 mixes two things: the filter changed, and it became stricter with everything.
+7. **Threats against the other League messages:** how often a threat scores above a harmless message, and above a toxic one.
+
+**What came out:**
+
+| Check | Result | What it changes |
+|---|---|---|
+| 1 | with whole verbs the intervals are almost the same (all the chat: -0.116 to -0.009). Fewer threats are flagged at the 5% threshold at all six amounts, also after the correction | nothing, the answer is safer |
+| 2 | 12 of 12 insults are flagged by all 30 filters, at both thresholds. The threats flagged at 0.5 go from 53 of 62 to about 4 | a clear example for the report, with its limit |
+| 3 | the highest top is 0.019, and 0.042 with the correction for six amounts. From 125 to 7,981 messages the change is -0.023 (-0.064 to 0.013) | the margin decided nothing. We cannot say "more chat, worse" |
+| 4 | original 0.615, all the chat 0.556, without pairs 0.542, with pairs 0.757. Against the original: +0.142 (0.071 to 0.193) | all the chat with some pairs is better than the original filter at both tests |
+| 5 | the words of the threat raise the score 0.68 next to the violent verb and 0.69 next to "meet" (difference -0.01, -0.25 to 0.23) | it is not a second meaning |
+| 6 | with the same strictness, the original filter would find 0.3% of the threats and 17% of the toxic messages. The trained one finds 6% and 61% | the headline of the report is now the comparison at the 5% threshold (79% to 55%) |
+| 7 | above harmless messages 96% before and 95% after. Above toxic ones 54% before and 28% after | a moderator who reads the highest scores first would reach a threat later |
 
 ## Limits to declare
 

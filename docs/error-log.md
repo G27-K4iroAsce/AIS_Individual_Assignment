@@ -274,3 +274,17 @@ Three agents read the corrected draft: one like the professor, one that calculat
 | "Enough for almost all of the gain." It is 0.022 of 0.025. | `experiment-auditor` | "Enough for most of the gain", and only with all the chat. |
 | "The separation of the two sides is almost the same" sounds like a proof that they are equal. | `experiment-auditor` | "We see no difference." |
 | A command had `python3` in it, the Python of the Microsoft Store, and it stopped for 7 minutes without an error. | the timeout | Stopped and started again with the Python of the project. No result was affected. |
+
+## Seventeenth round: the whole draft is graded (30 December, evening)
+
+Two readings with the rubric, one by a first-time reader and two by `experiment-auditor`. All the flaws, the grade and who corrects what are in [draft-review.md](draft-review.md). The mistakes of our own work:
+
+| What was wrong | Found by | What was done |
+|---|---|---|
+| The headline "85% to 6%" compared a loose filter with a strict one. | `experiment-auditor` | The headline is the comparison at the 5% threshold. The part that is only strictness is calculated (`review_checks.json`). |
+| The extra test was compared only with the filters without pairs, not with the original filter. | `experiment-auditor` | Calculated: 0.615 against 0.757. |
+| The corrected draft said that with pairs the filter "gets better at both". The rise is mostly in the 18 threats that share a word with the learned pairs. For the other 13 it is not certain. | both, in the second reading | The split against the original filter is in `review_checks.py`, and the limit is in the abstract. |
+| "25 pairs did what thousands of messages did not." No filter was trained with pairs alone. | `experiment-auditor` | Removed. |
+| The new figure of the words used the pair with the largest reversal of the test, and the text built an explanation on it ("address" lowers the score). | both | Now a typical pair, chosen because its scores are the closest to the medians. |
+| The new draft lost planned results: the weak sign at 250 and 500 messages, the correction for three amounts, the cost of the pairs, the divided threats. | `experiment-auditor` | They are back. |
+| The research question had changed from "stop reacting" to "react less". | `experiment-auditor` | The words of the plan are back. |
