@@ -179,6 +179,40 @@ uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4
 - **The prediction of the author** (saved on 29 December at 21:46, before the result was opened, `data/chat/prediction.txt`): yes, it gets better, because it is a training made to identify these threats, and even one or two examples give the model some knowledge. The author also warned about data leakage.
 - It was "the first thing to leave out". Since 29 December it is one of the last, because it is also the positive control of the study.
 
+## Extra comparison: the authors' way of training
+
+**Added after the results** (30 December, asked by the author, written before any of these 15 trainings started). The author wrote: "it wont be better at threats ok but it still needs to be a good league filter !" and "i want you to mimic they re approach and do the same check". The first sentence is also the prediction: better at League chat, not better at threats.
+
+**The question.** If we train like the authors of L2DTnH, do we get a better League filter, and is the answer about the threats still the same?
+
+**What is copied, and what is not**
+
+| | The authors | Main study | This comparison |
+|---|---|---|---|
+| Output layer | two new outputs (**softmax**) | the original "toxic" (**sigmoid**) | two new outputs |
+| Epochs | up to 6, stops after 2 without improvement (**early stopping**) | 128 steps for every size | like the authors |
+| Which epoch is kept | the best one **on the test** | the last step | the best one **on our validation messages** |
+| Learning rate | starts at 0.00002 and falls, no warm-up | warm-up of 13 steps, then falls | like the authors |
+| Split | by message, the test matches are also in the training | by match | by match |
+| Alarm line | chosen on the test | 0.5, and the 5% line from the validation messages | like the main study |
+
+The two things that use the test are not copied, because they are **data leakage**.
+
+**Sizes: 1,000, 2,000 and 7,981 messages, five seeds each.** These are the three sizes with the best League chat in the main study, so they were chosen after seeing the results. Each training reads the same messages as the training of the main study with the same size and seed.
+
+**What is measured**
+
+1. **League chat, the first number here:** ROC AUC on the 2,057 test messages, compared with the main study at the same size. Whole matches are drawn again for the interval (**cluster bootstrap**). Then recall, precision, F1 and false alarms at the usual line (0.5) and at the 5% line.
+2. **Threats, the same check as before:** the main number on the 31 pairs, its change from the original filter, the control with "meet", and the rule of the three answers with the margins of 0.10 and 0.05. The wide interval is corrected for three sizes.
+
+**Rules**
+
+- The answer of the study is still the one of the 30 trainings. This comparison says if it also holds with another way of training. Both are reported, whatever comes out.
+- Four things change at once, so a difference does not say which one is the cause.
+- With epochs, more messages also means more steps (at most 96, 192 and 750). So here the amount of chat is not the only thing that changes between sizes. In the main study it is.
+- For 7,981 messages we already saw three pilot filters with almost this recipe (0.964 in League chat, 0.536 to 0.569 in threats). So that size is not a blind test. The other two are.
+- No setting changes after the first score, and no training is left out.
+
 ## Limits to declare
 
 - Small sets repeat the same messages more often, because the steps are equal.
