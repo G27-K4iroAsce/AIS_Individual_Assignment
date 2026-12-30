@@ -64,6 +64,7 @@ uv run python pilot/chat/amount_queue.py longer 0,1,2,3,4
 uv run python pilot/chat/longer.py score study
 uv run python pilot/chat/longer.py report study
 uv run python pilot/chat/false_positives.py all
+uv run python pilot/chat/ways_compared.py study
 ```
 
 | Step | What it does | Time |
@@ -86,8 +87,9 @@ uv run python pilot/chat/false_positives.py all
 | 23 | how much the words that only one side has ("lane", "address") push the score, and how often they are in the training | 4 minutes |
 | 24 | the original filter and the trained one used together, with the same share of wrong flags | 1 minute |
 | 25 to 27 | 15 trainings like the authors of the data (new output, up to six epochs, the best one kept), their scores and the comparison with the main study | 3.6 hours, 1 minute and 3 minutes |
-| 28 to 30 | the same for our own training with three times more steps | not measured yet |
+| 28 to 30 | the same for our own training with three times more steps | 5.5 hours, 2 minutes and 2 minutes |
 | 31 | step 20 again, also for the filters of steps 25 to 30 | 1 minute |
+| 32 | the two other ways of training, one against the other | 1 minute |
 
 Step 2 works only on Windows, because it waits while a League match is open or the memory is short. On other systems, run each training alone: `uv run python pilot/chat/amount.py 125 0 keep` (messages, seed). If something stops, the same command continues where it was.
 

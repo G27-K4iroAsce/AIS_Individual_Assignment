@@ -6,6 +6,9 @@ called occlusion, or ablation. If the two sides are pushed apart less after the 
 verb. So it is measured also with "meet" in place of the verb. Average of the five trainings of each size, and whole pairs are drawn
 again for the intervals.
 It also counts how many of the 7,981 training messages have each of these words, and how many of those are toxic.
+Two more numbers were added after an agent read the first ones: what the scale of the scores alone would do to this push (the scores
+of the League test messages get closer together, like in where_it_falls.py), and if the words that the training messages have more
+often are the ones whose push changes more (Spearman correlation, with the rarest different word of each sentence).
 Why it exists: a draft of the report said that words such as "address" lose weight, and an agent showed that this was not right.
 
 Usage: uv run python pilot/chat/words_that_differ.py study     (about 4 minutes)
@@ -72,6 +75,11 @@ def main():
         rows = ((d["verb"] == verb) & (d["meaning"] == meaning)).to_numpy()
         return np.bincount(pair[rows], x[rows], minlength=pairs) / np.bincount(pair[rows], minlength=pairs)
 
+    def scale(size):
+        """The standard deviation of the League test scores after the training, divided by the one before."""
+        league = (pd.read_csv(a.ROOT / f"results/study/training/{size}_{s}.csv").query("part == 'test'") for s in SEEDS)
+        return float(np.mean([t[f"step_{a.STEPS}"].std() / t["step_0"].std() for t in league]))
+
     def about(value):
         """value(verb, meaning) has one number per pair: the threats, the game sentences and how far apart they push."""
         res = {}
@@ -88,8 +96,13 @@ def main():
         after, after_one = (np.mean([g[i] for g in got], axis=0) for i in (0, 1))
         words = one_word.assign(before=before_one, after=after_one).groupby(["word", "meaning"])[["before", "after"]].agg(["mean", "size"])
         res["after"][str(size)] = {"push": about(lambda v, m: by_pair(after, v, m)), "change": about(lambda v, m: by_pair(after - before, v, m)),
+                                   "scale": round(ratio := scale(size), 3), "push_from_the_scale_alone": about(lambda v, m: by_pair(ratio * before, v, m)), "change_beyond_the_scale": about(lambda v, m: by_pair(after - ratio * before, v, m)),
                                    "single_words": {f"{i[0]} ({i[1]})": {"sentences": int(r["before", "size"]), "before": round(float(r["before", "mean"]), 2), "after": round(float(r["after", "mean"]), 2)} for i, r in words.iterrows()}}
         print(size, {v: {k: (x["value"], x["interval_95"]) for k, x in y.items()} for v, y in res["after"][str(size)]["change"].items()}, flush=True)
+    main_pairs = d[(d["verb"] == "violent_verb")].assign(change=(after - before)[(d["verb"] == "violent_verb").to_numpy()])  # the last size, 7,981
+    seen = {w: x["training_messages"] for side in ("threats", "game_sentences") for w, x in res["in_the_training"][side]["words"].items()}
+    each = main_pairs.assign(rarest=main_pairs["differs"].map(lambda x: min(seen[w] for w in x.split()))).groupby(["meaning", "group", "differs"]).agg(rarest=("rarest", "first"), change=("change", "mean")).reset_index()
+    res["read_more_changes_more"] = {m: {"different_phrases": len(x), "spearman": round(float(x["rarest"].corr(x["change"], method="spearman")), 2)} for m, x in each.groupby("meaning")}
     part = a.ROOT / "results/study/words_that_differ.tmp"
     part.write_text(json.dumps(res, indent=1), encoding="utf-8")
     part.replace(part.with_suffix(".json"))

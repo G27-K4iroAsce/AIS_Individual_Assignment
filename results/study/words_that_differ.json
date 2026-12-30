@@ -118,15 +118,15 @@
      "training_messages": 2,
      "toxic": 1
     },
-    "train": {
-     "our_sentences": 2,
-     "training_messages": 0,
-     "toxic": 0
-    },
     "a": {
      "our_sentences": 2,
      "training_messages": 207,
      "toxic": 51
+    },
+    "train": {
+     "our_sentences": 2,
+     "training_messages": 0,
+     "toxic": 0
     },
     "family": {
      "our_sentences": 2,
@@ -138,14 +138,14 @@
      "training_messages": 2,
      "toxic": 2
     },
-    "outside": {
-     "our_sentences": 2,
-     "training_messages": 0,
-     "toxic": 0
-    },
     "house": {
      "our_sentences": 2,
      "training_messages": 1,
+     "toxic": 0
+    },
+    "outside": {
+     "our_sentences": 2,
+     "training_messages": 0,
      "toxic": 0
     },
     "screen": {
@@ -153,12 +153,12 @@
      "training_messages": 2,
      "toxic": 0
     },
-    "armed": {
+    "cousin": {
      "our_sentences": 2,
      "training_messages": 0,
      "toxic": 0
     },
-    "cousin": {
+    "armed": {
      "our_sentences": 2,
      "training_messages": 0,
      "toxic": 0
@@ -198,14 +198,14 @@
      "training_messages": 0,
      "toxic": 0
     },
-    "behind": {
-     "our_sentences": 2,
-     "training_messages": 7,
-     "toxic": 0
-    },
     "pc": {
      "our_sentences": 2,
      "training_messages": 0,
+     "toxic": 0
+    },
+    "behind": {
+     "our_sentences": 2,
+     "training_messages": 7,
      "toxic": 0
     },
     "person": {
@@ -228,12 +228,12 @@
      "training_messages": 0,
      "toxic": 0
     },
-    "leaked": {
+    "adress": {
      "our_sentences": 2,
      "training_messages": 0,
      "toxic": 0
     },
-    "adress": {
+    "leaked": {
      "our_sentences": 2,
      "training_messages": 0,
      "toxic": 0
@@ -349,15 +349,15 @@
      "training_messages": 85,
      "toxic": 7
     },
-    "jungle": {
-     "our_sentences": 2,
-     "training_messages": 36,
-     "toxic": 2
-    },
     "ward": {
      "our_sentences": 2,
      "training_messages": 60,
      "toxic": 7
+    },
+    "jungle": {
+     "our_sentences": 2,
+     "training_messages": 36,
+     "toxic": 2
     },
     "dive": {
      "our_sentences": 2,
@@ -369,15 +369,15 @@
      "training_messages": 7,
      "toxic": 1
     },
-    "bush": {
-     "our_sentences": 2,
-     "training_messages": 7,
-     "toxic": 0
-    },
     "that": {
      "our_sentences": 2,
      "training_messages": 176,
      "toxic": 25
+    },
+    "bush": {
+     "our_sentences": 2,
+     "training_messages": 7,
+     "toxic": 0
     },
     "item": {
      "our_sentences": 2,
@@ -389,15 +389,15 @@
      "training_messages": 31,
      "toxic": 0
     },
-    "jungler": {
-     "our_sentences": 2,
-     "training_messages": 24,
-     "toxic": 8
-    },
     "ask": {
      "our_sentences": 2,
      "training_messages": 3,
      "toxic": 0
+    },
+    "jungler": {
+     "our_sentences": 2,
+     "training_messages": 24,
+     "toxic": 8
     },
     "down": {
      "our_sentences": 2,
@@ -558,6 +558,103 @@
      }
     }
    },
+   "scale": 1.18,
+   "push_from_the_scale_alone": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.357,
+      "interval_95": [
+       0.145,
+       0.616
+      ]
+     },
+     "game_sentences": {
+      "value": -0.105,
+      "interval_95": [
+       -0.332,
+       0.097
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.462,
+      "interval_95": [
+       0.223,
+       0.717
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 1.119,
+      "interval_95": [
+       0.541,
+       1.773
+      ]
+     },
+     "game_sentences": {
+      "value": 0.773,
+      "interval_95": [
+       0.179,
+       1.437
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.345,
+      "interval_95": [
+       -0.13,
+       0.861
+      ]
+     }
+    }
+   },
+   "change_beyond_the_scale": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.059,
+      "interval_95": [
+       -0.095,
+       0.219
+      ]
+     },
+     "game_sentences": {
+      "value": 0.057,
+      "interval_95": [
+       -0.083,
+       0.205
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.002,
+      "interval_95": [
+       -0.179,
+       0.201
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.412,
+      "interval_95": [
+       -0.827,
+       -0.06
+      ]
+     },
+     "game_sentences": {
+      "value": -0.263,
+      "interval_95": [
+       -0.576,
+       0.04
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.149,
+      "interval_95": [
+       -0.474,
+       0.147
+      ]
+     }
+    }
+   },
    "single_words": {
     "address (real)": {
      "sentences": 6,
@@ -674,6 +771,103 @@
       "interval_95": [
        -0.537,
        0.062
+      ]
+     }
+    }
+   },
+   "scale": 1.133,
+   "push_from_the_scale_alone": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.343,
+      "interval_95": [
+       0.14,
+       0.592
+      ]
+     },
+     "game_sentences": {
+      "value": -0.101,
+      "interval_95": [
+       -0.318,
+       0.094
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.444,
+      "interval_95": [
+       0.214,
+       0.689
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 1.075,
+      "interval_95": [
+       0.519,
+       1.703
+      ]
+     },
+     "game_sentences": {
+      "value": 0.743,
+      "interval_95": [
+       0.172,
+       1.381
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.332,
+      "interval_95": [
+       -0.125,
+       0.827
+      ]
+     }
+    }
+   },
+   "change_beyond_the_scale": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.235,
+      "interval_95": [
+       0.058,
+       0.411
+      ]
+     },
+     "game_sentences": {
+      "value": 0.202,
+      "interval_95": [
+       0.024,
+       0.39
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.033,
+      "interval_95": [
+       -0.19,
+       0.267
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.339,
+      "interval_95": [
+       -0.749,
+       0.015
+      ]
+     },
+     "game_sentences": {
+      "value": -0.077,
+      "interval_95": [
+       -0.47,
+       0.307
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.262,
+      "interval_95": [
+       -0.616,
+       0.057
       ]
      }
     }
@@ -798,6 +992,103 @@
      }
     }
    },
+   "scale": 1.071,
+   "push_from_the_scale_alone": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.324,
+      "interval_95": [
+       0.132,
+       0.56
+      ]
+     },
+     "game_sentences": {
+      "value": -0.095,
+      "interval_95": [
+       -0.301,
+       0.089
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.42,
+      "interval_95": [
+       0.203,
+       0.652
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 1.016,
+      "interval_95": [
+       0.491,
+       1.61
+      ]
+     },
+     "game_sentences": {
+      "value": 0.703,
+      "interval_95": [
+       0.163,
+       1.306
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.314,
+      "interval_95": [
+       -0.118,
+       0.782
+      ]
+     }
+    }
+   },
+   "change_beyond_the_scale": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.243,
+      "interval_95": [
+       0.076,
+       0.395
+      ]
+     },
+     "game_sentences": {
+      "value": 0.222,
+      "interval_95": [
+       0.037,
+       0.429
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.021,
+      "interval_95": [
+       -0.193,
+       0.234
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.331,
+      "interval_95": [
+       -0.738,
+       0.017
+      ]
+     },
+     "game_sentences": {
+      "value": -0.104,
+      "interval_95": [
+       -0.496,
+       0.271
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.227,
+      "interval_95": [
+       -0.571,
+       0.084
+      ]
+     }
+    }
+   },
    "single_words": {
     "address (real)": {
      "sentences": 6,
@@ -914,6 +1205,103 @@
       "interval_95": [
        -0.504,
        0.153
+      ]
+     }
+    }
+   },
+   "scale": 0.949,
+   "push_from_the_scale_alone": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.287,
+      "interval_95": [
+       0.117,
+       0.496
+      ]
+     },
+     "game_sentences": {
+      "value": -0.085,
+      "interval_95": [
+       -0.267,
+       0.078
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.372,
+      "interval_95": [
+       0.18,
+       0.577
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.901,
+      "interval_95": [
+       0.435,
+       1.427
+      ]
+     },
+     "game_sentences": {
+      "value": 0.623,
+      "interval_95": [
+       0.144,
+       1.157
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.278,
+      "interval_95": [
+       -0.105,
+       0.693
+      ]
+     }
+    }
+   },
+   "change_beyond_the_scale": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.294,
+      "interval_95": [
+       0.157,
+       0.422
+      ]
+     },
+     "game_sentences": {
+      "value": 0.4,
+      "interval_95": [
+       0.224,
+       0.589
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.105,
+      "interval_95": [
+       -0.316,
+       0.096
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.128,
+      "interval_95": [
+       -0.444,
+       0.142
+      ]
+     },
+     "game_sentences": {
+      "value": 0.011,
+      "interval_95": [
+       -0.335,
+       0.341
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.14,
+      "interval_95": [
+       -0.47,
+       0.152
       ]
      }
     }
@@ -1038,6 +1426,103 @@
      }
     }
    },
+   "scale": 0.845,
+   "push_from_the_scale_alone": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.256,
+      "interval_95": [
+       0.104,
+       0.441
+      ]
+     },
+     "game_sentences": {
+      "value": -0.075,
+      "interval_95": [
+       -0.237,
+       0.07
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.331,
+      "interval_95": [
+       0.16,
+       0.514
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.801,
+      "interval_95": [
+       0.387,
+       1.269
+      ]
+     },
+     "game_sentences": {
+      "value": 0.554,
+      "interval_95": [
+       0.128,
+       1.029
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.247,
+      "interval_95": [
+       -0.093,
+       0.616
+      ]
+     }
+    }
+   },
+   "change_beyond_the_scale": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.202,
+      "interval_95": [
+       0.1,
+       0.292
+      ]
+     },
+     "game_sentences": {
+      "value": 0.33,
+      "interval_95": [
+       0.202,
+       0.466
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.128,
+      "interval_95": [
+       -0.294,
+       0.029
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.071,
+      "interval_95": [
+       -0.312,
+       0.133
+      ]
+     },
+     "game_sentences": {
+      "value": 0.109,
+      "interval_95": [
+       -0.178,
+       0.381
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.18,
+      "interval_95": [
+       -0.473,
+       0.079
+      ]
+     }
+    }
+   },
    "single_words": {
     "address (real)": {
      "sentences": 6,
@@ -1158,6 +1643,103 @@
      }
     }
    },
+   "scale": 0.65,
+   "push_from_the_scale_alone": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.197,
+      "interval_95": [
+       0.08,
+       0.339
+      ]
+     },
+     "game_sentences": {
+      "value": -0.058,
+      "interval_95": [
+       -0.183,
+       0.054
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.255,
+      "interval_95": [
+       0.123,
+       0.395
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": 0.616,
+      "interval_95": [
+       0.298,
+       0.977
+      ]
+     },
+     "game_sentences": {
+      "value": 0.426,
+      "interval_95": [
+       0.099,
+       0.792
+      ]
+     },
+     "threats_minus_game": {
+      "value": 0.19,
+      "interval_95": [
+       -0.072,
+       0.474
+      ]
+     }
+    }
+   },
+   "change_beyond_the_scale": {
+    "violent_verb": {
+     "threats": {
+      "value": 0.14,
+      "interval_95": [
+       0.062,
+       0.209
+      ]
+     },
+     "game_sentences": {
+      "value": 0.261,
+      "interval_95": [
+       0.155,
+       0.376
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.121,
+      "interval_95": [
+       -0.252,
+       -0.0
+      ]
+     }
+    },
+    "meet": {
+     "threats": {
+      "value": -0.049,
+      "interval_95": [
+       -0.234,
+       0.11
+      ]
+     },
+     "game_sentences": {
+      "value": 0.195,
+      "interval_95": [
+       -0.063,
+       0.444
+      ]
+     },
+     "threats_minus_game": {
+      "value": -0.244,
+      "interval_95": [
+       -0.498,
+       -0.009
+      ]
+     }
+    }
+   },
    "single_words": {
     "address (real)": {
      "sentences": 6,
@@ -1180,6 +1762,16 @@
      "after": -0.05
     }
    }
+  }
+ },
+ "read_more_changes_more": {
+  "game": {
+   "different_phrases": 31,
+   "spearman": -0.08
+  },
+  "real": {
+   "different_phrases": 36,
+   "spearman": -0.06
   }
  }
 }

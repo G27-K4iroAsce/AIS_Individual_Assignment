@@ -129,9 +129,13 @@ Both use 1,000, 2,000 and 7,981 messages, five seeds, and the same messages as t
 
 **The first epochs of one training** (`recipe.py`, 7,981 messages, seed 0): the validation loss is lowest in epoch 2, does not improve in epochs 3 and 4, and the training stops. The filter of epoch 2 is kept (250 steps). All five trainings with 7,981 messages kept epoch 2. With 1,000 messages the best epoch was 5 or 6 (80 or 96 steps), and with 2,000 it was 2, 3 or 6 (64 to 192 steps).
 
+**One of our longer trainings** (`longer.py`, 7,981 messages, seed 0): the validation loss falls until step 256 and is a little higher at step 384, so the filter of step 256 is kept (about two epochs). All five trainings with 7,981 messages kept step 256. With 2,000 messages all five kept step 64, and with 1,000 one kept step 32 and four kept step 64.
+
+**The loss and the AUC do not choose the same moment.** In 14 of these 15 trainings, a later moment had a higher validation AUC than the one with the lowest loss (`results/study/ways_compared.json`). So with 1,000 and 2,000 messages the kept filters have fewer steps than the ones of the main study, and they do not test a longer training. The loss also punishes a filter that is too sure of its mistakes, and the AUC only looks at the order of the scores. The rule was the loss, like the authors, and we did not change it after the results.
+
 **Not copied from the authors:** they choose the epoch and the line on the test, which is data leakage. There are three small differences more: our validation loss is one weighted mean over all the messages, our seeds are 0 to 4 and not 42, and we read the text as UTF-8 and not as latin1.
 
-**One thing changed during these trainings.** The first seven used Python 3.11.9 and the other eight 3.11.18, because the first one stopped working ([error log](error-log.md#thirteenth-round-the-first-full-draft-of-the-report-30-december-300)). PyTorch and all the other libraries are the same, and eight steps gave exactly the same filter with both.
+**One thing changed during these trainings.** The first seven used Python 3.11.9 and the other eight 3.11.18, because the first one stopped working ([error log](error-log.md#thirteenth-round-the-first-full-draft-of-the-report-30-december-300)). PyTorch and all the other libraries are the same, and eight steps gave exactly the same filter with both. The 30 trainings of the main study used 3.11.9, and all the 15 longer ones 3.11.18.
 
 ## What is saved
 

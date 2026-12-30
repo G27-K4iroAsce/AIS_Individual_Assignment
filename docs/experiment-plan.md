@@ -223,6 +223,10 @@ The two things that use the test are not copied, because they are **data leakage
 - **Different:** 384 steps, three times the main study. With 7,981 messages it is about 3 epochs, with 2,000 about 12, and with 1,000 about 25. The validation error is measured after 16, 32, 64, 128, 256 and 384 steps, and the filter with the lowest one is kept. (Changed on 30 December before any of these trainings started: the first version only looked at 128, 256 and 384. An agent saw in the main study that with 1,000 and 2,000 messages the lowest validation error came at step 32 or 64 in 9 of 10 trainings, so the best moment would be missed.) The author said: "ofc we need to keep the best epoch also for a better model".
 - **Sizes and checks:** 1,000, 2,000 and 7,981 messages, five seeds each, with the same checks as the authors' way of training.
 
+### The two other ways, one against the other
+
+**Added after the results** (30 December, 11:15). The averages of both ways were already seen (0.962 and 0.959 for League chat with 7,981 messages), but not the interval of the difference. The question: is a longer training enough to explain why the way of the authors gives a better League filter? The filters of `recipe.py` are compared with the ones of `longer.py`, with the same messages and seeds. If the 95% interval includes zero, the report says that we see no difference between them, and not that they are equal. The two ways together are six chances to see a fall of the threats, so the program also gives an interval corrected for six cases. The planned one, corrected for three amounts, is reported too. (This correction was added at 11:25, after we saw that two of the planned intervals end just below zero.) It has no rule of its own and changes no answer. Program: `pilot/chat/ways_compared.py`. Numbers: `results/study/ways_compared.json`.
+
 ## False positives: is someone flagged who did nothing?
 
 **Added after the results** (30 December), before any score of the two extra comparisons was seen. The author wrote: "its worst to ban someone who dont deserve it than not banning someone who needed to be banned". In scientific terms: a **false positive** costs more than a **false negative**.
@@ -277,6 +281,8 @@ The words that only one side of a pair has are hidden, and the score is calculat
 | **How far apart they put the two sides** | **0.39** | **0.13** | **-0.26 (-0.44 to -0.10)** |
 
 - The game side changes. In the 10 sentences with "lane", this word lowered the score by 0.49 before the training, and by 0.05 after it.
+- **A part of it is only the scale** (added at 11:30, after another agent read these numbers). All the scores get closer together, and this alone gives 0.25. What remains is -0.12 (-0.25 to 0.00), at the limit. The game side still changes more than the threats: +0.26 (0.16 to 0.38) against +0.14 (0.06 to 0.21).
+- **Do the words that the filter read more often change more? No.** The Spearman correlation between how often the rarest of the different words is in the training and how much their push changes is -0.08 in the game sentences and -0.06 in the threats. So we do not know why "lane" changed.
 - With "meet" the same number falls by 0.35 (-0.73 to 0.004), so it is not certain there.
 - It is certain (without correction for six amounts) only with 2,000 and 7,981 messages. With 125 to 500 it does not fall.
 - **In the training messages:** 21 of the 38 words that only the threats have are in none of them ("address", "street", "car"). For the game sentences it is 2 of 31. "Lane" is in 73 messages, 10 of them toxic, almost the same share as in all the chat (14% and 11%).

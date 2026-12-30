@@ -260,3 +260,17 @@ Three agents read the corrected draft: one like the professor, one that calculat
 | "I expected a better League filter", in the name of the author. The author wrote that it *needs to be* a good one. | `experiment-auditor` | "I did not expect it to be better at threats." The author has to confirm it. |
 | "We never use the test set for a choice." The three amounts of the new trainings were chosen after the results. | `experiment-auditor` | The sentence is only about the filter of the main study, and the appendix says how the amounts were chosen. |
 | "Our sentences fall like the harmless messages" with 125 messages. Only on average: from 0.7 to 4.2 in the five trainings. | `experiment-auditor` | The range is in the text. |
+
+## Sixteenth round: the longer trainings and the hidden words (30 December, 11:35)
+
+`experiment-auditor` loaded three of the new filters by itself, scored the sentences again, and calculated all the new numbers with its own code. No number was wrong, the right filters were read, and nothing leaks from the test. The problems were in the words again:
+
+| What was wrong in the draft | Found by | What was done |
+|---|---|---|
+| The report said that no fall of the threats is certain "after a correction for six cases". With the correction of our plan, for three amounts, one of them is certain (longer training, all the chat: -0.144 to -0.003). The report did not show it. | `experiment-auditor` | The appendix gives both corrections. |
+| "The filter read 'lane' in 73 messages" suggested that words change because the filter reads them. The words that it read more often did not change more, and "cds", which is in no training message, changed more than "lane". | `experiment-auditor` | The discussion says that we do not know why the game side changed. The correlation is now in `words_that_differ.json`. |
+| The two sides are pushed apart less (0.39 to 0.13), but all the scores get closer together, and this alone gives 0.25. | `experiment-auditor` | It is in the discussion, and in the program. |
+| "With less chat, neither way is better" did not say that the longer training is a little worse there (0.009), and that its kept filters have fewer steps than the ones of the main study. | `experiment-auditor` | Both are in the text. |
+| "Enough for almost all of the gain." It is 0.022 of 0.025. | `experiment-auditor` | "Enough for most of the gain", and only with all the chat. |
+| "The separation of the two sides is almost the same" sounds like a proof that they are equal. | `experiment-auditor` | "We see no difference." |
+| A command had `python3` in it, the Python of the Microsoft Store, and it stopped for 7 minutes without an error. | the timeout | Stopped and started again with the Python of the project. No result was affected. |
