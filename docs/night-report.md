@@ -1,5 +1,7 @@
 # What happened on 29 December
 
+**What came after is in [the report of 30 December](night-report-30-dec.md).**
+
 **Last update: 23:40, with the comparison with the authors' filter.** All 30 trainings finished without a failure, your sentences are scored, and the answer was calculated twice, by two different programs.
 
 ## The answer

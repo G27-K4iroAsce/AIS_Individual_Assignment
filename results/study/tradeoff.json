@@ -19,7 +19,8 @@
    "interval_95": [
     27.2,
     80.8
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 208.9
   },
   "250": {
    "threats": 0.4613,
@@ -32,7 +33,8 @@
    "interval_95": [
     47.0,
     114.9
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 307.4
   },
   "500": {
    "threats": 0.3194,
@@ -45,7 +47,8 @@
    "interval_95": [
     42.6,
     97.0
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 268.3
   },
   "1000": {
    "threats": 0.1419,
@@ -58,7 +61,8 @@
    "interval_95": [
     36.5,
     78.2
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 221.7
   },
   "2000": {
    "threats": 0.1258,
@@ -71,7 +75,8 @@
    "interval_95": [
     39.6,
     77.8
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 228.2
   },
   "7981": {
    "threats": 0.0581,
@@ -84,7 +89,8 @@
    "interval_95": [
     42.3,
     80.3
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 238.4
   },
   "7981_with_pairs": {
    "threats": 0.6323,
@@ -97,7 +103,8 @@
    "interval_95": [
     118.1,
     434.4
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 823.2
   },
   "7981_without_pairs": {
    "threats": 0.2226,
@@ -110,7 +117,8 @@
    "interval_95": [
     35.0,
     83.7
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 229.3
   }
  },
  "original_with_a_stricter_line": {
@@ -121,7 +129,8 @@
    "interval_95": [
     60.4,
     null
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 676.9
   },
   "0.04": {
    "wrong_flags_avoided_per_1000": 17.5,
@@ -130,7 +139,8 @@
    "interval_95": [
     55.6,
     null
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 618.8
   },
   "0.03": {
    "wrong_flags_avoided_per_1000": 25.1,
@@ -139,7 +149,8 @@
    "interval_95": [
     44.8,
     327.5
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 389.2
   },
   "0.02": {
    "wrong_flags_avoided_per_1000": 31.7,
@@ -148,7 +159,8 @@
    "interval_95": [
     39.6,
     152.3
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 224.3
   },
   "0.01": {
    "wrong_flags_avoided_per_1000": 45.9,
@@ -157,7 +169,8 @@
    "interval_95": [
     37.5,
     74.3
-   ]
+   ],
+   "the_same_with_one_threat_in_4000": 214.6
   }
  },
  "same_share_of_harmless_validation_messages": {

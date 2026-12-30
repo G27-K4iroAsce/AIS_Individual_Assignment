@@ -166,7 +166,7 @@ def from_all_scores(s, d, answers):
 def markdown(res):
     cell = lambda r: f"{r['value']:+.3f} ({r['interval_95'][0]:+.3f} to {r['interval_95'][1]:+.3f})"
     level = lambda r: f"{r['before']['value']:.2f} to {r['after']['value']:.2f}, change {cell(r['change'])}"
-    lines, saved, more = ["# Secondary analyses", "", f"Written by `pilot/chat/secondary.py`{'' if STUDY else ' (TEST with the rehearsal, not evidence)'}. Declared in the plan before any score, except numbers 10 and 11. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of {'five trainings' if STUDY else 'one training'}.", ""], res["saved"]["sizes"], res.get("all_scores", {}).get("sizes", [])
+    lines, saved, more = ["# Secondary analyses", "", f"Written by `pilot/chat/secondary.py`{'' if STUDY else ' (TEST with the rehearsal, not evidence)'}. Declared in the plan before any score, except numbers 10 and 11, the last two columns of number 8, and the game sentences flagged by each filter in the .json. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of {'five trainings' if STUDY else 'one training'}.", ""], res["saved"]["sizes"], res.get("all_scores", {}).get("sizes", [])
 
     def table(title, head, rows):
         lines.extend([f"## {title}", "", "| " + " | ".join(["League messages"] + head) + " |", "|" + " --- |" * (len(head) + 1), *("| " + " | ".join(r) + " |" for r in rows), ""])

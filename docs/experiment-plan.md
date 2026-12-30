@@ -255,9 +255,14 @@ A filter that flags nothing has no false positives. So each number about false p
 
 **Added after the results** (30 December, 3:30), because a reviewer of the draft saw that the explanation in the discussion did not fit the small sizes: with 125 messages the filter reads only one to three with "kill". Program: `pilot/chat/where_it_falls.py`. Numbers: `results/study/where_it_falls.json`. It changes no answer.
 
-The score of a sentence is the sum of three parts: the score with every word hidden, the weight of the violent verb and the weight of the other words. So the change of the score has the same three parts. With 125 messages, 1.34 of the 1.92 are in the first part: the filter gets lower for everything, before it reads a word. With all the messages the first part goes up and the fall comes from the words. **Limit:** a sentence with only mask tokens is not a real message.
+The score of a sentence is the sum of three parts: the score with every word hidden, the weight of the violent verb and the weight of the other words. So the change of the score has the same three parts. The program also compares our sentences with the League test messages.
 
-Two numbers were also added to the secondary analyses (30 December, 3:30): the difference between the change with the violent verb and the change with "meet", for the comparison inside each pair (number 11), and how many game sentences each filter flags at the 5% line (number 6).
+- **With 125 messages** our sentences fall by 1.92 (log-odds), like the harmless League messages (-2.18). The toxic League messages do not fall (+0.14), and the plain insults rise (+1.83). The verb keeps 96% of its weight on average, but from 58% to 129% in the five trainings.
+- **With all the messages** our sentences fall by 2.57 and the harmless League messages do not (+0.62). The verb and the other words lose weight.
+- **Five of the 13 verbs** (choke, execute, obliterate, slaughter, smash) are in none of the 7,981 training messages. They keep 34% of their weight, and the others 25%. So seeing the verb in harmless messages cannot be the whole reason.
+- **Limits:** a sentence with only mask tokens is not a real message, so the first part is only a reference. The scale of the scores also changes, and this alone would give a large part of the first part (`scale` in the file). Corrected on 30 December, 4:00: the first text said that with little chat "the filter gets lower for everything", and another agent showed that this is false.
+
+Two numbers were also added to the secondary analyses (30 December, 3:30): the difference between the change with the violent verb and the change with "meet", for the comparison inside each pair (number 11), how many game sentences each filter flags at the 5% line (number 6), and the five threats that divided the people, with and without a violent verb (number 8).
 
 ## Limits to declare
 

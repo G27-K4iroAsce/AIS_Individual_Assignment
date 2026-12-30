@@ -1,6 +1,6 @@
 # Secondary analyses
 
-Written by `pilot/chat/secondary.py`. Declared in the plan before any score, except numbers 10 and 11. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of five trainings.
+Written by `pilot/chat/secondary.py`. Declared in the plan before any score, except numbers 10 and 11, the last two columns of number 8, and the game sentences flagged by each filter in the .json. They never change the answer. 95% intervals, not corrected for how many analyses there are. Each size is the average of five trainings.
 
 ## 1. "You" and "him" (AUC of the threats)
 

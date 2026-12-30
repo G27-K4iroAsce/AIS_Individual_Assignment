@@ -210,7 +210,7 @@ The author asked why the filter of the authors of the data is better. `experimen
 | The strict line comes from about 15 messages, and the interval of the recall treated it as fixed: 0.316 to 0.441 for the gain (0.377). | `experiment-auditor` | The validation matches are drawn again too. The interval is 0.232 to 0.459. The author was told. |
 | `recipe.py score` would read the filters from the wrong folder. | an agent, reading the code | It is corrected after the last training, because the code is not touched while it trains. |
 
-## Thirteenth round: the first full draft of the report (30 December, 3:00 to 4:00)
+## Thirteenth round: the first full draft of the report (30 December, 3:00)
 
 **A program that stopped without an error.** From 1:54 the Python of the Microsoft Store did not start any more. The queue looked alive and did nothing, so 1 hour and 20 minutes of training were lost. The project now uses the Python of uv, with the same versions of all the libraries. Eight training steps gave the same losses and exactly the same filter as before, so the trainings that were finished stay.
 
@@ -221,10 +221,27 @@ Two agents read the draft. `experiment-auditor` calculated every number again wi
 | "A stricter line for the original filter is not a solution either." True only at the 1% line. At 5% the original filter flags more threats (79% against 55%). | `experiment-auditor` | The report compares both filters at the same line, and says what the training really adds: the insults (59% against 21%). |
 | "About 60 wrong flags avoided for each missed threat" was shown as something that the training gives. A stricter line alone gives 54 to 169. | `experiment-auditor` | Both numbers are together. |
 | "With 'meet' no fall is shown. This points to a real loss." The difference between the two falls was never tested. It is not shown at any amount, and with all the chat the falls are equal. | both | The difference is in `secondary.json`, and the text says that we cannot say it comes from the verb. |
-| The explanation "'Kill' means harmless is right in 105 of 112" does not fit 125 messages, where only one to three have the word. | `rubric-reviewer` | A new analysis (`where_it_falls.py`): with little chat the filter gets lower for everything, and only with more chat do the words lose weight. |
+| The explanation "'Kill' means harmless is right in 105 of 112" does not fit 125 messages, where only one to three have the word. | `rubric-reviewer` | A new analysis (`where_it_falls.py`). Its first explanation was also wrong, see the next round. |
 | The rehearsal gave a rise for the threats (0.593 to 0.633) and the main text did not say it. | `rubric-reviewer` | It is in the results. |
 | The threats rise from 64% to 83% above the real messages with "kill", and this was only in the appendix. | `rubric-reviewer` | It is in the main text, with the reason why it is not a success: the game sentences rise as much. |
 | "Only one message mentions real life." It is the only one with the words "irl" or "real life", but two others are about killing somebody's mother. | `experiment-auditor` | Corrected. The seven toxic messages with "kill" are in `training_facts.json`. |
 | 160 of the 175 messages with "kill" and "bomb in none" were right, but in no results file. | the check of the project's rule | `training_facts.py` counts them. |
 | 0.542 was shown as the start of the filter with pairs. It is the comparison training. | `experiment-auditor` | "In their place." |
 | The advice "use something else for threats" goes against our own result: the output "threat" of Toxic-BERT gets 0.58. | `rubric-reviewer` | The advice is to put examples of the difference in the training, with its cost (a third of the game sentences flagged). |
+
+## Fourteenth round: the second draft (30 December, 3:45)
+
+Three agents read the corrected draft: one like the professor, one that calculated the new numbers again, and one like a classmate who does not know the project. No number was wrong.
+
+| What was wrong in the draft | Found by | What was done |
+|---|---|---|
+| "With little chat the filter gets lower for everything." False: with 125 messages our sentences fall like the harmless messages, but the toxic ones do not fall. | `experiment-auditor` | The League messages are in the analysis, and the text compares our sentences with them. |
+| "'Kill' means harmless" as the only reason. Five of the 13 verbs are never in the training, and they lose two thirds of their weight too. | `experiment-auditor` | The report says that it cannot be the whole reason. |
+| The draft said in the name of the author that "a player knows" that "gg we ll bomb ur base" is a threat. The author labelled it as game talk, and wrote the comment only after the results. | `rubric-reviewer` | The text says both things: first game talk, then a doubt. |
+| "Real chat is harder than this test." True for people. For the filter it is the opposite: our game sentences score above real game talk 80% of the time, and against real game talk the threats do rise (64% to 83%). | `rubric-reviewer` | It is in the limits: the answer is about sentences like ours. |
+| The stricter line "gives 54 to 169". The 169 avoids few wrong flags and rests on four threats. | `experiment-auditor` | The text gives the 54, the case that can be compared, and the appendix the rest. |
+| "60 wrong flags for one more threat" without its condition (one threat for every 1,000 harmless messages). | both | The condition is there, and what happens with one in 4,000 (about 240). |
+| Two filters "treat threats very differently". Their AUCs on the pairs are almost equal. One only flags more violent sentences. | `rubric-reviewer` | New title and new text. |
+| Three numbers were added after the results and not marked. | `experiment-auditor` | Marked. |
+| Terms that were never explained: log-odds, nested, the usual line, corrected for six amounts. | the "classmate" | Explained in a few words. |
+| Both the rehearsal and the final pairs start at 0.593. Is it an error? | the "classmate" | No: 0.5925 with 20 pairs and 0.5931 with 31 other pairs. The report says that it is by chance. |

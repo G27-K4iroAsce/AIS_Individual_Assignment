@@ -8,6 +8,7 @@
 2. The same A / B when nobody trains anything and only the line of the original filter moves up.
 3. When every filter lets the same share of the harmless VALIDATION messages pass (5% to 1%): the threats, the game sentences and
    the toxic League messages that are flagged. This is the fair comparison between filters.
+Careful with 2: a less strict line avoids fewer wrong flags and misses few threats, so its number is high and very uncertain.
 Whole matches and whole pairs are drawn again for the intervals. The line of 2 and 3 comes from few messages, so the validation
 matches are drawn again too. The trainings of one size are averaged. It only reads saved scores. The threats are invented, so
 this is a way to think about the costs, not a count of real threats.
@@ -76,14 +77,14 @@ def main():
 
     filters = {"0": [trained(0, 0)]} | {str(n): [trained(n, s) for s in SEEDS] for n in SIZES} | {f"7981_{k}_pairs": with_or_without(k) for k in ("with", "without")}
     flagged = lambda fs, line, k: np.mean([share(f[k], line(f), codes[k], w[k]) for f in fs], axis=0)
-    r = lambda x, n=3: round(float(x), n) if np.isfinite(x) else None  # None: no limit, because in those draws no extra threat is missed
+    r = lambda x, n=3: round(float(x), n) if np.isfinite(x) else None  # None: no number, because in many draws no extra threat is missed
     interval = lambda x, n=3: [r(q, n) for q in np.quantile(x[1:], (0.025, 0.975), method="inverted_cdf")]
     usual = {name: {k: flagged(fs, lambda f: 0.0, k) for k in w} for name, fs in filters.items()}
 
     def exchange(now):
         fewer, missed = 1000 * (usual["0"]["harmless"] - now["harmless"]), usual["0"]["threats"] - now["threats"]
         ratio = np.divide(fewer, missed, out=np.full(len(missed), np.inf), where=missed > 0)
-        return {"wrong_flags_avoided_per_1000": r(fewer[0], 1), "threats_no_longer_flagged": r(missed[0]), "wrong_flags_avoided_per_missed_threat": r(ratio[0], 1), "interval_95": interval(ratio, 1)}
+        return {"wrong_flags_avoided_per_1000": r(fewer[0], 1), "threats_no_longer_flagged": r(missed[0]), "wrong_flags_avoided_per_missed_threat": r(ratio[0], 1), "interval_95": interval(ratio, 1), "the_same_with_one_threat_in_4000": r(4 * ratio[0], 1)}
 
     res = {"threats": len(side["threats"]), "harmless_messages": int((y == 0).sum()), "usual_line": {n: {k: r(x[0], 4) for k, x in v.items()} | (exchange(v) if n != "0" else {}) for n, v in usual.items()}, "original_with_a_stricter_line": {}, "same_share_of_harmless_validation_messages": {}}
     for p in LINES:
