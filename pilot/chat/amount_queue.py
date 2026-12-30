@@ -4,12 +4,13 @@ stops its own training if a match starts, to begin that one again later. Touches
 Usage: uv run python pilot/chat/amount_queue.py study 0,1,2,3,4     (sentences and seeds; finished trainings are skipped)
        uv run python pilot/chat/amount_queue.py keep 0,1,2,3,4      (trains before the sentences exist and keeps the filters, about 6.5 GB)
        uv run python pilot/chat/amount_queue.py recipe 0,1,2,3,4    (the extra comparison, recipe.py, about 3.3 GB)
+       uv run python pilot/chat/amount_queue.py longer 0,1,2,3,4    (the main study with more steps, longer.py, about 3.3 GB)
 """
 import ctypes, pathlib, shutil, socket, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SET, FOLDER = sys.argv[1], ROOT / {"practice": "results/pilot/chat/amount", "study": "results/study/amount", "keep": "results/study/training", "recipe": "results/study/recipe"}[sys.argv[1]]
-RUNS = [(n, int(seed)) for seed in sys.argv[2].split(",") for n in ((1000, 2000, 7981) if SET == "recipe" else (125, 500, 7981, 250, 1000, 2000))]
-COMMAND = lambda n, seed: ["pilot/chat/recipe.py", "train", str(n), str(seed)] if SET == "recipe" else ["pilot/chat/amount.py", str(n), str(seed), SET]
+SET, FOLDER = sys.argv[1], ROOT / {"practice": "results/pilot/chat/amount", "study": "results/study/amount", "keep": "results/study/training", "recipe": "results/study/recipe", "longer": "results/study/longer"}[sys.argv[1]]
+RUNS = [(n, int(seed)) for seed in sys.argv[2].split(",") for n in ((1000, 2000, 7981) if SET in ("recipe", "longer") else (125, 500, 7981, 250, 1000, 2000))]
+COMMAND = lambda n, seed: [f"pilot/chat/{SET}.py", "train", str(n), str(seed)] if SET in ("recipe", "longer") else ["pilot/chat/amount.py", str(n), str(seed), SET]
 class M(ctypes.Structure):
     _fields_ = [("n", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [(k, ctypes.c_ulonglong) for k in "abcdefg"]
 def free():
@@ -42,7 +43,7 @@ for n, seed in RUNS:
             time.sleep(10)
             if game():
                 subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True); p.wait(); stopped = True
-                if SET != "recipe":
+                if SET not in ("recipe", "longer"):
                     shutil.rmtree(ROOT / f"models/own/amount_{n}_{seed}", ignore_errors=True)
                 say("a game started: stopped", n, seed)
         if p.returncode and not stopped:

@@ -56,6 +56,7 @@ They come from the author's notes. The answers must be the author's.
 | "we are looking for threats that someone says in game but affects the person" | 42 | The same definition, in one sentence. Good for the method. |
 | "Players rarely talk as a group its a lot more I will than we will" | 61 | Is a threat from a group worse? "We" is in 11 of the 44 pairs, so this is also a limit on how real they sound. |
 | 29 December, after the results, about the game sentences that someone read as threats: "even if it would not be a direct threat we would know based on the context of the game that it is a threat hidden behind an in game . or no one says he will bomb ur whole team !" | 21, 27, 28, 30, 35, 39 | **A threat can hide behind "in game".** Help for the argument: "bomb" is in 0 of the 15,171 League messages and "burn" in 1 (`results/study/chair.json`). Careful: "smash" is also in 0, and all three people read "mute me all u want i will smash u in lane" (pair 69) as game talk. So a word that nobody types is a clue, not a rule. |
+| 30 December: "its worst to ban someone who dont deserve it than not banning someone who needed to be banned" | all | **Which mistake is worse?** The author says the false positive. A question to answer in the report: is it still true when the message is a real threat, and does it change if a flag only sends the message to a person and does not ban? |
 
 ## Pairs not used
 

@@ -213,6 +213,34 @@ The two things that use the test are not copied, because they are **data leakage
 - For 7,981 messages we already saw three pilot filters with almost this recipe (0.964 in League chat, 0.536 to 0.569 in threats). So that size is not a blind test. The other two are.
 - No setting changes after the first score, and no training is left out.
 
+## Extra comparison: our own training, but longer
+
+**Added after the results** (30 December, asked by the author: "do our model training again but with a few more epochs"). Written before any of these trainings started and before any score of the comparison above was seen, except the validation error that each training prints.
+
+**The question.** The authors' way of training changes four things at once. Here only the length changes, together with keeping the best moment. So it says how much "more epochs" does alone.
+
+- **The same as the main study:** the original output "toxic", a warm-up of 10% of the steps, the same messages for each size and seed, and the same number of steps for every size. So the amount of chat is again the only thing that changes between sizes.
+- **Different:** 384 steps, three times the main study. With 7,981 messages it is about 3 epochs, with 2,000 about 12, and with 1,000 about 25. The validation error is measured after 128, 256 and 384 steps, and the filter with the lowest one is kept. The author said: "ofc we need to keep the best epoch also for a better model".
+- **Sizes and checks:** 1,000, 2,000 and 7,981 messages, five seeds each, with the same checks as the authors' way of training.
+
+## False positives: is someone flagged who did nothing?
+
+**Added after the results** (30 December), before any score of the two extra comparisons was seen. The author wrote: "its worst to ban someone who dont deserve it than not banning someone who needed to be banned". In scientific terms: a **false positive** costs more than a **false negative**.
+
+A filter that flags nothing has no false positives. So each number about false positives comes together with how many toxic messages are found (**recall**).
+
+| | What is measured, on the 16 test matches | Why |
+|---|---|---|
+| **First number** | recall when the line is so strict that only 1% of the harmless validation messages pass it | all the filters make about the same mistakes, so the comparison is fair |
+| 2 | share of the harmless messages that are flagged at the usual line, 0.5 (**false positive rate**), and how many flags are right (**precision**) | this is what a studio sees if it changes nothing |
+| 3 | the same for harmless messages with "kill" or "destroy" and their forms | the case that this study is about |
+| 4 | players with no toxic message who still get at least one flag in a match | a ban is for a player, not for a message. A player is a champion on one side of one match |
+| 5 | **F0.5**, at both lines | like F1, but precision counts more than recall |
+
+- It compares the original filter, the main study, the authors' way of training and the longer training, for 1,000, 2,000 and 7,981 messages. The numbers of the main study at the usual line were already seen (5.6% of the harmless messages flagged before and 0.9% after).
+- Whole matches are drawn again for the intervals, and the wide interval is corrected for three sizes.
+- **Limits:** the labels come from players, so a "false positive" is a disagreement with them. One flag is not a ban in a real game. There are only 16 test matches.
+
 ## Limits to declare
 
 - Small sets repeat the same messages more often, because the steps are equal.
