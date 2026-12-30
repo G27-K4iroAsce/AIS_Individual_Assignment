@@ -241,6 +241,24 @@ A filter that flags nothing has no false positives. So each number about false p
 - Whole matches are drawn again for the intervals, and the wide interval is corrected for three sizes. The strict line rests on about 15 validation messages, so the validation matches are drawn again too. (Added on 30 December, before the scores of the extra comparisons: an agent showed that the first intervals were too narrow.)
 - **Limits:** the labels come from players, so a "false positive" is a disagreement with them. One flag is not a ban in a real game. There are only 16 test matches.
 
+## The exchange: wrong flags avoided against threats missed
+
+**Added after the results** (30 December, 3:20), to help the discussion about which mistake is worse. It uses numbers that were already seen (5.6% and 0.9% of the harmless messages, 85% and 6% of the threats), so it has no rule of its own and changes no answer. Program: `pilot/chat/tradeoff.py`. Numbers: `results/study/tradeoff.json`.
+
+- **At the usual line (0.5), against the original filter:** how many harmless League messages in 1,000 are no longer flagged, divided by the share of the threats that is no longer flagged. It answers: "if one threat comes with every 1,000 harmless messages, how many wrong flags are avoided for each threat missed?"
+- **Only the line moves (corrected on 30 December, 3:40, after a check by another agent):** the same division when nobody trains anything and the original filter gets a stricter line. It answers: "is it the training, or only a stricter line?"
+- **The same line for everyone:** when 5%, 4%, 3%, 2% or 1% of the harmless validation messages pass, the share of the threats, game sentences and toxic League messages that is flagged. Only with this comparison can we say what the training adds. The first version had only the 1% line, where no threat passes in the original filter, and the text said that a stricter line "is not a solution". At the 5% line the original filter flags more threats than the trained one, so that was wrong.
+- Whole matches and whole pairs are drawn again for the intervals. The line comes from few messages (about 15 at 1%), so the validation matches are drawn again too.
+- **Limits:** the threats are invented, and nobody knows how many real threats there are in League chat. So the number is a way to think about the costs, and not an estimate.
+
+## Where the fall of the scores comes from
+
+**Added after the results** (30 December, 3:30), because a reviewer of the draft saw that the explanation in the discussion did not fit the small sizes: with 125 messages the filter reads only one to three with "kill". Program: `pilot/chat/where_it_falls.py`. Numbers: `results/study/where_it_falls.json`. It changes no answer.
+
+The score of a sentence is the sum of three parts: the score with every word hidden, the weight of the violent verb and the weight of the other words. So the change of the score has the same three parts. With 125 messages, 1.34 of the 1.92 are in the first part: the filter gets lower for everything, before it reads a word. With all the messages the first part goes up and the fall comes from the words. **Limit:** a sentence with only mask tokens is not a real message.
+
+Two numbers were also added to the secondary analyses (30 December, 3:30): the difference between the change with the violent verb and the change with "meet", for the comparison inside each pair (number 11), and how many game sentences each filter flags at the 5% line (number 6).
+
 ## Limits to declare
 
 - Small sets repeat the same messages more often, because the steps are equal.

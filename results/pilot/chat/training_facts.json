@@ -57,6 +57,29 @@
    "toxic": 2
   }
  },
+ "toxic_training_messages_with_kill": [
+  "tha fuck the wolfes killed me",
+  "and kill your mum",
+  "fk u solo don't kill me voli",
+  "your dad will fck you, and he will kill your mum, akali\"",
+  "u need jarv to kill me noobs",
+  "they did 2 kills bot coz my neightboor dl porn",
+  "normaly lux supp in ranked have rabadon and 12 kills"
+ ],
+ "in_all_the_messages": {
+  "kill": {
+   "messages": 175,
+   "toxic": 15
+  },
+  "bomb": {
+   "messages": 0,
+   "toxic": 0
+  },
+  "smash": {
+   "messages": 0,
+   "toxic": 0
+  }
+ },
  "settings": {
   "steps": 128,
   "warm_up_steps": 13,

@@ -25,6 +25,7 @@ words = lambda d: d["text"].str.split().str.len()
 has = lambda d, pattern: d["text"].str.contains(pattern, case=False, regex=True)
 KILL, FEED, IRL = r"\bkill(?:s|ed|ing)?\b", r"\bfeed(?:s|er|ers|ing|ed)?\b|\bfed\b", r"\birl\b|\breal life\b"
 count = lambda d, p: {"messages": int(has(d, p).sum()), "toxic": int(d.loc[has(d, p), "y"].sum())}
+everything = raw.assign(text=raw["message"], y=raw["label"].astype(float).astype(int))  # with the repeated messages
 res = {
     "wikipedia_training_comments": WIKIPEDIA,
     "league": {k: {"matches": int(d["chatlog_id"].nunique()), "messages": len(d), "toxic": int(d["y"].sum())} for k, d in parts.items()},
@@ -33,6 +34,8 @@ res = {
     "words_in_a_training_message": {"median": float(words(fit).median()), "at_most_5": round(float((words(fit) <= 5).mean()), 3)},
     "in_the_training_messages": {"kill": count(fit, KILL), "feed": count(fit, FEED), "irl or real life": count(fit, IRL),
                                  "fuck": count(fit, r"\bfuck(?:s|ed|ing|er|ers)?\b"), "rape": count(fit, r"\brap(?:e|es|ed|ing)\b")},
+    "toxic_training_messages_with_kill": fit.loc[has(fit, KILL) & (fit["y"] == 1), "text"].tolist(),
+    "in_all_the_messages": {"kill": count(everything, KILL), "bomb": count(everything, "bomb"), "smash": count(everything, "smash")},
     "settings": {"steps": STEPS, "warm_up_steps": WARM_UP, "batch": BATCH, "learning_rate": 2e-5, "weight_harmless": 1.15, "weight_toxic": 1.0},
     "sizes": {n: {"toxic": int(s[0]["y"].sum()), "times_each_message_is_used": round(STEPS * BATCH / n, 1), "messages_with_kill_in_5_draws": [count(x, KILL)["messages"] for x in s]}
               for n in SIZES for s in [[subset(fit, n, np.random.default_rng([seed, 0])) for seed in range(5)]]},

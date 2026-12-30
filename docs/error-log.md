@@ -201,3 +201,30 @@ The author asked why the filter of the authors of the data is better. `experimen
 | "The longer training or the new output" explains the gap. The learning rate and the choice of the best epoch are different too. | It says "the way of training", with the four parts. |
 | "Not the extra messages" rests on 264 messages. | "Seem to add little", with the intervals. |
 | "The same learning rate" is true only for the highest value, and the table did not have the line to flag a message. | Both are in the table. |
+
+## Twelfth round: the extra trainings and the false positives (30 December, 0:30 to 2:00)
+
+| What was wrong | Found by | What was done |
+|---|---|---|
+| The longer training looked for its best moment only from step 32 on, so it could miss an earlier one. | `experiment-auditor`, before the training | It looks from step 16. |
+| The strict line comes from about 15 messages, and the interval of the recall treated it as fixed: 0.316 to 0.441 for the gain (0.377). | `experiment-auditor` | The validation matches are drawn again too. The interval is 0.232 to 0.459. The author was told. |
+| `recipe.py score` would read the filters from the wrong folder. | an agent, reading the code | It is corrected after the last training, because the code is not touched while it trains. |
+
+## Thirteenth round: the first full draft of the report (30 December, 3:00 to 4:00)
+
+**A program that stopped without an error.** From 1:54 the Python of the Microsoft Store did not start any more. The queue looked alive and did nothing, so 1 hour and 20 minutes of training were lost. The project now uses the Python of uv, with the same versions of all the libraries. Eight training steps gave the same losses and exactly the same filter as before, so the trainings that were finished stay.
+
+Two agents read the draft. `experiment-auditor` calculated every number again with its own code: all were right, but some sentences said more than the numbers. `rubric-reviewer` read it like the professor.
+
+| What was wrong in the draft | Found by | What was done |
+|---|---|---|
+| "A stricter line for the original filter is not a solution either." True only at the 1% line. At 5% the original filter flags more threats (79% against 55%). | `experiment-auditor` | The report compares both filters at the same line, and says what the training really adds: the insults (59% against 21%). |
+| "About 60 wrong flags avoided for each missed threat" was shown as something that the training gives. A stricter line alone gives 54 to 169. | `experiment-auditor` | Both numbers are together. |
+| "With 'meet' no fall is shown. This points to a real loss." The difference between the two falls was never tested. It is not shown at any amount, and with all the chat the falls are equal. | both | The difference is in `secondary.json`, and the text says that we cannot say it comes from the verb. |
+| The explanation "'Kill' means harmless is right in 105 of 112" does not fit 125 messages, where only one to three have the word. | `rubric-reviewer` | A new analysis (`where_it_falls.py`): with little chat the filter gets lower for everything, and only with more chat do the words lose weight. |
+| The rehearsal gave a rise for the threats (0.593 to 0.633) and the main text did not say it. | `rubric-reviewer` | It is in the results. |
+| The threats rise from 64% to 83% above the real messages with "kill", and this was only in the appendix. | `rubric-reviewer` | It is in the main text, with the reason why it is not a success: the game sentences rise as much. |
+| "Only one message mentions real life." It is the only one with the words "irl" or "real life", but two others are about killing somebody's mother. | `experiment-auditor` | Corrected. The seven toxic messages with "kill" are in `training_facts.json`. |
+| 160 of the 175 messages with "kill" and "bomb in none" were right, but in no results file. | the check of the project's rule | `training_facts.py` counts them. |
+| 0.542 was shown as the start of the filter with pairs. It is the comparison training. | `experiment-auditor` | "In their place." |
+| The advice "use something else for threats" goes against our own result: the output "threat" of Toxic-BERT gets 0.58. | `rubric-reviewer` | The advice is to put examples of the difference in the training, with its cost (a third of the game sentences flagged). |

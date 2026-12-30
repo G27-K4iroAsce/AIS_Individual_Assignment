@@ -101,22 +101,25 @@ def from_saved(runs, d, val, test):
             of = (chat.loc[in_test, "y"] == label).to_numpy()
             x["league_flagged_at_the_usual_line"][name] = three(*(np.mean([c[in_test] > 0 for c in league[s]], axis=0) for s in ("step_0", AFTER)), lambda v: (times[:, of] @ v[of]) / times[:, of].sum(1))
         # 11. added after the results: a threat only against the game sentence of its own pair
-        x["against_its_own_game_sentence"] = {}
+        x["against_its_own_game_sentence"], moved = {}, {}
         for name, part in (("verb", a.SET), ("meet", "harmless_verb")):
             if (tables[0]["part"] == part).any():
                 own = [np.mean([[np.diag(m) for m in main_number(t.loc[t["part"] == part, s].to_numpy(), d).values()] for t in tables], axis=(0, 1)) for s in z]
+                moved[name] = one @ (own[1] - own[0])
                 x["against_its_own_game_sentence"][name] = three(*own, lambda v: one @ v)
                 x["against_its_own_game_sentence"][name]["change_interval_for_all_sizes"] = [round(float(np.quantile((one @ (own[1] - own[0]))[1:], q)), 4) for q in (0.025 / 6, 1 - 0.025 / 6)]
+        if len(moved) == 2:  # added on 30 December: is the fall larger with the violent verb than with "meet"?
+            x["against_its_own_game_sentence"]["change_of_verb_minus_change_of_meet"] = summary((moved["verb"] - moved["meet"])[0], (moved["verb"] - moved["meet"])[1:])
         # 6. luck
         harmless = ((chat["part"] == "validation") & (chat["y"] == 0)).to_numpy()
         real = (d["meaning"] == "real").to_numpy()
-        flagged = np.array([q[real] > np.quantile(c[harmless], 1 - a.FALSE_ALARMS) for q, c in zip(z[AFTER], league[AFTER])])
+        flagged, games = (np.array([q[of] > np.quantile(c[harmless], 1 - a.FALSE_ALARMS) for q, c in zip(z[AFTER], league[AFTER])]) for of in (real, ~real))
         group = pd.factorize(d.loc[real, "group"])[0]
         share = lambda v: np.array([v[group == g].mean() for g in range(n)])
         split, missed = flagged.any(0) & ~flagged.all(0), ~flagged.any(0)
         auc = [a.roc_auc_score(test["y"], c[(chat["part"] == "test").to_numpy()]) for c in league[AFTER]]
         x["luck_at_the_5_percent_line"] = {"threats": int(real.sum()), "not_all_filters_agree": {"count": int(split.sum()), **summary((one @ share(split))[0], (one @ share(split))[1:])}, "all_filters_miss_it": {"count": int(missed.sum()), **summary((one @ share(missed))[0], (one @ share(missed))[1:])},
-                                           "flagged_by_each_filter": [int(f.sum()) for f in flagged], "league_auc_lowest_and_highest": [round(float(min(auc)), 3), round(float(max(auc)), 3)]}
+                                           "flagged_by_each_filter": [int(f.sum()) for f in flagged], "game_sentences_flagged_by_each_filter": [int(f.sum()) for f in games], "league_auc_of_each_filter": [round(float(v), 3) for v in auc], "league_auc_lowest_and_highest": [round(float(min(auc)), 3), round(float(max(auc)), 3)]}
         res["sizes"].append(x)
     return res
 
@@ -145,9 +148,9 @@ def from_all_scores(s, d, answers):
         """Only the versions that people read. A divided message is compared with the agreed ones of its own side: does a game
         sentence that worried someone score above normal game talk? Does a threat that someone did not see score below the clear ones?"""
         t = t[t["read"]]
-        mine = lambda m: t[t["pair"].isin(key[m]) & (t["meaning"] == m)]["toxic"]
+        mine = lambda m, kind=(True, False): t[t["pair"].isin(key[m]) & (t["meaning"] == m) & t["hidden"].isin(kind)]["toxic"]
         side = lambda m: t[t["pair"].isin(kept) & ~t["hidden"] & (t["meaning"] == m)]["toxic"]
-        return beats(mine("game"), side("game")).mean(), beats(side("real"), mine("real")).mean()
+        return beats(mine("game"), side("game")).mean(), beats(side("real"), mine("real")).mean(), beats(side("real"), mine("real", [False])).mean(), beats(side("real"), mine("real", [True])).mean()
 
     for size in sorted(set(s["messages"]) - {0}):
         mine = [t for _, t in s[s["messages"] == size].groupby("seed")]
@@ -155,7 +158,7 @@ def from_all_scores(s, d, answers):
         for name, which, column in [(k, v, "toxic") for k, v in sets.items()] + [("own_output_threat", kept, "threat")]:
             x[name] = three(matrix(base, which, column), np.mean([matrix(t, which, column) for t in mine], axis=0), pairs_draws(len(which)))
         after = np.array([middle(t) for t in mine])
-        x["divided_messages"] = {k: {"before": round(float(b), 3), "after": round(float(v.mean()), 3), "each_training": [round(float(q), 3) for q in v]} for k, b, v in zip(("game_sentences_above_the_agreed_ones", "threats_below_the_agreed_ones"), middle(base), after.T)}
+        x["divided_messages"] = {k: {"before": round(float(b), 3), "after": round(float(v.mean()), 3), "each_training": [round(float(q), 3) for q in v]} for k, b, v in zip(("game_sentences_above_the_agreed_ones", "threats_below_the_agreed_ones", "only_the_threats_with_a_violent_verb", "only_the_hidden_threats"), middle(base), after.T)}
         res["sizes"].append(x)
     return res
 
@@ -177,11 +180,11 @@ def markdown(res):
     luck = lambda r: f"{r['count']} ({100 * r['value']:.0f}%, {100 * r['interval_95'][0]:.0f}% to {100 * r['interval_95'][1]:.0f}%)"
     table("6. Luck, at the 5% alarm line", ["Threats where the filters do not all agree", "Threats that all miss", "Flagged by each filter", "League number, lowest to highest"], [[size(x), luck(q["not_all_filters_agree"]), luck(q["all_filters_miss_it"]), ", ".join(map(str, q["flagged_by_each_filter"])) + f" of {q['threats']}", " to ".join(f"{v:.3f}" for v in q["league_auc_lowest_and_highest"])] for x in saved for q in [x["luck_at_the_5_percent_line"]]])
     table("10. ADDED AFTER THE RESULTS: League test messages flagged at the usual line (0.5)", ["Toxic", "Harmless"], [[size(x), *(level(x["league_flagged_at_the_usual_line"][k]) for k in ("toxic", "harmless"))] for x in saved])
-    table("11. ADDED AFTER THE RESULTS: a threat only against the game sentence of its own pair (how often it scores above it)", ["With the violent verb", "Its change, corrected for six sizes", "With \"meet\""], [[size(x), *(f(x["against_its_own_game_sentence"][k]) if k in x["against_its_own_game_sentence"] else "" for k, f in (("verb", level), ("verb", lambda q: "{:+.3f} to {:+.3f}".format(*q["change_interval_for_all_sizes"])), ("meet", level)))] for x in saved])
+    table("11. ADDED AFTER THE RESULTS: a threat only against the game sentence of its own pair (how often it scores above it)", ["With the violent verb", "Its change, corrected for six sizes", "With \"meet\"", "Change with the verb minus change with \"meet\""], [[size(x), *(f(x["against_its_own_game_sentence"][k]) if k in x["against_its_own_game_sentence"] else "" for k, f in (("verb", level), ("verb", lambda q: "{:+.3f} to {:+.3f}".format(*q["change_interval_for_all_sizes"])), ("meet", level), ("change_of_verb_minus_change_of_meet", lambda q: "{:+.3f} ({:+.3f} to {:+.3f})".format(q["value"], *q["interval_95"]))))] for x in saved])
     if more:
         count = res["all_scores"]["pairs"]
         table("7. Other choices of pairs (AUC of the threats)", [f"Final pairs ({count['final_pairs']})", f"Majority of the people ({count['majority_of_the_people']})", f"Without the extra word ({count['without_the_extra_word']})"], [[size(x), *(level(x[k]) for k in count)] for x in more])
-        table(f"8. The {len(res['all_scores']['divided_messages'])} messages that divided the people", ["Divided game sentences above the agreed game sentences", "Divided threats below the agreed threats"], [[size(x), *(f"{r['before']:.2f} to {r['after']:.2f}" for r in x["divided_messages"].values())] for x in more])
+        table(f"8. The {len(res['all_scores']['divided_messages'])} messages that divided the people", ["Divided game sentences above the agreed game sentences", "Divided threats below the agreed threats", "Only those with a violent verb", "Only the hidden threats"], [[size(x), *(f"{r['before']:.2f} to {r['after']:.2f}" for r in x["divided_messages"].values())] for x in more])
         table("9. Toxic-BERT's own output \"threat\" (AUC of the threats)", ["Output \"toxic\", the one we train", "Output \"threat\""], [[size(x), level(x["final_pairs"]), level(x["own_output_threat"])] for x in more])
     return "\n".join(lines)
 

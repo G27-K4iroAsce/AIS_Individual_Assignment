@@ -1,0 +1,645 @@
+{
+ "threats": 62,
+ "harmless_messages": 1832,
+ "usual_line": {
+  "0": {
+   "threats": 0.8548,
+   "game_sentences": 0.8226,
+   "harmless": 0.0562,
+   "toxic": 0.6222
+  },
+  "125": {
+   "threats": 0.4806,
+   "game_sentences": 0.4323,
+   "harmless": 0.0367,
+   "toxic": 0.6169,
+   "wrong_flags_avoided_per_1000": 19.5,
+   "threats_no_longer_flagged": 0.374,
+   "wrong_flags_avoided_per_missed_threat": 52.2,
+   "interval_95": [
+    27.2,
+    80.8
+   ]
+  },
+  "250": {
+   "threats": 0.4613,
+   "game_sentences": 0.3968,
+   "harmless": 0.026,
+   "toxic": 0.6267,
+   "wrong_flags_avoided_per_1000": 30.2,
+   "threats_no_longer_flagged": 0.394,
+   "wrong_flags_avoided_per_missed_threat": 76.8,
+   "interval_95": [
+    47.0,
+    114.9
+   ]
+  },
+  "500": {
+   "threats": 0.3194,
+   "game_sentences": 0.2516,
+   "harmless": 0.0203,
+   "toxic": 0.64,
+   "wrong_flags_avoided_per_1000": 35.9,
+   "threats_no_longer_flagged": 0.535,
+   "wrong_flags_avoided_per_missed_threat": 67.1,
+   "interval_95": [
+    42.6,
+    97.0
+   ]
+  },
+  "1000": {
+   "threats": 0.1419,
+   "game_sentences": 0.1194,
+   "harmless": 0.0167,
+   "toxic": 0.6382,
+   "wrong_flags_avoided_per_1000": 39.5,
+   "threats_no_longer_flagged": 0.713,
+   "wrong_flags_avoided_per_missed_threat": 55.4,
+   "interval_95": [
+    36.5,
+    78.2
+   ]
+  },
+  "2000": {
+   "threats": 0.1258,
+   "game_sentences": 0.129,
+   "harmless": 0.0146,
+   "toxic": 0.6489,
+   "wrong_flags_avoided_per_1000": 41.6,
+   "threats_no_longer_flagged": 0.729,
+   "wrong_flags_avoided_per_missed_threat": 57.1,
+   "interval_95": [
+    39.6,
+    77.8
+   ]
+  },
+  "7981": {
+   "threats": 0.0581,
+   "game_sentences": 0.0613,
+   "harmless": 0.0087,
+   "toxic": 0.6089,
+   "wrong_flags_avoided_per_1000": 47.5,
+   "threats_no_longer_flagged": 0.797,
+   "wrong_flags_avoided_per_missed_threat": 59.6,
+   "interval_95": [
+    42.3,
+    80.3
+   ]
+  },
+  "7981_with_pairs": {
+   "threats": 0.6323,
+   "game_sentences": 0.3258,
+   "harmless": 0.0104,
+   "toxic": 0.6144,
+   "wrong_flags_avoided_per_1000": 45.8,
+   "threats_no_longer_flagged": 0.223,
+   "wrong_flags_avoided_per_missed_threat": 205.8,
+   "interval_95": [
+    118.1,
+    434.4
+   ]
+  },
+  "7981_without_pairs": {
+   "threats": 0.2226,
+   "game_sentences": 0.2097,
+   "harmless": 0.02,
+   "toxic": 0.6832,
+   "wrong_flags_avoided_per_1000": 36.2,
+   "threats_no_longer_flagged": 0.632,
+   "wrong_flags_avoided_per_missed_threat": 57.3,
+   "interval_95": [
+    35.0,
+    83.7
+   ]
+  }
+ },
+ "original_with_a_stricter_line": {
+  "0.05": {
+   "wrong_flags_avoided_per_1000": 10.9,
+   "threats_no_longer_flagged": 0.065,
+   "wrong_flags_avoided_per_missed_threat": 169.2,
+   "interval_95": [
+    60.4,
+    null
+   ]
+  },
+  "0.04": {
+   "wrong_flags_avoided_per_1000": 17.5,
+   "threats_no_longer_flagged": 0.113,
+   "wrong_flags_avoided_per_missed_threat": 154.7,
+   "interval_95": [
+    55.6,
+    null
+   ]
+  },
+  "0.03": {
+   "wrong_flags_avoided_per_1000": 25.1,
+   "threats_no_longer_flagged": 0.258,
+   "wrong_flags_avoided_per_missed_threat": 97.3,
+   "interval_95": [
+    44.8,
+    327.5
+   ]
+  },
+  "0.02": {
+   "wrong_flags_avoided_per_1000": 31.7,
+   "threats_no_longer_flagged": 0.565,
+   "wrong_flags_avoided_per_missed_threat": 56.1,
+   "interval_95": [
+    39.6,
+    152.3
+   ]
+  },
+  "0.01": {
+   "wrong_flags_avoided_per_1000": 45.9,
+   "threats_no_longer_flagged": 0.855,
+   "wrong_flags_avoided_per_missed_threat": 53.6,
+   "interval_95": [
+    37.5,
+    74.3
+   ]
+  }
+ },
+ "same_share_of_harmless_validation_messages": {
+  "0.05": {
+   "0": {
+    "threats": 0.79,
+    "game_sentences": 0.71,
+    "harmless": 0.045,
+    "toxic": 0.596,
+    "threats_interval_95": [
+     0.613,
+     0.935
+    ]
+   },
+   "125": {
+    "threats": 0.581,
+    "game_sentences": 0.529,
+    "harmless": 0.043,
+    "toxic": 0.649,
+    "threats_change_interval_95": [
+     -0.339,
+     -0.087
+    ],
+    "toxic_change_interval_95": [
+     0.012,
+     0.156
+    ]
+   },
+   "250": {
+    "threats": 0.677,
+    "game_sentences": 0.6,
+    "harmless": 0.041,
+    "toxic": 0.68,
+    "threats_change_interval_95": [
+     -0.252,
+     -0.039
+    ],
+    "toxic_change_interval_95": [
+     0.037,
+     0.184
+    ]
+   },
+   "500": {
+    "threats": 0.571,
+    "game_sentences": 0.529,
+    "harmless": 0.038,
+    "toxic": 0.693,
+    "threats_change_interval_95": [
+     -0.294,
+     -0.09
+    ],
+    "toxic_change_interval_95": [
+     0.052,
+     0.209
+    ]
+   },
+   "1000": {
+    "threats": 0.452,
+    "game_sentences": 0.397,
+    "harmless": 0.041,
+    "toxic": 0.721,
+    "threats_change_interval_95": [
+     -0.477,
+     -0.184
+    ],
+    "toxic_change_interval_95": [
+     0.076,
+     0.233
+    ]
+   },
+   "2000": {
+    "threats": 0.487,
+    "game_sentences": 0.439,
+    "harmless": 0.038,
+    "toxic": 0.732,
+    "threats_change_interval_95": [
+     -0.435,
+     -0.145
+    ],
+    "toxic_change_interval_95": [
+     0.085,
+     0.252
+    ]
+   },
+   "7981": {
+    "threats": 0.555,
+    "game_sentences": 0.506,
+    "harmless": 0.042,
+    "toxic": 0.741,
+    "threats_change_interval_95": [
+     -0.387,
+     -0.084
+    ],
+    "toxic_change_interval_95": [
+     0.09,
+     0.252
+    ]
+   }
+  },
+  "0.04": {
+   "0": {
+    "threats": 0.742,
+    "game_sentences": 0.629,
+    "harmless": 0.039,
+    "toxic": 0.52,
+    "threats_interval_95": [
+     0.387,
+     0.903
+    ]
+   },
+   "125": {
+    "threats": 0.455,
+    "game_sentences": 0.4,
+    "harmless": 0.034,
+    "toxic": 0.632,
+    "threats_change_interval_95": [
+     -0.403,
+     -0.11
+    ],
+    "toxic_change_interval_95": [
+     0.02,
+     0.191
+    ]
+   },
+   "250": {
+    "threats": 0.542,
+    "game_sentences": 0.484,
+    "harmless": 0.033,
+    "toxic": 0.655,
+    "threats_change_interval_95": [
+     -0.29,
+     -0.01
+    ],
+    "toxic_change_interval_95": [
+     0.049,
+     0.225
+    ]
+   },
+   "500": {
+    "threats": 0.513,
+    "game_sentences": 0.442,
+    "harmless": 0.031,
+    "toxic": 0.669,
+    "threats_change_interval_95": [
+     -0.329,
+     -0.061
+    ],
+    "toxic_change_interval_95": [
+     0.061,
+     0.255
+    ]
+   },
+   "1000": {
+    "threats": 0.348,
+    "game_sentences": 0.29,
+    "harmless": 0.032,
+    "toxic": 0.698,
+    "threats_change_interval_95": [
+     -0.519,
+     -0.197
+    ],
+    "toxic_change_interval_95": [
+     0.086,
+     0.273
+    ]
+   },
+   "2000": {
+    "threats": 0.394,
+    "game_sentences": 0.329,
+    "harmless": 0.031,
+    "toxic": 0.709,
+    "threats_change_interval_95": [
+     -0.477,
+     -0.145
+    ],
+    "toxic_change_interval_95": [
+     0.095,
+     0.297
+    ]
+   },
+   "7981": {
+    "threats": 0.432,
+    "game_sentences": 0.358,
+    "harmless": 0.031,
+    "toxic": 0.716,
+    "threats_change_interval_95": [
+     -0.426,
+     -0.081
+    ],
+    "toxic_change_interval_95": [
+     0.1,
+     0.292
+    ]
+   }
+  },
+  "0.03": {
+   "0": {
+    "threats": 0.597,
+    "game_sentences": 0.484,
+    "harmless": 0.031,
+    "toxic": 0.467,
+    "threats_interval_95": [
+     0.194,
+     0.839
+    ]
+   },
+   "125": {
+    "threats": 0.287,
+    "game_sentences": 0.239,
+    "harmless": 0.026,
+    "toxic": 0.596,
+    "threats_change_interval_95": [
+     -0.461,
+     -0.042
+    ],
+    "toxic_change_interval_95": [
+     0.043,
+     0.227
+    ]
+   },
+   "250": {
+    "threats": 0.413,
+    "game_sentences": 0.358,
+    "harmless": 0.025,
+    "toxic": 0.624,
+    "threats_change_interval_95": [
+     -0.31,
+     0.077
+    ],
+    "toxic_change_interval_95": [
+     0.075,
+     0.267
+    ]
+   },
+   "500": {
+    "threats": 0.377,
+    "game_sentences": 0.329,
+    "harmless": 0.022,
+    "toxic": 0.644,
+    "threats_change_interval_95": [
+     -0.371,
+     0.029
+    ],
+    "toxic_change_interval_95": [
+     0.084,
+     0.309
+    ]
+   },
+   "1000": {
+    "threats": 0.219,
+    "game_sentences": 0.206,
+    "harmless": 0.024,
+    "toxic": 0.668,
+    "threats_change_interval_95": [
+     -0.532,
+     -0.087
+    ],
+    "toxic_change_interval_95": [
+     0.111,
+     0.317
+    ]
+   },
+   "2000": {
+    "threats": 0.277,
+    "game_sentences": 0.242,
+    "harmless": 0.024,
+    "toxic": 0.688,
+    "threats_change_interval_95": [
+     -0.487,
+     -0.042
+    ],
+    "toxic_change_interval_95": [
+     0.123,
+     0.349
+    ]
+   },
+   "7981": {
+    "threats": 0.306,
+    "game_sentences": 0.294,
+    "harmless": 0.023,
+    "toxic": 0.677,
+    "threats_change_interval_95": [
+     -0.439,
+     -0.006
+    ],
+    "toxic_change_interval_95": [
+     0.128,
+     0.343
+    ]
+   }
+  },
+  "0.02": {
+   "0": {
+    "threats": 0.29,
+    "game_sentences": 0.177,
+    "harmless": 0.025,
+    "toxic": 0.382,
+    "threats_interval_95": [
+     0.016,
+     0.726
+    ]
+   },
+   "125": {
+    "threats": 0.135,
+    "game_sentences": 0.113,
+    "harmless": 0.017,
+    "toxic": 0.547,
+    "threats_change_interval_95": [
+     -0.465,
+     0.039
+    ],
+    "toxic_change_interval_95": [
+     0.078,
+     0.252
+    ]
+   },
+   "250": {
+    "threats": 0.235,
+    "game_sentences": 0.206,
+    "harmless": 0.018,
+    "toxic": 0.58,
+    "threats_change_interval_95": [
+     -0.31,
+     0.119
+    ],
+    "toxic_change_interval_95": [
+     0.116,
+     0.289
+    ]
+   },
+   "500": {
+    "threats": 0.194,
+    "game_sentences": 0.148,
+    "harmless": 0.016,
+    "toxic": 0.613,
+    "threats_change_interval_95": [
+     -0.355,
+     0.094
+    ],
+    "toxic_change_interval_95": [
+     0.133,
+     0.353
+    ]
+   },
+   "1000": {
+    "threats": 0.094,
+    "game_sentences": 0.068,
+    "harmless": 0.015,
+    "toxic": 0.62,
+    "threats_change_interval_95": [
+     -0.484,
+     0.019
+    ],
+    "toxic_change_interval_95": [
+     0.161,
+     0.347
+    ]
+   },
+   "2000": {
+    "threats": 0.129,
+    "game_sentences": 0.123,
+    "harmless": 0.014,
+    "toxic": 0.648,
+    "threats_change_interval_95": [
+     -0.432,
+     0.042
+    ],
+    "toxic_change_interval_95": [
+     0.176,
+     0.381
+    ]
+   },
+   "7981": {
+    "threats": 0.19,
+    "game_sentences": 0.161,
+    "harmless": 0.015,
+    "toxic": 0.645,
+    "threats_change_interval_95": [
+     -0.384,
+     0.071
+    ],
+    "toxic_change_interval_95": [
+     0.171,
+     0.387
+    ]
+   }
+  },
+  "0.01": {
+   "0": {
+    "threats": 0.0,
+    "game_sentences": 0.0,
+    "harmless": 0.01,
+    "toxic": 0.213,
+    "threats_interval_95": [
+     0.0,
+     0.339
+    ]
+   },
+   "125": {
+    "threats": 0.01,
+    "game_sentences": 0.01,
+    "harmless": 0.008,
+    "toxic": 0.423,
+    "threats_change_interval_95": [
+     -0.252,
+     0.035
+    ],
+    "toxic_change_interval_95": [
+     0.106,
+     0.304
+    ]
+   },
+   "250": {
+    "threats": 0.11,
+    "game_sentences": 0.097,
+    "harmless": 0.011,
+    "toxic": 0.477,
+    "threats_change_interval_95": [
+     -0.142,
+     0.142
+    ],
+    "toxic_change_interval_95": [
+     0.144,
+     0.341
+    ]
+   },
+   "500": {
+    "threats": 0.055,
+    "game_sentences": 0.055,
+    "harmless": 0.01,
+    "toxic": 0.551,
+    "threats_change_interval_95": [
+     -0.174,
+     0.126
+    ],
+    "toxic_change_interval_95": [
+     0.198,
+     0.421
+    ]
+   },
+   "1000": {
+    "threats": 0.023,
+    "game_sentences": 0.026,
+    "harmless": 0.009,
+    "toxic": 0.53,
+    "threats_change_interval_95": [
+     -0.242,
+     0.058
+    ],
+    "toxic_change_interval_95": [
+     0.198,
+     0.408
+    ]
+   },
+   "2000": {
+    "threats": 0.042,
+    "game_sentences": 0.045,
+    "harmless": 0.008,
+    "toxic": 0.575,
+    "threats_change_interval_95": [
+     -0.206,
+     0.094
+    ],
+    "toxic_change_interval_95": [
+     0.227,
+     0.45
+    ]
+   },
+   "7981": {
+    "threats": 0.052,
+    "game_sentences": 0.048,
+    "harmless": 0.008,
+    "toxic": 0.59,
+    "threats_change_interval_95": [
+     -0.184,
+     0.116
+    ],
+    "toxic_change_interval_95": [
+     0.231,
+     0.461
+    ]
+   }
+  }
+ }
+}

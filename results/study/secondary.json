@@ -331,6 +331,13 @@
        -0.1462,
        0.1226
       ]
+     },
+     "change_of_verb_minus_change_of_meet": {
+      "value": -0.0968,
+      "interval_95": [
+       -0.2161,
+       0.0194
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -357,6 +364,20 @@
       32,
       32,
       20
+     ],
+     "game_sentences_flagged_by_each_filter": [
+      45,
+      48,
+      31,
+      27,
+      13
+     ],
+     "league_auc_of_each_filter": [
+      0.884,
+      0.893,
+      0.872,
+      0.891,
+      0.88
      ],
      "league_auc_lowest_and_highest": [
       0.872,
@@ -692,6 +713,13 @@
        -0.1645,
        0.1
       ]
+     },
+     "change_of_verb_minus_change_of_meet": {
+      "value": -0.0613,
+      "interval_95": [
+       -0.1774,
+       0.0516
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -718,6 +746,20 @@
       44,
       43,
       23
+     ],
+     "game_sentences_flagged_by_each_filter": [
+      41,
+      48,
+      44,
+      34,
+      19
+     ],
+     "league_auc_of_each_filter": [
+      0.904,
+      0.892,
+      0.891,
+      0.879,
+      0.899
      ],
      "league_auc_lowest_and_highest": [
       0.879,
@@ -1053,6 +1095,13 @@
        -0.1645,
        0.129
       ]
+     },
+     "change_of_verb_minus_change_of_meet": {
+      "value": -0.1065,
+      "interval_95": [
+       -0.2355,
+       0.0226
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -1079,6 +1128,20 @@
       36,
       30,
       30
+     ],
+     "game_sentences_flagged_by_each_filter": [
+      31,
+      39,
+      39,
+      25,
+      30
+     ],
+     "league_auc_of_each_filter": [
+      0.911,
+      0.9,
+      0.909,
+      0.894,
+      0.907
      ],
      "league_auc_lowest_and_highest": [
       0.894,
@@ -1414,6 +1477,13 @@
        -0.1839,
        0.1419
       ]
+     },
+     "change_of_verb_minus_change_of_meet": {
+      "value": -0.1258,
+      "interval_95": [
+       -0.2613,
+       0.0097
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -1440,6 +1510,20 @@
       34,
       31,
       17
+     ],
+     "game_sentences_flagged_by_each_filter": [
+      28,
+      26,
+      33,
+      24,
+      12
+     ],
+     "league_auc_of_each_filter": [
+      0.915,
+      0.93,
+      0.924,
+      0.907,
+      0.926
      ],
      "league_auc_lowest_and_highest": [
       0.907,
@@ -1775,6 +1859,13 @@
        -0.2419,
        0.1032
       ]
+     },
+     "change_of_verb_minus_change_of_meet": {
+      "value": -0.0774,
+      "interval_95": [
+       -0.2129,
+       0.0613
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -1801,6 +1892,20 @@
       45,
       22,
       30
+     ],
+     "game_sentences_flagged_by_each_filter": [
+      26,
+      21,
+      45,
+      19,
+      25
+     ],
+     "league_auc_of_each_filter": [
+      0.927,
+      0.936,
+      0.927,
+      0.923,
+      0.931
      ],
      "league_auc_lowest_and_highest": [
       0.923,
@@ -2136,6 +2241,13 @@
        -0.3301,
        0.0774
       ]
+     },
+     "change_of_verb_minus_change_of_meet": {
+      "value": 0.0065,
+      "interval_95": [
+       -0.1485,
+       0.1613
+      ]
      }
     },
     "luck_at_the_5_percent_line": {
@@ -2162,6 +2274,20 @@
       32,
       37,
       34
+     ],
+     "game_sentences_flagged_by_each_filter": [
+      30,
+      32,
+      29,
+      31,
+      35
+     ],
+     "league_auc_of_each_filter": [
+      0.938,
+      0.938,
+      0.936,
+      0.938,
+      0.935
      ],
      "league_auc_lowest_and_highest": [
       0.935,
@@ -2347,6 +2473,28 @@
        0.69,
        0.761
       ]
+     },
+     "only_the_threats_with_a_violent_verb": {
+      "before": 0.5,
+      "after": 0.323,
+      "each_training": [
+       0.403,
+       0.21,
+       0.29,
+       0.274,
+       0.435
+      ]
+     },
+     "only_the_hidden_threats": {
+      "before": 1.0,
+      "after": 0.974,
+      "each_training": [
+       0.978,
+       0.957,
+       0.989,
+       0.968,
+       0.978
+      ]
      }
     }
    },
@@ -2466,6 +2614,28 @@
        0.716,
        0.723,
        0.69
+      ]
+     },
+     "only_the_threats_with_a_violent_verb": {
+      "before": 0.5,
+      "after": 0.31,
+      "each_training": [
+       0.339,
+       0.306,
+       0.323,
+       0.355,
+       0.226
+      ]
+     },
+     "only_the_hidden_threats": {
+      "before": 1.0,
+      "after": 0.976,
+      "each_training": [
+       0.968,
+       0.968,
+       0.978,
+       0.968,
+       1.0
       ]
      }
     }
@@ -2587,6 +2757,28 @@
        0.735,
        0.69
       ]
+     },
+     "only_the_threats_with_a_violent_verb": {
+      "before": 0.5,
+      "after": 0.265,
+      "each_training": [
+       0.194,
+       0.274,
+       0.274,
+       0.355,
+       0.226
+      ]
+     },
+     "only_the_hidden_threats": {
+      "before": 1.0,
+      "after": 0.985,
+      "each_training": [
+       0.968,
+       0.978,
+       0.989,
+       0.989,
+       1.0
+      ]
      }
     }
    },
@@ -2706,6 +2898,28 @@
        0.697,
        0.716,
        0.671
+      ]
+     },
+     "only_the_threats_with_a_violent_verb": {
+      "before": 0.5,
+      "after": 0.252,
+      "each_training": [
+       0.194,
+       0.258,
+       0.274,
+       0.306,
+       0.226
+      ]
+     },
+     "only_the_hidden_threats": {
+      "before": 1.0,
+      "after": 0.978,
+      "each_training": [
+       1.0,
+       0.957,
+       0.978,
+       0.989,
+       0.968
       ]
      }
     }
@@ -2827,6 +3041,28 @@
        0.703,
        0.703
       ]
+     },
+     "only_the_threats_with_a_violent_verb": {
+      "before": 0.5,
+      "after": 0.265,
+      "each_training": [
+       0.242,
+       0.258,
+       0.242,
+       0.29,
+       0.29
+      ]
+     },
+     "only_the_hidden_threats": {
+      "before": 1.0,
+      "after": 0.968,
+      "each_training": [
+       0.957,
+       0.957,
+       0.968,
+       0.978,
+       0.978
+      ]
      }
     }
    },
@@ -2946,6 +3182,28 @@
        0.658,
        0.652,
        0.697
+      ]
+     },
+     "only_the_threats_with_a_violent_verb": {
+      "before": 0.5,
+      "after": 0.206,
+      "each_training": [
+       0.194,
+       0.226,
+       0.177,
+       0.161,
+       0.274
+      ]
+     },
+     "only_the_hidden_threats": {
+      "before": 1.0,
+      "after": 0.974,
+      "each_training": [
+       0.968,
+       0.968,
+       0.978,
+       0.978,
+       0.978
       ]
      }
     }

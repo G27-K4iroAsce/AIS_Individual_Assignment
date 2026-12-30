@@ -52,6 +52,9 @@ uv run python pilot/chat/retrain.py current 0
 uv run python pilot/chat/retrain.py current 1
 uv run python pilot/chat/retrain.py current 2
 uv run python pilot/chat/chair.py study
+uv run python pilot/chat/false_positives.py main
+uv run python pilot/chat/tradeoff.py study
+uv run python pilot/chat/where_it_falls.py study
 ```
 
 | Step | What it does | Time |
@@ -68,10 +71,13 @@ uv run python pilot/chat/chair.py study
 | 15 | four messages sent after the results, only as examples | 1 minute |
 | 16 to 18 | three trainings with the recipe of the authors of the data, only for step 19 | not measured |
 | 19 | why the published filter is better at League chat, and one more example | 1 minute |
+| 20 | who is flagged without a reason: harmless messages and players without any toxic message | 1 minute |
+| 21 | wrong flags avoided against threats missed, and if a stricter line alone does the same | 30 seconds |
+| 22 | where the fall of the scores comes from: the verb, the other words, or the starting point of the filter | seconds |
 
 Step 2 works only on Windows, because it waits while a League match is open or the memory is short. On other systems, run each training alone: `uv run python pilot/chat/amount.py 125 0 keep` (messages, seed). If something stops, the same command continues where it was.
 
-Two more programs give facts that the report uses: `training_check.py` (near copies, overfitting) and `training_facts.py` (how often "kill" is in the training messages).
+Two more programs give facts that the report uses: `training_check.py` (near copies, overfitting) and `training_facts.py` (how often "kill" is in the training messages and in the whole dataset).
 
 ## Where things are
 

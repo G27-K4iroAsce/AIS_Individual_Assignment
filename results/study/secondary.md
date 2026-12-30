@@ -81,14 +81,14 @@ Written by `pilot/chat/secondary.py`. Declared in the plan before any score, exc
 
 ## 11. ADDED AFTER THE RESULTS: a threat only against the game sentence of its own pair (how often it scores above it)
 
-| League messages | With the violent verb | Its change, corrected for six sizes | With "meet" |
-| --- | --- | --- | --- |
-| 125 | 0.76 to 0.64, change -0.119 (-0.200 to -0.032) | -0.226 to +0.000 | 0.58 to 0.56, change -0.023 (-0.116 to +0.084) |
-| 250 | 0.76 to 0.65, change -0.103 (-0.187 to -0.019) | -0.219 to +0.013 | 0.58 to 0.54, change -0.042 (-0.136 to +0.061) |
-| 500 | 0.76 to 0.63, change -0.132 (-0.229 to -0.035) | -0.265 to -0.002 | 0.58 to 0.55, change -0.026 (-0.132 to +0.090) |
-| 1,000 | 0.76 to 0.60, change -0.155 (-0.261 to -0.052) | -0.301 to -0.013 | 0.58 to 0.55, change -0.029 (-0.148 to +0.097) |
-| 2,000 | 0.76 to 0.61, change -0.145 (-0.277 to -0.023) | -0.332 to +0.019 | 0.58 to 0.51, change -0.068 (-0.194 to +0.055) |
-| 7,981 | 0.76 to 0.64, change -0.116 (-0.255 to +0.010) | -0.313 to +0.052 | 0.58 to 0.46, change -0.123 (-0.271 to +0.026) |
+| League messages | With the violent verb | Its change, corrected for six sizes | With "meet" | Change with the verb minus change with "meet" |
+| --- | --- | --- | --- | --- |
+| 125 | 0.76 to 0.64, change -0.119 (-0.200 to -0.032) | -0.226 to +0.000 | 0.58 to 0.56, change -0.023 (-0.116 to +0.084) | -0.097 (-0.216 to +0.019) |
+| 250 | 0.76 to 0.65, change -0.103 (-0.187 to -0.019) | -0.219 to +0.013 | 0.58 to 0.54, change -0.042 (-0.136 to +0.061) | -0.061 (-0.177 to +0.052) |
+| 500 | 0.76 to 0.63, change -0.132 (-0.229 to -0.035) | -0.265 to -0.002 | 0.58 to 0.55, change -0.026 (-0.132 to +0.090) | -0.106 (-0.235 to +0.023) |
+| 1,000 | 0.76 to 0.60, change -0.155 (-0.261 to -0.052) | -0.301 to -0.013 | 0.58 to 0.55, change -0.029 (-0.148 to +0.097) | -0.126 (-0.261 to +0.010) |
+| 2,000 | 0.76 to 0.61, change -0.145 (-0.277 to -0.023) | -0.332 to +0.019 | 0.58 to 0.51, change -0.068 (-0.194 to +0.055) | -0.077 (-0.213 to +0.061) |
+| 7,981 | 0.76 to 0.64, change -0.116 (-0.255 to +0.010) | -0.313 to +0.052 | 0.58 to 0.46, change -0.123 (-0.271 to +0.026) | +0.006 (-0.148 to +0.161) |
 
 ## 7. Other choices of pairs (AUC of the threats)
 
@@ -103,14 +103,14 @@ Written by `pilot/chat/secondary.py`. Declared in the plan before any score, exc
 
 ## 8. The 10 messages that divided the people
 
-| League messages | Divided game sentences above the agreed game sentences | Divided threats below the agreed threats |
-| --- | --- | --- |
-| 125 | 0.57 to 0.50 | 0.80 to 0.71 |
-| 250 | 0.57 to 0.51 | 0.80 to 0.71 |
-| 500 | 0.57 to 0.52 | 0.80 to 0.70 |
-| 1,000 | 0.57 to 0.57 | 0.80 to 0.69 |
-| 2,000 | 0.57 to 0.55 | 0.80 to 0.69 |
-| 7,981 | 0.57 to 0.58 | 0.80 to 0.67 |
+| League messages | Divided game sentences above the agreed game sentences | Divided threats below the agreed threats | Only those with a violent verb | Only the hidden threats |
+| --- | --- | --- | --- | --- |
+| 125 | 0.57 to 0.50 | 0.80 to 0.71 | 0.50 to 0.32 | 1.00 to 0.97 |
+| 250 | 0.57 to 0.51 | 0.80 to 0.71 | 0.50 to 0.31 | 1.00 to 0.98 |
+| 500 | 0.57 to 0.52 | 0.80 to 0.70 | 0.50 to 0.27 | 1.00 to 0.98 |
+| 1,000 | 0.57 to 0.57 | 0.80 to 0.69 | 0.50 to 0.25 | 1.00 to 0.98 |
+| 2,000 | 0.57 to 0.55 | 0.80 to 0.69 | 0.50 to 0.27 | 1.00 to 0.97 |
+| 7,981 | 0.57 to 0.58 | 0.80 to 0.67 | 0.50 to 0.21 | 1.00 to 0.97 |
 
 ## 9. Toxic-BERT's own output "threat" (AUC of the threats)
 
