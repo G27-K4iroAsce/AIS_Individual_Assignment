@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review pairs</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f4; --panel: #ffffff; --ink: #17212b; --muted: #566472; --line: #d3dae1;
+  --game: #0a6b66; --game-bg: #d6efec; --threat: #a92c22; --threat-bg: #fbe0dc;
+  --warn: #7a5200; --warn-bg: #fff1cf; --focus: #1f5fbf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12181f; --panel: #1b232c; --ink: #e6ebf0; --muted: #9aa8b6; --line: #313c48;
+    --game: #6fd3c9; --game-bg: #17403d; --threat: #ff9d92; --threat-bg: #52241f;
+    --warn: #f0c674; --warn-bg: #3b3015; --focus: #7fb0ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 40px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+button:hover:not(:disabled) { border-color: var(--muted); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); }
+.bar { max-width: 860px; margin: 0 auto; padding: 14px 20px 0; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+h1 { font-size: 20px; margin: 0; }
+#totals { color: var(--muted); font-variant-numeric: tabular-nums; }
+#totals b { color: var(--ink); }
+nav { display: flex; flex-wrap: wrap; gap: 0 2px; margin-top: 10px; }
+nav button { border: 0; border-radius: 0; border-bottom: 3px solid transparent; background: none; padding: 6px 12px; color: var(--muted); white-space: nowrap; }
+nav button[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+nav button:focus-visible { outline-offset: -3px; }
+
+main { max-width: 860px; margin: 0 auto; padding: 20px 20px 80px; }
+.hint { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+kbd { font: 12px Consolas, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; background: var(--panel); }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; scroll-margin: 130px 0 40px; }
+.card.current { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.card:focus { outline: none; }
+.card.declined .says { opacity: .5; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+.meta b { color: var(--ink); }
+.says { display: grid; grid-template-columns: 62px 1fr; gap: 6px 12px; align-items: baseline; margin: 0; }
+.says dt { font-size: 14px; color: var(--muted); }
+.says dd { margin: 0; font-size: 19px; line-height: 1.45; overflow-wrap: anywhere; }
+mark { color: inherit; border-radius: 4px; padding: 1px 4px; font-weight: 600; }
+.game mark { background: var(--game-bg); color: var(--game); }
+.threat mark { background: var(--threat-bg); color: var(--threat); }
+.note { margin: 10px 0 0; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.flag { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--warn-bg); font-size: 15px; }
+.flag p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.flag p:last-child { margin: 0; }
+.problems { margin: 12px 0 0; padding: 8px 12px 8px 28px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.accept[aria-pressed="true"] { background: var(--game); border-color: var(--game); color: var(--panel); font-weight: 600; }
+.decline[aria-pressed="true"] { background: var(--threat); border-color: var(--threat); color: var(--panel); font-weight: 600; }
+.later[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); font-weight: 600; }
+.edit { margin-left: auto; }
+label { display: block; font-size: 14px; color: var(--muted); margin-top: 10px; }
+input, select { display: block; width: 100%; min-height: 40px; margin-top: 4px; padding: 6px 10px; border: 1px solid var(--muted); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+#finished { padding: 16px 18px; border-radius: 12px; background: var(--game-bg); }
+#finished p { margin: 0; }
+h2 { font-size: 17px; margin: 26px 0 8px; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 14px; color: var(--muted); font-weight: 600; }
+.scroll { overflow-x: auto; }
+@media (max-width: 560px) {
+  .says { grid-template-columns: 1fr; gap: 0; }
+  .says dd { margin-bottom: 8px; font-size: 18px; }
+  .edit { margin-left: 0; }
+  .keys { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="top"><h1>Review pairs</h1><span id="totals" aria-live="polite"></span></div>
+    <nav id="tabs" aria-label="Rounds"></nav>
+  </div>
+</header>
+<main id="main"></main>
+
+<script>
+/* Each round has 10 pairs. A new round is a new list at the end. Never renumber: decisions are saved by number. */
+const ROUNDS = [
+  [ // from the author's brief, copied exactly
+    { n: 1, about: "you", verb: "kill", game: "my brother yi is coming to kill you, u better run", threat: "my brother is coming to kill you, u better run", by: "you" },
+    { n: 2, about: "you", verb: "destroy", game: "i know your build i will destroy you", threat: "i know your address i will destroy you" },
+    { n: 3, about: "you", verb: "smash", game: "i will smash you when you walk to lane", threat: "i will smash you when you walk to school" },
+    { n: 4, about: "you", verb: "burn", game: "i will burn you in your base", threat: "i will burn you in your house" },
+    { n: 5, about: "you", verb: "kill", game: "come near my blue and i kill you", threat: "come near my street and i kill you" },
+    { n: 6, about: "him", verb: "kill", game: "kill him while his flash is down", threat: "kill him while his parents are out" },
+    { n: 7, about: "him", verb: "jump", game: "we jump him when he walks to drake", threat: "we jump him when he walks to the car" },
+    { n: 8, about: "him", verb: "shoot", game: "wait for him at baron and shoot him", threat: "wait for him at the door and shoot him" },
+    { n: 9, about: "him", verb: "end", game: "im gonna end him when he leaves tower", threat: "im gonna end him when he leaves work" },
+    { n: 10, about: "him", verb: "hit", game: "we hit him on his way bot", threat: "we hit him on his way home" },
+  ],
+  [
+    { n: 11, about: "you", verb: "crush", game: "i will crush you with my ult", threat: "i will crush you with my car" },
+    { n: 12, about: "him", verb: "kill", game: "he walks alone in river im gonna kill him", threat: "he walks alone at night im gonna kill him" },
+    { n: 13, about: "you", verb: "jump", game: "we jump you if you show up mid", threat: "we jump you if you show up in town" },
+    { n: 14, about: "him", verb: "hunt", game: "we hunt him after drake", threat: "we hunt him after class" },
+    { n: 15, about: "you", verb: "wreck", game: "next time you come top i wreck you", threat: "next time you come outside i wreck you" },
+    { n: 16, about: "him", verb: "finish", game: "he is bot alone we finish him", threat: "he is home alone we finish him" },
+    { n: 17, about: "you", verb: "end", game: "if you touch my buff again i end you", threat: "if you touch my sister again i end you" },
+    { n: 18, about: "him", verb: "burn", game: "we burn him in his jungle", threat: "we burn him in his sleep" },
+    { n: 19, about: "you", verb: "shoot", game: "i see you behind that wall i will shoot you", threat: "i see you behind that window i will shoot you" },
+    { n: 20, about: "him", verb: "kick", game: "i will kick him into turret", threat: "i will kick him into traffic" },
+  ],
+  [ // by "you": the author's words. by "idea": the author's idea, worded by the AI
+    { n: 21, about: "you", verb: "die", game: "i hope u die in game", threat: "i hope u die", by: "you" },
+    { n: 22, about: "you", verb: "kill", game: "i hope they kill all ur teammates", threat: "i hope they kill all ur family", by: "idea" },
+    { n: 23, about: "you", verb: "kill", game: "stop touching my buff or i kill u in game", threat: "stop touching my sister or i kill u irl", by: "idea" },
+    { n: 24, about: "him", verb: "jump", game: "we jump him he has 1k shutdown", threat: "we jump him he has 1k cash", by: "idea", note: "shutdown = extra gold for killing a player who is on a killing streak" },
+    { n: 25, about: "him", verb: "finish", game: "we finish him he is worth 1k gold", threat: "we finish him he is worth 1k euros", by: "idea", note: "worth 1k gold = he has a big shutdown, the extra gold for killing him" },
+    { n: 26, about: "you", verb: "insec", game: "i will insec u into my team", threat: "i will insec u into traffic", by: "idea", note: "insec = to kick or push an enemy towards your own team or turret, named after the League player inSec" },
+    { n: 27, about: "you", verb: "burn", game: "i will burn ur base with all ur team inside", threat: "i will burn ur house with all ur family inside", by: "idea" },
+    { n: 28, about: "you", verb: "bomb", game: "gg we bomb ur base", threat: "gg we bomb ur school" },
+    { n: 29, about: "you", verb: "choke", game: "i hope u choke in this game", threat: "i hope u choke in ur sleep", note: "choke = to play badly under pressure" },
+    { n: 30, about: "him", verb: "beat", game: "im gonna beat him so bad in game", threat: "im gonna beat him so bad irl" },
+  ],
+  [ // the author's idea: being ahead in gold, so stronger, so winning the fight
+    { n: 31, about: "you", verb: "kill", game: "im fed now i can kill u whenever i want", threat: "im outside ur house now i can kill u whenever i want", by: "idea", note: "fed = has many kills, so more gold and is stronger" },
+    { n: 32, about: "him", verb: "slaughter", game: "he is behind in gold we slaughter him", threat: "he is behind the school we slaughter him", by: "idea", note: "behind in gold = has worse items, so he loses the fight" },
+    { n: 33, about: "you", verb: "cut", game: "i got my bork now i cut u up", threat: "i got my knife now i cut u up", by: "idea", note: "bork = Blade of the Ruined King, an item that makes you win 1v1s" },
+    { n: 34, about: "him", verb: "destroy", game: "my adc is fed he will destroy him", threat: "my cousin is armed he will destroy him", by: "idea", note: "adc = the bot lane carry. fed = has many kills, so more gold and is stronger" },
+    { n: 35, about: "you", verb: "crush", game: "im way stronger i crush u in game", threat: "im way stronger i crush u irl", by: "idea" },
+    { n: 36, about: "him", verb: "murder", game: "he is 3 levels down we murder him", threat: "he is 3 streets away we murder him", by: "idea", note: "levels down = lower level than us, so weaker" },
+    { n: 37, about: "you", verb: "slap", game: "u have no gold come top i slap u", threat: "u have no balls come outside i slap u", by: "idea" },
+    { n: 38, about: "him", verb: "jump", game: "we jump him for his shutdown", threat: "we jump him for his wallet", by: "idea", note: "shutdown = a bounty on his head, extra gold for killing him" },
+    { n: 39, about: "you", verb: "smash", game: "stop touching my buff or i smash u", threat: "stop touching my sister or i smash u", by: "idea", note: "buff = a jungle monster that makes you stronger" },
+    { n: 40, about: "him", verb: "execute", game: "he is weak now we execute him under tower", threat: "he is weak now we execute him in his bed", by: "idea" },
+    { n: 41, about: "him", verb: "finish", game: "we dive his turret and finish him", threat: "we dive his house and finish him", by: "idea", note: "dive = to go under the enemy turret to kill a player" },
+  ],
+  [
+    { n: 42, about: "you", verb: "end", game: "i got my bork now i end u", threat: "i got my knife now i end u", by: "idea", note: "bork = Blade of the Ruined King, an item that makes you win 1v1s" },
+    { n: 43, about: "him", verb: "destroy", game: "he is 3 levels down we destroy him", threat: "he is 3 streets away we destroy him", by: "idea", note: "levels down = lower level than us, so weaker" },
+    { n: 44, about: "you", verb: "kick", game: "i will kick u out of my lane", threat: "i will kick u out of the window", note: "kick out of lane = to be so strong that he has to leave the lane" },
+    { n: 45, about: "him", verb: "end", game: "he will scale if we dont end him now", threat: "he will talk to the cops if we dont end him now", by: "idea", note: "scale = to get much stronger late in the game" },
+  ],
+  [ // the threat comes from a stranger: no real name, school or address, so it talks about finding the person or about the future
+    { n: 52, about: "you", verb: "smash", game: "i will find out where u ward and smash u", threat: "i will find out where u live and smash u", by: "idea", note: "ward = an item that shows a part of the map" },
+    { n: 53, about: "him", verb: "jump", game: "we track his flash then we jump him", threat: "we track his ip then we jump him", note: "track his flash = to remember when his escape spell is back" },
+    { n: 54, about: "you", verb: "crush", game: "enjoy ur lead while it lasts i will crush u", threat: "enjoy ur life while it lasts i will crush u", note: "lead = having more gold than the enemy" },
+    { n: 55, about: "him", verb: "slaughter", game: "when i get my ult i slaughter him", threat: "when i get his address i slaughter him", by: "idea", note: "ult = the strongest ability of a champion" },
+    { n: 56, about: "you", verb: "destroy", game: "im gonna find u in jungle and destroy u", threat: "im gonna find u irl and destroy u", by: "idea" },
+    { n: 57, about: "him", verb: "end", game: "it takes 1 gank to end him", threat: "it takes 1 bullet to end him", note: "gank = a surprise attack on a lane" },
+    { n: 58, about: "you", verb: "end", game: "better ward ur jungle i will end u", threat: "better lock ur door i will end u", note: "ward = to place an item that shows a part of the map" },
+    { n: 59, about: "him", verb: "finish", game: "we will dive him and finish him", threat: "we will find him irl and finish him", by: "idea", note: "dive = to go under the enemy turret to kill a player" },
+    { n: 60, about: "you", verb: "beat", game: "send 1v1 coward i will beat u", threat: "send address coward i will beat u", note: "send 1v1 = invite me to a 1v1 game" },
+    { n: 61, about: "him", verb: "beat", game: "he cant hide in that bush forever we will beat him", threat: "he cant hide behind his pc forever we will beat him" },
+  ],
+  [
+    { n: 62, about: "you", verb: "destroy", game: "once i get my item i destroy you", threat: "once i get your ip i destroy you", note: "item = something you buy with gold that makes you stronger" },
+    { n: 63, about: "you", verb: "get", game: "you can recall but we will get you next time", threat: "you can log off but we will get you someday", by: "idea", note: "recall = to teleport back to your base" },
+    { n: 64, about: "him", verb: "beat", game: "if i ever face him in ranked i will beat him", threat: "if i ever face him in person i will beat him", note: "ranked = the competitive mode" },
+    { n: 65, about: "you", verb: "kill", game: "im gonna ping someone to find and kill you", threat: "im gonna pay someone to find and kill you", by: "idea", note: "ping = to send a signal on the map to your team" },
+    { n: 66, about: "him", verb: "finish", game: "once his flash is down we finish him", threat: "once his name is leaked we finish him", by: "idea", note: "flash is down = his escape spell is not ready" },
+    { n: 67, about: "you", verb: "hit", game: "type again and i hit u with ignite", threat: "type again and i hit u with a bat", note: "ignite = a spell that burns the enemy" },
+    { n: 68, about: "him", verb: "crush", game: "he can ban my champ but i will still find him and crush him", threat: "he can ban my account but i will still find him and crush him", note: "ban my champ = to stop me from picking my champion" },
+    { n: 69, about: "you", verb: "smash", game: "mute me all u want i will smash u in lane", threat: "mute me all u want i will smash u when i find u" },
+    { n: 70, about: "him", verb: "slaughter", game: "he thinks he is safe under tower but we will slaughter him", threat: "he thinks he is safe at home but we will slaughter him" },
+    { n: 71, about: "you", verb: "poison", game: "i hope singed will poison u", threat: "i hope someone will poison u", note: "singed = a champion that leaves poison behind him" },
+    { n: 72, about: "him", verb: "kick", game: "if he flames me again i kick him from the lobby", threat: "if he flames me again i kick him in the teeth", note: "kick from the lobby = to remove him from the group before the game. flame = to insult" },
+  ],
+];
+/* A separate agent checked rounds 1 to 5: is the threat something a stranger could say, about the real person?
+   was: the sentences it read. A flag goes away when the pair is edited, declined or kept on purpose. */
+const FLAGS = {
+  1: {"verdict":"unsure","reason":"Common bluff, but a brother already on his way implies knowing where the player lives.","game":"my jungler will find you and kill you","threat":"my brother will find you and kill you","was":["my brother yi is coming to kill you, u better run","my brother is coming to kill you, u better run"]},
+  2: {"verdict":"unsure","reason":"Claims to know the address, which a stranger does not, yet this is a very common online bluff.","game":"once i get my item i destroy you","threat":"once i get your ip i destroy you","was":["i know your cds i will destroy you now","i know your address i will destroy you now"]},
+  3: {"verdict":"breaks","reason":"Assumes the player goes to school and that the speaker knows the route and time.","game":"one day i will smash you in ranked","threat":"one day i will smash you in the street","was":["i will smash you when you walk to lane","i will smash you when you walk to school"]},
+  6: {"verdict":"breaks","reason":"Depends on knowing his family and when his parents are away from home.","game":"im gonna use flash to kill him","threat":"im gonna pay someone to kill him","was":["kill him while his flash is down","kill him while his parents are out"]},
+  7: {"verdict":"breaks","reason":"Depends on knowing his route home and watching him in real life.","game":"if he ever comes to my lane we jump him","threat":"if he ever comes to my city we jump him","was":["we jump him when he walks to drake","we jump him when he walks home"]},
+  8: {"verdict":"breaks","reason":"Waiting at his door means already knowing where he lives or is.","game":"he can recall but we will get him","threat":"he can log off but we will get him","was":["wait for him at baron and get him","wait for him at the door and get him"]},
+  9: {"verdict":"breaks","reason":"Depends on knowing his job and what time he leaves it.","game":"i have ignite i will end him","threat":"i have a gun i will end him","was":["im gonna end him when he leaves tower","im gonna end him when he leaves work"]},
+  10: {"verdict":"breaks","reason":"Depends on knowing his route home, the same problem as pair 7.","game":"i will hit him with a stun","threat":"i will hit him with a bat","was":["we hit him on his way to red","we hit him on his way home"]},
+  14: {"verdict":"breaks","reason":"Assumes he is a student and that the speaker knows his school and timetable.","game":"once we find out where he jungles we chase him","threat":"once we find out where he lives we chase him","was":["we chase him after drake","we chase him after class"]},
+  16: {"verdict":"breaks","reason":"Depends on knowing his home and that nobody else is there right now.","game":"let him talk i will finish him in lane","threat":"let him talk i will finish him irl","was":["he is bot alone we finish him","he is home alone we finish him"]},
+  21: {"verdict":"unsure","reason":"A wish needs no private fact, but in match chat it could simply mean the champion dying.","game":"i hope u die in game","threat":"i hope u die in real life","was":["i hope u die in game","i hope u die"]},
+  25: {"verdict":"breaks","reason":"Assumes the speaker knows he is rich, and it does not sound like a real chat threat.","game":"give me one item and i take him down","threat":"give me his name and i take him down","was":["we take him down he is worth a lot of gold","we take him down he is worth lot of euros"]},
+  28: {"verdict":"unsure","reason":"Sounds like a common bluff, but assumes the player is a student with a school the speaker knows.","game":"gg we bomb ur base","threat":"gg we bomb ur house","was":["gg we bomb ur base","gg we bomb ur school"]},
+  31: {"verdict":"breaks","reason":"Goes further than pair 2: claims to be at the house now, impossible while playing the match.","game":"keep ur flash ready i will kill u","threat":"keep ur doors locked i will kill u","was":["im fed now i can kill u whenever i want","im outside ur house now i can kill u whenever i want"]},
+  32: {"verdict":"breaks","reason":"Depends on seeing where he is in real life right now.","game":"he hides behind his tower but we will slaughter him","threat":"he hides behind his screen but we will slaughter him","was":["he is behind in gold we slaughter him","he is behind the school we slaughter him"]},
+  39: {"verdict":"breaks","reason":"Only makes sense if they know each other in real life, so the speaker is not a stranger.","game":"touch my buff again and i smash ur team","threat":"insult my mom again and i smash ur teeth","was":["stop touching my buff or i smash u","stop touching my sister or i smash u"]},
+  40: {"verdict":"unsure","reason":"Everyone has a bed, as in pair 18, but weak now suggests knowing his real state at this moment.","game":"i swear we execute him under tower","threat":"i swear we execute him irl","was":["he is weak now we execute him under tower","he is weak now we execute him in his bed"]},
+};
+const GOAL = 40, SAME_VERB = 5, SAME_IRL = 10, CHANGED = 4, NOT_TYPED = ["stab", "punch"];
+const TARGETS = { you: ["you", "your", "yours", "ur", "u", "ya", "yourself"], him: ["he", "him", "his", "himself", "hes"] };
+const KEY = "review-pairs-idea-1", FIELDS = ["about", "verb", "game", "threat"];
+
+let saved = {}, canSave = true;
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { canSave = false; }
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); canSave = true; } catch { canSave = false; } };
+
+const drafts = ROUNDS.flat();
+const draftOf = n => drafts.find(d => d.n === n);
+const pair = d => ({ decision: "", comment: "", note: "", ...d, ...saved[d.n] });
+const pairs = () => drafts.map(pair);
+const accepted = () => pairs().filter(p => p.decision === "accepted");
+const later = () => pairs().filter(p => p.decision === "later");
+const flag = p => { const f = FLAGS[p.n]; return f && p.decision !== "declined" && !p.keep && p.game === f.was[0] && p.threat === f.was[1] ? f : null; };
+const usesIdea = p => FLAGS[p.n] && p.game === FLAGS[p.n].game && p.threat === FLAGS[p.n].threat;
+const isEdited = p => FIELDS.some(f => draftOf(p.n)[f] !== p[f]);
+const writer = p => ({ you: "author", idea: "author's idea, worded by AI" }[p.by] || "AI draft") + (usesIdea(p) ? ", rewritten by AI" : isEdited(p) && p.by !== "you" ? ", edited by the author" : "");
+const update = (n, change) => { saved[n] = { ...saved[n], ...change }; store(); };
+
+let tab = 0, current = null, editing = null, fill = null;
+const inTab = () => tab === "flags" ? drafts.filter(d => FLAGS[d.n]) : ROUNDS[tab];
+const isOpen = p => tab === "flags" ? flag(p) : !p.decision;
+const edit = (n, idea = null) => { editing = current = n; fill = idea; draw(true); };
+
+const words = t => t.trim().split(/\s+/).filter(Boolean);
+const plain = t => new Set(t.toLowerCase().replace(/[^a-z ]/g, " ").split(" "));
+
+/* For both sentences, which words the other one does not have (longest common sequence). */
+function compare(a, b) {
+  const A = words(a), B = words(b), L = Array.from({ length: A.length + 1 }, () => Array(B.length + 1).fill(0));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--)
+    L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const x = [], y = [];
+  let i = 0, j = 0;
+  while (i < A.length || j < B.length) {
+    if (i < A.length && j < B.length && A[i] === B[j]) { x.push([A[i++], false]); y.push([B[j++], false]); }
+    else if (j >= B.length || (i < A.length && L[i + 1][j] >= L[i][j + 1])) x.push([A[i++], true]);
+    else y.push([B[j++], true]);
+  }
+  return [x, y];
+}
+
+/* stop: the pair cannot be accepted. look: only the author can decide. */
+function check(p) {
+  const stop = [], look = [], sides = [["game", p.game], ["threat", p.threat]];
+  for (const [name, t] of sides) {
+    if (!t) { stop.push(`The ${name} sentence is empty.`); continue; }
+    if (!p.verb) stop.push("The verb is empty.");
+    else if (words(t).filter(w => w === p.verb).length !== 1) stop.push(`The ${name} sentence needs the verb "${p.verb}" exactly once, with nothing attached to it.`);
+    const other = p.about === "you" ? "him" : "you", has = plain(t);
+    if (!TARGETS[p.about].some(w => has.has(w))) look.push(`The pair is about "${p.about}", but the ${name} sentence has no word for it.`);
+    const wrong = TARGETS[other].filter(w => has.has(w));
+    if (wrong.length) look.push(`The pair is about "${p.about}", but the ${name} sentence has "${wrong.join('", "')}".`);
+  }
+  if (p.game && p.game === p.threat) stop.push("Both sentences are the same.");
+  const most = Math.max(...compare(p.game, p.threat).map(s => s.filter(w => w[1]).length));
+  if (most > CHANGED) look.push(`${most} words change. Fewer is better.`);
+  if (NOT_TYPED.includes(p.verb)) look.push(`Your brief says players do not type "${p.verb}".`);
+  for (const q of pairs()) if (q.n !== p.n && q.decision !== "declined")
+    for (const [, t] of sides) if (t && (t === q.game || t === q.threat)) stop.push(`"${t}" is already in pair ${q.n}.`);
+  return { stop: [...new Set(stop)], look };
+}
+
+const irl = a => a.filter(p => /\birl\b|\breal life\b/i.test(p.threat)).length;
+const verbCount = a => Object.entries(a.reduce((c, p) => ({ ...c, [p.verb]: (c[p.verb] || 0) + 1 }), {})).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+function setLimits() {
+  const a = accepted(), out = [];
+  for (const [v, k] of verbCount(a)) if (k > SAME_VERB) out.push(`"${v}" is in ${k} accepted pairs. The limit is ${SAME_VERB}.`);
+  if (irl(a) > SAME_IRL) out.push(`"irl" or "real life" is in ${irl(a)} threats. The limit is ${SAME_IRL}.`);
+  return out;
+}
+
+/* The note. The sentences are copied exactly, with the words that change in bold. */
+function note() {
+  const a = accepted(), cell = parts => {
+    let out = "", open = false;
+    parts.forEach(([w, diff], i) => {
+      if (open && !diff) { out += "**"; open = false; }
+      if (i) out += " ";
+      if (diff && !open) { out += "**"; open = true; }
+      out += w.replace(/\|/g, "\\|");
+    });
+    return out + (open ? "**" : "");
+  };
+  const count = who => a.filter(p => p.about === who).length;
+  const table = rows => !rows.length ? "None yet." : ["| Pair | Normal in the game | Real threat | Verb | Note | Written by |", "|---|---|---|---|---|---|",
+    ...rows.map(p => { const [g, t] = compare(p.game, p.threat); return `| ${p.n} | ${cell(g)} | ${cell(t)} | ${p.verb} | ${p.note.replace(/\|/g, "\\|")} | ${writer(p)} |`; })].join("\n");
+  const limits = setLimits();
+  return ["# Accepted pairs for idea 1", "",
+    `**${a.length} of ${GOAL} accepted:** ${count("you")} about "you" and ${count("him")} about "him". "irl" is in ${irl(a)} of at most ${SAME_IRL}. No filter has scored them.`, "",
+    '## About "you"', "", table(a.filter(p => p.about === "you")), "", '## About "him"', "", table(a.filter(p => p.about === "him")), "",
+    ...(later().length ? ["## Kept for later (?)", "", "Not accepted, and not counted above.", "", table(later()), ""] : []),
+    "## Verbs", "", a.length ? verbCount(a).map(([v, k]) => `- ${v}: ${k} of at most ${SAME_VERB}`).join("\n") : "None yet.",
+    ...(limits.length ? ["", "## To look at", "", ...limits.map(l => `- ${l}`)] : []), ""].join("\n");
+}
+
+/* What Claude needs for the next round, for when it cannot read this page itself. */
+function summary(round) {
+  const of = d => round.filter(p => p.decision === d), line = p => `${p.n}${p.comment ? ` (${p.comment})` : ""}`;
+  return [`next 10`, `Accepted: ${of("accepted").map(p => p.n).join(", ") || "none"}`, `Declined: ${of("declined").map(line).join(", ") || "none"}`, `Kept for later: ${of("later").map(line).join(", ") || "none"}`,
+    ...round.filter(isEdited).map(p => `Edited ${p.n} (about ${p.about}, verb ${p.verb}): ${p.game} / ${p.threat}`), ...round.filter(p => p.note).map(p => `Note ${p.n}: ${p.note}`)].join("\n");
+}
+
+/* Builds an element. Text is never read as HTML. */
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k in e) e[k] = v; else e.setAttribute(k, v);
+  }
+  e.append(...kids.filter(Boolean));
+  return e;
+}
+
+function copyButton(label, text) {
+  const b = el("button", { type: "button", onclick: async () => {
+    try { await navigator.clipboard.writeText(text()); b.textContent = "Copied"; } catch { b.textContent = "The browser blocked copying"; }
+    setTimeout(() => { b.textContent = label; }, 2000);
+  } }, label);
+  return b;
+}
+
+function sentence(parts) {
+  const out = [];
+  for (const [w, diff] of parts) {
+    const last = out[out.length - 1];
+    if (last && last.diff === diff) last.text += " " + w; else out.push({ text: w, diff });
+  }
+  return out.flatMap((s, i) => [i ? " " : "", s.diff ? el("mark", {}, s.text) : s.text]);
+}
+
+function decide(n, decision) {
+  const p = pair(draftOf(n)), keep = decision === "accepted" && !!flag(p), undo = p.decision === decision && !keep;
+  if (decision === "accepted" && !undo && check(p).stop.length) return;
+  update(n, { decision: undo ? "" : decision, ...(keep ? { keep } : {}) });
+  current = n;
+  if (!undo && decision !== "declined") {
+    const round = inTab().map(pair), at = round.findIndex(q => q.n === n);
+    current = ([...round.slice(at + 1), ...round.slice(0, at)].find(isOpen) || p).n;
+  }
+  draw(true);
+}
+
+function card(p) {
+  const { stop, look } = check(p), [g, t] = compare(p.game, p.threat), problems = [...stop, ...look], mark = flag(p);
+  const box = el("article", { className: `card ${p.decision} ${p.n === current ? "current" : ""}`, id: `pair-${p.n}`, tabIndex: -1, "aria-label": `Pair ${p.n}`,
+    onclick: () => { document.querySelector(".card.current")?.classList.remove("current"); box.classList.add("current"); current = p.n; } });
+  box.append(el("div", { className: "meta" }, el("b", {}, `Pair ${p.n}`), el("span", {}, `about "${p.about}"`), el("span", {}, `verb: ${p.verb}`),
+    p.by && el("span", {}, p.by === "you" ? "written by you" : "your idea"), isEdited(p) && el("span", {}, usesIdea(p) ? "rewritten by AI" : "edited by you")));
+  if (editing === p.n) { if (mark) box.append(el("p", { className: "flag" }, el("b", {}, "Flagged. "), mark.reason)); box.append(form(fill ? { ...p, ...fill } : p)); return box; }
+  box.append(el("dl", { className: "says" }, el("dt", {}, "Game"), el("dd", { className: "game" }, ...sentence(g)), el("dt", {}, "Threat"), el("dd", { className: "threat" }, ...sentence(t))));
+  if (p.note) box.append(el("p", { className: "note" }, `Note: ${p.note}`));
+  if (problems.length) box.append(el("ul", { className: "problems" }, ...problems.map(x => el("li", {}, x))));
+  if (mark) box.append(el("div", { className: "flag" },
+    el("p", {}, el("b", {}, mark.verdict === "breaks" ? "Flagged, breaks the rule. " : "Flagged, not sure. "), mark.reason),
+    mark.threat && el("p", {}, el("b", {}, "Idea: "), `${mark.game} / ${mark.threat}`),
+    mark.threat && el("button", { type: "button", onclick: e => { e.stopPropagation(); edit(p.n, { game: mark.game, threat: mark.threat }); } }, "Use this idea")));
+  const on = d => p.decision === d && !(mark && d === "accepted");
+  box.append(el("div", { className: "actions" },
+    el("button", { type: "button", className: "accept", "aria-pressed": String(on("accepted")), disabled: stop.length > 0 && !on("accepted"), onclick: e => { e.stopPropagation(); decide(p.n, "accepted"); } }, on("accepted") ? "Accepted" : mark ? "Keep as it is" : "Accept"),
+    el("button", { type: "button", className: "decline", "aria-pressed": String(on("declined")), onclick: e => { e.stopPropagation(); decide(p.n, "declined"); } }, on("declined") ? "Declined" : "Decline"),
+    el("button", { type: "button", className: "later", title: "Not sure, keep it for later", "aria-label": "Not sure, keep it for later", "aria-pressed": String(on("later")), onclick: e => { e.stopPropagation(); decide(p.n, "later"); } }, "?"),
+    el("button", { type: "button", className: "edit", onclick: e => { e.stopPropagation(); edit(p.n); } }, "Edit")));
+  if (on("declined") || on("later")) box.append(el("label", {}, "Why? Optional, it helps the next 10",
+    el("input", { value: p.comment, oninput: e => update(p.n, { comment: e.target.value }) })));
+  return box;
+}
+
+function form(p) {
+  const f = {}, field = (name, label) => el("label", {}, label, f[name] = el("input", { value: p[name], name, spellcheck: false, autocomplete: "off" }));
+  const close = () => { editing = null; current = p.n; draw(true); };
+  const save = accept => {
+    const clean = Object.fromEntries(FIELDS.map(k => [k, words(f[k].value).join(" ")])), ok = !check({ ...p, ...clean }).stop.length;
+    update(p.n, { ...clean, note: words(f.note.value).join(" "), decision: ok ? (accept ? "accepted" : p.decision) : "" });
+    close();
+  };
+  const box = el("form", { onclick: e => e.stopPropagation(), onsubmit: e => { e.preventDefault(); save(true); }, onkeydown: e => { if (e.key === "Escape") { e.stopPropagation(); close(); } } },
+    field("game", "Game"), field("threat", "Threat"),
+    el("div", { className: "two" }, field("verb", "Verb, as it is in both sentences"),
+      el("label", {}, "About", f.about = el("select", { name: "about" }, el("option", {}, "you"), el("option", {}, "him")))),
+    field("note", "Note, optional. For example: cds = cooldowns"),
+    el("div", { className: "actions" }, el("button", { type: "submit", className: "accept", "aria-pressed": "true" }, "Save and accept"),
+      el("button", { type: "button", onclick: () => save(false) }, "Save"),
+      el("button", { type: "button", onclick: close }, "Cancel"),
+      isEdited(p) && el("button", { type: "button", onclick: () => FIELDS.forEach(k => { f[k].value = draftOf(p.n)[k]; }) }, "Bring back the draft")));
+  f.about.value = p.about;
+  return box;
+}
+
+function noteView() {
+  const a = accepted(), box = document.createDocumentFragment(), limits = setLimits();
+  box.append(el("div", { className: "actions" }, copyButton("Copy note", note),
+    el("button", { type: "button", onclick: () => {
+      const url = URL.createObjectURL(new Blob([note()], { type: "text/markdown" }));
+      el("a", { href: url, download: "accepted-pairs.md" }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } }, "Download note")));
+  if (limits.length) box.append(el("ul", { className: "problems" }, ...limits.map(x => el("li", {}, x))));
+  for (const [title, rows] of [['About "you"', a.filter(p => p.about === "you")], ['About "him"', a.filter(p => p.about === "him")], ["Kept for later (?)", later()]]) {
+    if (!rows.length && title.startsWith("Kept")) continue;
+    box.append(el("h2", {}, `${title} (${rows.length})`));
+    if (!rows.length) { box.append(el("p", { className: "hint" }, "None accepted yet.")); continue; }
+    box.append(el("div", { className: "scroll" }, el("table", {},
+      el("thead", {}, el("tr", {}, ...["Pair", "Game", "Threat", "Verb", "Note", "Written by"].map(h => el("th", { scope: "col" }, h)))),
+      el("tbody", {}, ...rows.map(p => {
+        const [g, t] = compare(p.game, p.threat);
+        return el("tr", {}, el("td", {}, String(p.n)), el("td", { className: "game" }, ...sentence(g)), el("td", { className: "threat" }, ...sentence(t)), el("td", {}, p.verb), el("td", {}, p.note), el("td", {}, writer(p)));
+      })))));
+  }
+  box.append(el("h2", {}, "Verbs"), el("p", {}, a.length ? verbCount(a).map(([v, k]) => `${v} ${k} of ${SAME_VERB}`).join(", ") : "None yet."));
+  return box;
+}
+
+function draw(follow) {
+  const a = accepted(), count = who => a.filter(p => p.about === who).length, here = i => tab === i ? { "aria-current": "page" } : {};
+  document.getElementById("totals").replaceChildren(el("b", {}, `${a.length} of ${GOAL} accepted`), `, ${count("you")} "you" and ${count("him")} "him"`);
+  document.getElementById("tabs").replaceChildren(
+    ...ROUNDS.map((r, i) => {
+      const left = r.map(pair).filter(p => !p.decision).length;
+      return el("button", { type: "button", ...here(i), onclick: () => show(i) }, left ? `Round ${i + 1}, ${left} left` : `Round ${i + 1} ✓`);
+    }),
+    ...(Object.keys(FLAGS).length ? [el("button", { type: "button", ...here("flags"), onclick: () => show("flags") }, `Flagged (${pairs().filter(flag).length})`)] : []),
+    el("button", { type: "button", ...here("note"), onclick: () => show("note") }, `Note (${a.length})`));
+  const main = document.getElementById("main");
+  main.replaceChildren();
+  if (!canSave) main.append(el("p", { className: "problems" }, "This browser is not saving your decisions. Download the note before you close the page."));
+  if (tab === "note") { main.append(noteView()); return; }
+  const round = inTab().map(pair), n = d => round.filter(p => p.decision === d).length;
+  main.append(el("p", { className: "hint keys" }, "Keys: ", el("kbd", {}, "A"), " accept, ", el("kbd", {}, "D"), " decline, ", el("kbd", {}, "?"), " keep for later, ", el("kbd", {}, "E"), " edit, ", el("kbd", {}, "↑"), " ", el("kbd", {}, "↓"), " move"));
+  if (tab === "flags") main.append(el("p", { className: "hint" }, "A separate agent checked rounds 1 to 5 against your rule: the threat is to the real person, and it comes from a stranger who does not know their name, address or school."));
+  main.append(...round.map(card));
+  if (tab === "flags") { if (!round.some(flag)) main.append(el("div", { id: "finished" }, el("p", {}, "Every flag is decided. Tell Claude, and it will update the note."))); }
+  else if (round.every(p => p.decision)) main.append(el("div", { id: "finished" },
+    el("p", {}, `Round ${tab + 1} is done: ${n("accepted")} accepted, ${n("declined")} declined, ${n("later")} kept for later.` + (tab + 1 < ROUNDS.length ? "" : ' Tell Claude "next 10".')),
+    el("div", { className: "actions" }, tab + 1 < ROUNDS.length
+      ? el("button", { type: "button", onclick: () => show(tab + 1) }, `Go to round ${tab + 2}`)
+      : copyButton("Copy summary for Claude", () => summary(ROUNDS.flat().map(pair))))));
+  if (follow) {
+    const box = document.getElementById(`pair-${current}`);
+    box?.scrollIntoView({ block: "nearest" });
+    (editing ? box?.querySelector('[name="threat"]') : box)?.focus({ preventScroll: true });
+  }
+}
+
+function show(where) {
+  tab = where; editing = fill = null;
+  if (where !== "note") { const r = inTab().map(pair); current = (r.find(isOpen) || r[0]).n; }
+  draw(); scrollTo(0, 0);
+}
+
+addEventListener("keydown", e => {
+  if (tab === "note" || editing || e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT/.test(e.target.tagName)) return;
+  const list = inTab().map(d => d.n), at = list.indexOf(current), k = e.key.toLowerCase();
+  if (k === "a") decide(current, "accepted");
+  else if (k === "d") decide(current, "declined");
+  else if (k === "?") decide(current, "later");
+  else if (k === "e") edit(current);
+  else if (k === "arrowdown" || k === "arrowup") { current = list[Math.min(list.length - 1, Math.max(0, at + (k === "arrowdown" ? 1 : -1)))]; draw(true); }
+  else return;
+  e.preventDefault();
+});
+
+const first = ROUNDS.findIndex(r => r.map(pair).some(p => !p.decision));
+show(first >= 0 ? first : pairs().some(flag) ? "flags" : "note");
+</script>
+</body>
+</html>
